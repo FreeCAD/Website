@@ -42,7 +42,7 @@
         --angle: 315deg;
       }
     }</style>
-</noscript><title>FreeCAD | Content Management System</title>
+</noscript><title>FreeCAD | CMS</title>
   <meta
     name="description"
     content="How to use the Sveltia CMS for the FreeCAD website."><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-01T09:25:09-06:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -188,21 +188,21 @@
           popover
           id="lang-list"
           class="language-list"><li>
-              <a href="/Website/dev/web/cms/" title="Content Management System">English 🇬🇧</a>
+              <a href="/Website/dev/web/cms/" title="CMS">English 🇬🇧</a>
             </li><li>
-              <a href="/Website/zh/dev/web/cms/" title="Content Management System">中文 🇨🇳</a>
+              <a href="/Website/zh/dev/web/cms/" title="CMS">中文 🇨🇳</a>
             </li><li>
-              <a href="/Website/es/dev/web/cms/" title="Content Management System">Español 🇪🇸</a>
+              <a href="/Website/es/dev/web/cms/" title="CMS">Español 🇪🇸</a>
             </li><li>
-              <a aria-current="page" class="active" href="/Website/fr/dev/web/cms/" title="Content Management System">Français 🇫🇷</a>
+              <a aria-current="page" class="active" href="/Website/fr/dev/web/cms/" title="CMS">Français 🇫🇷</a>
             </li><li>
-              <a href="/Website/pt/dev/web/cms/" title="Content Management System">Português brasileiro 🇧🇷</a>
+              <a href="/Website/pt/dev/web/cms/" title="CMS">Português brasileiro 🇧🇷</a>
             </li><li>
-              <a href="/Website/de/dev/web/cms/" title="Content Management System">Deutsch 🇩🇪</a>
+              <a href="/Website/de/dev/web/cms/" title="CMS">Deutsch 🇩🇪</a>
             </li><li>
-              <a href="/Website/ja/dev/web/cms/" title="Content Management System">日本語 🇯🇵</a>
+              <a href="/Website/ja/dev/web/cms/" title="CMS">日本語 🇯🇵</a>
             </li><li>
-              <a href="/Website/pl/dev/web/cms/" title="Content Management System">Polski 🇵🇱</a>
+              <a href="/Website/pl/dev/web/cms/" title="CMS">Polski 🇵🇱</a>
             </li></ul>
       </div><div class="chroma-toggle">
   <button id="chroma-toggle"
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>6 min</span></div></section><nav class="toc">
+  </svg>7 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -293,10 +293,13 @@
                 href="/Website/fr/dev/web/locales/">Translations and languages</a>
             </li><li>
               <a
-                href="/Website/fr/dev/web/cms/" id="current-page" class="active" aria-current="page">Content Management System</a>
+                href="/Website/fr/dev/web/cms/" id="current-page" class="active" aria-current="page">CMS</a>
             </li><li>
               <a
                 href="/Website/fr/dev/web/theme/">Setup and Theme</a>
+            </li><li>
+              <a
+                href="/Website/fr/dev/web/publish/">Publishing</a>
             </li></ul>
       </li>
     </ul><p class="toc-label"><svg
@@ -315,6 +318,7 @@
           <ul>
             <li><a href="#1-local-workflow">1. Local workflow</a></li>
             <li><a href="#2-git-server">2. Git server</a></li>
+            <li><a href="#3-fork-open-authoring">3. Fork (Open Authoring)</a></li>
           </ul>
         </li>
         <li><a href="#using-the-cms">Using the CMS</a>
@@ -442,7 +446,8 @@ Depending on the workflow chosen below, some additional steps and review time ar
   </svg><span class="tooltip">CMS login screen</span>
           </div>
         </figcaption><p>CMS login screen</p></figure><p>There are two main workflows: a local one (1) and a git server-based one (2).
-Both workflows require a GitHub account, the main git platform currently used by the FreeCAD project for now.</p>
+Both workflows require a GitHub account, the main git platform currently used by the FreeCAD project for now.
+Contributors without write access to the repository, including bloggers, sign in with a token as well and work in a fork (3).</p>
 <h3
   id="1-local-workflow">
   <a class="heading-anchor"
@@ -474,7 +479,8 @@ Both workflows require a GitHub account, the main git platform currently used by
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>2. Git server</h3><ul>
+  </svg></a>2. Git server</h3><p>This workflow needs write access to the <code>FreeCAD/Website</code> repository: a token cannot grant more access than its owner has.</p>
+<ul>
 <li>Log into your GitHub account and request a GitHub fine-grained Personal Access Token (PAT) by filling in the form as below:
 <ul>
 <li><code>&lt;your-username&gt;</code> &gt; <code>Developers Settings</code>  &gt; <code>Fine-grained personal access token</code> (2)</li>
@@ -484,6 +490,14 @@ Both workflows require a GitHub account, the main git platform currently used by
 <li>Fill in the request message</li>
 <li>Select the <code>FreeCAD/Website</code> repository for access (4)</li>
 <li>Choose the <code>Read and write</code> access permissions for the <code>Contents</code> of the repository (5)</li>
+<li>Also choose <code>Read and write</code> for <code>Pull requests</code>: the CMS saves each change as a pull request (see <a
+  href="/Website/fr/dev/web/cms/#editorial-workflow"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>Editorial Workflow</a>)</li>
 <li>Generate the token by requesting access and copy safely the PAT code</li>
 </ul>
 </li>
@@ -528,7 +542,7 @@ Both workflows require a GitHub account, the main git platform currently used by
   </svg><span class="tooltip">GitHub PAT request</span>
           </div>
         </figcaption><p>GitHub PAT request</p></figure><ul>
-<li>Once the request is approved (a few days may be needed as it is manually validated by maintainers), click <strong>Sign in using Access Token</strong> on the CMS login page and provide the PAT code:</li>
+<li>Once the request is approved (a few days may be needed as it is manually validated by the FreeCAD organization owners), click <strong>Sign in using Access Token</strong> on the CMS login page and provide the PAT code:</li>
 </ul>
 <figure class="image"><button
           aria-label="Agrandir limage"
@@ -569,7 +583,24 @@ Both workflows require a GitHub account, the main git platform currently used by
     <use href="/Website/svg/important.svg#important"></use>
   </svg><span class="tooltip">Access Token login</span>
           </div>
-        </figcaption><p>Access Token login</p></figure><h2
+        </figcaption><p>Access Token login</p></figure><h3
+  id="3-fork-open-authoring">
+  <a class="heading-anchor"
+    href="#3-fork-open-authoring"
+    title="3. Fork (Open Authoring)"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>3. Fork (Open Authoring)</h3><p>Without write access to the repository, the CMS works in a fork of it under your own GitHub account, and each saved entry becomes a pull request from that fork. Sign in with a classic personal access token with only the <code>public_repo</code> scope; no approval by the FreeCAD organization is needed. The steps are on the <a
+  href="/Website/fr/dev/web/publish/#signing-in"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>Publishing news</a> page.</p>
+<h2
   id="using-the-cms">
   <a class="heading-anchor"
     href="#using-the-cms"
@@ -1099,6 +1130,24 @@ Management features (3) and information on the selected files (4) are available 
 This allows to come back at a later time to make more changes.
 When the page is ready for review by reviewers, the <code>Draft</code> status is removed and the changes are labelled for review.
 After the page is fully reviewed and validated, it gets published.</p>
+<p>Behind the scenes, each entry with unpublished changes is a branch named <code>cms/&lt;collection&gt;/&lt;slug&gt;</code> with a pull request against the <code>main</code> branch: <code>Draft</code> is a draft pull request, and the review stages are pull request labels. Publishing merges the pull request. The <code>main</code> branch requires an approving review from someone other than the author, so a maintainer has to approve the pull request before it can be published. The exception is news posts by bloggers, which publish on their own when they stay within set limits (see <a
+  href="/Website/fr/dev/web/publish/"
+  class="internal-tooltip">Publishing news<span class="tooltip">
+        <strong>Publishing news</strong><span>How bloggers write and publish news posts on the FreeCAD website.</span></span></a>). Merged changes appear on the public website and the <a
+  href="https://freecad.github.io/Website/"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">testing site<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> within minutes (see <a
+  href="/Website/fr/dev/web/start/#deployment"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>Deployment</a>).</p>
 <p>More technical details on the Editorial Workflow can be found on the <a
   href="https://sveltiacms.app/en/docs/"
   class="external-link" target="_blank" rel="external noreferrer nofollow">CMS docs<svg
@@ -1375,9 +1424,9 @@ After the page is fully reviewed and validated, it gets published.</p>
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-01
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/c5796e0152fed56fee8930fc8fd037b6d3db548c">c5796e0152<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

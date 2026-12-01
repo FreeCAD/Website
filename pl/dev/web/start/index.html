@@ -97,7 +97,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-01T09:25:09-06:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -293,10 +293,13 @@
                 href="/Website/pl/dev/web/locales/">Translations and languages</a>
             </li><li>
               <a
-                href="/Website/pl/dev/web/cms/">Content Management System</a>
+                href="/Website/pl/dev/web/cms/">CMS</a>
             </li><li>
               <a
                 href="/Website/pl/dev/web/theme/">Setup and Theme</a>
+            </li><li>
+              <a
+                href="/Website/pl/dev/web/publish/">Publishing</a>
             </li></ul>
       </li>
     </ul><p class="toc-label"><svg
@@ -568,7 +571,7 @@ Have a question or feedback? Feel free to <a
   </svg></a> from within the root directory of the site:</li>
 </ol>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">hugo server</span></span></code></pre></div></div><p>Building should be relatively fast (about 10 seconds) and without errors.</p>
-<p>To view the website locally, open the web browser at the indicated address, by default <code>https://localhost:1313/</code>.</p>
+<p>To view the website locally, open the web browser at the indicated address, by default <code>http://localhost:1313/</code>.</p>
 <h3
   id="deployment">
   <a class="heading-anchor"
@@ -578,9 +581,12 @@ Have a question or feedback? Feel free to <a
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Deployment</h3><p>This project uses a <code>development</code> &gt; <code>testing</code> &gt; <code>production</code> environments logic:</p>
+  </svg></a>Deployment</h3><p>Changes reach the public website through pull requests to the <code>main</code> branch, which require an approving review, except for bloggers&rsquo; news posts within set limits (see <a
+  href="/Website/pl/dev/web/publish/"
+  class="internal-tooltip">Publishing news<span class="tooltip">
+        <strong>Publishing news</strong><span>How bloggers write and publish news posts on the FreeCAD website.</span></span></a>). Every environment is built from <code>main</code>:</p>
 <ul>
-<li>The <code>development</code> environment is the local clone. The result can be seen on the web browser after following the <a
+<li><strong>Development:</strong> your local clone. The result can be seen on the web browser after following the <a
   href="/Website/pl/dev/web/start/#building"
   class="internal-tooltip hash-link"><svg
     class="icon hash"
@@ -588,24 +594,53 @@ Have a question or feedback? Feel free to <a
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg>Building instructions above</a>.</li>
-<li>The <code>testing</code> environment is the <code>main</code> branch of this <code>website</code> repository. The result can be seen on <a
+<li><strong>Testing:</strong> <a
   href="https://freecad.github.io/Website/"
   class="external-link" target="_blank" rel="external noreferrer nofollow">GitHub Pages<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>.</li>
-<li>The <code>production</code> environment is hosted on FreeCAD&rsquo;s server. The result can be seen on <a
-  href="https://www.freecad.org"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD website<svg
+  </svg></a>, rebuilt automatically by the <code>Main build &amp; deploy</code> workflow whenever <code>main</code> receives a new commit. The built site is stored in the <code>pages</code> branch. Maintainers can also publish a preview of a pull request at <code>https://freecad.github.io/Website/pr-&lt;number&gt;/</code> with the <code>Preview</code> workflow; it is removed when the pull request is closed.</li>
+<li><strong>Staging:</strong> <a
+  href="https://staging.freecad.org/"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">staging.freecad.org<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>.</li>
+  </svg></a>, on FreeCAD&rsquo;s server. Same server setup as production, but hidden from search engines.</li>
+<li><strong>Production:</strong> <a
+  href="https://www.freecad.org/"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">www.freecad.org<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>, on FreeCAD&rsquo;s server.</li>
 </ul>
-<p>Testing builds deployment to GitHub Pages is done automatically by workflow Actions whenever the <code>main</code> branch receives a new commit. The built artifacts are stored in the <code>pages</code> branch (extracted from the <code>public</code> dir when the <code>hugo</code> command is run). The official website version is built from the <code>prod</code> branch instead.</p>
+<p>Staging and production are updated by the <code>Deploy</code> workflow. It deploys production on every new commit on <code>main</code> and every day, so that posts dated in the future appear within the next day. Staging is deployed by starting the workflow by hand from the repository&rsquo;s Actions tab, and a maintainer must approve the run; production can be deployed the same way. The server then fetches <code>main</code>, builds it with Hugo, and switches the site to the new build only if the build succeeds.</p>
+<figure>
+  <blockquote class="note"><svg
+    class="icon note"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/note.svg#note"></use>
+  </svg>Uwaga<p>Until the new website replaces the current one, <a
+  href="https://www.freecad.org"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">www.freecad.org<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> still serves the previous website from the <a
+  href="https://github.com/FreeCAD/FreeCAD-Homepage"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD-Homepage<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> repository.</p></blockquote></figure>
 <h3
   id="browser-support">
   <a class="heading-anchor"
@@ -885,9 +920,9 @@ Have a question or feedback? Feel free to <a
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-01
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/c5796e0152fed56fee8930fc8fd037b6d3db548c">c5796e0152<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
