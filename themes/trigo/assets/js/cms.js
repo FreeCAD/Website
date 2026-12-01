@@ -118,7 +118,34 @@ CMS.registerEditorComponent({
     const iconName = icon ? icon.split('/').pop().replace(/\.svg$/, '') : undefined;
     return `{{< button url="${url}"${label ? ` label="${label}"` : ''}${iconName ? ` icon="${iconName}"` : ''}${css_class ? ` css_class="${css_class}"` : ''} >}}`;
   },
-  toPreview: ({ url, label, icon }) => `\n${icon ? `<img class="icon" width="24" height="24" src="${icon}"> ` : ''}[${label || ''}](${url})\n`
+  toPreview: ({ url = '', label = '', icon = '' }) => {
+    const button = document.createElement('a');
+    button.href = new URL(url, window.location.origin + '/').href;
+    button.textContent = label || 'Button';
+    Object.assign(button.style, {
+      display: 'block',
+      width: 'fit-content',
+      margin: '1rem auto',
+      padding: '0.5rem 1rem',
+      backgroundColor: '#418FDE',
+      color: document.documentElement.dataset.theme === 'dark' ? 'black' : 'white',
+      borderRadius: '0.5rem',
+      textDecoration: 'none',
+      fontWeight: '600',
+      textAlign: 'center',
+    });
+    if (icon) {
+      const img = document.createElement('img');
+      img.src = icon;
+      img.width = 24;
+      img.height = 24;
+      img.style.filter = document.documentElement.dataset.theme === 'light' ? 'invert(1)' : 'none';
+      img.style.verticalAlign = 'middle';
+      img.style.marginRight = '0.5rem';
+      button.prepend(img);
+    }
+    return button;
+  }
 });
 
 CMS.registerEditorComponent({
@@ -143,7 +170,31 @@ CMS.registerEditorComponent({
     const iconName = icon ? icon.split('/').pop().replace(/\.svg$/, '') : undefined;
     return `{{< marker${label ? ` label="${label}"` : ''}${iconName ? ` icon="${iconName}"` : ''}${css_class ? ` css_class="${css_class}"` : ''} >}}`;
   },
-  toPreview: ({ label, icon }) => `\n${icon ? `<img class="icon" width="24" height="24" src="${icon}"> ` : ''}${label || ''}\n`,
+  toPreview: ({ label = '', icon = '' }) => {
+    const marker = document.createElement('span');
+    marker.textContent = label || 'Marker';
+    Object.assign(marker.style, {
+      display: 'block',
+      width: 'fit-content',
+      margin: '1rem auto',
+      padding: '0.5rem 1rem',
+      backgroundColor: '#C3D8EB',
+      color: 'black',
+      borderRadius: '0.5rem',
+      fontWeight: '600',
+      textAlign: 'center',
+    });
+    if (icon) {
+      const img = document.createElement('img');
+      img.src = icon;
+      img.width = 24;
+      img.height = 24;
+      img.style.verticalAlign = 'middle';
+      img.style.marginRight = '0.5rem',
+      marker.prepend(img);
+    }
+    return marker;
+  },
 });
 
 CMS.registerEditorComponent({
@@ -253,7 +304,36 @@ CMS.registerEditorComponent({
   ],
   pattern: /{{< details summary="(?<summary>.*?)"(?: open="(?<open>.*?)")? >}}(?:\r?\n)?(?<content>[\s\S]*?)(?:\r?\n)?{{< \/details >}}/m,
   toBlock: ({ summary, open, content = '' }) => `{{< details summary="${summary}"${open ? ' open="true"' : ''} >}}\n\n${trimNewlines(content)}\n\n{{< /details >}}`,
-  toPreview: ({ summary, open, content = '' }) => `<details ${open ? 'open' : ''}><summary>${summary || '(no summary)'}</summary>${content}</details>`,
+  toPreview: ({ summary = 'Details', open = true, content = '' }) => {
+    const details = document.createElement('details');
+    if (open) details.open = true;
+    Object.assign(details.style, {
+      display: 'block',
+      width: '100%',
+      margin: '1rem 0',
+      padding: '0.75rem 1rem',
+      border: '1px solid color-mix(in srgb, Canvas, light-dark(black, white) 20%)',
+      borderRadius: '0.5rem',
+      backgroundColor: 'color-mix(in srgb, Canvas, light-dark(black, white) 5%)',
+    });
+    const heading = document.createElement('summary');
+    heading.textContent = summary || '(no summary)';
+    Object.assign(heading.style, {
+      cursor: 'pointer',
+      fontWeight: '600',
+    });
+    details.append(heading);
+    const body = document.createElement('div');
+    Object.assign(body.style, {
+      marginTop: '0.75rem',
+      paddingTop: '0.75rem',
+      borderTop: '1px solid color-mix(in srgb, Canvas, light-dark(black, white) 20%)',
+    });
+    details.append(body);
+    const destroy = CMS.renderRichText(body, content);
+    details.addEventListener('Unmount', destroy, { once: true });
+    return details;
+  },
 });
 
 CMS.registerEditorComponent({
@@ -284,7 +364,34 @@ CMS.registerEditorComponent({
     content: groups.content || '',
   }),
   toBlock: ({ label, content = '' }) => `{{< tab label="${label || 'Tab'}" >}}\n\n${trimNewlines(content)}\n\n{{< /tab >}}`,
-  toPreview: ({ label, content = '' }) => `\n**| ${label || 'Tab'} |**\n\n${content}\n`,
+  toPreview: ({ label = 'Tab', content = '' }) => {
+    const tab = document.createElement('div');
+    Object.assign(tab.style, {
+      display: 'block',
+      width: '100%',
+      border: '1px solid color-mix(in srgb, Canvas, light-dark(black, white) 20%)',
+      borderRadius: '0.5rem',
+      overflow: 'hidden',
+    });
+    const heading = document.createElement('div');
+    heading.textContent = label || 'Tab';
+    Object.assign(heading.style, {
+      padding: '0.5rem 1rem',
+      fontWeight: '600',
+      textAlign: 'center',
+      backgroundColor: 'color-mix(in srgb, Canvas, light-dark(black, white) 10%)',
+      borderBottom: '1px solid color-mix(in srgb, Canvas, light-dark(black, white) 20%)',
+    });
+    tab.append(heading);
+    const body = document.createElement('div');
+    Object.assign(body.style, {
+      padding: '1rem',
+    });
+    tab.append(body);
+    const destroy = CMS.renderRichText(body, content);
+    tab.addEventListener('Unmount', destroy, { once: true });
+    return tab;
+  },
 });
 
 CMS.registerEditorComponent({
@@ -296,7 +403,22 @@ CMS.registerEditorComponent({
   ],
   pattern: /{{< tabs >}}(?:\r?\n)?(?<content>[\s\S]*?)(?:\r?\n)?{{< \/tabs >}}/m,
   toBlock: ({ content = '' }) => `{{< tabs >}}\n\n${trimNewlines(content)}\n\n{{< /tabs >}}`,
-  toPreview: ({ content = '' }) => `\n${content}\n`,
+  toPreview: ({ content = '' }) => {
+    const tabs = document.createElement('div');
+    Object.assign(tabs.style, {
+      display: 'block',
+      width: '100%',
+      margin: '1rem 0',
+      padding: '1rem',
+      border: '1px solid color-mix(in srgb, Canvas, light-dark(black, white) 20%)',
+      borderRadius: '0.5rem',
+    });
+    const body = document.createElement('div');
+    tabs.append(body);
+    const destroy = CMS.renderRichText(body, content);
+    tabs.addEventListener('Unmount', destroy, { once: true });
+    return tabs;
+  },
 });
 
 CMS.registerEditorComponent({
@@ -415,7 +537,47 @@ CMS.registerEditorComponent({
     css_class: groups?.css_class || undefined,
   }),
   toBlock: ({ path, number, css_class }) => `{{< card path="${path}"${number ? ` number=${number}` : ''}${css_class ? ` css_class="${css_class}"` : ''} >}}`,
-  toPreview: ({ path, number }) => `\n${(path || '').split(',').map(item => item.trim()).filter(Boolean).map(item => `\n<img class="icon" width="24" height="24" src="/svg/folder_open.svg"> Page/collection card: ${item}\n`).join('')}${number ? `<small>${number} card(s)</small>` : ''}\n`,
+  toPreview: ({ path = '', number }) => {
+    const container = document.createElement('div');
+    Object.assign(container.style, {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '0.5rem',
+      width: '100%',
+      margin: '1rem 0',
+    });
+    (path || '').split(',').map(item => item.trim()).filter(Boolean).forEach(item => {
+      const card = document.createElement('div');
+      Object.assign(card.style, {
+        display: 'flex',
+        alignItems: 'center',
+        width: '100%',
+        padding: '0.75rem 1rem',
+        border: '1px solid color-mix(in srgb, Canvas, light-dark(black, white) 20%)',
+        borderRadius: '0.5rem',
+        backgroundColor: 'color-mix(in srgb, Canvas, light-dark(black, white) 5%)',
+      });
+      const img = document.createElement('img');
+      img.src = '/svg/folder_open.svg';
+      img.width = 24;
+      img.height = 24;
+      img.style.marginRight = '0.5rem';
+      img.style.filter = document.documentElement.dataset.theme === 'dark' ? 'invert(1)' : 'none';
+      const label = document.createElement('span');
+      label.textContent = `Page/collection card: ${item}`;
+      Object.assign(label.style, {
+        fontWeight: '600',
+      });
+      card.append(img, label);
+      container.append(card);
+    });
+    if (number) {
+      const count = document.createElement('small');
+      count.textContent = `${number} card(s)`;
+      container.append(count);
+    }
+    return container;
+  },
 });
 
 CMS.registerEditorComponent({
@@ -432,7 +594,31 @@ CMS.registerEditorComponent({
   pattern: /{{< block(?: title="(?<title>.*?)")?(?: css_class="(?<css_class>.*?)")?(?: title_class="(?<title_class>.*?)")?(?: content_class="(?<content_class>.*?)")? >}}(?:\r?\n)?(?<content>[\s\S]*?)(?:\r?\n)?{{< \/block >}}/m,
   toBlock: ({ title, content = '', css_class, title_class, content_class }) =>
     `{{< block${title ? ` title="${title}"` : ''}${css_class ? ` css_class="${css_class}"` : ''}${title_class ? ` title_class="${title_class}"` : ''}${content_class ? ` content_class="${content_class}"` : ''} >}}\n\n${trimNewlines(content)}\n\n{{< /block >}}`,
-  toPreview: ({ title, content = '' }) => `\n${title ? `### ${title}\n\n` : ''}${content}\n`,
+  toPreview: ({ title = '', content = '' }) => {
+    const block = document.createElement('div');
+    Object.assign(block.style, {
+      display: 'block',
+      width: '100%',
+      margin: '1rem 0',
+      padding: '1rem',
+      border: '2px solid color-mix(in srgb, Canvas, light-dark(black, white) 20%)',
+      borderRadius: '0.25rem',
+    });
+    if (title) {
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      Object.assign(heading.style, {
+        margin: '0 0 0.5rem 0',
+        textAlign: 'center',
+      });
+      block.append(heading);
+    }
+    const body = document.createElement('div');
+    block.append(body);
+    const destroy = CMS.renderRichText(body, content);
+    block.addEventListener('Unmount', destroy, { once: true });
+    return block;
+  },
 });
 
 CMS.registerEditorComponent({
@@ -447,4 +633,24 @@ CMS.registerEditorComponent({
   toBlock: ({ content = '', css_class }) =>
     `{{< group${css_class ? ` css_class="${css_class}"` : ''} >}}\n\n${trimNewlines(content)}\n\n{{< /group >}}`,
   toPreview: ({ content = '' }) => `\n${content}\n`,
+  toPreview: ({ content = '', css_class = '' }) => {
+    const group = document.createElement('div');
+    Object.assign(group.style, {
+      display: 'block',
+      width: '100%',
+      borderRadius: '0.5rem',
+    });
+    if (css_class) {
+      Object.assign(group.style, {
+        backgroundColor: 'color-mix(in srgb, Canvas, light-dark(black, white) 5%)',
+        margin: '1rem 0',
+        padding: '1rem',
+      });
+    }
+    const body = document.createElement('div');
+    group.append(body);
+    const destroy = CMS.renderRichText(body, content);
+    group.addEventListener('Unmount', destroy, { once: true });
+    return group;
+  },
 });

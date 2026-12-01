@@ -92,6 +92,7 @@ i18n:
   locales: [{{ delimit $locales ", " }}]
   default_locale: en
   initial_locales: default
+  omit_default_locale_from_preview_path: true
 
 slug:
   encoding: ascii
@@ -148,6 +149,7 @@ collections:
       - name: homepage
         label: Homepage
         file: '{{ "content/{{locale}}/_index.md" }}'
+        preview_path: '{{ "/{{locale}}" }}'
         icon: home
         summary: '{{ "Homepage - **{{title}}** · {{locales | upper}}" }}'
         i18n: true
@@ -202,6 +204,7 @@ collections:
       - name: {{ $section }}-section
         label: {{ $label }}
         file: '{{ printf "content/{{locale}}/%s/_index.md" $section }}'
+        preview_path: '{{ printf "/{{locale}}/%s" $section }}'
         icon: {{ .Page.Params.icon_cms }}
         summary: '{{ printf "%s - **{{title}}** · {{locales | upper}}" $label }}'
         i18n: true
@@ -248,6 +251,7 @@ collections:
     {{- else -}}
       {{- "_index" -}}
     {{- end -}}'
+    preview_path: '{{ printf "/{{locale}}/%s/{{slug}}" $section }}'
     {{- if and .Sections .RegularPagesRecursive }}
     nested:
       depth: 5
@@ -326,6 +330,7 @@ collections:
     index_file:
       name: _index
       label: {{ $label }} Index
+      preview_path: '{{ printf "/{{locale}}/%s" $section }}'
       icon: {{ .Page.Params.icon_cms }}
       summary: '{{ printf "%s Index - **{{title}}**" $label }}'
       i18n: true
