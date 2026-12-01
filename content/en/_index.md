@@ -51,7 +51,7 @@ Find documentation, tutorials, and community resources to build skills and impro
 
 {{< /block >}}
 
-{{< block title="One platform, many workflows" css_class="gradient" >}}
+{{< block title="One platform, endless possibilities" css_class="gradient" >}}
 
 {{< group css_class="group-card" >}}
 
