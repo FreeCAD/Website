@@ -58,6 +58,7 @@ i18n:
   locales: [en, zh, es, fr, pt, de, ja, pl]
   default_locale: en
   initial_locales: default
+  omit_default_locale_from_preview_path: true
 
 slug:
   encoding: ascii
@@ -114,6 +115,7 @@ collections:
       - name: homepage
         label: Homepage
         file: 'content/{{locale}}/_index.md'
+        preview_path: '/{{locale}}'
         icon: home
         summary: 'Homepage - **{{title}}** · {{locales | upper}}'
         i18n: true
@@ -161,6 +163,7 @@ collections:
       - name: features-section
         label: Features
         file: 'content/{{locale}}/features/_index.md'
+        preview_path: '/{{locale}}/features'
         icon: bolt
         summary: 'Features - **{{title}}** · {{locales | upper}}'
         i18n: true
@@ -198,6 +201,7 @@ collections:
     description: Download collection
     folder: 'content/{{locale}}/download'
     path: '{{slug}}/index'
+    preview_path: '/{{locale}}/download/{{slug}}'
     nested:
       depth: 5
       summary: '**{{title}}**'
@@ -230,6 +234,7 @@ collections:
     index_file:
       name: _index
       label: Download Index
+      preview_path: '/{{locale}}/download'
       icon: download
       summary: 'Download Index - **{{title}}**'
       i18n: true
@@ -312,6 +317,7 @@ collections:
     description: Releases collection
     folder: 'content/{{locale}}/releases'
     path: '{{slug}}/index'
+    preview_path: '/{{locale}}/releases/{{slug}}'
     media_folder: ''
     public_folder: ''
     thumbnail: ['/{{slug}}.webp', 'cover.image']
@@ -346,6 +352,7 @@ collections:
     index_file:
       name: _index
       label: Releases Index
+      preview_path: '/{{locale}}/releases'
       icon: update
       summary: 'Releases Index - **{{title}}**'
       i18n: true
@@ -420,6 +427,7 @@ collections:
     description: News collection
     folder: 'content/{{locale}}/news'
     path: '{{year}}/{{month}}/{{slug}}/index'
+    preview_path: '/{{locale}}/news/{{slug}}'
     media_folder: ''
     public_folder: ''
     thumbnail: ['/{{slug}}.webp', 'cover.image']
@@ -480,6 +488,7 @@ collections:
     index_file:
       name: _index
       label: News Index
+      preview_path: '/{{locale}}/news'
       icon: brand_awareness
       summary: 'News Index - **{{title}}**'
       i18n: true
@@ -576,6 +585,7 @@ collections:
     description: Community collection
     folder: 'content/{{locale}}/community'
     path: '{{slug}}/_index'
+    preview_path: '/{{locale}}/community/{{slug}}'
     media_folder: ''
     public_folder: ''
     thumbnail: ['/{{slug}}.webp', 'cover.image']
@@ -603,6 +613,7 @@ collections:
     index_file:
       name: _index
       label: Community Index
+      preview_path: '/{{locale}}/community'
       icon: groups
       summary: 'Community Index - **{{title}}**'
       i18n: true
@@ -692,6 +703,7 @@ collections:
       - name: docs-section
         label: Docs
         file: 'content/{{locale}}/docs/_index.md'
+        preview_path: '/{{locale}}/docs'
         icon: docs
         summary: 'Docs - **{{title}}** · {{locales | upper}}'
         i18n: true
@@ -736,6 +748,7 @@ collections:
       - name: manual-section
         label: Manual
         file: 'content/{{locale}}/manual/_index.md'
+        preview_path: '/{{locale}}/manual'
         icon: menu_book
         summary: 'Manual - **{{title}}** · {{locales | upper}}'
         i18n: true
@@ -773,6 +786,7 @@ collections:
     description: Dev collection
     folder: 'content/{{locale}}/dev'
     path: '{{slug}}/index'
+    preview_path: '/{{locale}}/dev/{{slug}}'
     nested:
       depth: 5
       summary: '**{{title}}**'
@@ -805,6 +819,7 @@ collections:
     index_file:
       name: _index
       label: Dev Index
+      preview_path: '/{{locale}}/dev'
       icon: logo_dev
       summary: 'Dev Index - **{{title}}**'
       i18n: true
@@ -894,6 +909,7 @@ collections:
       - name: api-section
         label: API
         file: 'content/{{locale}}/api/_index.md'
+        preview_path: '/{{locale}}/api'
         icon: code_xml
         summary: 'API - **{{title}}** · {{locales | upper}}'
         i18n: true
@@ -938,6 +954,7 @@ collections:
       - name: donate-section
         label: Donate
         file: 'content/{{locale}}/donate/_index.md'
+        preview_path: '/{{locale}}/donate'
         icon: favorite
         summary: 'Donate - **{{title}}** · {{locales | upper}}'
         i18n: true
