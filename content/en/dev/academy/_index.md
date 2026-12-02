@@ -3,6 +3,7 @@ title: Addon Academy
 description: Design, code, and share FreeCAD Addons.
 weight: 6
 icon: puzzle
+aliases: ["/dev/addon-academy"]
 ---
 
 Welcome to the **Addon Academy**, your one-stop place for documentation about creating and maintaining a FreeCAD Addon of any variety!
