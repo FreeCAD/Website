@@ -559,6 +559,10 @@ a.sponsor-entry:hover {
   filter: var(--filter);
 }
 
+.sponsor-entry :is(h2, h3, h4) {
+  margin: calc(var(--gap) * 0.25) auto;
+}
+
 .sponsor-entry svg,
 .sponsor-logo {
   height: var(--xxl);
@@ -658,11 +662,6 @@ a.sponsor-entry:hover {
 .accent-4 { --bg: oklch(from var(--accent-color) calc(l + 0.025) c calc(h + 6));}
 .accent-5 { --bg: oklch(from var(--accent-color) calc(l - 0.03) c calc(h + 12));}
 
-.dark .accent,
-.dark [class*="accent-"] {
-  --bg: oklch(from var(--bg) calc(l + 0.08) c h);
-}
-
 .accent,
 [class*="accent-"] {
   background: radial-gradient(circle at 50% 50%, transparent 0%, color-mix(in oklch, var(--bg) 25%, transparent) 100%);
@@ -695,4 +694,9 @@ a.sponsor-entry:hover {
 .group-card .button-shortcode {
   width: 100%;
   margin-block: auto 0;
+}
+
+.group-inline {
+  display: inline-flex;
+  grid-column: span 6;
 }
