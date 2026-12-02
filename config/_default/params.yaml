@@ -169,7 +169,11 @@ donate:
     - platform: Stripe
       weight: 2
       url: https://donate.stripe.com/14k3ei9TYgwFclq145
-      amount_param: false
+      currency_links:
+        - code: EUR
+          url: https://donate.stripe.com/14k3ei9TYgwFclq145
+      amount_param: prefilled_amount
+      amount_multiplier: 100
       monthly_type: false
     - platform: Paypal
       weight: 3
@@ -181,6 +185,7 @@ donate:
       url: https://github.com/sponsors/freecad
       type_param: frequency
       amount_param: amount
+      monthly_type: true
       monthly_value: recurring
       once_value: one-time
     - platform: OpenCollective
@@ -188,6 +193,7 @@ donate:
       url: https://opencollective.com/freecad/donate
       type_param: interval
       amount_param: amount
+      monthly_type: true
       monthly_value: month
       once_value: oneTime
 

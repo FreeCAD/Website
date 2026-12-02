@@ -162,6 +162,10 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
         {{- range $pay := $payment -}}
           {{- if $pay.url -}}
             {{- range $type := slice "once" "monthly" -}}
+              {{- if not (or (eq $type "once") $pay.monthly_type) -}}
+                {{- continue -}}
+              {{- end -}}
+
               {{- $value := index $pay (printf "%s_value" $type) -}}
 
               {{- if $pay.amount_param -}}
@@ -171,7 +175,9 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
                   {{ with $pay.type_param }}name="{{ . }}"{{ end }}
                   {{ with $value }}value="{{ . }}"{{ end }}
                   data-amount-param="{{ $pay.amount_param }}"
+                  {{ with $pay.amount_multiplier }}data-amount-multiplier="{{ . }}"{{ end }}
                   {{ with $pay.currency_param }}data-currency-param="{{ . }}"{{ end }}
+                  {{ with $pay.currency_links }}data-currency-links="{{ jsonify . }}"{{ end }}
                   class="button payment {{ $type }} link-thanks"
                   formaction="{{ $pay.url }}"
                   formmethod="get"
@@ -179,7 +185,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
                   {{- $pay.platform -}}
                 </button>
 
-              {{- else if or (eq $type "once") $pay.monthly_type -}}
+              {{- else -}}
                 <a
                   class="button payment {{ $type }} link-thanks"
                   href="{{ $pay.url }}"
