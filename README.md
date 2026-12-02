@@ -1,5 +1,3 @@
-> [!NOTE]
-
 # FreeCAD website
 
 [Contributions](#contributions) •
@@ -20,7 +18,7 @@ For other parts of FreeCAD web ecosystem, head to:
 
 - [FreeCAD software source](https://github.com/FreeCAD/FreeCAD)
 - [FreeCAD Wiki](https://wiki.freecad.org/)
-- [FreeCAD Developers Handbook](https://freecad.github.io/DevelopersHandbook/) and [its source](https://github.com/FreeCAD/DevelopersHandbook)
+- [FreeCAD Developers Handbook](https://www.freecad.org/dev/)
 - [FreeCAD Forum](https://forum.freecad.org/)
 - [FreeCAD Project Association](https://fpa.freecad.org/) and [its source](https://github.com/FreeCAD/FPA)
 
@@ -35,7 +33,7 @@ When contributing to the website, keep in mind that it acts as the public face o
 
 Contributions of all kinds are welcome: content, translations, bug fixes, theme improvements, testing, documentation, bug reports, and more... Depending on the scope, some basic know-how of Git, Markdown, HTML, CSS, Javascript, YAML/JSON and Hugo template syntax is recommended. Create appropriate [feature issues](https://github.com/FreeCAD/Website/issues) to discuss substantial changes before submitting Pull Requests. Also use the appropriate [Pull Request template](https://github.com/FreeCAD/Website/pulls) and make sure reviewers are assigned.
 
-Please read the [Website introduction and Guidelines](https://freecad.github.io/Website/dev/web/start).
+Please read the [Website introduction and Guidelines](https://freecad.org/dev/web/start).
 
 For bug report, use the provided [bug issues](https://github.com/FreeCAD/Website/issues) template.
 
@@ -63,12 +61,12 @@ To understand how Hugo works, read its [Official documentation](https://gohugo.i
 
 A server-less Content Management System is available to manage content easily. It is based on the [Sveltia CMS](https://github.com/sveltia/sveltia-cms) project. A single JavaScript interacts with the Git repository of the website. It can be used locally on supported web browsers (currently only Chromium-based) or via a GitHub PAT login. Pages, translations and resources such as illustrations can be added, edited or deleted directly from the content panel of available collections.
 
-Learn more [how to use the CMS](https://freecad.github.io/Website/dev/web/cms) for the FreeCAD website.
+Learn more [how to use the CMS](https://freecad.org/dev/web/cms) for the FreeCAD website.
 
 
 ## Theme
 
-The custom-made Trigo Theme is used. It is included directly in the `themes/trigo` directory. Read its [own documentation](https://freecad.github.io/Website/dev/web/theme) to find out more.
+The custom-made Trigo Theme is used. It is included directly in the `themes/trigo` directory. Read its [own documentation](https://freecad.org/dev/web/theme) to find out more.
 
 
 ## License
