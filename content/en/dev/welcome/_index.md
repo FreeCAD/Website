@@ -75,7 +75,7 @@ welcome:
             url: review
           - id: addons
             label: Develop addons
-            url: addon-academy
+            url: academy
           - id: infra
             label: Help with infrastructure
             url: infra
