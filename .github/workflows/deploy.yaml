@@ -12,7 +12,7 @@
 # control the run.
 
 
-name: Deploy
+name: Deploy to Staging & Production
 run-name: Deploy to ${{ inputs.environment || 'production' }} by @${{ github.triggering_actor }}
 
 on:
@@ -32,7 +32,7 @@ on:
       - main
 
   schedule:
-    - cron: "05 02 * * *" # Daily at 02:05 UTC (avoiding other stuff at the top of the hour)
+    - cron: "11 11 * * *" # Daily at 11:11 UTC (avoiding other stuff at the top of the hour)
 
   workflow_dispatch:
     inputs:
