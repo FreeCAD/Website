@@ -171,6 +171,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
                   {{ with $pay.type_param }}name="{{ . }}"{{ end }}
                   {{ with $value }}value="{{ . }}"{{ end }}
                   data-amount-param="{{ $pay.amount_param }}"
+                  {{ with $pay.currency_param }}data-currency-param="{{ . }}"{{ end }}
                   class="button payment {{ $type }} link-thanks"
                   formaction="{{ $pay.url }}"
                   formmethod="get"

@@ -59,15 +59,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   form.addEventListener('submit', event => {
-    const amount = getAmount();
     const button = event.submitter;
     const parameter = button?.dataset.amountParam;
 
-    if (!amount || !parameter) return;
+    if (!parameter) return;
+
+    event.preventDefault();
 
     const url = new URL(button.formAction, location.href);
-    url.searchParams.set(parameter, amount);
-    button.formAction = url;
+    const amount = getAmount();
+    const currencyParameter = button.dataset.currencyParam;
+
+    if (button.name) url.searchParams.set(button.name, button.value);
+    if (amount) url.searchParams.set(parameter, amount);
+    if (currencyParameter && currency) url.searchParams.set(currencyParameter, currency.value);
+
+    window.open(url, '_blank', 'noopener');
   });
 
   currency?.addEventListener('change', () => {
