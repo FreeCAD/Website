@@ -1,7 +1,4 @@
 > [!NOTE]
-> This new unified FreeCAD website is in a WIP migration phase.
-> The current official website repository is still [FreeCAD-Homepage](https://github.com/FreeCAD/FreeCAD-Homepage) for now.
-
 
 # FreeCAD website
 
