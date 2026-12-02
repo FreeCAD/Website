@@ -66,12 +66,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     event.preventDefault();
 
-    const url = new URL(button.formAction, location.href);
+    const links = button.dataset.currencyLinks ? JSON.parse(button.dataset.currencyLinks) : null;
+    const link = links?.find(entry => entry.code === currency?.value);
+    const url = new URL(link?.url ?? button.formAction, location.href);
     const amount = getAmount();
+    const multiplier = Number(button.dataset.amountMultiplier) || 1;
     const currencyParameter = button.dataset.currencyParam;
 
     if (button.name) url.searchParams.set(button.name, button.value);
-    if (amount) url.searchParams.set(parameter, amount);
+    // With a link per currency, a currency without its own link gets the default link and no amount.
+    if (amount && (!links || link)) url.searchParams.set(parameter, amount * multiplier);
     if (currencyParameter && currency) url.searchParams.set(currencyParameter, currency.value);
 
     window.open(url, '_blank', 'noopener');
