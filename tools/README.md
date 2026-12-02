@@ -54,10 +54,10 @@ Python3 script to fetch and process Addons metadata from the [FreeCAD Addons ind
 
 - Download Addons cache ZIP with ETag to avoid unnecessary requests
 - Extract Addons JSON from downloaded ZIP archive
-- Fetch download statistics from FreeCAD Addons Matomo instance
+- Fetch download counts (last 30 days, last 90 days and all time) from the Addons server's `addon_download_stats.json`
 - Normalize Addon metadata from package XML
 - Write cleaned JSON to `data/addons.json`
-- Use SHA256 hashing to detect changes and skip processing when data is unchanged
+- Use SHA256 hashing to detect changes and skip processing when neither the Addons nor the download counts changed
 
 **Usage:**
 
@@ -73,7 +73,11 @@ python3 addons.py
     {
       "repository": "https://github.com/FreeCAD/SomeAddon",
       "git_ref": "main",
-      "total_downloads": 1234,
+      "downloads": {
+        "last_30_days": 1234,
+        "last_90_days": 3456,
+        "all_time": 23456
+      },
       "last_update_time": "2026-01-01T12:00:00Z",
       "metadata": {
         "name": "SomeAddon",
