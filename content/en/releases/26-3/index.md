@@ -11,8 +11,7 @@ FreeCAD 26.3 is the first release on our new schedule of three releases per year
 
 This release makes FreeCAD more responsive on large models, makes Part Design and the Sketcher more versatile, opens up multi-axis machining in CAM, and polishes workflows across every workbench.
 
-<!-- TODO: replace with the 26.3 release video URL -->
-{{< button url="https://www.youtube.com/watch?v=a9biWv_M8p8" label="Watch the release video" icon="youtube_fill" >}}
+{{< button url="https://www.youtube.com/watch?v=X_LYj9v2SL8" label="Watch the release video" icon="youtube_fill" >}}
 
 {{< block title="A core that keeps up with you" css_class="gradient" >}}
 
