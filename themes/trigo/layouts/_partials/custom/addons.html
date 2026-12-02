@@ -108,7 +108,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
         href="{{ $item.repository }}"
         data-title="{{ $meta.name | lower | replaceRE "[^a-z0-9]+" "" }}"
         data-date="{{ (time.AsTime $item.last_update_time).Unix }}"
-        data-downloads="{{ $item.total_downloads | default 0 }}">
+        data-downloads="{{ with $item.downloads }}{{ .last_30_days | default 0 }}{{ else }}0{{ end }}">
         <div class="card-title">
           <div class="addon-icon">
             <img src="{{ $icon }}"
@@ -148,10 +148,20 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
             </span>
           {{- end -}}
 
-          {{- with $item.total_downloads -}}
-            <span class="meta">
+          {{- with $item.downloads -}}
+            {{- $windows := slice
+              (dict "count" .last_30_days "label" (i18n "downloads_30_days" | default "30 days"))
+              (dict "count" .last_90_days "label" (i18n "downloads_90_days" | default "90 days"))
+              (dict "count" .all_time "label" (i18n "downloads_all_time" | default "all time"))
+            -}}
+            {{- $parts := slice -}}
+            {{- range $windows -}}
+              {{- $count := partialCached "utils/format_number.html" .count (string .count) -}}
+              {{- $parts = $parts | append (printf "%s (%s)" $count .label) -}}
+            {{- end -}}
+            <span class="meta" title="{{ i18n "downloads" | default "Downloads" }}">
               {{- partialCached "utils/icon.html" "download" "download" -}}
-              {{- partialCached "utils/format_number.html" . (lower .) -}}
+              {{- delimit $parts " · " -}}
             </span>
           {{- end -}}
         </div>
