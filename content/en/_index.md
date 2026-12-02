@@ -5,7 +5,7 @@ buttons:
   - link: download
     label: Download FreeCAD
   - link: 26-3
-    label: See what's new
+    label: See what's new in version 26.3
 cover:
   image: fc.webp
   caption: FreeCAD logo with interlocking gears - Chris Rogers
