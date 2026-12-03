@@ -97,7 +97,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-12-01T09:25:09-06:00">
+    <meta property="article:modified_time" content="2026-12-03T11:29:08-06:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>4 分钟</span></div></section><nav class="toc">
+  </svg>5 分钟</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -364,10 +364,10 @@
 <li>Open the <a
   href="/Website/zh/admin/"
   class="internal-tooltip">Admin page<span class="tooltip">
-        <strong>FreeCAD Admin CMS</strong></span></a>, click <strong>Sign in using Access Token</strong>, and paste the token.</li>
-<li>If the CMS offers to create a fork of the repository under your account, accept.</li>
+        <strong>FreeCAD Admin CMS</strong></span></a>, click <strong>Sign In Using Access Token</strong>, and paste the token. The sign-in dialog also links to GitHub&rsquo;s page for <em>fine-grained</em> tokens: don&rsquo;t use that link, because working from a fork needs the classic token from step 1.</li>
+<li>The first time you sign in, the CMS asks to create a fork of the repository on your account: click <strong>Fork</strong>. Without the fork you can&rsquo;t sign in.</li>
 </ol>
-<p>The token is stored in your browser. Anyone who has it can act as you on public GitHub repositories, so don&rsquo;t share it, and revoke it in the same GitHub settings page if it may have leaked.</p>
+<p>The token is stored in your browser. Anyone who has it can act as you on public GitHub repositories, so don&rsquo;t share it, and revoke it in the same GitHub settings page if it may have leaked. When it expires, create a new one the same way and sign in again.</p>
 <h2
   id="writing-a-post">
   <a class="heading-anchor"
@@ -380,7 +380,7 @@
   </svg></a>Writing a post</h2><p>In the <strong>News</strong> collection, click <strong>New</strong>. The fields:</p>
 <ul>
 <li><strong>Title</strong> and <strong>Description</strong>: the description is shown in post lists and link previews.</li>
-<li><strong>Date</strong>: the publication date and time, in your own time zone. A post dated in the future appears on the website within an hour after that date and time (technically, it will appear at five minutes after the hour after the time you select, so if you pick an even hour, it will appear at five after that hour).</li>
+<li><strong>Date</strong>: the publication date (a date only, without a time). A post dated today appears a few minutes after it is published. A post dated in the future appears on that date: the date starts at midnight UTC, and the website is rebuilt at least once a day, at 11:11 UTC, so the post is online by then.</li>
 <li><strong>Draft</strong> checkbox: generally, leave it off. A post with this box ticked is never shown on the website, even after it is published, and we don&rsquo;t really use this feature (yet?). It is unrelated to the Draft <em>status</em> described under <a
   href="/Website/zh/dev/web/publish/#publishing"
   class="internal-tooltip hash-link"><svg
@@ -389,7 +389,9 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg>Publishing</a>.</li>
-<li><strong>Author</strong>, <strong>Category</strong> and <strong>Tags</strong>.</li>
+<li><strong>Author</strong>: choose yourself from the list. The list only has people who already have an author page; if you aren&rsquo;t on it, ask a maintainer to add yours before your first post.</li>
+<li><strong>Category</strong>: one of Announcement, Event, Feature, Showcase, Tutorial or Update. A post must have one.</li>
+<li><strong>Tags</strong>: any number, or none.</li>
 <li><strong>Cover</strong>: an image and a caption, used in post lists and at the top of the post.</li>
 <li><strong>Body</strong>: the post itself, in the rich text editor or in <a
   href="/Website/zh/dev/web/markdown/"
@@ -397,7 +399,7 @@
         <strong>Markdown Syntax Guide</strong><span>How to use basic Markdown syntax and formatting.</span></span></a>.</li>
 </ul>
 <p>Images and videos are uploaded from the Body and Cover fields and stored next to the post.</p>
-<p>Leave the <strong>Link Title</strong> and <strong>Redirect</strong> fields empty: a post with a redirect needs a review.</p>
+<p>Leave the <strong>Link Title</strong> field empty.</p>
 <h2
   id="publishing">
   <a class="heading-anchor"
@@ -416,9 +418,9 @@
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg>Editorial Workflow</a>:</p>
 <ol>
-<li>While you work on a post, its status in the Editorial Workflow is <strong>Draft</strong> (not the Draft checkbox above). Save as often as you like; nothing is published.</li>
-<li>When the post is ready, move it to <strong>In Review</strong>. This publishes it if it is within the limits below: the post is checked, the website is built with it, and if both succeed it is merged and appears on the website a few minutes later (or after its date, if that is in the future).</li>
-<li>If the post trips a flag, a comment on its pull request on GitHub lists the reasons, and a maintainer reviews it.</li>
+<li>While you work on a post, its status in the Editorial Workflow is <strong>Draft</strong> (not the Draft checkbox above). Save as often as you like; nothing is published. Each time you save, the CMS asks whether to <strong>Send for Review</strong>: choose <strong>Later</strong> until the post is finished, because sending it for review publishes it.</li>
+<li>When the post is ready, choose <strong>Send for Review</strong> when you save, or move the post to <strong>In Review</strong> in the Editorial Workflow. This automatically publishes it if it is within the limits below: the post is checked, the website is built with it, and if both succeed it is merged and appears on the website a few minutes later (or on its date, if that is in the future).</li>
+<li>If the post trips a flag, a comment on its pull request on GitHub lists the reasons, and a maintainer must review it. Reach out to the rest of the team on Telegram or via email to ensure a timely review (otherwise the post might languish until someone notices the PR). GitHub notifies you of the comment, so make sure you see your GitHub notifications.</li>
 </ol>
 <p>To change a published post, edit it in the CMS and move it to In Review again.</p>
 <h3
@@ -432,10 +434,10 @@
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>What publishes without review</h3><p>A post publishes on its own when:</p>
 <ul>
-<li>it changes only files under <code>content/&lt;language&gt;/news/</code>, and only Markdown posts and WebP, PNG, JPEG or MP4 files, each at most 20 MB (SVG images can potentially contain scripts, so they get reviewed);</li>
+<li>it changes only files under <code>content/&lt;language&gt;/news/</code>, at most 25 of them, and only Markdown posts and WebP, PNG, JPEG or MP4 files, each at most 5 MB (SVG images can potentially contain scripts, so they get reviewed);</li>
 <li>its frontmatter uses only the fields above;</li>
 <li>its HTML, if any, is limited to <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;strong&gt;</code> and <code>&lt;br&gt;</code>, and has no additional attributes. This includes code blocks, so a code sample showing HTML or XML tags gets reviewed;</li>
-<li>its shortcodes are limited to <code>youtube</code>, <code>video</code> and <code>peertube</code> (see <a
+<li>its shortcodes are the ones the editor&rsquo;s buttons insert: the theme&rsquo;s own shortcodes and YouTube (see <a
   href="/Website/zh/dev/web/shortcodes/"
   class="internal-tooltip">Shortcodes<span class="tooltip">
         <strong>Shortcodes</strong><span>Bundled Trigo Theme and Hugo shortcodes to enhance content.</span></span></a>);</li>
@@ -693,9 +695,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-12-01
+    Modified: 2026-12-03
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/c5796e0152fed56fee8930fc8fd037b6d3db548c">c5796e0152<svg
+      Commit: <a href="https://github.com/freecad/website/commit/3890a18dda0bf19b116ba09f97fec31ca43a771e">3890a18dda<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
