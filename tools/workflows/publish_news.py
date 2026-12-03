@@ -84,6 +84,7 @@ ALLOWED_SHORTCODES: Final = frozenset({
     "toot",
     "tree",
     "video",
+    "youtube",
 })
 
 

@@ -60,13 +60,13 @@ This workflow needs write access to the `FreeCAD/Website` repository: a token ca
 
 ![GitHub PAT request](cms-login-2.webp "GitHub PAT request")
 
-- Once the request is approved (a few days may be needed as it is manually validated by the FreeCAD organization owners), click **Sign in using Access Token** on the CMS login page and provide the PAT code:
+- Once the request is approved (a few days may be needed as it is manually validated by the FreeCAD organization owners), click **Sign In Using Access Token** on the CMS login page and provide the PAT code:
 
 ![Access Token login](cms-login-3.webp "Access Token login")
 
 ### 3. Fork (Open Authoring)
 
-Without write access to the repository, the CMS works in a fork of it under your own GitHub account, and each saved entry becomes a pull request from that fork. Sign in with a classic personal access token with only the `public_repo` scope; no approval by the FreeCAD organization is needed. The steps are on the [Publishing news](publish#signing-in) page.
+Without write access to the repository, the CMS works in a fork of it under your own GitHub account: each entry is saved to a branch in that fork, and becomes a pull request when it is sent for review. Sign in with a classic personal access token with only the `public_repo` scope; no approval by the FreeCAD organization is needed. The steps are on the [Publishing news](publish#signing-in) page.
 
 
 ## Using the CMS
