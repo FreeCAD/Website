@@ -95,7 +95,7 @@ Any problems identified with the release candidate should be addressed via PRs m
 
 Once all release files are in place, a release announcement should be posted to all "official" FreeCAD channels:
 
-- FreeCAD News (https://blog.freecad.org)
+- FreeCAD News (https://www.freecad.org/news/)
 - The FreeCAD Forum (https://forum.freecad.org)
 - Facebook
 - X

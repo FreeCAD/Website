@@ -30,6 +30,6 @@ For 2025, we earmarked $20,000 for each quarterly wave (a total of $80,000). Sin
 
 While we don't have a fixed list of project ideas, we generally favor applications that address major issues preventing FreeCAD from gaining wider adoption. Expect higher priority given to projects that aim to improve UX/UI or performance, introduce missing functionality, and improve existing design features (such as fillets).
 
-We also have a separate [Ondsel Onward fund](https://blog.freecad.org/2025/02/14/the-ondsel-onwards-fund/) of $40,000 for developers interested in making any code developed by Ondsel to become more useful for the FreeCAD community. This fund comes from a private sponsor.
+We also have a separate [Ondsel Onward fund](/news/the-ondsel-onwards-fund/) of $40,000 for developers interested in making any code developed by Ondsel to become more useful for the FreeCAD community. This fund comes from a private sponsor.
 
 If you are interested, please read the [development fund page](https://fpa.freecad.org/programs/fpadf-announcement) and apply.
