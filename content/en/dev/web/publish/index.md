@@ -19,10 +19,10 @@ Bloggers don't need any special permissions on the `FreeCAD/Website` repository.
    - Give it a name and an expiration date.
    - Select **only** the `public_repo` scope, no others.
    - Copy the token and keep it somewhere safe -- a password manager, a printout under your mattress, etc.
-2. Open the [Admin page](/admin/), click **Sign in using Access Token**, and paste the token.
-3. If the CMS offers to create a fork of the repository under your account, accept.
+2. Open the [Admin page](/admin/), click **Sign In Using Access Token**, and paste the token. The sign-in dialog also links to GitHub's page for *fine-grained* tokens: don't use that link, because working from a fork needs the classic token from step 1.
+3. The first time you sign in, the CMS asks to create a fork of the repository on your account: click **Fork**. Without the fork you can't sign in.
 
-The token is stored in your browser. Anyone who has it can act as you on public GitHub repositories, so don't share it, and revoke it in the same GitHub settings page if it may have leaked.
+The token is stored in your browser. Anyone who has it can act as you on public GitHub repositories, so don't share it, and revoke it in the same GitHub settings page if it may have leaked. When it expires, create a new one the same way and sign in again.
 
 
 ## Writing a post
@@ -30,24 +30,26 @@ The token is stored in your browser. Anyone who has it can act as you on public 
 In the **News** collection, click **New**. The fields:
 
 - **Title** and **Description**: the description is shown in post lists and link previews.
-- **Date**: the publication date and time, in your own time zone. A post dated in the future appears on the website within an hour after that date and time (technically, it will appear at five minutes after the hour after the time you select, so if you pick an even hour, it will appear at five after that hour).
+- **Date**: the publication date (a date only, without a time). A post dated today appears a few minutes after it is published. A post dated in the future appears on that date: the date starts at midnight UTC, and the website is rebuilt at least once a day, at 11:11 UTC, so the post is online by then.
 - **Draft** checkbox: generally, leave it off. A post with this box ticked is never shown on the website, even after it is published, and we don't really use this feature (yet?). It is unrelated to the Draft *status* described under [Publishing](#publishing).
-- **Author**, **Category** and **Tags**.
+- **Author**: choose yourself from the list. The list only has people who already have an author page; if you aren't on it, ask a maintainer to add yours before your first post.
+- **Category**: one of Announcement, Event, Feature, Showcase, Tutorial or Update. A post must have one.
+- **Tags**: any number, or none.
 - **Cover**: an image and a caption, used in post lists and at the top of the post.
 - **Body**: the post itself, in the rich text editor or in [Markdown](markdown).
 
 Images and videos are uploaded from the Body and Cover fields and stored next to the post.
 
-Leave the **Link Title** and **Redirect** fields empty: a post with a redirect needs a review.
+Leave the **Link Title** field empty.
 
 
 ## Publishing
 
 Posts go through the CMS's [Editorial Workflow](cms#editorial-workflow):
 
-1. While you work on a post, its status in the Editorial Workflow is **Draft** (not the Draft checkbox above). Save as often as you like; nothing is published.
-2. When the post is ready, move it to **In Review**. This publishes it if it is within the limits below: the post is checked, the website is built with it, and if both succeed it is merged and appears on the website a few minutes later (or after its date, if that is in the future).
-3. If the post trips a flag, a comment on its pull request on GitHub lists the reasons, and a maintainer reviews it.
+1. While you work on a post, its status in the Editorial Workflow is **Draft** (not the Draft checkbox above). Save as often as you like; nothing is published. Each time you save, the CMS asks whether to **Send for Review**: choose **Later** until the post is finished, because sending it for review publishes it.
+2. When the post is ready, choose **Send for Review** when you save, or move the post to **In Review** in the Editorial Workflow. This automatically publishes it if it is within the limits below: the post is checked, the website is built with it, and if both succeed it is merged and appears on the website a few minutes later (or on its date, if that is in the future).
+3. If the post trips a flag, a comment on its pull request on GitHub lists the reasons, and a maintainer must review it. Reach out to the rest of the team on Telegram or via email to ensure a timely review (otherwise the post might languish until someone notices the PR). GitHub notifies you of the comment, so make sure you see your GitHub notifications.
 
 To change a published post, edit it in the CMS and move it to In Review again.
 
@@ -55,10 +57,10 @@ To change a published post, edit it in the CMS and move it to In Review again.
 
 A post publishes on its own when:
 
-- it changes only files under `content/<language>/news/`, and only Markdown posts and WebP, PNG, JPEG or MP4 files, each at most 20 MB (SVG images can potentially contain scripts, so they get reviewed);
+- it changes only files under `content/<language>/news/`, at most 25 of them, and only Markdown posts and WebP, PNG, JPEG or MP4 files, each at most 5 MB (SVG images can potentially contain scripts, so they get reviewed);
 - its frontmatter uses only the fields above;
 - its HTML, if any, is limited to `<sub>`, `<sup>`, `<kbd>`, `<code>`, `<em>`, `<strong>` and `<br>`, and has no additional attributes. This includes code blocks, so a code sample showing HTML or XML tags gets reviewed;
-- its shortcodes are limited to `youtube`, `video` and `peertube` (see [Shortcodes](shortcodes));
+- its shortcodes are the ones the editor's buttons insert: the theme's own shortcodes and YouTube (see [Shortcodes](shortcodes));
 - its links use ordinary web addresses (no `javascript:` or `data:` links);
 - the website builds with it.
 
