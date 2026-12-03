@@ -11,7 +11,7 @@ cover:
   caption:
 ---
 
-As I write this we are just wrapping up the [FreeCAD Hackathon 2023](https://blog.freecad.org/2023/05/24/freecad-hackathon-11-13-august-2023/) in Vancouver, BC. The coffee is gone, the laptop batteries are drained, and everyone present (physically and virtually) is winding up their weekend projects.
+As I write this we are just wrapping up the [FreeCAD Hackathon 2023](/news/freecad-hackathon-11-13-august-2023/) in Vancouver, BC. The coffee is gone, the laptop batteries are drained, and everyone present (physically and virtually) is winding up their weekend projects.
 
 The weekend featured a variety of different activities, ranging from presentations from **Dr. Aik-Siong Koh** about his recent work on [a new LGPL'ed 3D constraints solver for assemblies](https://github.com/Ondsel-Development/OndselSolver) and from **Ajinkya Dahale** on his work towards a [custom properties system](https://ondsel.com/blog/build-system-for-custom-data-elements/), to audio conferences via [the Discord channel](https://discord.gg/w2cTKGzccC) with FreeCAD users and developers from across the world, to just a bunch of devs sitting around hacking on FreeCAD and occasionally asking each other for help or input.
 
@@ -45,7 +45,7 @@ In general it was felt that Assembly 3's user interface was too complex to be in
 
 **Toponaming Next Steps**. JohnAD, Ondsel Developer and team lead for the TNP mitigation project worked with various developers to work out what the next phase of that project looks like, and published the next set of steps we need to undertake. Things get exciting right about now, as we [actually begin using the system to track element history](https://github.com/freecad/freecad/issues/8432). Help wanted! If you are interested in learning what this TNP thing is all about, and want to assist in the project, [drop me a line](mailto:chennes@freecad.org) and I'll get you an invite to the group Telegram chat.
 
-**Task panel, tree view, and stealing focus (oh my!)**. At the [FreeCAD Day meetup at FOSDEM in Brussels](https://blog.freecad.org/2023/02/06/freecad-day-2023-wrap-up/) earlier this year, a consistent user complaint had to do with interactions between the Task Panel, the Tree View, and various ways that things could go awry when using them. That continued to be an active area of discussion at the event this weekend, with various proposals for helping to mitigate these sorts of problems. There were a number of proposed solutions, but be on the lookout in the coming months for PR's related to a "Speed Bar."
+**Task panel, tree view, and stealing focus (oh my!)**. At the [FreeCAD Day meetup at FOSDEM in Brussels](/news/freecad-day-2023-wrap-up/) earlier this year, a consistent user complaint had to do with interactions between the Task Panel, the Tree View, and various ways that things could go awry when using them. That continued to be an active area of discussion at the event this weekend, with various proposals for helping to mitigate these sorts of problems. There were a number of proposed solutions, but be on the lookout in the coming months for PR's related to a "Speed Bar."
 
 **And more!** Dozens of other smaller discussions cropped up during the event: switching from toolbars to a ribbon, improving the documentation, cleaning up the tracker, not moving our toolbars around(!!), and improving the naming of things, just to name a few.
 

@@ -12,7 +12,7 @@ cover:
   caption:
 ---
 
-The FreeCAD project association has filled three [previously announced](https://blog.freecad.org/2025/01/24/job-openings-at-the-fpa/) developer-support roles:
+The FreeCAD project association has filled three [previously announced](/news/job-openings-at-the-fpa/) developer-support roles:
 
 - Pieter Hijma will take the role of OpenCASCADE Liaison. He will coordinate bug reports and patches with the upstream development team.
 - Sofia Fabiancic-Zühr will be the Translatable Text Reviewer. She will improve the consistence of terminology use throughout FreeCAD and improve grammar, spelling, and syntax.

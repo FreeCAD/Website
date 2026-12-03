@@ -27,7 +27,7 @@ Concerning the naming of this release, there were other suggestions, such as nam
 
 A rough timeline of the release process includes the following major milestones:
 
-1. Release announcement (today). By announcing the release we are notifying all contributors of an imminent "Feature Freeze" in preparation for the release. Any developer with Work In Process ([WIP](https://blog.freecad.org/2023/04/19/wip-wednesday-19-april-2023/)) should strive to prepare a Pull Request. If the work isn't ready to merge, the PR may be left in DRAFT.
+1. Release announcement (today). By announcing the release we are notifying all contributors of an imminent "Feature Freeze" in preparation for the release. Any developer with Work In Process ([WIP](/news/wip-wednesday-19-april-2023/)) should strive to prepare a Pull Request. If the work isn't ready to merge, the PR may be left in DRAFT.
 
 2. In approximately two weeks, the maintainers will review the open PR queue. Any open PRs will be tagged either for the 0.21 release or pushed until a later release. Any new PRs received after this review will be tagged for a later release.
 

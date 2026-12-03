@@ -20,7 +20,7 @@ Last year, we got 46 grant applications. We voted 'yes' on 31 of them and 'no' o
 
 - Q1, Q2, Q3, and Q4 are quarters of the year
 - declined: grant applications that weren't voted for
-- OO: grant applications for the separate [Ondsel Onwards fund](https://blog.freecad.org/2025/02/14/the-ondsel-onwards-fund/)
+- OO: grant applications for the separate [Ondsel Onwards fund](/news/the-ondsel-onwards-fund/)
 
 |   | **Grant Title** | **Submitter** | **Labels** | **Budget** |
 | --- | --- | --- | :---: | ---: |
