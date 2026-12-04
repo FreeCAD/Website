@@ -21,14 +21,14 @@ If you choose to use Pixi to get the dependencies then you need to configure a C
 2. Go to Settings &rarr; Build, Execution, Deployment &rarr; Toolchains.
 3. Create a new "System" toolchain.
 4. Click on "Add environment" and select "From file".
-5. Enter the location of the `pixi-default.bat` for Windows or otherwise the `pixi-default.bash` script in the "Environment file" field. The file can be found in the FreeCAD repository in contrib/clion/pixi
+5. Enter the location of the `pixi-default.bat` for Windows or otherwise the `pixi-default.bash` script in the "Environment file" field. The [toolchain scripts](https://github.com/FreeCAD/FreeCAD/tree/main/contrib/clion/pixi) are in the FreeCAD repository.
 
 ![PixiPict1](CLionPixi1.webp)
 
 6. Go to Settings &rarr; Build, Execution, Deployment &rarr; CMake.
 7. Select the "conda-[your os]-debug" or "conda-[your os]-release" preset and duplicate it.
 8. Enable the duplicated profile and assign the created toolchain to this profile.
-9. If on Windows, you also need to select the Visual Studio generator.
+9. Keep the generator specified by the [selected CMake preset](https://github.com/FreeCAD/FreeCAD/blob/main/CMakePresets.json). The Pixi presets use Ninja, including on Windows.
 
 ![PixiPict2](CLionPixi2.webp)
 
@@ -117,7 +117,7 @@ Now there are three approaches here:
 
 1. Using a recent version of CLion (at least 2024.3), ensure that the `python.debug.use.single.port` is checked in CLion's Registry (Help->Find action...->"Registry"), then in the Python Debugger settings page set the port to 5679. Note that this option will not appear if your registry setting is off (the default starting in 2024.3.1), so if you don't see the option to set the port, go back and double-check the registry setting.
 
-3. Find the attach_pydevd.py file in your CLion installation, and modify it using the contrib/clion/attach_pydevd.py.patch in the source code.  Then use the macro below.
+2. Find the attach_pydevd.py file in your CLion installation, and modify it using the contrib/clion/attach_pydevd.py.patch in the source code.  Then use the macro below.
 
 3. Use this elaborate workaround:
 
@@ -172,15 +172,9 @@ first parameter of the FreeCAD or FreeCADCmd command line.  Editing your FreeCAD
 CLion is the best way to do this - set it once, and python debugging is always there whether you run a c++ debug
 or not, with no effective performance penalty.
 
-#### Caveats
+#### Breakpoints in Python files
 
-- Sometimes you may get one spurious breakpoint hit in the python debugger.  Just hit the continue run button to keep
-going.  FreeCAD triggers a python exception during startup, and the default CLion debugger settings are to break on this
-- condition.
-- The python files are copied from the source into the build directory.  You must use these build directory versions
-of the python files if you want to set breakpoints.  So if you're built to `cmake-build-debug` for instance, then you
-- want `cmake-debug-build/Mod/BIM/Arch.py` and not `src/Mod/BIM/Arch.py`.  This also means that you need to be careful
+When Python files are copied from the source into the build directory, check the module’s `__file__` in the FreeCAD Python console.  Set breakpoints in the file the running interpreter uses. This also means that you need to be careful
 when editing files - anything in the build directory is essentially temporary and will be overwritten on the next build,
 but if you change something in the source directory then you need to run a build on an appropriate target to copy the
-changed python file to the build directory.  CLion does not support specifying mapping directories for this python code,
-and there is no evidence of it changing soon.
+changed python file to the build directory. [CLion debugging helpers](https://github.com/FreeCAD/FreeCAD/tree/main/contrib/clion)

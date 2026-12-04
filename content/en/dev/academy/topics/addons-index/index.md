@@ -8,7 +8,7 @@ The `FreeCAD/Addons` repository is home to the metadata of the official index of
 
 It contains a list of all known addons and their sources as well as related data like what Python packages can be installed as dependencies.
 
-The remote addon cache at [addons.freecad.org](https://addons.freecad.org) is updated every four hours by the Addon Manager's [AddonCatalogCacheCreator.py](https://github.com/FreeCAD/AddonManager/blob/main/AddonCatalogCacheCreator.py), so changes to the index will not be reflected in the Addon Manager until that script has been run to update the remote cache.
+The remote addon cache at [addons.freecad.org](https://addons.freecad.org) is built by the Addon Manager's [AddonCatalogCacheCreator.py](https://github.com/FreeCAD/AddonManager/blob/main/AddonCatalogCacheCreator.py), so changes to the index will not be reflected in the Addon Manager until that script has been run to update the remote cache.
 
 The [`Index.json`](https://github.com/FreeCAD/Addons/blob/main/Data/Index.json) file is the heart of the Addon Index and contains the list of all registered addons.
 
@@ -42,7 +42,7 @@ In order to be included in the FreeCAD Addon Index, an addon must comply with a 
 
 - The addon has one or more fitting licenses and provides a copy of their text in the source when required by the license. See [Licensing](license) for the recommended licenses and how to apply them.
 
-- The license is declared consistently everywhere it appears: the [manifest's `<license>` tag](manifest#license), the `LICENSE` file(s), and any per-file [SPDX](https://spdx.org/licenses/) headers all agree. A license string that is not a recognized SPDX identifier may be normalized to the most restrictive match (for example, `LGPL2` becomes `LGPL-2.0`), so use exact SPDX identifiers.
+- The license is declared consistently everywhere it appears: the [manifest's `<license>` tag](manifest#license), the `LICENSE` file(s), and any per-file [SPDX](https://spdx.org/licenses/) headers all agree.
 
 ## Codebase
 
@@ -64,7 +64,7 @@ In order to be included in the FreeCAD Addon Index, an addon must comply with a 
 
 - The addon is substantially complete: "pre-alpha" and "alpha"-level code is not suitable for inclusion in the Index. The addon's main documentation page should be clear which features a user should expect to work and which should not.
 
-- Addons in the Index are periodically scanned using [Bandit](https://bandit.readthedocs.io/) and the results posted publicly at https://freecad.github.io/Addon-Reports/ -- addon authors are encouraged to address the issues in that report.
+- Review the findings for your addon in the [Addon Report](https://freecad.github.io/Addon-Reports/). See [local security scanning](security) to run the checks during development.
 
 ## AI Agents
 

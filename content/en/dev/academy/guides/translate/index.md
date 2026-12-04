@@ -4,62 +4,33 @@ description:
 weight: 9
 ---
 
-*Originally based on the FreeCAD wiki's [Translating an external workbench](https://wiki.freecad.org/Translating_an_external_workbench) page, updated for the current FreeCAD and Modern addon layout.*
+*Adapted from the FreeCAD wiki contributors' [Translating an external workbench](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Translating_an_external_workbench.md) for the modern addon layout.*
 
-In the following notes, `"context"` should be your addon's or workbench's name, for example, `"MySuperAddon"` or `"DraftPlus"`, or whatever. Capitalization matters here: `"Context"` is not the same as `"context"` for example. The context makes it so that all translation of your code will be gathered under the same name, to be more easily identified by translators. That is, they will know exactly to which addon or workbench a particular string belongs.
+Use a consistent, case-sensitive translation context for your addon. The command and property examples below show where FreeCAD expects particular contexts.
 
 ## What to translate, and what not to
 
-Translate text that is visible to the user in the FreeCAD UI: menu items, dialog labels, status-bar messages, tooltips, property descriptions, object labels, and so on.
-
-**Do not translate** text that is primarily developer-facing:
-
-- Output sent to `FreeCAD.Console.PrintMessage/PrintLog/PrintWarning/PrintError`. These messages land in the Report view, which is a developer-facing log panel; use `QMessageBox` for anything the user needs to see. See [Logging & console](log) for the reasoning.
-- `print()` output (which goes to the Python console).
-- Technical identifiers: property names, class names, internal command IDs.
-- File-format keywords (XML tags, JSON keys, etc.).
+Translate text that is visible to the user in the FreeCAD UI: menu items, dialog labels, status-bar messages, tooltips, property descriptions, object labels, and so on. Keep internal command IDs and property names stable.
 
 ## Marking strings in code
 
 ### `translate()` vs `QT_TRANSLATE_NOOP`
 
-Two functions cover almost every case, and the distinction matters:
-
-**`translate()`** performs the actual lookup at runtime. When your code calls `translate("MyAddon", "Hello")`, Qt looks `"Hello"` up in the loaded translation file and returns the localized string. It also serves as a marker for the `lupdate` utility: *if and only if* the string argument is a string literal, `lupdate` will extract it into the `.ts` file. Variables passed to `translate()` are ignored by `lupdate` but still translated at runtime IF the translation has been available. See below...
-
-**`QT_TRANSLATE_NOOP`** does nothing at runtime. It returns the input string unchanged. Its sole purpose is to mark a string literal for extraction by `lupdate`. Use it when the string needs to be extracted *now* but translated *later*, typically for class-level attributes, module-level constants, and command-resource dictionaries that are evaluated before the translator is installed.
-
-You may also see `tr()` and `QT_TR_NOOP`, which automatically provide the context based on the calling class. These are less common in FreeCAD addons; prefer the explicit-context forms above.
-
+Use `translate()` for text displayed immediately. Use `QT_TRANSLATE_NOOP` when FreeCAD will translate a string later, as it does for a command’s menu text and tooltip. The context at lookup must match the context used for extraction. See the [FreeCAD translation guidelines](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#marking-text-is-not-translating-it).
 
 ### In every Python file
 
-You need a `translate()` function available in every file that translates text. It must be named exactly `translate`: the string extractor relies on that exact name. The cleanest way is:
+Use the standard Python alias so Qt’s extraction tool recognizes the call:
 
 ```py
 import FreeCAD
 translate = FreeCAD.Qt.translate
 ```
 
-All user-facing text passes through `translate()`:
+Pass literal context and source text when marking new strings for extraction:
 
 ```py
 dialog.setText(translate("MyAddon", "My text"))
-```
-
-You must pass string *literals*. `lupdate` is a text processor, it does not execute your code. Variables passed to `translate()` are translated at runtime but not extracted into the `.ts` file. For example:
-
-```py
-# This works. "My text" is a literal, lupdate extracts it:
-dialog.setText(translate("MyAddon", "My text"))
-
-# This does NOT get extracted. lupdate only sees the variable name `a_variable`:
-a_variable = "My text"
-dialog.setText(translate("MyAddon", a_variable))
-
-# This works. `a_variable` already contains the translated string:
-a_variable = translate("MyAddon", "My text")
-dialog.setText(a_variable)
 ```
 
 If you use `.ui` files from Qt Designer, nothing special needs to be done. Qt's tooling extracts strings from `.ui` files automatically.
@@ -115,8 +86,7 @@ where `"CommandName"` is the name of the command, defined by:
 FreeCADGui.addCommand('CommandName', My_Command_Class())
 ```
 
-When FreeCAD displays the command, it internally calls `translate()` on each of these strings, relying on `lupdate` having already extracted the literals from the `QT_TRANSLATE_NOOP` markers. See the [Technical details](#technical-details) section below for a full explanation.
-
+When FreeCAD displays the command, it internally calls `translate()` on each of these strings, relying on `lupdate` having already extracted the literals from the `QT_TRANSLATE_NOOP` markers. See [Checking extracted strings](#technical-details).
 
 ### Object property descriptions
 
@@ -196,30 +166,14 @@ No API token needed; uploads and downloads happen via Crowdin's web UI. [SheetMe
 
 ### Manual Qt6 invocation
 
-Under Qt6, `lupdate` handles both `.ui` and `.py` sources in a single pass; the separate `pylupdate` / `lconvert` steps that Qt5 required are no longer needed:
+Use Qt Linguist’s extraction and compilation tools from the Qt installation you build against. From the addon root, pass the source directory so the extractor visits nested Python modules and Designer forms. Create the output directory first.
 
 ```shell
-lupdate *.ui *.py -ts translations/MyModule.ts
+lupdate -extensions py,ui freecad -ts translations/MyModule.ts
+lrelease translations/MyModule.ts -qm translations/MyModule.qm
 ```
 
-Qt6 `lupdate` recursively descends into subdirectories.
-
-On common Linux distributions:
-
-- **Debian / Ubuntu**: `sudo apt-get install qttools5-dev-tools pyqt6-dev-tools`
-- **Fedora**: `sudo dnf install qt6-linguist qt6-devel`
-- **Arch**: `sudo pacman -S qt6-tools python-pyqt6`
-
-### Qt5 and earlier (legacy)
-
-The Qt5 Python toolchain is known to be buggy and should be avoided for new work. If you must use it, extract `.ui` and `.py` separately and merge:
-
-```shell
-lupdate *.ui -ts translations/uifiles.ts
-pylupdate *.py -ts translations/pyfiles.ts
-lconvert -i translations/uifiles.ts translations/pyfiles.ts -o translations/MyModule.ts
-rm translations/pyfiles.ts translations/uifiles.ts
-```
+Qt for Python also supplies `pyside6-lupdate` and `pyside6-lrelease`. Executable names and installation paths vary by distribution. See [Qt for Python’s extraction tool](https://doc.qt.io/qtforpython-6/tools/pyside-lupdate.html) and the [Qt Linguist manual](https://doc.qt.io/qt-6/linguist-manager.html).
 
 ## Translation workflow
 
@@ -273,46 +227,9 @@ Note that certain parts of your workbench cannot be translated on-the-fly if the
 
 If you get the expected translation back, the basic setup is working. If not, verify that both the *context* and the *string* you're testing actually exist in the `.ts` / `.qm` file; a typo in either will silently return the English original.
 
-## Technical details
+## Checking extracted strings {#technical-details}
 
-This section goes into more detail on the `translate()` / `QT_TRANSLATE_NOOP` distinction, for readers who want the full picture.
-
-`translate()` (and its siblings `tr()` and `self.tr()`) do two separate things. At runtime, they perform the actual translation lookup; this works whether you pass a literal string, a variable, or a constant, because the lookup is dynamic. Separately, they are also recognized by the `lupdate` utility: if (and only if) they contain a string literal, that literal is extracted into the `.ts` file. Variables passed to `translate()` are ignored by `lupdate` but still translated at runtime, as long as *some* piece of code, somewhere, called one of the translation functions with the matching literal so the extractor could pick it up. The code containing that literal does not need to ever execute; `lupdate` performs no code analysis, only a string search.
-
-In contrast, `QT_TRANSLATE_NOOP` and `QT_TR_NOOP` do nothing at all at runtime; they are literal no-ops. Their sole purpose is to mark a literal string for extraction. This is exactly what you want when a string needs to be *extracted* at one point in the code but *translated* at a different point. The canonical case is a command's `GetResources()` dictionary:
-
-```py
-def GetResources(self):
-    return {
-        'Pixmap':   "path/to/icon.svg",
-        'MenuText': QT_TRANSLATE_NOOP("CommandName", "My Command"),
-        'ToolTip':  QT_TRANSLATE_NOOP("CommandName", "Describes what the command does"),
-        'Accel':    "Shift+A",
-    }
-```
-
-At runtime, the returned dictionary literally contains:
-
-```py
-{
-    'Pixmap':   "path/to/icon.svg",
-    'MenuText': "My Command",
-    'ToolTip':  "Describes what the command does",
-    'Accel':    "Shift+A",
-}
-```
-
-There is no translation information in this dictionary. When FreeCAD later displays the command, the pseudo-code is:
-
-```py
-for command in commands:
-    resources = command.GetResources()
-    menu_text = translate(resources['MenuText'])
-```
-
-`lupdate` cannot extract any string from this `translate()` call because the argument is a variable. So `lupdate` ignores it, but at runtime Qt still looks up the passed string, which succeeds because the literal `"My Command"` was extracted earlier from the `QT_TRANSLATE_NOOP` call in `GetResources()`.
-
-To verify that the expected strings are being extracted, inspect the `.ts` file directly or run `lupdate` manually:
+To check one addon file, extract its strings into a temporary catalog and inspect the contexts and source text:
 
 ```shell
 lupdate myfile.py -ts outfile.ts
@@ -322,8 +239,7 @@ The file `outfile.ts` will contain the set of strings that would be uploaded for
 
 ## Further reading
 
-- [Translating an external workbench](https://wiki.freecad.org/Translating_an_external_workbench): the FreeCAD wiki page this one is based on.
 - [SheetMetal translation README](https://github.com/shaise/FreeCAD_SheetMetal/blob/master/Resources/translations/README.md): the reference implementation for the script-based workflow.
-- [Localisation](https://wiki.freecad.org/Localisation): core FreeCAD translation.
+- [Localization and translations](/dev/localization/) explains how to contribute translations to FreeCAD itself.
 - Why and how to translate `openCommand()` functions: [forum thread](https://forum.freecad.org/viewtopic.php?f=10&t=55869).
 - [Translating external workbenches](https://forum.freecad.org/viewtopic.php?f=10&t=36413): forum discussion.

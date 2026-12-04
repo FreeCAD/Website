@@ -1,5 +1,5 @@
-# SPDX-License-Identifier: <License Identifier>
-# SPDX-FileNotice: Part of the <Addon Name> addon.
+# SPDX-License-Identifier: CC0-1.0
+# SPDX-FileNotice: Part of the Addon Academy "Extend Toolbar" demo.
 
 from FreeCAD import Gui
 

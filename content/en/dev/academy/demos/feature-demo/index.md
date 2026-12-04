@@ -39,14 +39,14 @@ Source: [`package.xml`](Source/package.xml)
 
 ### `freecad/ParametricFeature/__init__.py`
 
-Empty namespace-package marker. See [Addon layout](layout).
+Python package marker. See [Addon layout](layout).
 
 Source: [`__init__.py`](Source/freecad/ParametricFeature/__init__.py)
 
 
 ### `freecad/ParametricFeature/init_gui.py`
 
-Defines `ParametricFeatureWorkbench`. The `Initialize()` method imports the `Commands` module (which registers the command as an import side effect) and adds `"ParametricFeature_CreateBox"` to a toolbar and menu.
+Defines `ParametricFeatureWorkbench`. The `Initialize()` method imports the `commands` module (which registers the command as an import side effect) and adds `"ParametricFeature_CreateBox"` to a toolbar and menu.
 
 Source: [`init_gui.py`](Source/freecad/ParametricFeature/init_gui.py)
 
@@ -68,7 +68,7 @@ Source: [`parametric_box.py`](Source/freecad/ParametricFeature/parametric_box.py
 
 ## Trying it out
 
-1. Install the addon by downloading [`ParametricFeature.zip`](ParametricFeature.zip) and extracting it into your FreeCAD user `Mod/` directory. To install from source instead, or to symlink for live edits, follow [Installing your addon locally](install).
+1. Install the addon by downloading [`ParametricFeature.zip`](ParametricFeature.zip) and extracting it into your FreeCAD user `Mod/` directory. For live edits, extract the ZIP into your working directory and [symlink the extracted addon](install) into `Mod/`.
 2. Restart FreeCAD. "Parametric Feature" appears in the Workbench selector.
 3. Switch to that workbench. A single-button "Parametric Feature" toolbar appears.
 4. Click the button. A "ParametricBox" object is added to the tree and a 10 x 10 x 10 mm box appears in the 3D view.

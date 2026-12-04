@@ -4,7 +4,7 @@ description: How FreeCAD schedules releases, stabilizes a branch and decides whe
 weight: 14
 ---
 
-<span id="major-and-minor-releases"></span>FreeCAD creates three release branches each year. Each branch goes through stabilization, public release candidates (RCs), a stable release and, when fixes are available, patch releases. FEP-0003 defines the schedule and release decisions. Use the [release manager duties and checklist](release-manager) to plan and coordinate the cycle, the [communication templates](release-messages) to prepare announcements, and [release builds and packages](packages) to prepare a tag and verify its downloads. [FEP-0003 — FreeCAD Release Schedule and Process](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md)
+<span id="major-and-minor-releases"></span>FreeCAD creates three release branches each year. Each branch goes through stabilization, public release candidates (RCs), a stable release and, when fixes are available, patch releases. FEP-0003 defines the schedule and release decisions. The [core contribution process](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md#7-branches-and-releases) specifies branch creation, tags and release titles. Use the [release manager duties and checklist](release-manager) to plan and coordinate the cycle, the [communication templates](release-messages) to prepare announcements, and [release builds and packages](packages) to prepare a tag and verify its downloads. [FEP-0003 — FreeCAD Release Schedule and Process](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md)
 
 ## Plan from the branch date
 
@@ -16,7 +16,7 @@ weight: 14
 | 31 May | `YY.2` | Regular release with features and fixes. Development on `main` continues without a general feature freeze. |
 | 30 September | `YY.3` | Regular release under the same rules as `YY.2`. |
 
-`YY` is the two-digit year of the January branch in that cycle. Use the two-part series name for planning and milestones. Use three numbers (`YY.N.P`) for the stable version, its Git tag and the GitHub Release title. The first release of the 27.1 series is `27.1.0` (tag `27.1.0`, title **FreeCAD 27.1.0**). Its first patch is `27.1.1`. The January release has the same normal support window as the other two. [FreeCAD's introduction to calendar versioning](https://www.freecad.org/news/new-freecad-versioning-scheme-and-development-cycle/)
+`YY` is the two-digit year of the January branch in that cycle. Use the two-part series name for planning and milestones. Use three numbers (`YY.N.P`) for the stable version, its Git tag and the GitHub Release title. The first release of the 27.1 series is `27.1.0` (tag `27.1.0`, title **FreeCAD 27.1.0**). Its first patch is `27.1.1`. The January release has the same normal support window as the other two. [FreeCAD's introduction to calendar versioning](/news/2026/06/new-freecad-versioning-scheme-and-development-cycle/)
 
 ## Stabilize and decide when to ship
 
@@ -31,4 +31,4 @@ weight: 14
 
 The first CalVer branch was scheduled for 30 September. On 1 October the coordinator reported creating the branch that day. While `releases/FreeCAD-26-3` stabilized, weeklies from `main` already identified themselves as `27.1.0-dev`. RCs appeared on 8 October, 18 October and 27 November. RC3 reported an empty blocker list. The team shipped stable on 3 December after allowing more time for reports. [Branch-day report](https://github.com/FreeCAD/Assets/issues/12#issuecomment-5933225729) · [RC testing and decisions on DevTalk](https://devtalk.freecad.org/t/freecad-26-3-release-candidates/7249)
 
-The candidate tags were `26.3rc1`, `26.3rc2` and `26.3rc3`. The initial stable version was `26.3.0`. The team planned `26.3.1` as the first patch. Publishing the stable GitHub Release started the builds. The team coordinated the public announcement as downloads became available. [26.3 coordination issue and announcement drafts](https://github.com/FreeCAD/Assets/issues/12) · [26.3.0 build run](https://github.com/FreeCAD/FreeCAD/actions/runs/47134836267)
+The candidate tags were `26.3rc1`, `26.3rc2` and `26.3rc3`. The initial stable version was `26.3.0`. The team planned `26.3.1` as the first patch. Publishing the stable GitHub Release started the builds. The team coordinated the public announcement as downloads became available. [21 November developer meeting minutes](https://github.com/FreeCAD/Meetings/blob/main/meetings/developers/2026-11-21/minutes.md) · [26.3 coordination issue and announcement drafts](https://github.com/FreeCAD/Assets/issues/12) · [26.3.0 build run](https://github.com/FreeCAD/FreeCAD/actions/runs/47134836267)

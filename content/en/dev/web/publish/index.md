@@ -6,7 +6,7 @@ weight: 10
 ---
 
 
-News posts are written in the website's [CMS](cms) and stored in the website's git repository like any other page. Bloggers listed in the repository's `.github/bloggers.yml` file can publish their own posts without waiting for a review, as long as a post stays within the limits described below. Anything outside them is reviewed by a maintainer first, via the normal PR workflow.
+News posts are written in the website's [CMS](cms) and stored in the website's git repository like any other page. Bloggers listed in the repository's [`.github/bloggers.yml`](https://github.com/FreeCAD/Website/blob/main/.github/bloggers.yml) file can publish their own posts without waiting for a review, as long as a post stays within the limits described below. Anything outside them is reviewed by a maintainer first, via the normal PR workflow.
 
 To be added to the list of bloggers, submit a PR adding your name to that file and Maintainers will review the request.
 
@@ -18,8 +18,8 @@ Bloggers don't need any special permissions on the `FreeCAD/Website` repository.
 1. Create a GitHub **classic** personal access token: `<your-username>` > `Settings` > `Developer settings` > `Personal access tokens` > `Tokens (classic)` > `Generate new token (classic)`.
    - Give it a name and an expiration date.
    - Select **only** the `public_repo` scope, no others.
-   - Copy the token and keep it somewhere safe -- a password manager, a printout under your mattress, etc.
-2. Open the [Admin page](/admin/), click **Sign In Using Access Token**, and paste the token. The sign-in dialog also links to GitHub's page for *fine-grained* tokens: don't use that link, because working from a fork needs the classic token from step 1.
+   - Copy the token and keep it somewhere safe, such as a password manager.
+2. Open the [Admin page](https://www.freecad.org/admin/), click **Sign In Using Access Token**, and paste the token. The sign-in dialog also links to GitHub's page for *fine-grained* tokens: don't use that link, because working from a fork needs the classic token from step 1.
 3. The first time you sign in, the CMS asks to create a fork of the repository on your account: click **Fork**. Without the fork you can't sign in.
 
 The token is stored in your browser. Anyone who has it can act as you on public GitHub repositories, so don't share it, and revoke it in the same GitHub settings page if it may have leaked. When it expires, create a new one the same way and sign in again.
@@ -30,10 +30,11 @@ The token is stored in your browser. Anyone who has it can act as you on public 
 In the **News** collection, click **New**. The fields:
 
 - **Title** and **Description**: the description is shown in post lists and link previews.
-- **Date**: the publication date (a date only, without a time). A post dated today appears a few minutes after it is published. A post dated in the future appears on that date: the date starts at midnight UTC, and the website is rebuilt at least once a day, at 11:11 UTC, so the post is online by then.
-- **Draft** checkbox: generally, leave it off. A post with this box ticked is never shown on the website, even after it is published, and we don't really use this feature (yet?). It is unrelated to the Draft *status* described under [Publishing](#publishing).
+- **Date** is the publication date. A future-dated post appears on the first production build after its date arrives. See the [deployment schedule](https://github.com/FreeCAD/Website/blob/main/.github/workflows/deploy.yaml).
+- **Draft** is a page setting. Leave it off when a post should appear on the site. To keep editing before submission, use the editorial workflow's draft status.
+
 - **Author**: choose yourself from the list. The list only has people who already have an author page; if you aren't on it, ask a maintainer to add yours before your first post.
-- **Category**: one of Announcement, Event, Feature, Showcase, Tutorial or Update. A post must have one.
+- **Category**: choose the category that fits the post from the [website categories](https://github.com/FreeCAD/Website/tree/main/content/en/category).
 - **Tags**: any number, or none.
 - **Cover**: an image and a caption, used in post lists and at the top of the post.
 - **Body**: the post itself, in the rich text editor or in [Markdown](markdown).
@@ -55,13 +56,6 @@ To change a published post, edit it in the CMS and move it to In Review again.
 
 ### What publishes without review
 
-A post publishes on its own when:
-
-- it changes only files under `content/<language>/news/`, at most 25 of them, and only Markdown posts and WebP, PNG, JPEG or MP4 files, each at most 5 MB (SVG images can potentially contain scripts, so they get reviewed);
-- its frontmatter uses only the fields above;
-- its HTML, if any, is limited to `<sub>`, `<sup>`, `<kbd>`, `<code>`, `<em>`, `<strong>` and `<br>`, and has no additional attributes. This includes code blocks, so a code sample showing HTML or XML tags gets reviewed;
-- its shortcodes are the ones the editor's buttons insert: the theme's own shortcodes and YouTube (see [Shortcodes](shortcodes));
-- its links use ordinary web addresses (no `javascript:` or `data:` links);
-- the website builds with it.
+A post publishes on its own when it passes the [publication checks](https://github.com/FreeCAD/Website/blob/main/tools/workflows/publish_news.py) and the [Publish News workflow](https://github.com/FreeCAD/Website/blob/main/.github/workflows/publish-news.yaml) builds the website successfully.
 
 Everything else is still welcome: it just goes to review first, as a normal PR.

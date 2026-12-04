@@ -64,7 +64,7 @@ obj.ViewObject.Proxy = 0   # use the default ViewProvider
 doc.recompute()
 ```
 
-The proxy class *must* be in a dedicated module. When a user reopens a saved file, FreeCAD locates the class by its module and class name (see Serialization below), so the class must be in an importable location that does not depend on any command or GUI code having run yet.
+When a user reopens a saved file, FreeCAD locates the class by its module and class name (see Serialization below), so the class must be in an importable location that does not depend on any command or GUI code having run yet.
 
 Notes on the details:
 
@@ -111,7 +111,7 @@ Commonly-used property types:
 | `App::PropertyLink`           | Reference to another document object.                               |
 | `App::PropertyLinkList`       | List of references.                                                 |
 
-The full list is long; see FreeCAD's [Property wiki page](https://wiki.freecad.org/Property) for the complete catalog.
+The full list is long. To see which types are available in your build, call [`obj.supportedProperties()`](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/DocumentObjectPyImp.cpp) on a document object in the Python console.
 
 For properties whose description string should be translated, wrap it in `QT_TRANSLATE_NOOP` using the context `"App::Property"` (see [Translations](translate) for why).
 
@@ -191,10 +191,10 @@ class ParametricBoxViewProvider:
         """Called when a property on the ViewObject changes."""
         pass
 
-    def __getstate__(self):
+    def dumps(self):
         return None
 
-    def __setstate__(self, state):
+    def loads(self, state):
         return None
 ```
 
@@ -236,17 +236,17 @@ On load, FreeCAD:
 
 1. Recreates the document objects in their saved types (`Part::FeaturePython`, etc.) with their saved property values.
 2. Looks up your Proxy class by the saved module+class name.
-3. Instantiates the proxy and calls `__setstate__(state)` on it, where `state` is whatever you returned from `__getstate__`.
+3. Instantiates the proxy and calls `loads(state)` on it, where `state` is whatever you returned from `dumps`.
 
 If any of those steps fail (e.g. the module cannot be imported because the user does not have your addon installed), FreeCAD retains the property values and last-computed `Shape` but cannot recompute the object, and the parametric behavior is effectively gone until the addon is installed and the file is reopened.
 
-`__getstate__` and `__setstate__` let you control what transient data gets saved. For most parametric features, returning `None` from both is fine:
+[`dumps` and `loads`](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/PropertyPythonObject.cpp) let you control what JSON-serializable data gets saved. For most parametric features, returning `None` from both is fine:
 
 ```py
-def __getstate__(self):
+def dumps(self):
     return None
 
-def __setstate__(self, state):
+def loads(self, state):
     return None
 ```
 
@@ -258,7 +258,7 @@ Because FreeCAD locates your Proxy by module+class name, renaming or moving the 
 
 - **Don't rename.** Pick a class name early and stick with it.
 - **If you have to rename, keep an alias.** Leave a stub in the old module that re-exports the class so old files continue to find it.
-- **Add a `migrationVersion` property** to your objects, incremented whenever the schema changes. Check it in `__setstate__` or `onDocumentRestored` and run any necessary upgrade logic.
+- **Add a `migrationVersion` property** to your objects, incremented whenever the schema changes. Check it in `onDocumentRestored` and run any necessary upgrade logic.
 
 See [Data & schema migrations](migrations) for more information.
 
@@ -268,4 +268,4 @@ See [Data & schema migrations](migrations) for more information.
 - [Gui Commands](commands): how a command creates a document object from the user's action.
 - [Translations](translate): wrapping property descriptions for translation.
 - [Data & schema migrations](migrations): evolving your document-object schema across addon releases.
-- [FreeCAD wiki: Scripted objects](https://wiki.freecad.org/Scripted_objects): the upstream reference, with deeper coverage of ViewProviders and Coin3D.
+- [View provider implementation](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/ViewProviderFeaturePython.cpp) shows which Python callbacks FreeCAD invokes when displaying scripted objects.
