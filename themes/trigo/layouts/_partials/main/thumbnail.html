@@ -6,7 +6,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 {{- /* Article thumbnail:
 
-  - Support local and remote cover resources with section and category fallbacks.
+  - Prefer the post cover, then its configured thumbnail, category image, section cover or section thumbnail.
   - Get responsive images set if processable.
 
   @returns {template.HTML}
@@ -50,7 +50,11 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 {{- end -}}
 
 {{- /* Thumbnail fallbacks for RegularPages. */ -}}
-{{- if and (not $thumbnail) (eq $page.BundleType "single") -}}
+{{- if and (not $thumbnail) $page.IsPage -}}
+  {{- with $page.Params.thumbnail_fallback -}}
+    {{- $thumbnail = resources.Get . -}}
+  {{- end -}}
+
   {{- $first_section := $page.FirstSection -}}
   {{- $categories := $page.Params.category -}}
   {{- $category := cond (reflect.IsSlice $categories)
@@ -59,7 +63,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
     | lower
   -}}
 
-  {{- if and $first_section $category -}}
+  {{- if and (not $thumbnail) $first_section $category -}}
     {{- $thumbnail = ($first_section.Resources.ByType "image").GetMatch (printf "*%s*" $category) -}}
   {{- end -}}
 
@@ -68,20 +72,29 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
       {{- $thumbnail = ($first_section.Resources.ByType "image").GetMatch (printf "*%s*" .) -}}
     {{- end -}}
   {{- end -}}
+
+  {{- if and (not $thumbnail) $first_section (eq $page.BundleType "leaf") -}}
+    {{- with $first_section.Params.thumbnail_fallback -}}
+      {{- $thumbnail = resources.Get . -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 
 {{- with $thumbnail -}}
-  {{- $key := partialCached "utils/cache_key.html" $page $page -}}
-
-  <figure class="thumbnail">
+  {{- /* The linked card heading already names the post. */ -}}
+  <figure class="thumbnail" aria-hidden="true">
 
     {{- if reflect.IsImageResource . -}}
 
-      {{- partialCached "utils/process_image.html" (dict
+      {{- /* The card grid has one column on phones, otherwise three columns with two 2rem gaps. */ -}}
+      {{- partial "utils/process_image.html" (dict
         "image" .
         "desc" $page.LinkTitle
-        "attributes" dict
-      ) $key -}}
+        "sizes" (slice
+          "(max-width: 500px) calc(100vw - 2rem)"
+          "(orientation: landscape) and (max-height: 500px) calc((100vw - 6rem) / 3)"
+          "calc((clamp(56rem, 20rem + 50vw, 100rem) - 4rem) / 3)")
+      ) -}}
 
     {{- else -}}
       {{- warnf "Thumbnail MediaType not supported for %q in page %q" . $page.LinkTitle -}}
