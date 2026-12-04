@@ -5,7 +5,6 @@ author: chennes
 draft: false
 category: announcement
 tags:
-  - roadmap
   - TNP
 cover:
   image:

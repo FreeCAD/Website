@@ -21,4 +21,4 @@ Ajinkya proposed numerous improvements to the spline handling in the sketcher wo
 
 You can [follow his progress on the forum](https://forum.freecad.org/viewtopic.php?f=9&t=71130&p=628543).
 
-If you would like to see more sponsored development, please [consider donating to the FPA](https://www.freecad.org/sponsor.php).
+If you would like to see more sponsored development, please [consider donating to the FPA](donate).

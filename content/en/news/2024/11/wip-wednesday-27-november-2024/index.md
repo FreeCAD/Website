@@ -41,4 +41,4 @@ Among other changes:
 
 **Issue stats**: overall, there are 2327 open issues in the tracker, up by 25 from last week.
 
-The lager-than-usual number of merged pull requests is the result of more frequent PR merge meetings. Until the number of open PRs goes back to normal, the team will be meeting twice a week. The next meeting will take place [this Friday](https://www.freecad.org/events.php). Some fixes have been ported to the v1.0 branch and will become available in the first bugfix update for 1.0.
+The lager-than-usual number of merged pull requests is the result of more frequent PR merge meetings. Until the number of open PRs goes back to normal, the team will be meeting twice a week. The next meeting will take place [this Friday](calendar). Some fixes have been ported to the v1.0 branch and will become available in the first bugfix update for 1.0.

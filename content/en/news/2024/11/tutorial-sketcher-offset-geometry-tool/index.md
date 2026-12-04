@@ -19,7 +19,7 @@ In a new sketch we used the Polyline tool to create this simple "A" shape with a
 
 ![Offset input](offset_input.webp "Offset input")
 
-Use the control key and left click each section of the line to multi-select them all. Then click the "Offset Geometry" tool icon. With the tool selected if you hover over the line in the live preview you should see the offset geometry appear with an [On View Parameter](/news/tutorial-on-view-parameters/)input box. You can now type the offset dimension into the input box to create the offset geometry all around the original polyline at the desired offset. We went with a 5mm offset in the example.
+Use the control key and left click each section of the line to multi-select them all. Then click the "Offset Geometry" tool icon. With the tool selected if you hover over the line in the live preview you should see the offset geometry appear with an [On View Parameter](tutorial-on-view-parameters)input box. You can now type the offset dimension into the input box to create the offset geometry all around the original polyline at the desired offset. We went with a 5mm offset in the example.
 
 ![Deleted sections](deleted_sections.webp "Deleted sections")
 

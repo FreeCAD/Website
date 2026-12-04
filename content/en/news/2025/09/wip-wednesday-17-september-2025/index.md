@@ -13,7 +13,7 @@ cover:
 
 The main development branch of FreeCAD entered the hard feature freeze on Monday, so we are now pretty much in bugfix mode until the release of v1.1. There is no schedule for the release other than "we do it when we hit zero release blockers".
 
-For v1.0, we entered the feature freeze in June 2024 with approx. 40 release blockers and released the final version five months later, in mid-November. You probably should not expect exactly the same gap. However, the ETA ultimately depends on how many blockers we end up fixing and how many people participate in fixing them. Incidentally, the FPA now has a pilot [bugfix rewards program](/news/pilot-bugfix-rewards-program/) you could be part of.
+For v1.0, we entered the feature freeze in June 2024 with approx. 40 release blockers and released the final version five months later, in mid-November. You probably should not expect exactly the same gap. However, the ETA ultimately depends on how many blockers we end up fixing and how many people participate in fixing them. Incidentally, the FPA now has a pilot [bugfix rewards program](pilot-bugfix-rewards-program) you could be part of.
 
 The next milestone is September 30th: this is the last day before the v1.1 release when maintainers can merge changes that affect the user interface and translatable UI text.
 

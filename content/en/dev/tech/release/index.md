@@ -87,15 +87,15 @@ Any problems identified with the release candidate should be addressed via PRs m
     - (Future work) Sign the Windows builds
 - Create a new release on GitHub, this time marking the "Set as latest release" box and not marking it as a pre-release, and setting the release to use the tag created above. It's best to ensure all assets are attached prior to publication of the final release, so save the release as a draft as necessary until all builds are completed. The release contains a release announcement text that should be appropriate for the general user audience (not targeted at developers).
 - Prepare a packager's release files and alert the packagers.
-- Update the website [downloads page](https://www.freecad.org/downloads.php) to point to the new files
-- Update the website [features page](https://www.freecad.org/features.php) to point to the new release notes
+- Update the website [downloads page](download) to point to the new files
+- Update the website [release notes](releases) to point to the new release notes
 - Update the stable branch of the [Snap package](https://github.com/freecad/freecad-snap) to the new version number by editing snap/snapcraft.yaml
 
 ### Release Announcement
 
 Once all release files are in place, a release announcement should be posted to all "official" FreeCAD channels:
 
-- FreeCAD News (https://www.freecad.org/news/)
+- [FreeCAD News](news)
 - The FreeCAD Forum (https://forum.freecad.org)
 - Facebook
 - X

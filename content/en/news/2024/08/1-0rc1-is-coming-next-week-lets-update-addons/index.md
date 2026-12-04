@@ -18,4 +18,4 @@ So for users who want to help us make an awesome, crash-free v1.0 release - get 
 
 We also ask addon developers to start checking whether your workbenches and macros continue working as expected in the upcoming release. If you run into issues, please contact us.
 
-There will be a biweekly developers call on Jitsi this Sunday. Everyone is welcome to attend, you can find the information about it on the FPA's [Events](https://www.freecad.org/events.php) page.
+There will be a biweekly developers call on Jitsi this Sunday. Everyone is welcome to attend, you can find the information about it on the [FreeCAD calendar](calendar) page.

@@ -24,4 +24,4 @@ The FPA General Assembly has finalized the list of approved grant applications f
 
 **Chris Jones** (ipatch) will [fix building FreeCAD on macOS](https://github.com/freecad/fpa-grant-proposals/issues/28) with Homebrew. Chris was awarded a grant of USD 1000 for the project.
 
-**Amritpal Singh** (amrit3701) will resume his work on Ondsel Lens, a FreeCAD-centered online PDM system developed by Ondsel. He will [decouple](https://github.com/freecad/fpa-grant-proposals/issues/29) it from Amazon S3 and Lambda to make it self-hosted on any infrastructure. Amritpal was awarded a grant of USD 6500 out of the [Ondsel Onward fund](/news/the-ondsel-onwards-fund/) contributed by an anonymous sponsor.
+**Amritpal Singh** (amrit3701) will resume his work on Ondsel Lens, a FreeCAD-centered online PDM system developed by Ondsel. He will [decouple](https://github.com/freecad/fpa-grant-proposals/issues/29) it from Amazon S3 and Lambda to make it self-hosted on any infrastructure. Amritpal was awarded a grant of USD 6500 out of the [Ondsel Onward fund](the-ondsel-onwards-fund) contributed by an anonymous sponsor.

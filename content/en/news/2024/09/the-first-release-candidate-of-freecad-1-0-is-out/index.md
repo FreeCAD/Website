@@ -21,4 +21,4 @@ We are currently down to just 7 release blockers, but we expect that the release
 
 So please download the RC1, try it on a real project if you can, give it some really hard time if you must, and report any bugs you see to our [issue tracker](https://github.com/freecad/freecad/issues).
 
-If you are a developer who is interested in contributing to the effort, come look at the list of reports, pick an issue that seems trivial to resolve, write a fix, and submit a pull request. We have weekly [merge meetings](https://www.freecad.org/events.php) on Mondays to go through the queue of currently open pull requests. You are welcome to join!
+If you are a developer who is interested in contributing to the effort, come look at the list of reports, pick an issue that seems trivial to resolve, write a fix, and submit a pull request. We have weekly [merge meetings](calendar) on Mondays to go through the queue of currently open pull requests. You are welcome to join!

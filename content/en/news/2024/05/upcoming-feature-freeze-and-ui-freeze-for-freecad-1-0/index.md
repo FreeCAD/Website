@@ -5,7 +5,6 @@ author: prokoudine
 draft: false
 category: announcement
 tags:
-  - roadmap
   - release
 cover:
   image:

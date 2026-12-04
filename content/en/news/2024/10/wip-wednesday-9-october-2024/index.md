@@ -47,7 +47,7 @@ Among other changes:
 - AIRCAP, PaddleStroke, and hyarion fixed a couple of bugs in Quick Measurement.
 - Various other commits by maxwxyz, Unl0gic, kriswilk, chennes, NomAnor, pinkavaj.
 
-There are still nine unmerged pull requests from Bradley "bgbsww" McLean who unfortunately [passed away](/news/rip-bradley-bgbsww-mclean/) last week. Five of them are open and another four are in draft. All nine are scheduled for review after v1.0 is released. Brad's family also gave access to Brad's laptop to one of his friends who is trying to figure out if there's any code he has not pushed to any public or private git repository online. We will do our very best to make sure that his legacy will be preserved and put to a good use.
+There are still nine unmerged pull requests from Bradley "bgbsww" McLean who unfortunately [passed away](rip-bradley-bgbsww-mclean) last week. Five of them are open and another four are in draft. All nine are scheduled for review after v1.0 is released. Brad's family also gave access to Brad's laptop to one of his friends who is trying to figure out if there's any code he has not pushed to any public or private git repository online. We will do our very best to make sure that his legacy will be preserved and put to a good use.
 
 **PR stats**: since the previous report, 46 pull requests have been merged, 42 new pull requests have been opened.
 

@@ -30,7 +30,7 @@ Thank you!
 - [FreeCAD website](https://www.freecad.org/) and [its source](https://github.com/FreeCAD/Website)
 - [FreeCAD software source](https://github.com/FreeCAD/FreeCAD)
 - [FreeCAD Wiki](https://wiki.freecad.org/)
-- [FreeCAD Developers Handbook](https://freecad.github.io/DevelopersHandbook/) and [its source](https://github.com/FreeCAD/DevelopersHandbook)
+- [FreeCAD Developers Handbook](dev) and [its source](https://github.com/FreeCAD/Website/tree/main/content/en/dev)
 - [FreeCAD Forum](https://forum.freecad.org/)
 - [FreeCAD Project Association](https://fpa.freecad.org/) and [its source](https://github.com/FreeCAD/FPA)
 

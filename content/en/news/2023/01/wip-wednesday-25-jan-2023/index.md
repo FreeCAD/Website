@@ -11,7 +11,7 @@ cover:
   caption:
 ---
 
-Lots of interesting development happening this week as everyone gets ready for [FreeCAD Day 2023](/news/freecad-meeting-day-2023/) in Brussels next week.
+Lots of interesting development happening this week as everyone gets ready for [FreeCAD Day 2023](freecad-meeting-day-2023) in Brussels next week.
 
 - sliptonic announced the [launch of a new company, Ondsel](https://opencoreventures.com/blog/2023-01-ondsel-freecad-launch/), focused on cloud deployment and collaboration using FreeCAD.
 - abdullah is working on a new concept for a "[non-instrusive notification center](https://forum.freecad.org/viewtopic.php?p=651344#p651344)."
