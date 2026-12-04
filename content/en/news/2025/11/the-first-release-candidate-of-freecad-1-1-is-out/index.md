@@ -19,4 +19,4 @@ The release candidates are basically preliminary builds of the final version. Th
 
 We are currently down to [5 critical bugs](https://github.com/FreeCAD/FreeCAD/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22Blocker%22) that block the v1.1 release (we call them release blockers). The number of blockers can temporarily go up, if a lot of people download RC1 and report major issues, and that's great. It means that the final official release will be more polished.
 
-If you are a developer willing to contribute bugfixes, come look at the list of reports, pick an issue that seems trivial to resolve, write a fix, and submit a pull request. We have weekly [merge meetings](https://www.freecad.org/events.php) on Mondays to discuss submitted patches. You are welcome to join!
+If you are a developer willing to contribute bugfixes, come look at the list of reports, pick an issue that seems trivial to resolve, write a fix, and submit a pull request. We have weekly [merge meetings](calendar) on Mondays to discuss submitted patches. You are welcome to join!

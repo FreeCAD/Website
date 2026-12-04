@@ -41,4 +41,4 @@ Other merged fixes arrived from wwmayer, Syres916, mosfet80, KrisSlyka, luzpaz, 
 
 **Issue stats**: overall, there are 2302 open issues in the tracker, up by 55 from last week. It will be a while before we start counting release blockers again, yay!
 
-Because over 200 pull requests have accumulated while the team was busy getting v1.0 out the door, we now have two merge meetings a week, the next one will happen [this Friday](https://www.freecad.org/events.php). This is a temporary measure. We will keep doing it until we burn through the backlog of PRs back to where we were in June, just before the feature freeze.
+Because over 200 pull requests have accumulated while the team was busy getting v1.0 out the door, we now have two merge meetings a week, the next one will happen [this Friday](calendar). This is a temporary measure. We will keep doing it until we burn through the backlog of PRs back to where we were in June, just before the feature freeze.

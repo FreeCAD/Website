@@ -14,7 +14,7 @@ cover:
 
 {{< youtube id=a9biWv_M8p8 title="FreeCAD 1.1 is released!" loading=lazy >}}
 
-After an enormous amount of work and dedication from FreeCAD contributors we are delighted to announce that FreeCAD Version 1.1 is now released and available for [download](https://www.freecad.org/downloads).
+After an enormous amount of work and dedication from FreeCAD contributors we are delighted to announce that FreeCAD Version 1.1 is now released and available for [download](download).
 
 There are significant amounts of improvements and new features. These include; transparent Part Design previews, interactive draggers added to tools like Fillet and Chamfer, 3 point lighting, a Clarify Selection tool, Assembly and FEM improvements and animations, a totally new CAM tool library system and much much more.
 

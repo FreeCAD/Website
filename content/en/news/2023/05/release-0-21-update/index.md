@@ -21,6 +21,6 @@ Like for release 0.20, we also organized a [splashscreen contest](https://forum.
 
 Do you want to help the 0.21 release effort? There is a lot to do! For example:
 
-- [Help to translate FreeCAD in your language](/news/translators-needed/)
-- [Help working on the remaining 0.21 issues](/news/freecad-0-21-the-final-stretch/)
+- [Help to translate FreeCAD in your language](translators-needed)
+- [Help working on the remaining 0.21 issues](freecad-0-21-the-final-stretch)
 - [Work on the release notes](https://wiki.freecad.org/Release_notes_0.21)

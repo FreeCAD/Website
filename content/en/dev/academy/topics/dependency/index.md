@@ -69,7 +69,7 @@ Open an issue in the [FreeCAD/Addons](https://github.com/FreeCAD/Addons) reposit
 
 Similar issue templates exist for requesting removal of a package from the list (`Package - Removal`) and for requesting that one package be replaced by another (`Package - Replace`).
 
-There is no formal review SLA. Requests for well-known, well-maintained packages tend to move quickly; more obscure packages may need additional discussion. Ultimate responsibility for the curation of the allow-list falls to the [FreeCAD Maintainers team](https://freecad.github.io/DevelopersHandbook/maintainersguide).
+There is no formal review SLA. Requests for well-known, well-maintained packages tend to move quickly; more obscure packages may need additional discussion. Ultimate responsibility for the curation of the allow-list falls to the [FreeCAD Maintainers team](maintainers).
 
 ## Vendoring
 

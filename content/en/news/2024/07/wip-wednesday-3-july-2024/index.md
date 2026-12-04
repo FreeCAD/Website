@@ -25,7 +25,7 @@ This week in FreeCAD development:
 
 **Overall UI changes**: kadet1090 implemented dragging support for toolbars placed in custom toolbar areas, reorganized UI and Theme pages in Display group of the Preferences dialog, and made some further improvements. Other minor UI improvements were contributed by MisterMakerNL and hlorus.
 
-**Addon Manager** got several Qt6-related fixes by chennes. On a related note, this Sunday, one of the topics for the [online developers meetup](https://www.freecad.org/events.php) is potentially building v1.0 against Qt6.
+**Addon Manager** got several Qt6-related fixes by chennes. On a related note, this Sunday, one of the topics for the [online developers meetup](calendar) is potentially building v1.0 against Qt6.
 
 **Further fixes** arrived from Roy_043 (Draft), bgbsww (toponaming), and wwmayer (virtually everywhere).
 

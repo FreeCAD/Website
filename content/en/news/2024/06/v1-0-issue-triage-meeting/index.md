@@ -14,4 +14,4 @@ This coming Monday, 1 July 2024, immediately following the regular PR Review mee
 
 The meeting is open to anyone interested in attending: if you can't make it, feel free to comment on current open issues on GitHub if there are any bugs you feel are particularly important. Please note that we are in a feature freeze, so only bugs will be considered.
 
-For a link to the Jitsi call, please see [the calendar](https://freecad.org/events.php).
+For a link to the Jitsi call, please see [the calendar](calendar).

@@ -19,4 +19,4 @@ Meanwhile, two more people have collected bugfix rewards:
 - Werner Meyer, who is a co-founder of FreeCAD.
 - Chris "ipatch" Jones, who previously contributed numerous improvements benefiting Mac users.
 
-For more information on the bugfix rewards program, please see [our earlier blog post](/news/pilot-bugfix-rewards-program/).
+For more information on the bugfix rewards program, please see [our earlier blog post](pilot-bugfix-rewards-program).

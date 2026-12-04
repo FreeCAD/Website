@@ -21,4 +21,4 @@ Proposals will be considered by the FPA general body and approved by vote.
 
 The FreeCAD Project Association would like to expand the number and type of grants given. Donations made to the FPA and designated DEVELOPMENT FUND will be used for this purpose.
 
-If you would like to see more sponsored development, please [consider donating to the FPA](https://www.freecad.org/sponsor.php).
+If you would like to see more sponsored development, please [consider donating to the FPA](donate).

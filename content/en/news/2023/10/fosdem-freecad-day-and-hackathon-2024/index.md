@@ -78,7 +78,7 @@ And also the usual social accounts:
 
 - The FreeCAD Twitter account: https://twitter.com/freecadnews
 - The FreeCAD Mastodon account: https://fosstodon.org/@freecad
-- This blog: https://www.freecad.org/news/
+- [This blog](news)
 
 #### Travel grants
 
