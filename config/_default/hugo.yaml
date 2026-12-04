@@ -107,9 +107,17 @@ cascade:
       path: "{/releases}"
 
   - weight: 40
+    params:
+      thumbnail_fallback: news/freecad-news.webp
     target:
       kind: section
       path: "{/news}"
+
+  - params:
+      thumbnail_fallback: news/wip-wednesday.webp
+    target:
+      kind: page
+      path: /news/**/wip-wednesday-*
 
   - weight: 50
     target:

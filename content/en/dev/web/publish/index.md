@@ -38,7 +38,9 @@ In the **News** collection, click **New**. The fields:
 - **Cover**: an image and a caption, used in post lists and at the top of the post.
 - **Body**: the post itself, in the rich text editor or in [Markdown](markdown).
 
-Images and videos are uploaded from the Body and Cover fields and stored next to the post.
+Images and videos are uploaded from the Body and Cover fields and stored next to the post. For a news overview card, choose a cover under **Cover → Image**. A 2000 × 1000 pixel WebP fits the card's 2:1 crop. Keep the subject near the center.
+
+When a post has no cover, news cards use WIP Wednesday artwork for post folders named `wip-wednesday-*`. Other posts use their category image when one is available, then the shared FreeCAD news image. These fallbacks appear only on cards. The individual post shows a cover when you choose one.
 
 Leave the **Link Title** field empty.
 
