@@ -26,11 +26,14 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
   <input
     type="checkbox"
     id="toc-checkbox"
-    class="toc-checkbox">
+    class="toc-checkbox screenreader-only"
+    aria-label="{{ $toc_label }}"
+    aria-controls="toc-content"
+    {{- if .Params.toc_expanded }} checked{{ end }}>
   <label
     for="toc-checkbox"
     class="toc-toggle button"
-    title="Table of Contents">
+    title="{{ $toc_label }}">
 
     {{- partialCached "utils/icon.html" "expand" "expand" -}}
     {{- partialCached "utils/icon.html" "cross" "cross" -}}
