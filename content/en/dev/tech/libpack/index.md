@@ -1,7 +1,7 @@
 ---
 title: Windows LibPack
 description: Maintaining the FreeCAD LibPack for Windows.
-weight: 17
+weight: 19
 ---
 
 To create a new LibPack for Windows, begin by creating an empty directory. The suggested naming scheme

@@ -1,144 +1,34 @@
 ---
-title: Release Process
-description: High-level overview of the release planning and management process.
+title: Release process
+description: How FreeCAD schedules releases, stabilizes a branch and decides when to ship.
 weight: 14
 ---
 
-We recognize significant wisdom in the philosophy to ["Release Early and Release Often"](https://en.wikipedia.org/wiki/Release_early,_release_often). However, releases can require significant coordinated work within the community.  FreeCAD aspires to produce a major release every 3-6 months. In order to meet this goal, we will work to make releases more predicatable and automated.
+<span id="major-and-minor-releases"></span>FreeCAD creates three release branches each year. Each branch goes through stabilization, public release candidates (RCs), a stable release and, when fixes are available, patch releases. FEP-0003 defines the schedule and release decisions. Use the [release manager duties and checklist](release-manager) to plan and coordinate the cycle, the [communication templates](release-messages) to prepare announcements, and [release builds and packages](packages) to prepare a tag and verify its downloads. [FEP-0003 — FreeCAD Release Schedule and Process](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md)
 
-## Major and Minor Releases
+## Plan from the branch date
 
-A major release introduces new features and introduces key improvements.  Major releases may also introduce breaking changes that invalidate documentation or change existing APIs. They may also deprecate older functionality.
+<span id="major-releases"></span><span id="announcement-preparation"></span><span id="announcement-milestone"></span><span id="final-feature-submission-stage"></span>Work back from the branch date to [prepare the release](release-manager#before-branching). The [branch announcement](release-messages#branch-announcement) tells contributors when to flag release-relevant changes and which branch to test.
 
-Between major releases, bugs are occasionally found and repaired. These fixes may be urgent enough or isolated enough that applying them incrementally to the existing 'stable' version is both possible and desirable.  A set of such changes may be grouped together and released as a 'minor' version.
+| Branch date | Release series | Focus |
+| --- | --- | --- |
+| 31 January | `YY.1` | Quality and stability. Announce a four-week light feature freeze on `main` before branching. Improvements to merged work, bug fixes and low-risk features can land during the freeze. Defer large or speculative features. |
+| 31 May | `YY.2` | Regular release with features and fixes. Development on `main` continues without a general feature freeze. |
+| 30 September | `YY.3` | Regular release under the same rules as `YY.2`. |
 
-Major and minor releases have slightly different processes.
+`YY` is the two-digit year of the January branch in that cycle. Use the two-part series name for planning and milestones. Use three numbers (`YY.N.P`) for the stable version, its Git tag and the GitHub Release title. The first release of the 27.1 series is `27.1.0` (tag `27.1.0`, title **FreeCAD 27.1.0**). Its first patch is `27.1.1`. The January release has the same normal support window as the other two. [FreeCAD's introduction to calendar versioning](https://www.freecad.org/news/new-freecad-versioning-scheme-and-development-cycle/)
 
-## Major Releases
+## Stabilize and decide when to ship
 
-Each major release goes through the following milestones and stages:
+- <span id="pr-review-milestone"></span><span id="pr-merge-phase"></span>**After branching**, maintainers prioritize blockers, regressions and fixes for the release branch in [PR triage](release-manager#stabilization-and-pr-triage). Allow two to four weeks for stabilization. Publish RC1 by the end of that period even if blockers remain. Give testers the exact RC and the list of known issues.
+- <span id="release-candidates"></span>**At RC1**, freeze the user interface on all active release branches. Plan subsequent candidates about two weeks apart. The overall target is two or three candidates and a stable release roughly four to six weeks after branching. Update the public estimate as testing progresses. [Preparing and publishing a candidate](release-manager#release-candidates)
+- **For a regular release**, aim to ship after RC3. The release manager reviews outstanding blockers with maintainers. In exceptional cases a noncritical fix may be deferred. A blocker that causes data loss cannot be deferred.
+- **For a quality-focused release**, address every blocker before shipping. Fix it or explicitly remove its blocker designation with a documented reason. FEP-0003 leaves the general definition of a blocker open.
+- <span id="final-release"></span><span id="release-announcement"></span>**When the release is ready**, [publish the stable release and verify the downloads](release-manager#stable-release-and-build-verification), then give the [channel owners](release-messages#handoff-to-channel-owners) the signal to announce it.
+- <span id="minor-releases"></span><span id="creation-of-release-milestone"></span><span id="create-a-backport-pr"></span><span id="creating-the-minor-version-release"></span>**After stable**, collect [backports](release-manager#stabilization-and-pr-triage) on the supported release branch. Plan one [patch release](release-manager#patch-releases) per month if backports have landed since the last release. Normal support ends when the next release branches. [FEP-0003 specification](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md#specification)
 
-### Announcement Preparation
+## How the 26.3 series shipped {#how-263-shipped}
 
-A release may be triggered for several reasons.
-- An event or dependency in the development roadmap may require a release.
-- There may be a desire to have a major release included in a major platform release like the next version of Ubuntu.
-- Or it may be that a significant set of features has matured to the point that they are ready for general usage.
+The first CalVer branch was scheduled for 30 September. On 1 October the coordinator reported creating the branch that day. While `releases/FreeCAD-26-3` stabilized, weeklies from `main` already identified themselves as `27.1.0-dev`. RCs appeared on 8 October, 18 October and 27 November. RC3 reported an empty blocker list. The team shipped stable on 3 December after allowing more time for reports. [Branch-day report](https://github.com/FreeCAD/Assets/issues/12#issuecomment-5933225729) · [RC testing and decisions on DevTalk](https://devtalk.freecad.org/t/freecad-26-3-release-candidates/7249)
 
-Whatever the reason, the first step in the determination by the maintainers that a release is needed.
-
-The maintainers will create a Github project to track the release.
-The maintainers will schedule a meeting to review outstanding Pull Requests.
-
-### Announcement milestone
-
-Next, the maintainers will make a formal announcment on the forum. The announcement will layout the expected timeline for the release and call for final submissions.  The announcment should be further communicated through official and unofficial channels like Twitter and Reddit.
-
-### Final Feature Submission Stage
-
-The purpose of the announcment is to let contributors know that a feature freeze is imminent. Any work in process should be finalized and a Pull Request submitted.
-
-At this point, a PR may not be ready to merge and can be marked as _draft_.  Creating the PR makes the maintainer community aware of pending changes that the contributor would like to have considered for the release. The maintainers will allow time (typically 1-2 weeks) for Pull Requests to be submitted.
-
-The announcment should include a date for the PR Review meeting.
-
-The announcment should also announce a splash-screen contest and provide a forum thread for submissions.
-
-### PR Review Milestone
-
-After the Submission Stage is closed, the maintainers will review all outstanding Pull Requests. For each one, they will determine if the feature is sufficiently mature to include in the release. Specifically they will consider:
-
-- How significant is the feature
-- How likely is the feature to negatively impact user workflow
-- How well documented is the new feature
-- How much additional testing and stabilization is likely required
-
-Maintainers will strive to include as many mature features as possible while minimizing the time needed to resolve bugs, complete documentation, and stabilize the release.
-
-Each PR will be tagged with the current release if it is to be included.
-
-Following the PR Review, any new feature Pull Requests will be held for a later version.  Contributors should adjust their expectations about code reviews.
-
-### PR Merge Phase
-
-During this phase, development focus will turn towards merging the remaining tagged outstanding PRs.
-After the PR Merge phase, only bug-fix PRs will be merged.
-
-### Release Candidates
-
-After all outstanding PRs are merged and all critical bugs are resolved, a Release Candidate (RC) version will be created and a public announcment made.  This is a request to the community for intentional and deliberate testing with the goal of uncovering as many bugs as possible. This is the point at which the formal branch is created for the releases. First, create a branch called "releases/FreeCAD-X-Y" where X and Y are the major and minor release numbers. Next use the GitHub "Draft new release" button on the Releases page to create a new release. Set it up to create a new tag with the release number in it, e.g. "0.21rc1" and ensure that the release is based on the "releases/FreeCAD-X-Y" branch. Mark the release as a "pre-release" so that it does not display as the latest version. Attach all of the necessary installers, appimages, packages, etc. to this release. Note that the release can be edited after creation, so assets can be added as they become available.
-
-Translation files will be pushed to CrowdIn and a public call for translation assistance should be made.
-
-Release notes should be reviewed at this point and any ommisions corrected.
-
-Any problems identified with the release candidate should be addressed via PRs made to the release branch. If necessary, multiple release candidates may be tagged using the same "Draft new release" process described above, and incrementing the release candidate number.
-
-### Final Release
-
-- The result of the splash screen contest is announced and the new splash screen is added to the source, if that was not done in earlier stages.
-- Update all versions in a number of source code locations where they are not automatically generated:
-    - README
-    - CMakeLists.txt
-- Manually tag the release on the appropriate branch using semantic versioning for the tag name, e.g. "1.2.3". Launch the various build-creation tasks based on this tag.
-    - Conda builds for all platforms
-    - Manual compilation of a Windows LibPack-based binary and NSIS-created installer
-    - Sign and notarize the Mac OS Conda builds once they are complete (See [Code signing](signing))
-    - (Future work) Sign the Windows builds
-- Create a new release on GitHub, this time marking the "Set as latest release" box and not marking it as a pre-release, and setting the release to use the tag created above. It's best to ensure all assets are attached prior to publication of the final release, so save the release as a draft as necessary until all builds are completed. The release contains a release announcement text that should be appropriate for the general user audience (not targeted at developers).
-- Prepare a packager's release files and alert the packagers.
-- Update the website [downloads page](download) to point to the new files
-- Update the website [release notes](releases) to point to the new release notes
-- Update the stable branch of the [Snap package](https://github.com/freecad/freecad-snap) to the new version number by editing snap/snapcraft.yaml
-
-### Release Announcement
-
-Once all release files are in place, a release announcement should be posted to all "official" FreeCAD channels:
-
-- [FreeCAD News](news)
-- The FreeCAD Forum (https://forum.freecad.org)
-- Facebook
-- X
-- Mastodon (automatic from the blog post)
-- Discord
-- LinkedIn
-
-There are also other active communities where FreeCAD does not maintain any sort of official presence, but where nevertheless users are likely to benefit from an announcement:
-
-- Social medias
-- TBD
-
-## Minor Releases
-
-Between major releases, bugs are occasionally found and repaired. These fixes may be urgent enough or isolated enough that applying them incrementally to the existing ‘stable’ version is both possible and desirable. A set of such changes may be grouped together and released as a ‘minor’ version.
-
-Usually these fixes have already been applied to the development branch.  The process of applying them to the previous stable version is called 'backporting'
-
-Each minor release goes through the following stages:
-
-### Creation of Release Milestone
-
-The need for a minor release is triggered by a PR or commit which is deemed worth backporting to the stable version.  The consideration is based on a couple factors
-
-- Does the bug result in the loss of data under normal circumstances?
-- Does the bug expose user data or present the possibility of user data being
-  exposed?
-- Does the bug create a significant inconvenience for the user?
-
-When a PR or commit is found worth backporting, a maintainer will create a new issue. The issue should have suitable title like  [BACKPORT REQUEST] `<some description>`
-
-The issue should link to the PR in question.
-
-The issue should be labeled with a Milestone label for the next minor release.  If the milestone label doesn't exist, the maintainer will create it.
-
-### Create a backport PR
-
-A maintainer will create a new PR targeting the stable branch.  The relevant commits can be cherry-picked and added to the new PR.
-
-The backport PR will go through the same process as any other PR.
-
-### Creating the Minor version release
-
-Minor bugs may be gathered together for a period of days or weeks to batch them together. A significant bug or one that risks user data may require an expedited release.
-
-When the determination is made to proceed with the release, the following things happen:
+The candidate tags were `26.3rc1`, `26.3rc2` and `26.3rc3`. The initial stable version was `26.3.0`. The team planned `26.3.1` as the first patch. Publishing the stable GitHub Release started the builds. The team coordinated the public announcement as downloads became available. [26.3 coordination issue and announcement drafts](https://github.com/FreeCAD/Assets/issues/12) · [26.3.0 build run](https://github.com/FreeCAD/FreeCAD/actions/runs/47134836267)
