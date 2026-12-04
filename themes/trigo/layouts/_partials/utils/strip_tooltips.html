@@ -1,0 +1,23 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+{{- /* Strip link tooltips:
+
+  - Remove the tooltip markup that the link render hook adds inside internal links.
+  - Use before turning rendered content into plain text (summaries, share descriptions),
+    so the linked page's title and description do not end up in the text.
+
+  @returns {string}
+
+  @examples
+
+    {{ partial "utils/strip_tooltips.html" .Content }}
+*/ -}}
+
+
+{{- $pattern := `<span class="tooltip">\s*<strong>[^<]*</strong>\s*(?:<span>[^<]*</span>\s*)?</span>` -}}
+
+{{- return replaceRE $pattern "" (string .) -}}

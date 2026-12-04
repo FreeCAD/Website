@@ -17,6 +17,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 {{- $page := $page | resources.ExecuteAsTemplate $path (.GetPage "/") -}}
 {{- $desc := .Description |
   default (.Content |
+  partial "utils/strip_tooltips.html" |
   replaceRE `<button[^>]*>[^<]*</button>` "" |
   replaceRE `<title[^>]*>[^<]*</title>` "" |
   replaceRE `<figcaption[^>]*>[^<]*</figcaption>` "") |
