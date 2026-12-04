@@ -42,10 +42,10 @@
         --angle: 315deg;
       }
     }</style>
-</noscript><title>FreeCAD | Building release packages</title>
+</noscript><title>FreeCAD | Release builds and packages</title>
   <meta
     name="description"
-    content="How to build FreeCAD packages for the different supported platforms."><link
+    content="Prepare the version commit and tag, follow the build, and verify the packages published for each platform."><link
           rel="stylesheet"
           href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
           integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
@@ -92,12 +92,12 @@
     href="https://FreeCAD.github.io/Website/fr/index.xml"
     title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/fr/dev/tech/packages/">
   <meta property="og:site_name" content="FreeCAD">
-  <meta property="og:title" content="Building release packages">
-  <meta property="og:description" content="How to build FreeCAD packages for the different supported platforms.">
+  <meta property="og:title" content="Release builds and packages">
+  <meta property="og:description" content="Prepare the version commit and tag, follow the build, and verify the packages published for each platform.">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-04T12:02:30+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -188,21 +188,21 @@
           popover
           id="lang-list"
           class="language-list"><li>
-              <a href="/Website/dev/tech/packages/" title="Building release packages">English 🇬🇧</a>
+              <a href="/Website/dev/tech/packages/" title="Release builds and packages">English 🇬🇧</a>
             </li><li>
-              <a href="/Website/zh/dev/tech/packages/" title="Building release packages">中文 🇨🇳</a>
+              <a href="/Website/zh/dev/tech/packages/" title="Release builds and packages">中文 🇨🇳</a>
             </li><li>
-              <a href="/Website/es/dev/tech/packages/" title="Building release packages">Español 🇪🇸</a>
+              <a href="/Website/es/dev/tech/packages/" title="Release builds and packages">Español 🇪🇸</a>
             </li><li>
-              <a aria-current="page" class="active" href="/Website/fr/dev/tech/packages/" title="Building release packages">Français 🇫🇷</a>
+              <a aria-current="page" class="active" href="/Website/fr/dev/tech/packages/" title="Release builds and packages">Français 🇫🇷</a>
             </li><li>
-              <a href="/Website/pt/dev/tech/packages/" title="Building release packages">Português brasileiro 🇧🇷</a>
+              <a href="/Website/pt/dev/tech/packages/" title="Release builds and packages">Português brasileiro 🇧🇷</a>
             </li><li>
-              <a href="/Website/de/dev/tech/packages/" title="Building release packages">Deutsch 🇩🇪</a>
+              <a href="/Website/de/dev/tech/packages/" title="Release builds and packages">Deutsch 🇩🇪</a>
             </li><li>
-              <a href="/Website/ja/dev/tech/packages/" title="Building release packages">日本語 🇯🇵</a>
+              <a href="/Website/ja/dev/tech/packages/" title="Release builds and packages">日本語 🇯🇵</a>
             </li><li>
-              <a href="/Website/pl/dev/tech/packages/" title="Building release packages">Polski 🇵🇱</a>
+              <a href="/Website/pl/dev/tech/packages/" title="Release builds and packages">Polski 🇵🇱</a>
             </li></ul>
       </div><div class="chroma-toggle">
   <button id="chroma-toggle"
@@ -222,12 +222,12 @@
 </div></div>
 </header><main><section class="hero">
 
-    <h2 class="title">Building release packages</h1><h3 class="description">How to build FreeCAD packages for the different supported platforms.</h3><div class="metadata"><span class="meta"><svg
+    <h2 class="title">Release builds and packages</h1><h3 class="description">Prepare the version commit and tag, follow the build, and verify the packages published for each platform.</h3><div class="metadata"><span class="meta"><svg
     class="icon time"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>5 min</span></div></section><nav class="toc">
+  </svg>4 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -313,10 +313,16 @@
                 href="/Website/fr/dev/tech/python-profiling/">Python Profiling</a>
             </li><li>
               <a
-                href="/Website/fr/dev/tech/release/">Release Process</a>
+                href="/Website/fr/dev/tech/release/">Release process</a>
             </li><li>
               <a
-                href="/Website/fr/dev/tech/packages/" id="current-page" class="active" aria-current="page">Building release packages</a>
+                href="/Website/fr/dev/tech/release-manager/">Release manager duties and checklist</a>
+            </li><li>
+              <a
+                href="/Website/fr/dev/tech/release-messages/">Release communication templates</a>
+            </li><li>
+              <a
+                href="/Website/fr/dev/tech/packages/" id="current-page" class="active" aria-current="page">Release builds and packages</a>
             </li><li>
               <a
                 href="/Website/fr/dev/tech/signing/">Code signing</a>
@@ -342,22 +348,11 @@
   <ul>
     <li>
       <ul>
-        <li><a href="#windows-installer">Windows Installer</a>
-          <ul>
-            <li><a href="#creating-a-windows-installer-for-freecad">Creating a Windows installer for FreeCAD</a></li>
-          </ul>
-        </li>
-        <li><a href="#conda-builds-for-linux-mac-and-windows">Conda builds for Linux, Mac, and Windows</a></li>
-        <li><a href="#macos">MacOS</a>
-          <ul>
-            <li><a href="#conda">Conda</a></li>
-          </ul>
-        </li>
-        <li><a href="#linux">Linux</a>
-          <ul>
-            <li><a href="#conda-1">Conda</a></li>
-          </ul>
-        </li>
+        <li><a href="#official-release-packages">Official release packages</a></li>
+        <li><a href="#prepare-the-version-commit-and-tag">Prepare the version commit and tag</a></li>
+        <li><a href="#verify-the-build-and-downloads">Verify the build and downloads</a></li>
+        <li><a href="#downstream-packages">Downstream packages</a></li>
+        <li><a href="#build-a-windows-installer-locally">Build a Windows installer locally</a></li>
       </ul>
     </li>
   </ul>
@@ -377,303 +372,254 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></p></blockquote></figure><h2
-  id="windows-installer">
+  id="official-release-packages">
   <a class="heading-anchor"
-    href="#windows-installer"
-    title="Windows Installer"><svg
+    href="#official-release-packages"
+    title="Official release packages"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Windows Installer</h2><p>The main entry point to build a Windows installer is within the FreeCAD sources. To build the installer:</p>
-<h3
-  id="creating-a-windows-installer-for-freecad">
-  <a class="heading-anchor"
-    href="#creating-a-windows-installer-for-freecad"
-    title="Creating a Windows installer for FreeCAD"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Creating a Windows installer for FreeCAD</h3><p>These are instructions for building an NSIS-based installer for FreeCAD. They were designed for FreeCAD 0.21 and later,
-and presume that you have cloned a copy of FreeCAD&rsquo;s source code.</p>
-<h4
-  id="install-nsis">
-  <a class="heading-anchor"
-    href="#install-nsis"
-    title="Install NSIS"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Install NSIS</h4><p>To set up your system for building an NSIS installer:</p>
-<ol>
-<li>Install the latest version 3.x of NSIS (<a
-  href="https://nsis.sourceforge.io/Download"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">https://nsis.sourceforge.io/Download<svg
+  </svg></a>Official release packages</h2><p>Publishing a GitHub Release in <code>FreeCAD/FreeCAD</code> starts <strong>Build Release</strong> through the <code>release: published</code> event. Publish an RC as a pre-release or a stable version as <strong>Latest</strong>. Both attach their downloads to the published release under its exact tag. Pushing a tag or saving a draft alone does not start the build. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/bdfd04f951df2520c80ef7229a83e37b1d89d4a2/.github/workflows/build_release.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build Release workflow for 26.3.0<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>)</li>
-<li>Download <a
-  href="https://nsis.sourceforge.io/Special_Builds#Large_strings"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">these special release files<svg
+  </svg></a> · <a
+  href="/Website/fr/dev/tech/release-manager/"
+  class="internal-tooltip">Release manager checklist<span class="tooltip">
+        <strong>Release manager duties and checklist</strong><span>Plan a FreeCAD release, coordinate the people doing the work, and follow it through publication and patch maintenance.</span></span></a></p>
+<p>The weekly schedule and <strong>Run workflow</strong> use the development-build path. On the default branch this produces a dated <code>weekly-YYYY.MM.DD</code> pre-release. On another branch, a manual run uses the branch name with unsupported characters replaced by hyphens, followed by the date. To retry an RC or stable job, use its original release run. <a
+  href="https://github.com/FreeCAD/FreeCAD/actions/workflows/build_release.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build Release runs<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> of NSIS that support large strings:
-and copy the contained files into the corresponding NSIS installation folders</li>
-<li>Download <a
-  href="https://nsis.sourceforge.io/Special_Builds#Advanced_logging"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">these special release files<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> of NSIS that support logging:
-and copy the contained files into the corresponding NSIS installation folders</li>
-<li>Download and install the nsProcess plugin from <a
-  href="https://nsis.sourceforge.io/NsProcess_plugin"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">https://nsis.sourceforge.io/NsProcess_plugin<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> &ndash; you will need the version that supports Unicode, so make sure to follow the appropriate instructions on their site to install that one (as of this writing it involves manually copying and renaming the plugin DLL file).</li>
-</ol>
-<h4
-  id="build-the-installer">
-  <a class="heading-anchor"
-    href="#build-the-installer"
-    title="Build the installer"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Build the installer</h4><p>Next, update the installer settings for the current version of FreeCAD. Starting from the <em>src/WindowsInstaller</em> folder in the FreeCAD source tree:</p>
-<ol>
-<li>Set the appropriate version strings for the release you are creating. These are used to construct the filename of the installer, among other things. If you have to upload a new version of the installer for the exact same release of FreeCAD, increment <code>APP_VERSION BUILD</code> as needed.</li>
-</ol>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">!define APP_VERSION_MAJOR 0
-</span></span><span class="line"><span class="cl">!define APP_VERSION_MINOR 21
-</span></span><span class="line"><span class="cl">!define APP_VERSION_REVISION 0
-</span></span><span class="line"><span class="cl">!define APP_VERSION_EMERGENCY &#34;RC1&#34;
-</span></span><span class="line"><span class="cl">!define APP_VERSION_BUILD 1</span></span></code></pre></div></div><ol start="2">
-<li>Within the folder <em>src/WindowsInstaller</em>, create a new folder called MSVCRedist and copy the following files from your MSVC installation into it:</li>
-</ol>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">vcruntime140.dll
-</span></span><span class="line"><span class="cl">concrt140.dll
-</span></span><span class="line"><span class="cl">msvcp140.dll
-</span></span><span class="line"><span class="cl">vcamp140.dll
-</span></span><span class="line"><span class="cl">vccorlib140.dll
-</span></span><span class="line"><span class="cl">vcomp140.dll</span></span></code></pre></div></div><ol start="3">
-<li>Open the file <em>Settings.nsh</em> with a text editor (both jEdit and Visual Studio Code are good editors for NSIS files). Edit the following paths to correspond to your system: <code>FILES_FREECAD</code> corresponds to your installation directory (e.g. <code>CMAKE_INSTALL_PREFIX</code> if you self-compiled) and <code>FILES_DEPS</code> is the folder you created with the MSVC redistributable files in it.</li>
-</ol>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">!define FILES_FREECAD &#34;C:\FreeCAD\Installer\FreeCAD&#34;
-</span></span><span class="line"><span class="cl">!define FILES_DEPS &#34;C:\FreeCAD\Installer\MSVCRedist&#34;</span></span></code></pre></div></div><ol start="4">
-<li>Ensure the FreeCAD files are in place. Here you have two options:
-<ul>
-<li>If you are working from an already-compiled version of FreeCAD provided to you by an outside source: in this case, simply ensure that <code>FILES_FREECAD</code> is set to the directory containing those files.</li>
-<li>If you compiled FreeCAD on your own as described <a
-  href="https://wiki.freecad.org/Compile_on_Windows/fr"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">here<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> (and using the Install option outlined there). Then:
-<ul>
-<li>Open the file <em>Settings.nsh</em> as described in step 3. above and set there
-<code>!define FILES_FREECAD</code> to the folder you specified as <code>CMAKE_INSTALL_PREFIX</code></li>
-<li>Copy into that folder the file <em>Delete.bat</em> that is part of the installer</li>
-<li>open a command line in Windows and change to the folder</li>
-<li>run the comamand <code>Delete.bat</code></li>
-<li>(These steps assure that the installer only contains files users need. Moreover it assures that the
-overall files size is below 2 GB and we can use the most compact compression for the installer.)</li>
-</ul>
-</li>
-</ul>
-</li>
-<li>Right-click on the file <em>FreeCAD-installer.nsi</em> and choose <strong>Compile NSIS script</strong>
-to compile the installer.</li>
-</ol>
-<p>NOTE: For test builds of the installer you can turn off the LZMA compression and use the much faster default compression. This speeds up
-the build time for the installer but significantly increases the final installer file size. The LZMA compression is turned off by commenting
-out the line</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">!SetCompressor lzma</span></span></code></pre></div></div><p>in the file <em>Settings.nsh</em>.</p>
+  </svg></a></p>
 <h2
-  id="conda-builds-for-linux-mac-and-windows">
+  id="prepare-the-version-commit-and-tag">
   <a class="heading-anchor"
-    href="#conda-builds-for-linux-mac-and-windows"
-    title="Conda builds for Linux, Mac, and Windows"><svg
+    href="#prepare-the-version-commit-and-tag"
+    title="Prepare the version commit and tag"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Conda builds for Linux, Mac, and Windows</h2><p>The same system that builds the &ldquo;Development Weekly&rdquo; builds is used to build the release versions of the Linux AppImages, Mac app bundles, and a standalone Windows executable (e.g. a non-installer version).</p>
-<p><strong>To be expanded</strong></p>
-<p>It is also possible to build a FreeCAD package for Windows with <a
-  href="https://conda.io"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">conda<svg
+  </svg></a>Prepare the version commit and tag</h2><p>Use the FreeCAD <strong>source repository</strong>, on the branch whose version is changing. Edit the root <code>version.json</code>, which CMake reads. Run these commands from that repository’s root. The sync tool writes the workspace version in <code>pixi.toml</code> and the RPM version in <code>package/fedora/freecad.spec</code>. Review and include any generated changes in the version PR. Update <code>version_patch</code> for a patch release. The separate <code>build_version</code> field is for rebuilding the same version, for example with an updated LibPack. The lint workflow checks consistency. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Tools/sync_version.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Version sync tool<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>. This is produced as a .7z package that can be unzipped and run directly, without installation. The scripts needed to produce such a package are located in a separate Git repository at <a
-  href="https://github.com/freecad/freecad-bundle"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD/FreeCAD-Bundle<svg
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/.github/workflows/sub_lint.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">CI version check<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>. The main script to run is <a
-  href="https://github.com/freecad/freecad-bundle/blob/master/conda/win/create_bundle.bat"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">conda/win/create_bundle.bat<svg
+  </svg></a></p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">python3 src/Tools/sync_version.py --update
+</span></span><span class="line"><span class="cl">python3 src/Tools/sync_version.py --check</span></span></code></pre></div></div><table>
+  <thead>
+      <tr>
+          <th>Operation</th>
+          <th>Version fields</th>
+          <th>Tag or build example</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Advance main</td>
+          <td>Set next year/sequence, patch 0, suffix <code>dev</code></td>
+          <td>Weeklies follow <code>main</code> automatically</td>
+      </tr>
+      <tr>
+          <td>Release candidate</td>
+          <td>Keep release numbers and set suffix <code>RC1</code>, <code>RC2</code>, etc.</td>
+          <td>Published RC example: <code>26.3rc1</code></td>
+      </tr>
+      <tr>
+          <td>Initial stable</td>
+          <td>Keep patch 0 and clear the suffix</td>
+          <td><code>27.1.0</code></td>
+      </tr>
+      <tr>
+          <td>Patch</td>
+          <td>Increment the patch number and keep the suffix empty</td>
+          <td><code>26.3.1</code> or <code>27.1.1</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>Use the full stable version for the Git tag and in the GitHub Release title, including patch zero. For example, publish tag <code>27.1.0</code> with the title <strong>FreeCAD 27.1.0</strong>.</p>
+<p>Have the maintainer merge the version PR <strong>last before the tag</strong> and record the merged commit SHA. In GitHub Releases, choose <strong>Draft a new release</strong>. Select the existing tag on that commit, or enter a new tag and select the release branch as its target. For a new tag, check that the branch tip still matches the recorded SHA immediately before publishing. GitHub creates that tag when the release is published. Follow the published tag back to the commit to verify it. <a
+  href="https://github.com/FreeCAD/FreeCAD/pull/33194/files"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">RC1 version diff<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>.</p>
-<p>You will need:</p>
-<ol>
-<li><strong>Mambaforge</strong> from <a
-  href="https://github.com/conda-forge/miniforge"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">GitHub - conda-forge/miniforge: A conda-forge distribution.<svg
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34651/files"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Stable version diff<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-<li><strong>7zip</strong> from <a
-  href="https://www.7-zip.org/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">https://www.7-zip.org/<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-</ol>
-<p>To use the script:</p>
-<ol>
-<li>TODO document how to install Mambaforge</li>
-<li>Clone the FreeCAD-Bundle repository</li>
-<li>Run the create_bundle.bat script</li>
-</ol>
+  </svg></a></p>
 <h2
-  id="macos">
+  id="verify-the-build-and-downloads">
   <a class="heading-anchor"
-    href="#macos"
-    title="MacOS"><svg
+    href="#verify-the-build-and-downloads"
+    title="Verify the build and downloads"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>MacOS</h2><h3
-  id="conda">
-  <a class="heading-anchor"
-    href="#conda"
-    title="Conda"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Conda</h3><p><strong>To be expanded</strong></p>
-<p>MacOS packages are also built with <a
-  href="https://conda.io"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">conda<svg
+  </svg></a>Verify the build and downloads</h2><ol>
+<li>In <a
+  href="https://github.com/FreeCAD/FreeCAD/actions/workflows/build_release.yml?query=event%3Arelease"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build Release runs<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>.</p>
+  </svg></a>, open the release event for the tag. Match the run’s commit SHA with the tagged commit. For example, the <a
+  href="https://github.com/FreeCAD/FreeCAD/actions/runs/47134836267"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3.0 build run<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> built <code>bdfd04f</code>.</li>
+<li>Check the <code>upload_src</code> job and the release’s <strong>Assets</strong> list. The <code>freecad_source_&lt;tag&gt;.tar.gz</code> asset includes the pinned submodules. Give downstream packagers this archive.</li>
+<li><span id="conda-builds-for-linux-mac-and-windows"></span>Compare the platform matrix in the workflow at the tag with the files on the release page. Each primary job compiles in a locked Pixi environment and uploads its own packages. The experimental Windows job runs separately and can fail while the overall workflow still passes. <a
+  href="https://github.com/FreeCAD/FreeCAD/tree/main/package/bundle"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build and bundling scripts<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></li>
+</ol>
+<table>
+  <thead>
+      <tr>
+          <th>Platform</th>
+          <th>Downloads produced for 26.3.0</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><span id="linux"></span><span id="conda-1"></span>Linux</td>
+          <td>x86-64 and ARM64 AppImages, each with a <code>.zsync</code> file for updates</td>
+      </tr>
+      <tr>
+          <td><span id="macos"></span><span id="conda"></span>macOS</td>
+          <td>Intel disk image and two Apple Silicon disk images targeting different macOS versions</td>
+      </tr>
+      <tr>
+          <td>Windows</td>
+          <td>x86-64 NSIS installer and portable <code>.7z</code> archive, plus an experimental ARM64 LibPack archive</td>
+      </tr>
+  </tbody>
+</table>
+<p>Download the files you are verifying and compare their SHA-256 digests with the values in the release asset list. Inspect the bundling logs to confirm Windows signing and macOS Developer ID signing and notarization. The workflow can skip project signing when credentials are unavailable. <a
+  href="https://github.com/FreeCAD/FreeCAD/releases/expanded_assets/1.1.4"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Example release assets and digests<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="/Website/fr/dev/tech/signing/"
+  class="internal-tooltip">Code signing<span class="tooltip">
+        <strong>Code signing</strong><span>Signing the FreeCAD executables and installers.</span></span></a></p>
+<p>If a file is missing, check its platform job and upload step. For a failed job, resolve the cause with its maintainer and rerun the job from the original run. GitHub reuses its original commit and ref. Recheck the published assets and tell the release manager which downloads are available before the announcement. <a
+  href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Rerun a workflow or job<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="/Website/fr/dev/tech/release-manager/#stable-release-and-build-verification"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>Release manager’s publication checks</a></p>
 <h2
-  id="linux">
+  id="downstream-packages">
   <a class="heading-anchor"
-    href="#linux"
-    title="Linux"><svg
+    href="#downstream-packages"
+    title="Downstream packages"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Linux</h2><h3
-  id="conda-1">
+  </svg></a>Downstream packages</h2><p>Snap, Flatpak, conda-forge and distribution packages are built and published separately by their respective maintainers. Give them the upstream tag and source archive so they can build and test on their own schedules. <a
+  href="/Website/fr/dev/tech/snap/"
+  class="internal-tooltip">Snap package<span class="tooltip">
+        <strong>Snap package</strong><span>Maintaining the Snap package.</span></span></a> · <a
+  href="https://github.com/flathub/org.freecad.FreeCAD/blob/master/org.freecad.FreeCAD.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Flathub manifest<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/conda-forge/freecad-feedstock"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">conda-forge feedstock<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<h2
+  id="build-a-windows-installer-locally">
   <a class="heading-anchor"
-    href="#conda-1"
-    title="Conda"><svg
+    href="#build-a-windows-installer-locally"
+    title="Build a Windows installer locally"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Conda</h3><p>On Linux, we mostly let distributions produce packages themselves from the FreeCAD source code. However, we also produce an <a
-  href="https://appimage.org/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">AppImage<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> package, that runs on (hopefully) all Linux distributions. AppImages achieve that by embedding the largest part of the libraries FreeCAD depends on, and rely only on a few very standard system libraries.</p>
-<p>The most complex part, when building an AppImage, is therefore to gather those libraries. FreeCAD therefor uses <a
-  href="https://conda.io"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">conda<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> which is at the same time a build system and a package manager, to locate, download and organize these libraries. After this is done, the official AppImage tool is used to actually build the AppImage. Note that FreeCAD itself is built and made available on conda, so the process of building an AppImage does not compile FreeCAD. It rather uses a compiled version of FreeCAD already available on the conda platform.</p>
-<p>The main structure used to gather FreeCAD and its dependencies and build appimages is located in a separate Git repository at <a
-  href="https://github.com/freecad/freecad-Bundle"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD/FreeCAD-Bundle<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>. The main script to run is <a
-  href="https://github.com/freecad/freecad-Bundle/blob/master/conda/linux/create_bundle.sh"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">conda/linux/create_bundle.sh<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>. This script will do all the process of assembling and producing an AppImage.</p>
-<p>You will need:</p>
+  </svg></a>Build a Windows installer locally</h2><p><span id="windows-installer"></span><span id="creating-a-windows-installer-for-freecad"></span>To package a local Windows build, start with an installed FreeCAD tree and the installer sources from the same checkout.</p>
 <ol>
-<li><strong>Mambaforge</strong> from <a
-  href="https://github.com/conda-forge/miniforge"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">https://github.com/conda-forge/miniforge<svg
+<li><span id="install-nsis"></span>Install NSIS 3 with large-string and logging support as described in the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/README.md"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Windows installer instructions<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</li>
+<li><span id="build-the-installer"></span>From <code>package/WindowsInstaller</code>, set <code>FILES_FREECAD</code> to the directory containing the staged <code>bin/freecadcmd.exe</code>. For a LibPack build, also set <code>FILES_DEPS</code> to the directory with the MSVC redistributables. You can supply both settings to <code>makensis</code> with <code>/D</code>. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/Settings.nsh"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Installer settings<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></li>
-<li><strong>appimagetool</strong> from <a
-  href="https://appimage.github.io/appimagetool/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">https://appimage.github.io/appimagetool/<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
+<li>Compile <code>FreeCAD-installer.nsi</code> with <code>makensis</code>. The script reads the version from the staged FreeCAD executable. For a faster test build, pass <code>/DFC_TEST_BUILD</code> to skip solid LZMA compression.</li>
 </ol>
-<p>To use the script:</p>
-<ol>
-<li>Clone the FreeCAD-Bundle repository</li>
-<li>Download and place the appimagetool Appimage in the root of the repo, make it executable with <code>chmod +x</code></li>
-<li>If you chose to not install the conda environment when installing Mambaforge, you will need to enable a conda environment now. Do it by running the following in your terminal: <code>eval &quot;$(/$USER/Mambaforge/bin/conda shell.sh hook)&quot;</code> (replace the Mambaforge path by yours if you installed it somewhere else and sh by your shell name if not sh). This will make the <strong>conda</strong> and <strong>mamba</strong> commands available in this terminal session</li>
-<li>Run <code>create_bundle.sh</code></li>
-</ol>
-<p>Note that appimages produced by that script are by default not signed. It is generally seen on the AppImage website as not very widely used to sign AppImages. If you wish to sign the package, add <code>--sign-key you@yourdomain.com</code> to the appimage line in the create_bundle.sh script. You will need to have a gpg key configured for that email.</p>
 </div><footer class="single-footer">
     <nav class="pagination"><a
             class="button next"
-            href="/Website/fr/dev/tech/release/"
+            href="/Website/fr/dev/tech/release-messages/"
             title="Article suivant"><svg
     class="icon tri_left"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/tri_left.svg#tri_left"></use>
-  </svg>Release Process</a><a
+  </svg>Release communication templates</a><a
             class="button prev"
             href="/Website/fr/dev/tech/signing/"
             title="Article précédent">Code signing<svg
@@ -872,7 +818,7 @@ out the line</p>
     focusable="false">
     <use href="/Website/svg/rss.svg#rss"></use>
   </svg></a><a
-  href="/Website/fr/fedishare.html#title=Building&#43;release&#43;packages&amp;description=How%20to%20build%20FreeCAD%20packages%20for%20the%20different%20supported%20platforms.&amp;url=https://FreeCAD.github.io/Website/fr/dev/tech/packages/"
+  href="/Website/fr/fedishare.html#title=Release&#43;builds&#43;and&#43;packages&amp;description=Prepare%20the%20version%20commit%20and%20tag,%20follow%20the%20build,%20and%20verify%20the%20packages%20published%20for%20each%20platform.&amp;url=https://FreeCAD.github.io/Website/fr/dev/tech/packages/"
   title="Publier sur le Fediverse"
   target="_blank" rel="external noreferrer nofollow"><svg
     class="icon fediverse"
@@ -914,9 +860,9 @@ out the line</p>
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-04
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/bafc1cb3500e23d9c50ac0582f9377d786f4bb16">bafc1cb350<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

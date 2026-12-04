@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html
+  lang="zh-CN"
+  dir="ltr"><head><meta charset="utf-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1">
+<meta
+  name="referrer"
+  content="strict-origin-when-cross-origin">
+<meta
+  name="robots"
+  content="index, follow"><script>
+  try {
+    const pref = localStorage.getItem("pref-theme");
+    const dark =
+      pref === "dark" ||
+      (pref !== "light" &&
+        
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        );
+    if (dark) document.documentElement.classList.add("dark");
+  } catch {}
+  document.documentElement.classList.add("js");
+</script><noscript>
+  <style>
+    #chroma-toggle {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --header: rgb(8, 8, 8);
+        --theme: rgb(16, 16, 16);
+        --entry: rgb(32, 32, 32);
+        --tone: rgb(64, 64, 64);
+        --backdrop: rgba(64, 64, 64, 0.8);
+        --primary: rgb(240, 240, 240);
+        --secondary: rgb(224, 224, 224);
+        --tertiary: rgb(208, 208, 208);
+        --accent: color-mix(in srgb, var(--accent-color) 50%, white 15%);
+        --accent-hover: color-mix(in srgb, var(--accent-color) 75%, white 30%);
+        --angle: 315deg;
+      }
+    }</style>
+</noscript><title>FreeCAD | Release communication templates</title>
+  <meta
+    name="description"
+    content="Example messages for branching, testing release candidates, and announcing stable and patch releases."><link
+          rel="stylesheet"
+          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
+          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          crossorigin="anonymous"><link
+    rel="canonical"
+    href="https://FreeCAD.github.io/Website/zh/dev/tech/release-messages/"><link
+      rel="alternate"
+      hreflang="en-US"
+      href="https://FreeCAD.github.io/Website/dev/tech/release-messages/"><link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://FreeCAD.github.io/Website/zh/dev/tech/release-messages/"><link
+      rel="alternate"
+      hreflang="es-ES"
+      href="https://FreeCAD.github.io/Website/es/dev/tech/release-messages/"><link
+      rel="alternate"
+      hreflang="fr-FR"
+      href="https://FreeCAD.github.io/Website/fr/dev/tech/release-messages/"><link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://FreeCAD.github.io/Website/pt/dev/tech/release-messages/"><link
+      rel="alternate"
+      hreflang="de-DE"
+      href="https://FreeCAD.github.io/Website/de/dev/tech/release-messages/"><link
+      rel="alternate"
+      hreflang="ja-JP"
+      href="https://FreeCAD.github.io/Website/ja/dev/tech/release-messages/"><link
+      rel="alternate"
+      hreflang="pl-PL"
+      href="https://FreeCAD.github.io/Website/pl/dev/tech/release-messages/"><link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://FreeCAD.github.io/Website/zh/"><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/Website/favicon.svg"><link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="/Website/favicon.ico"><link
+      rel="apple-touch-icon"
+      href="/Website/apple-touch-icon.png"><link
+    rel="alternate"
+    type="application/rss&#43;xml"
+    href="https://FreeCAD.github.io/Website/zh/index.xml"
+    title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/zh/dev/tech/release-messages/">
+  <meta property="og:site_name" content="FreeCAD">
+  <meta property="og:title" content="Release communication templates">
+  <meta property="og:description" content="Example messages for branching, testing release candidates, and announcing stable and patch releases.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="dev">
+    <meta property="article:modified_time" content="2026-12-04T12:02:30+01:00">
+</head><body
+    class="single type-dev kind-page "
+    id="top">
+
+<div class="unsupported-browser">
+  <h3>Hi there! Internet Explorer is no longer supported.</h3>
+  <p>Please use a modern web browser such as Firefox, Chromium or Edge. Thank you!</p>
+</div>
+<header class="site-header">
+
+  <a
+    class="logo"
+    href="/Website/zh/"
+    accesskey="h"
+    title="主页 (Alt + H)"
+    aria-label="主页">
+    <svg
+      class="logo-svg"
+      aria-hidden="true"
+      focusable="false">
+
+      <use href="/Website/wordmark.svg#wordmark"></use>
+    </svg></a>
+
+  <div class="site-nav"><nav class="menu">
+  <button
+    popovertarget="menu-list"
+    popovertargetaction="toggle"
+    class="menu-toggle"
+    aria-controls="menu-list"
+    aria-haspopup="menu"
+    title="菜单"
+    aria-label="菜单"><svg
+    class="icon hamburger"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hamburger.svg#hamburger"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/cross.svg#cross"></use>
+  </svg></button>
+
+  <ul
+    popover
+    id="menu-list"
+    class="menu-list"><li>
+          <a
+            href="/Website/zh/features/">功能</a>
+        </li><li>
+          <a
+            href="/Website/zh/download/">下载</a>
+        </li><li>
+          <a
+            href="/Website/zh/news/">新闻</a>
+        </li><li>
+          <a
+            href="/Website/zh/community/">社区</a>
+        </li><li>
+          <a
+            href="/Website/zh/docs/" aria-current="page" class="active">文档</a>
+        </li><li>
+          <a
+            href="/Website/zh/donate/" class="button accent"><svg
+    class="icon heart"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/heart.svg#heart"></use>
+  </svg>赞助</a>
+        </li></ul>
+</nav>
+<div class="language-dropdown">
+        <button
+          popovertarget="lang-list"
+          popovertargetaction="toggle"
+          class="lang-toggle"
+          accesskey="l"
+          title="选择语言 (Alt + L)"
+          aria-label="选择语言"><svg
+    class="icon language"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/language.svg#language"></use>
+  </svg></button>
+
+        <ul
+          popover
+          id="lang-list"
+          class="language-list"><li>
+              <a href="/Website/dev/tech/release-messages/" title="Release communication templates">English 🇬🇧</a>
+            </li><li>
+              <a aria-current="page" class="active" href="/Website/zh/dev/tech/release-messages/" title="Release communication templates">中文 🇨🇳</a>
+            </li><li>
+              <a href="/Website/es/dev/tech/release-messages/" title="Release communication templates">Español 🇪🇸</a>
+            </li><li>
+              <a href="/Website/fr/dev/tech/release-messages/" title="Release communication templates">Français 🇫🇷</a>
+            </li><li>
+              <a href="/Website/pt/dev/tech/release-messages/" title="Release communication templates">Português brasileiro 🇧🇷</a>
+            </li><li>
+              <a href="/Website/de/dev/tech/release-messages/" title="Release communication templates">Deutsch 🇩🇪</a>
+            </li><li>
+              <a href="/Website/ja/dev/tech/release-messages/" title="Release communication templates">日本語 🇯🇵</a>
+            </li><li>
+              <a href="/Website/pl/dev/tech/release-messages/" title="Release communication templates">Polski 🇵🇱</a>
+            </li></ul>
+      </div><div class="chroma-toggle">
+  <button id="chroma-toggle"
+    accesskey="t"
+    title="切换主题配色 (Alt + T)"
+    aria-label="切换主题配色"><svg
+    class="icon dark"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/dark.svg#dark"></use>
+  </svg><svg
+    class="icon light"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/light.svg#light"></use>
+  </svg></button>
+</div></div>
+</header><main><section class="hero">
+
+    <h2 class="title">Release communication templates</h1><h3 class="description">Example messages for branching, testing release candidates, and announcing stable and patch releases.</h3><div class="metadata"><span class="meta"><svg
+    class="icon time"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/time.svg#time"></use>
+  </svg>7 分钟</span></div></section><nav class="toc">
+  <input
+    type="checkbox"
+    id="toc-checkbox"
+    class="toc-checkbox screenreader-only"
+    aria-label="目录"
+    aria-controls="toc-content" checked>
+  <label
+    for="toc-checkbox"
+    class="toc-toggle button"
+    title="目录"><svg
+    class="icon expand"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/expand.svg#expand"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/cross.svg#cross"></use>
+  </svg><span>目录</span>
+  </label>
+
+  <div
+    id="toc-content"
+    class="toc-content">
+    <ul class="section-nav"><li>
+          <a
+            href="/Website/zh/dev/"
+            class="current-section"><svg
+    class="icon tri_tri_left"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/tri_tri_left.svg#tri_tri_left"></use>
+  </svg> Development Handbook</a>
+        </li><li>
+          <a
+            href="/Website/zh/dev/tech/"
+            class="current-section"><svg
+    class="icon folder_closed"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
+  </svg> Technical guide</a>
+        </li><li>
+        <ul><li>
+              <a
+                href="/Website/zh/dev/tech/toolset/">FreeCAD development tool set</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/code-glossary/">Developer&#39;s Glossary</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/src/">Source Tree</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/app/">Application Module</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/checklist/">Feature checklist</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/tests/">Automated Testing</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/translations/">Code for Translation</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/properties/">Property Changes</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/deletion/">Object deletion</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/preferences/">Preferences</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/python-binding/">Python Binding</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/python-stubs/">Python stubs</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/python-profiling/">Python Profiling</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/release/">Release process</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/release-manager/">Release manager duties and checklist</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/release-messages/" id="current-page" class="active" aria-current="page">Release communication templates</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/packages/">Release builds and packages</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/signing/">Code signing</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/libpack/">Windows LibPack</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/snap/">Snap package</a>
+            </li><li>
+              <a
+                href="/Website/zh/dev/tech/references/">Reference Library</a>
+            </li></ul>
+      </li>
+    </ul><p class="toc-label"><svg
+    class="icon file"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/file.svg#file"></use>
+  </svg>
+        <span>本页内容</span>
+      </p><nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#branch-announcement">Branch announcement</a></li>
+        <li><a href="#translator-handoff">Translator handoff</a></li>
+        <li><a href="#release-candidate">Release candidate</a></li>
+        <li><a href="#handoff-to-channel-owners">Handoff to channel owners</a></li>
+        <li><a href="#stable-release-on-github">Stable release on GitHub</a></li>
+        <li><a href="#news-article">News article</a></li>
+        <li><a href="#discord-announcement">Discord announcement</a></li>
+        <li><a href="#short-social-post">Short social post</a></li>
+        <li><a href="#patch-release">Patch release</a></li>
+        <li><a href="#wikipedia-and-wikidata">Wikipedia and Wikidata</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+</nav><div class="content"><figure>
+  <blockquote class="note"><svg
+    class="icon note"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/note.svg#note"></use>
+  </svg>注意<p>此页面尚未翻译，因此使用英文版本。有兴趣帮忙吗？
+<a
+  href="https://github.com/freecad/website"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">贡献<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p></blockquote></figure><p>The <a
+  href="/Website/zh/dev/tech/release-manager/"
+  class="internal-tooltip">release manager guide<span class="tooltip">
+        <strong>Release manager duties and checklist</strong><span>Plan a FreeCAD release, coordinate the people doing the work, and follow it through publication and patch maintenance.</span></span></a> explains when to send each message. Keep the drafts and publishing time in the coordination issue so everyone works from the same version. Fill in the placeholders and remove any optional lines that do not apply. The <a
+  href="https://github.com/FreeCAD/Assets/issues/12"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3 coordination issue<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> shows how the drafts changed as builds became available.</p>
+<p>Use the two-part series name for branching and candidates, for example <code>27.1</code> and <code>27.1 RC1</code>. Use the full three-part version in stable release titles and tags, including the initial zero, for example <code>27.1.0</code>, followed by <code>27.1.1</code> for the first patch.</p>
+<h2
+  id="branch-announcement">
+  <a class="heading-anchor"
+    href="#branch-announcement"
+    title="Branch announcement"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Branch announcement</h2><p>Post the dates where contributors, addon authors and users will see them. For the January quality-focused release, include the start of the four-week light feature freeze and what can still merge. <a
+  href="https://github.com/FreeCAD/FreeCAD/discussions/32821"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3 branch announcement<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD &lt;series&gt; branches on &lt;date&gt;. We expect the first release candidate by &lt;date&gt; and aim to publish the stable release in &lt;target window&gt;.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">If your change needs to ship in &lt;series&gt;, mark the PR ready for review and tag &lt;coordinator&gt; before branching. Please add the user-visible change to &lt;wiki release notes URL&gt;.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">After branching, weekly builds from main will become &lt;next development version&gt;. Fixes go to main first. Ask for the label “backport &lt;release branch&gt;” on fixes needed in &lt;series&gt;.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Review queue: &lt;release milestone or priority board URL&gt;
+</span></span><span class="line"><span class="cl">Support FreeCAD: https://freecad.org/donate</span></span></code></pre></div></div><h2
+  id="translator-handoff">
+  <a class="heading-anchor"
+    href="#translator-handoff"
+    title="Translator handoff"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Translator handoff</h2><p>Use the FreeCAD project discussion on Crowdin. Replace the target date once the final candidate has been scheduled. <a
+  href="https://crowdin.com/project/freecad/discussions/129"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3 translator discussion<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Translators, FreeCAD &lt;series&gt; now takes its source strings from &lt;release branch&gt;. The interface strings freeze at RC1 on &lt;date&gt;. Please review the remaining strings in your language by &lt;date&gt; so we can include your work in the final candidate.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Translate at https://crowdin.com/project/freecad. Reply here if a source string needs clarification.
+</span></span><span class="line"><span class="cl">Support FreeCAD: https://freecad.org/donate</span></span></code></pre></div></div><p>When the sync returns to main, tell translators when the next upload is due and that it may include several weeks of changes.</p>
+<h2
+  id="release-candidate">
+  <a class="heading-anchor"
+    href="#release-candidate"
+    title="Release candidate"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Release candidate</h2><p>Use the link to the specific candidate so testers get the intended build. For RC2 and later, add a comparison with the previous candidate and invite people who filed issues to retest them. <a
+  href="https://devtalk.freecad.org/t/freecad-26-3-release-candidates/7249"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3 testing call<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD &lt;series&gt; RC&lt;number&gt; is ready to test. Get the build for your operating system at &lt;GitHub RC URL&gt;. Please try a copy of a model you know well and run through your usual workflow. Weekly builds are already on &lt;next development version&gt;.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">If something worked in &lt;previous stable version&gt; and fails here, please search https://github.com/FreeCAD/FreeCAD/issues and report new regressions with the affected versions, platform and steps to reproduce. If you reported a problem in the last candidate, please try it again and update your issue.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Addon maintainers, please try your addon against this candidate. Developers can help by testing the fixes in &lt;release review queue URL&gt;.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Changes in this candidate: &lt;comparison or notes URL&gt;
+</span></span><span class="line"><span class="cl">Open release blockers: &lt;blocker query URL&gt;
+</span></span><span class="line"><span class="cl">Support FreeCAD: https://freecad.org/donate</span></span></code></pre></div></div><h2
+  id="handoff-to-channel-owners">
+  <a class="heading-anchor"
+    href="#handoff-to-channel-owners"
+    title="Handoff to channel owners"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Handoff to channel owners</h2><p>A day ahead where possible, send the publishing window, draft copy and links to the people coordinating the website, news post, video and social accounts. In 26.3 the team moved the video back an hour while platform builds finished. <a
+  href="https://github.com/FreeCAD/Assets/issues/12#issuecomment-7385756470"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Release-day handoff<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">We plan to announce FreeCAD &lt;stable version&gt; on &lt;date&gt; at &lt;time UTC&gt;. Please prepare your post using &lt;approved copy&gt;. Include the release notes at &lt;release notes URL&gt;, downloads at https://www.freecad.org/download and donations at https://freecad.org/donate
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">I’ll confirm here when downloads are ready and the announcement can go live. Please flag any missing builds or links here. After posting, reply with your published URL. &lt;Channel owner&gt;, please confirm whether the news post will cross-post automatically to &lt;channel&gt;.</span></span></code></pre></div></div><h2
+  id="stable-release-on-github">
+  <a class="heading-anchor"
+    href="#stable-release-on-github"
+    title="Stable release on GitHub"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Stable release on GitHub</h2><p>Use a few highlights that a user can try. If the release changes a default or follows a change in version numbering, explain what that means for someone upgrading from the previous stable release. Where relevant, include a specific invitation to contribute. For example, the 26.3.0 announcement invited readers to install the optional Telemetry addon from the Addon Manager. While packages are arriving, include the final status line below and remove it when the uploads finish. <a
+  href="https://github.com/FreeCAD/Assets/issues/12"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3.0 announcement drafts<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD &lt;stable version&gt; is out!
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- &lt;Workbench or command&gt;: &lt;what users can now do&gt;.
+</span></span><span class="line"><span class="cl">- &lt;Workbench or command&gt;: &lt;what changed in a familiar workflow&gt;.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Full release notes: &lt;wiki release notes URL&gt;
+</span></span><span class="line"><span class="cl">Download: https://www.freecad.org/download
+</span></span><span class="line"><span class="cl">Watch the release video: &lt;public video URL&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Thank you to the contributors, translators, testers, documentation writers and donors who made this release possible.
+</span></span><span class="line"><span class="cl">Support FreeCAD: https://freecad.org/donate
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Release files appear below as the platform builds finish.</span></span></code></pre></div></div><h2
+  id="news-article">
+  <a class="heading-anchor"
+    href="#news-article"
+    title="News article"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>News article</h2><p>Expand the highlights into short paragraphs and include a model, screenshot or release video when available. The <a
+  href="https://blog.freecad.org/2026/12/03/freecad-26-3-is-out/"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3 news article<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> shows the longer format.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD &lt;stable version&gt; is available for Linux, macOS and Windows. With &lt;feature&gt;, you can now &lt;specific task&gt;. In &lt;workbench&gt;, &lt;change&gt; makes it easier to &lt;user benefit&gt;.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;Describe another change using an actual modeling workflow. Mention any changed default or migration step readers need to know.&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">See it in action: &lt;public video URL&gt;
+</span></span><span class="line"><span class="cl">Read the full release notes: &lt;wiki release notes URL&gt;
+</span></span><span class="line"><span class="cl">Get FreeCAD: https://www.freecad.org/download
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Thanks to everyone who built, tested, translated, documented or supported this release. Donations help fund FreeCAD development: https://freecad.org/donate</span></span></code></pre></div></div><h2
+  id="discord-announcement">
+  <a class="heading-anchor"
+    href="#discord-announcement"
+    title="Discord announcement"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Discord announcement</h2><p>Use the announcements channel and agree with its owner whether to notify everyone. For a video launch, the first post can introduce the public video. Paste its URL as plain text so Discord shows the player. The angle brackets around the donation URL suppress its preview. <a
+  href="https://support.discord.com/hc/en-us/articles/206342858--How-do-I-disable-auto-embed"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Discord link previews<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">@everyone 🎉 FreeCAD &lt;stable version&gt; is out! Watch what’s new:
+</span></span><span class="line"><span class="cl">&lt;public video URL&gt;
+</span></span><span class="line"><span class="cl">❤️ Support FreeCAD: &lt;https://freecad.org/donate&gt;</span></span></code></pre></div></div><p>Follow with the highlights and verified links. Send the highlights as a single announcement when there is no video.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD &lt;stable version&gt; lets you &lt;feature a community member will recognize&gt;. There are also improvements to &lt;workbench or workflow&gt; and fixes for &lt;common issue&gt;.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">📋 Release notes: &lt;wiki release notes URL&gt;
+</span></span><span class="line"><span class="cl">⬇️ Download: &lt;https://www.freecad.org/download&gt;
+</span></span><span class="line"><span class="cl">❤️ Support FreeCAD: &lt;https://freecad.org/donate&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Thanks to everyone who tested the candidates and reported problems!</span></span></code></pre></div></div><h2
+  id="short-social-post">
+  <a class="heading-anchor"
+    href="#short-social-post"
+    title="Short social post"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Short social post</h2><p>On Bluesky, lead with a change users will recognize. Check the character count with the final links in place.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">#FreeCAD &lt;stable version&gt; is out! &lt;One or two things you can now do.&gt;
+</span></span><span class="line"><span class="cl">What’s new: &lt;release highlights URL&gt;
+</span></span><span class="line"><span class="cl">Download: https://www.freecad.org/download
+</span></span><span class="line"><span class="cl">Donate: https://freecad.org/donate</span></span></code></pre></div></div><p>For example, the 26.3.0 highlights can be shortened to leave room for all three links.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">#FreeCAD 26.3.0 is out! Edit multiple documents at once, measure mass properties and add text in Sketcher.
+</span></span><span class="line"><span class="cl">Notes: https://wiki.freecad.org/Release_notes_26.3
+</span></span><span class="line"><span class="cl">Download: https://www.freecad.org/download
+</span></span><span class="line"><span class="cl">Donate: https://freecad.org/donate</span></span></code></pre></div></div><h2
+  id="patch-release">
+  <a class="heading-anchor"
+    href="#patch-release"
+    title="Patch release"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Patch release</h2><p>Name the stable series and lead with the fixes users are most likely to recognize. Link the full change list and any published advisory relevant to the update. <a
+  href="/Website/zh/news/freecad-1-1-4-released/"
+  class="internal-tooltip">1.1.4 patch announcement<span class="tooltip">
+        <strong>FreeCAD 1.1.4 released</strong></span></a></p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD &lt;patch version&gt; is available for the &lt;series&gt; stable series. This update fixes &lt;symptom users saw&gt; when &lt;affected workflow&gt;. It also fixes &lt;second user-visible issue&gt;. This series is supported until the next release branches on &lt;date&gt;.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Full list of fixes: &lt;GitHub release or comparison URL&gt;
+</span></span><span class="line"><span class="cl">Download: https://www.freecad.org/download
+</span></span><span class="line"><span class="cl">Support FreeCAD: https://freecad.org/donate</span></span></code></pre></div></div><h2
+  id="wikipedia-and-wikidata">
+  <a class="heading-anchor"
+    href="#wikipedia-and-wikidata"
+    title="Wikipedia and Wikidata"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Wikipedia and Wikidata</h2><p>There are two occasions to update the <a
+  href="https://en.wikipedia.org/wiki/FreeCAD#Release_history"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD version history<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and <a
+  href="https://www.wikidata.org/wiki/Q251322"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD on Wikidata<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<ol>
+<li>Once RC1 is published <strong>and</strong> <code>main</code> has advanced, add the next development version to the Wikipedia history and preview information, and to Wikidata as a development version. Cite the merged version-bump PR and a public record for that series, such as its milestone or wiki notes. Keep the current stable version in place. <a
+  href="https://github.com/FreeCAD/FreeCAD/pull/32855"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Example development-version PR<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></li>
+<li>When stable ships, use the public release as the reference for its version, publication date and a short factual summary. On Wikidata, set the new stable version to preferred rank and return the previous stable version to normal rank. <a
+  href="https://github.com/FreeCAD/FreeCAD/releases/tag/1.1.4"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Example dated release record<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></li>
+</ol>
+<p>Use the first two passages for the entries. The last line is a handoff to the FreeCAD project channel after the edits.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Development entry: FreeCAD &lt;next development version&gt; is in development. Weekly builds are available.
+</span></span><span class="line"><span class="cl">Reference: &lt;merged version-bump PR URL&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Stable entry: FreeCAD &lt;stable version&gt; was released on &lt;date&gt;. It introduced &lt;feature&gt; and added &lt;capability&gt; to &lt;workbench&gt;.
+</span></span><span class="line"><span class="cl">Reference: &lt;dated public release announcement URL&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Project-channel handoff only: The FreeCAD version history and Wikidata record have been updated: &lt;links to the edits&gt;. Support FreeCAD: https://freecad.org/donate</span></span></code></pre></div></div></div><footer class="single-footer">
+    <nav class="pagination"><a
+            class="button next"
+            href="/Website/zh/dev/tech/release-manager/"
+            title="下一篇"><svg
+    class="icon tri_left"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/tri_left.svg#tri_left"></use>
+  </svg>Release manager duties and checklist</a><a
+            class="button prev"
+            href="/Website/zh/dev/tech/packages/"
+            title="上一篇">Release builds and packages<svg
+    class="icon tri_right"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/tri_right.svg#tri_right"></use>
+  </svg></a></nav>
+  </footer></main><footer class="site-footer"><a id="top-link"
+  href="#top"
+  accesskey="g"
+  aria-label="返回顶部"
+  title="返回顶部 (Alt + G)" ><svg
+    class="icon tri_up"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/tri_up.svg#tri_up"></use>
+  </svg></a><nav class="footer-menu">
+  <ul><li>
+          <a
+            href="/Website/zh/">主页</a><ul></ul></li><li>
+          <a
+            href="/Website/zh/features/">功能</a><ul></ul></li><li>
+          <a
+            href="/Website/zh/download/">下载</a><ul><li>
+                  <a
+                    href="/Website/zh/releases/">Releases</a>
+                </li><li>
+                      <a
+                        href="/Website/zh/download/addons/">Addons</a>
+                    </li><li>
+                      <a
+                        href="/Website/zh/download/unstable/">Unstable</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/zh/news/">新闻</a><ul><li>
+                  <a
+                    href="/Website/zh/news/archives/">Archives</a>
+                </li><li>
+                        <a href="/Website/zh/author/">作者</a>
+                      </li><li>
+                        <a href="/Website/zh/category/">分类</a>
+                      </li><li>
+                        <a href="/Website/zh/tags/">标签列表</a>
+                      </li></ul></li><li>
+          <a
+            href="/Website/zh/community/">社区</a><ul><li>
+                      <a
+                        href="/Website/zh/community/calendar/">Calendar</a>
+                    </li><li>
+                      <a
+                        href="https://events.freecad.org/" target="_blank" rel="external noreferrer nofollow">Events<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://fpa.freecad.org" target="_blank" rel="external noreferrer nofollow">Association<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://shop.freecad.org/" target="_blank" rel="external noreferrer nofollow">Swag shop<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://lens.freecad.org/" target="_blank" rel="external noreferrer nofollow">Lens<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="/Website/zh/community/telemetry/">Telemetry</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/zh/docs/" aria-current="page" class="active">文档</a><ul><li>
+                  <a
+                    href="https://wiki.freecad.org/User_hub/zh" target="_blank" rel="external noreferrer nofollow">User manual<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                </li><li>
+                  <a
+                    href="/Website/zh/dev/">Development Handbook</a>
+                </li><li>
+                  <a
+                    href="https://freecad.github.io/SourceDoc/" target="_blank" rel="external noreferrer nofollow">FreeCAD API<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                </li></ul></li><li>
+          <a
+            href="/Website/zh/donate/">赞助</a><ul></ul></li></ul>
+</nav>
+<div class="share-links"><a
+    href="https://forum.freecad.org"
+    title="Forum"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon forum"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/forum.svg#forum"></use>
+  </svg></a><a
+    href="https://devtalk.freecad.org/"
+    title="DevTalk"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon devtalk"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/devtalk.svg#devtalk"></use>
+  </svg></a><a
+    href="https://github.com/freecad"
+    title="GitHub"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon github"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/github.svg#github"></use>
+  </svg></a><a
+    href="https://codeberg.org/freecad"
+    title="Codeberg"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon codeberg"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/codeberg.svg#codeberg"></use>
+  </svg></a><a
+    href="https://social.freecad.org/@freecad"
+    title="Mastodon"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon mastodon"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/mastodon.svg#mastodon"></use>
+  </svg></a><a
+    href="https://bsky.app/profile/freecad.org"
+    title="Bluesky"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon bluesky"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/bluesky.svg#bluesky"></use>
+  </svg></a><a
+    href="https://www.reddit.com/r/freecad"
+    title="Reddit"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon reddit"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/reddit.svg#reddit"></use>
+  </svg></a><a
+    href="https://matrix.to/#/#FreeCAD_FreeCAD:gitter.im"
+    title="Matrix"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon matrix"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/matrix.svg#matrix"></use>
+  </svg></a><a
+    href="https://discord.gg/w2cTKGzccC"
+    title="Discord"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon discord"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/discord.svg#discord"></use>
+  </svg></a><a
+    href="https://www.linkedin.com/groups/4295230"
+    title="LinkedIn"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon linkedin"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/linkedin.svg#linkedin"></use>
+  </svg></a><a
+    href="https://FreeCAD.github.io/Website/zh/index.xml"
+    type="application/rss&#43;xml"
+    title="RSS 订阅源"><svg
+    class="icon rss"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/rss.svg#rss"></use>
+  </svg></a><a
+  href="/Website/zh/fedishare.html#title=Release&#43;communication&#43;templates&amp;description=Example%20messages%20for%20branching,%20testing%20release%20candidates,%20and%20announcing%20stable%20and%20patch%20releases.&amp;url=https://FreeCAD.github.io/Website/zh/dev/tech/release-messages/"
+  title="发布到 Fediverse"
+  target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon fediverse"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/fediverse.svg#fediverse"></use>
+  </svg></a>
+</div><div class="copyright"><span>
+    &copy; 2026
+    <a
+      href="/Website/zh/"
+      title="FreeCAD">FreeCAD</a>
+  </span><span>
+  <a
+    href="https://creativecommons.org/licenses/by-sa/4.0/"
+    title="Creative Commons"
+    target="_blank" rel="license external noreferrer nofollow">
+
+    CC BY-SA<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+
+<span>
+  Made with ♥︎ thanks to
+  <a
+    href="https://gohugo.io/"
+    title="Hugo SSG"
+    target="_blank" rel="external noreferrer nofollow">
+
+    Hugo<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+<span>
+    Modified: 2026-12-04
+  </span><span>
+      Commit: <a href="https://github.com/freecad/website/commit/bafc1cb3500e23d9c50ac0582f9377d786f4bb16">bafc1cb350<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+    </span></div>
+</footer><script
+    src="/Website/js/chroma.min.842573af8008a7246a70331c3c4b782f52a0cf1996a73da7671c3f342987bb46.js"
+    type="text/javascript"
+    defer integrity="sha256-hCVzr4AIpyRqcDMcPEt4L1KgzxmWpz2nZxw/NCmHu0Y=" crossorigin="anonymous">
+  </script><script
+    src="/Website/js/zh/copy.min.57c093ec71dcdb38c069f157cd427ffcde6aa69884ed3da8e43df4acea5a3187.js"
+    type="text/javascript"
+    defer integrity="sha256-V8CT7HHc2zjAafFXzUJ//N5qppiE7T2o5D30rOpaMYc=" crossorigin="anonymous">
+  </script><script
+    src="/Website/js/toc.min.5a299bdad6ec07b3eb9654a70e505a32e3cdba2d571221cb928e1e55cbf22eb0.js"
+    type="text/javascript"
+    defer integrity="sha256-Wimb2tbsB7PrllSnDlBaMuPNui1XEiHLko4eVcvyLrA=" crossorigin="anonymous">
+  </script></body>
+
+</html>

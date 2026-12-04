@@ -42,10 +42,10 @@
         --angle: 315deg;
       }
     }</style>
-</noscript><title>FreeCAD | Release Process</title>
+</noscript><title>FreeCAD | Release process</title>
   <meta
     name="description"
-    content="High-level overview of the release planning and management process."><link
+    content="How FreeCAD schedules releases, stabilizes a branch and decides when to ship."><link
           rel="stylesheet"
           href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
           integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
@@ -92,12 +92,12 @@
     href="https://FreeCAD.github.io/Website/pt/index.xml"
     title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/pt/dev/tech/release/">
   <meta property="og:site_name" content="FreeCAD">
-  <meta property="og:title" content="Release Process">
-  <meta property="og:description" content="High-level overview of the release planning and management process.">
+  <meta property="og:title" content="Release process">
+  <meta property="og:description" content="How FreeCAD schedules releases, stabilizes a branch and decides when to ship.">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-12-04T11:34:50+01:00">
+    <meta property="article:modified_time" content="2026-12-04T12:02:30+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -188,21 +188,21 @@
           popover
           id="lang-list"
           class="language-list"><li>
-              <a href="/Website/dev/tech/release/" title="Release Process">English 🇬🇧</a>
+              <a href="/Website/dev/tech/release/" title="Release process">English 🇬🇧</a>
             </li><li>
-              <a href="/Website/zh/dev/tech/release/" title="Release Process">中文 🇨🇳</a>
+              <a href="/Website/zh/dev/tech/release/" title="Release process">中文 🇨🇳</a>
             </li><li>
-              <a href="/Website/es/dev/tech/release/" title="Release Process">Español 🇪🇸</a>
+              <a href="/Website/es/dev/tech/release/" title="Release process">Español 🇪🇸</a>
             </li><li>
-              <a href="/Website/fr/dev/tech/release/" title="Release Process">Français 🇫🇷</a>
+              <a href="/Website/fr/dev/tech/release/" title="Release process">Français 🇫🇷</a>
             </li><li>
-              <a aria-current="page" class="active" href="/Website/pt/dev/tech/release/" title="Release Process">Português brasileiro 🇧🇷</a>
+              <a aria-current="page" class="active" href="/Website/pt/dev/tech/release/" title="Release process">Português brasileiro 🇧🇷</a>
             </li><li>
-              <a href="/Website/de/dev/tech/release/" title="Release Process">Deutsch 🇩🇪</a>
+              <a href="/Website/de/dev/tech/release/" title="Release process">Deutsch 🇩🇪</a>
             </li><li>
-              <a href="/Website/ja/dev/tech/release/" title="Release Process">日本語 🇯🇵</a>
+              <a href="/Website/ja/dev/tech/release/" title="Release process">日本語 🇯🇵</a>
             </li><li>
-              <a href="/Website/pl/dev/tech/release/" title="Release Process">Polski 🇵🇱</a>
+              <a href="/Website/pl/dev/tech/release/" title="Release process">Polski 🇵🇱</a>
             </li></ul>
       </div><div class="chroma-toggle">
   <button id="chroma-toggle"
@@ -222,12 +222,12 @@
 </div></div>
 </header><main><section class="hero">
 
-    <h2 class="title">Release Process</h1><h3 class="description">High-level overview of the release planning and management process.</h3><div class="metadata"><span class="meta"><svg
+    <h2 class="title">Release process</h1><h3 class="description">How FreeCAD schedules releases, stabilizes a branch and decides when to ship.</h3><div class="metadata"><span class="meta"><svg
     class="icon time"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>7 minutos</span></div></section><nav class="toc">
+  </svg>4 minutos</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -313,10 +313,16 @@
                 href="/Website/pt/dev/tech/python-profiling/">Python Profiling</a>
             </li><li>
               <a
-                href="/Website/pt/dev/tech/release/" id="current-page" class="active" aria-current="page">Release Process</a>
+                href="/Website/pt/dev/tech/release/" id="current-page" class="active" aria-current="page">Release process</a>
             </li><li>
               <a
-                href="/Website/pt/dev/tech/packages/">Building release packages</a>
+                href="/Website/pt/dev/tech/release-manager/">Release manager duties and checklist</a>
+            </li><li>
+              <a
+                href="/Website/pt/dev/tech/release-messages/">Release communication templates</a>
+            </li><li>
+              <a
+                href="/Website/pt/dev/tech/packages/">Release builds and packages</a>
             </li><li>
               <a
                 href="/Website/pt/dev/tech/signing/">Code signing</a>
@@ -342,26 +348,9 @@
   <ul>
     <li>
       <ul>
-        <li><a href="#major-and-minor-releases">Major and Minor Releases</a></li>
-        <li><a href="#major-releases">Major Releases</a>
-          <ul>
-            <li><a href="#announcement-preparation">Announcement Preparation</a></li>
-            <li><a href="#announcement-milestone">Announcement milestone</a></li>
-            <li><a href="#final-feature-submission-stage">Final Feature Submission Stage</a></li>
-            <li><a href="#pr-review-milestone">PR Review Milestone</a></li>
-            <li><a href="#pr-merge-phase">PR Merge Phase</a></li>
-            <li><a href="#release-candidates">Release Candidates</a></li>
-            <li><a href="#final-release">Final Release</a></li>
-            <li><a href="#release-announcement">Release Announcement</a></li>
-          </ul>
-        </li>
-        <li><a href="#minor-releases">Minor Releases</a>
-          <ul>
-            <li><a href="#creation-of-release-milestone">Creation of Release Milestone</a></li>
-            <li><a href="#create-a-backport-pr">Create a backport PR</a></li>
-            <li><a href="#creating-the-minor-version-release">Creating the Minor version release</a></li>
-          </ul>
-        </li>
+        <li><a href="#plan-from-the-branch-date">Plan from the branch date</a></li>
+        <li><a href="#stabilize-and-decide-when-to-ship">Stabilize and decide when to ship</a></li>
+        <li><a href="#how-263-shipped">How the 26.3 series shipped</a></li>
       </ul>
     </li>
   </ul>
@@ -380,254 +369,186 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><p>We recognize significant wisdom in the philosophy to <a
-  href="https://en.wikipedia.org/wiki/Release_early,_release_often"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">&ldquo;Release Early and Release Often&rdquo;<svg
+  </svg></a></p></blockquote></figure><p><span id="major-and-minor-releases"></span>FreeCAD creates three release branches each year. Each branch goes through stabilization, public release candidates (RCs), a stable release and, when fixes are available, patch releases. FEP-0003 defines the schedule and release decisions. Use the <a
+  href="/Website/pt/dev/tech/release-manager/"
+  class="internal-tooltip">release manager duties and checklist<span class="tooltip">
+        <strong>Release manager duties and checklist</strong><span>Plan a FreeCAD release, coordinate the people doing the work, and follow it through publication and patch maintenance.</span></span></a> to plan and coordinate the cycle, the <a
+  href="/Website/pt/dev/tech/release-messages/"
+  class="internal-tooltip">communication templates<span class="tooltip">
+        <strong>Release communication templates</strong><span>Example messages for branching, testing release candidates, and announcing stable and patch releases.</span></span></a> to prepare announcements, and <a
+  href="/Website/pt/dev/tech/packages/"
+  class="internal-tooltip">release builds and packages<span class="tooltip">
+        <strong>Release builds and packages</strong><span>Prepare the version commit and tag, follow the build, and verify the packages published for each platform.</span></span></a> to prepare a tag and verify its downloads. <a
+  href="https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FEP-0003 — FreeCAD Release Schedule and Process<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>. However, releases can require significant coordinated work within the community.  FreeCAD aspires to produce a major release every 3-6 months. In order to meet this goal, we will work to make releases more predicatable and automated.</p>
+  </svg></a></p>
 <h2
-  id="major-and-minor-releases">
+  id="plan-from-the-branch-date">
   <a class="heading-anchor"
-    href="#major-and-minor-releases"
-    title="Major and Minor Releases"><svg
+    href="#plan-from-the-branch-date"
+    title="Plan from the branch date"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Major and Minor Releases</h2><p>A major release introduces new features and introduces key improvements.  Major releases may also introduce breaking changes that invalidate documentation or change existing APIs. They may also deprecate older functionality.</p>
-<p>Between major releases, bugs are occasionally found and repaired. These fixes may be urgent enough or isolated enough that applying them incrementally to the existing &lsquo;stable&rsquo; version is both possible and desirable.  A set of such changes may be grouped together and released as a &lsquo;minor&rsquo; version.</p>
-<p>Major and minor releases have slightly different processes.</p>
-<h2
-  id="major-releases">
-  <a class="heading-anchor"
-    href="#major-releases"
-    title="Major Releases"><svg
+  </svg></a>Plan from the branch date</h2><p><span id="major-releases"></span><span id="announcement-preparation"></span><span id="announcement-milestone"></span><span id="final-feature-submission-stage"></span>Work back from the branch date to <a
+  href="/Website/pt/dev/tech/release-manager/#before-branching"
+  class="internal-tooltip hash-link"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Major Releases</h2><p>Each major release goes through the following milestones and stages:</p>
-<h3
-  id="announcement-preparation">
-  <a class="heading-anchor"
-    href="#announcement-preparation"
-    title="Announcement Preparation"><svg
+  </svg>prepare the release</a>. The <a
+  href="/Website/pt/dev/tech/release-messages/#branch-announcement"
+  class="internal-tooltip hash-link"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Announcement Preparation</h3><p>A release may be triggered for several reasons.</p>
-<ul>
-<li>An event or dependency in the development roadmap may require a release.</li>
-<li>There may be a desire to have a major release included in a major platform release like the next version of Ubuntu.</li>
-<li>Or it may be that a significant set of features has matured to the point that they are ready for general usage.</li>
-</ul>
-<p>Whatever the reason, the first step in the determination by the maintainers that a release is needed.</p>
-<p>The maintainers will create a Github project to track the release.
-The maintainers will schedule a meeting to review outstanding Pull Requests.</p>
-<h3
-  id="announcement-milestone">
-  <a class="heading-anchor"
-    href="#announcement-milestone"
-    title="Announcement milestone"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Announcement milestone</h3><p>Next, the maintainers will make a formal announcment on the forum. The announcement will layout the expected timeline for the release and call for final submissions.  The announcment should be further communicated through official and unofficial channels like Twitter and Reddit.</p>
-<h3
-  id="final-feature-submission-stage">
-  <a class="heading-anchor"
-    href="#final-feature-submission-stage"
-    title="Final Feature Submission Stage"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Final Feature Submission Stage</h3><p>The purpose of the announcment is to let contributors know that a feature freeze is imminent. Any work in process should be finalized and a Pull Request submitted.</p>
-<p>At this point, a PR may not be ready to merge and can be marked as <em>draft</em>.  Creating the PR makes the maintainer community aware of pending changes that the contributor would like to have considered for the release. The maintainers will allow time (typically 1-2 weeks) for Pull Requests to be submitted.</p>
-<p>The announcment should include a date for the PR Review meeting.</p>
-<p>The announcment should also announce a splash-screen contest and provide a forum thread for submissions.</p>
-<h3
-  id="pr-review-milestone">
-  <a class="heading-anchor"
-    href="#pr-review-milestone"
-    title="PR Review Milestone"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>PR Review Milestone</h3><p>After the Submission Stage is closed, the maintainers will review all outstanding Pull Requests. For each one, they will determine if the feature is sufficiently mature to include in the release. Specifically they will consider:</p>
-<ul>
-<li>How significant is the feature</li>
-<li>How likely is the feature to negatively impact user workflow</li>
-<li>How well documented is the new feature</li>
-<li>How much additional testing and stabilization is likely required</li>
-</ul>
-<p>Maintainers will strive to include as many mature features as possible while minimizing the time needed to resolve bugs, complete documentation, and stabilize the release.</p>
-<p>Each PR will be tagged with the current release if it is to be included.</p>
-<p>Following the PR Review, any new feature Pull Requests will be held for a later version.  Contributors should adjust their expectations about code reviews.</p>
-<h3
-  id="pr-merge-phase">
-  <a class="heading-anchor"
-    href="#pr-merge-phase"
-    title="PR Merge Phase"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>PR Merge Phase</h3><p>During this phase, development focus will turn towards merging the remaining tagged outstanding PRs.
-After the PR Merge phase, only bug-fix PRs will be merged.</p>
-<h3
-  id="release-candidates">
-  <a class="heading-anchor"
-    href="#release-candidates"
-    title="Release Candidates"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Release Candidates</h3><p>After all outstanding PRs are merged and all critical bugs are resolved, a Release Candidate (RC) version will be created and a public announcment made.  This is a request to the community for intentional and deliberate testing with the goal of uncovering as many bugs as possible. This is the point at which the formal branch is created for the releases. First, create a branch called &ldquo;releases/FreeCAD-X-Y&rdquo; where X and Y are the major and minor release numbers. Next use the GitHub &ldquo;Draft new release&rdquo; button on the Releases page to create a new release. Set it up to create a new tag with the release number in it, e.g. &ldquo;0.21rc1&rdquo; and ensure that the release is based on the &ldquo;releases/FreeCAD-X-Y&rdquo; branch. Mark the release as a &ldquo;pre-release&rdquo; so that it does not display as the latest version. Attach all of the necessary installers, appimages, packages, etc. to this release. Note that the release can be edited after creation, so assets can be added as they become available.</p>
-<p>Translation files will be pushed to CrowdIn and a public call for translation assistance should be made.</p>
-<p>Release notes should be reviewed at this point and any ommisions corrected.</p>
-<p>Any problems identified with the release candidate should be addressed via PRs made to the release branch. If necessary, multiple release candidates may be tagged using the same &ldquo;Draft new release&rdquo; process described above, and incrementing the release candidate number.</p>
-<h3
-  id="final-release">
-  <a class="heading-anchor"
-    href="#final-release"
-    title="Final Release"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Final Release</h3><ul>
-<li>The result of the splash screen contest is announced and the new splash screen is added to the source, if that was not done in earlier stages.</li>
-<li>Update all versions in a number of source code locations where they are not automatically generated:
-<ul>
-<li>README</li>
-<li>CMakeLists.txt</li>
-</ul>
-</li>
-<li>Manually tag the release on the appropriate branch using semantic versioning for the tag name, e.g. &ldquo;1.2.3&rdquo;. Launch the various build-creation tasks based on this tag.
-<ul>
-<li>Conda builds for all platforms</li>
-<li>Manual compilation of a Windows LibPack-based binary and NSIS-created installer</li>
-<li>Sign and notarize the Mac OS Conda builds once they are complete (See <a
-  href="/Website/pt/dev/tech/signing/"
-  class="internal-tooltip">Code signing<span class="tooltip">
-        <strong>Code signing</strong><span>Signing the FreeCAD executables and installers.</span></span></a>)</li>
-<li>(Future work) Sign the Windows builds</li>
-</ul>
-</li>
-<li>Create a new release on GitHub, this time marking the &ldquo;Set as latest release&rdquo; box and not marking it as a pre-release, and setting the release to use the tag created above. It&rsquo;s best to ensure all assets are attached prior to publication of the final release, so save the release as a draft as necessary until all builds are completed. The release contains a release announcement text that should be appropriate for the general user audience (not targeted at developers).</li>
-<li>Prepare a packager&rsquo;s release files and alert the packagers.</li>
-<li>Update the website <a
-  href="/Website/pt/download/"
-  class="internal-tooltip">downloads page<span class="tooltip">
-        <strong>Launch into design!</strong><span>Get FreeCAD and start with freedom right away.</span></span></a> to point to the new files</li>
-<li>Update the website <a
-  href="/Website/pt/releases/"
-  class="internal-tooltip">release notes<span class="tooltip">
-        <strong>All Release Notes</strong><span>Browse back in time previous releases.</span></span></a> to point to the new release notes</li>
-<li>Update the stable branch of the <a
-  href="https://github.com/freecad/freecad-snap"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Snap package<svg
+  </svg>branch announcement</a> tells contributors when to flag release-relevant changes and which branch to test.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Branch date</th>
+          <th>Release series</th>
+          <th>Focus</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>31 January</td>
+          <td><code>YY.1</code></td>
+          <td>Quality and stability. Announce a four-week light feature freeze on <code>main</code> before branching. Improvements to merged work, bug fixes and low-risk features can land during the freeze. Defer large or speculative features.</td>
+      </tr>
+      <tr>
+          <td>31 May</td>
+          <td><code>YY.2</code></td>
+          <td>Regular release with features and fixes. Development on <code>main</code> continues without a general feature freeze.</td>
+      </tr>
+      <tr>
+          <td>30 September</td>
+          <td><code>YY.3</code></td>
+          <td>Regular release under the same rules as <code>YY.2</code>.</td>
+      </tr>
+  </tbody>
+</table>
+<p><code>YY</code> is the two-digit year of the January branch in that cycle. Use the two-part series name for planning and milestones. Use three numbers (<code>YY.N.P</code>) for the stable version, its Git tag and the GitHub Release title. The first release of the 27.1 series is <code>27.1.0</code> (tag <code>27.1.0</code>, title <strong>FreeCAD 27.1.0</strong>). Its first patch is <code>27.1.1</code>. The January release has the same normal support window as the other two. <a
+  href="https://www.freecad.org/news/new-freecad-versioning-scheme-and-development-cycle/"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD&rsquo;s introduction to calendar versioning<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> to the new version number by editing snap/snapcraft.yaml</li>
-</ul>
-<h3
-  id="release-announcement">
+  </svg></a></p>
+<h2
+  id="stabilize-and-decide-when-to-ship">
   <a class="heading-anchor"
-    href="#release-announcement"
-    title="Release Announcement"><svg
+    href="#stabilize-and-decide-when-to-ship"
+    title="Stabilize and decide when to ship"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Release Announcement</h3><p>Once all release files are in place, a release announcement should be posted to all &ldquo;official&rdquo; FreeCAD channels:</p>
-<ul>
-<li><a
-  href="/Website/pt/news/"
-  class="internal-tooltip">FreeCAD News<span class="tooltip">
-        <strong>News</strong><span>Browse the latest news</span></span></a></li>
-<li>The FreeCAD Forum (<a
-  href="https://forum.freecad.org"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">https://forum.freecad.org<svg
+  </svg></a>Stabilize and decide when to ship</h2><ul>
+<li><span id="pr-review-milestone"></span><span id="pr-merge-phase"></span><strong>After branching</strong>, maintainers prioritize blockers, regressions and fixes for the release branch in <a
+  href="/Website/pt/dev/tech/release-manager/#stabilization-and-pr-triage"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>PR triage</a>. Allow two to four weeks for stabilization. Publish RC1 by the end of that period even if blockers remain. Give testers the exact RC and the list of known issues.</li>
+<li><span id="release-candidates"></span><strong>At RC1</strong>, freeze the user interface on all active release branches. Plan subsequent candidates about two weeks apart. The overall target is two or three candidates and a stable release roughly four to six weeks after branching. Update the public estimate as testing progresses. <a
+  href="/Website/pt/dev/tech/release-manager/#release-candidates"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>Preparing and publishing a candidate</a></li>
+<li><strong>For a regular release</strong>, aim to ship after RC3. The release manager reviews outstanding blockers with maintainers. In exceptional cases a noncritical fix may be deferred. A blocker that causes data loss cannot be deferred.</li>
+<li><strong>For a quality-focused release</strong>, address every blocker before shipping. Fix it or explicitly remove its blocker designation with a documented reason. FEP-0003 leaves the general definition of a blocker open.</li>
+<li><span id="final-release"></span><span id="release-announcement"></span><strong>When the release is ready</strong>, <a
+  href="/Website/pt/dev/tech/release-manager/#stable-release-and-build-verification"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>publish the stable release and verify the downloads</a>, then give the <a
+  href="/Website/pt/dev/tech/release-messages/#handoff-to-channel-owners"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>channel owners</a> the signal to announce it.</li>
+<li><span id="minor-releases"></span><span id="creation-of-release-milestone"></span><span id="create-a-backport-pr"></span><span id="creating-the-minor-version-release"></span><strong>After stable</strong>, collect <a
+  href="/Website/pt/dev/tech/release-manager/#stabilization-and-pr-triage"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>backports</a> on the supported release branch. Plan one <a
+  href="/Website/pt/dev/tech/release-manager/#patch-releases"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>patch release</a> per month if backports have landed since the last release. Normal support ends when the next release branches. <a
+  href="https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md#specification"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FEP-0003 specification<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>)</li>
-<li>Facebook</li>
-<li>X</li>
-<li>Mastodon (automatic from the blog post)</li>
-<li>Discord</li>
-<li>LinkedIn</li>
-</ul>
-<p>There are also other active communities where FreeCAD does not maintain any sort of official presence, but where nevertheless users are likely to benefit from an announcement:</p>
-<ul>
-<li>Social medias</li>
-<li>TBD</li>
+  </svg></a></li>
 </ul>
 <h2
-  id="minor-releases">
+  id="how-263-shipped">
   <a class="heading-anchor"
-    href="#minor-releases"
-    title="Minor Releases"><svg
+    href="#how-263-shipped"
+    title="How the 26.3 series shipped"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Minor Releases</h2><p>Between major releases, bugs are occasionally found and repaired. These fixes may be urgent enough or isolated enough that applying them incrementally to the existing ‘stable’ version is both possible and desirable. A set of such changes may be grouped together and released as a ‘minor’ version.</p>
-<p>Usually these fixes have already been applied to the development branch.  The process of applying them to the previous stable version is called &lsquo;backporting&rsquo;</p>
-<p>Each minor release goes through the following stages:</p>
-<h3
-  id="creation-of-release-milestone">
-  <a class="heading-anchor"
-    href="#creation-of-release-milestone"
-    title="Creation of Release Milestone"><svg
-    class="icon hash"
+  </svg></a>How the 26.3 series shipped</h2><p>The first CalVer branch was scheduled for 30 September. On 1 October the coordinator reported creating the branch that day. While <code>releases/FreeCAD-26-3</code> stabilized, weeklies from <code>main</code> already identified themselves as <code>27.1.0-dev</code>. RCs appeared on 8 October, 18 October and 27 November. RC3 reported an empty blocker list. The team shipped stable on 3 December after allowing more time for reports. <a
+  href="https://github.com/FreeCAD/Assets/issues/12#issuecomment-5933225729"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Branch-day report<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Creation of Release Milestone</h3><p>The need for a minor release is triggered by a PR or commit which is deemed worth backporting to the stable version.  The consideration is based on a couple factors</p>
-<ul>
-<li>Does the bug result in the loss of data under normal circumstances?</li>
-<li>Does the bug expose user data or present the possibility of user data being
-exposed?</li>
-<li>Does the bug create a significant inconvenience for the user?</li>
-</ul>
-<p>When a PR or commit is found worth backporting, a maintainer will create a new issue. The issue should have suitable title like  [BACKPORT REQUEST] <code>&lt;some description&gt;</code></p>
-<p>The issue should link to the PR in question.</p>
-<p>The issue should be labeled with a Milestone label for the next minor release.  If the milestone label doesn&rsquo;t exist, the maintainer will create it.</p>
-<h3
-  id="create-a-backport-pr">
-  <a class="heading-anchor"
-    href="#create-a-backport-pr"
-    title="Create a backport PR"><svg
-    class="icon hash"
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://devtalk.freecad.org/t/freecad-26-3-release-candidates/7249"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">RC testing and decisions on DevTalk<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Create a backport PR</h3><p>A maintainer will create a new PR targeting the stable branch.  The relevant commits can be cherry-picked and added to the new PR.</p>
-<p>The backport PR will go through the same process as any other PR.</p>
-<h3
-  id="creating-the-minor-version-release">
-  <a class="heading-anchor"
-    href="#creating-the-minor-version-release"
-    title="Creating the Minor version release"><svg
-    class="icon hash"
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<p>The candidate tags were <code>26.3rc1</code>, <code>26.3rc2</code> and <code>26.3rc3</code>. The initial stable version was <code>26.3.0</code>. The team planned <code>26.3.1</code> as the first patch. Publishing the stable GitHub Release started the builds. The team coordinated the public announcement as downloads became available. <a
+  href="https://github.com/FreeCAD/Assets/issues/12"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3 coordination issue and announcement drafts<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Creating the Minor version release</h3><p>Minor bugs may be gathered together for a period of days or weeks to batch them together. A significant bug or one that risks user data may require an expedited release.</p>
-<p>When the determination is made to proceed with the release, the following things happen:</p>
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/actions/runs/47134836267"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3.0 build run<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
 </div><footer class="single-footer">
     <nav class="pagination"><a
             class="button next"
@@ -639,8 +560,8 @@ exposed?</li>
     <use href="/Website/svg/tri_left.svg#tri_left"></use>
   </svg>Python Profiling</a><a
             class="button prev"
-            href="/Website/pt/dev/tech/packages/"
-            title="Artigo anterior">Building release packages<svg
+            href="/Website/pt/dev/tech/release-manager/"
+            title="Artigo anterior">Release manager duties and checklist<svg
     class="icon tri_right"
     aria-hidden="true"
     focusable="false">
@@ -836,7 +757,7 @@ exposed?</li>
     focusable="false">
     <use href="/Website/svg/rss.svg#rss"></use>
   </svg></a><a
-  href="/Website/pt/fedishare.html#title=Release&#43;Process&amp;description=High-level%20overview%20of%20the%20release%20planning%20and%20management%20process.&amp;url=https://FreeCAD.github.io/Website/pt/dev/tech/release/"
+  href="/Website/pt/fedishare.html#title=Release&#43;process&amp;description=How%20FreeCAD%20schedules%20releases,%20stabilizes%20a%20branch%20and%20decides%20when%20to%20ship.&amp;url=https://FreeCAD.github.io/Website/pt/dev/tech/release/"
   title="Publicar no Fediverse"
   target="_blank" rel="external noreferrer nofollow"><svg
     class="icon fediverse"
@@ -880,7 +801,7 @@ exposed?</li>
 <span>
     Modified: 2026-12-04
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/3c0c5644ca8b574b83bf5a071fe11289613dc9e7">3c0c5644ca<svg
+      Commit: <a href="https://github.com/freecad/website/commit/bafc1cb3500e23d9c50ac0582f9377d786f4bb16">bafc1cb350<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

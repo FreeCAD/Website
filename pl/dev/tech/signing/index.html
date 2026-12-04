@@ -97,7 +97,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-04T12:02:30+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -313,10 +313,16 @@
                 href="/Website/pl/dev/tech/python-profiling/">Python Profiling</a>
             </li><li>
               <a
-                href="/Website/pl/dev/tech/release/">Release Process</a>
+                href="/Website/pl/dev/tech/release/">Release process</a>
             </li><li>
               <a
-                href="/Website/pl/dev/tech/packages/">Building release packages</a>
+                href="/Website/pl/dev/tech/release-manager/">Release manager duties and checklist</a>
+            </li><li>
+              <a
+                href="/Website/pl/dev/tech/release-messages/">Release communication templates</a>
+            </li><li>
+              <a
+                href="/Website/pl/dev/tech/packages/">Release builds and packages</a>
             </li><li>
               <a
                 href="/Website/pl/dev/tech/signing/" id="current-page" class="active" aria-current="page">Code signing</a>
@@ -342,7 +348,7 @@
   <ul>
     <li>
       <ul>
-        <li><a href="#mac-os">Mac OS</a>
+        <li><a href="#macos">macOS</a>
           <ul>
             <li><a href="#prerequisites">Prerequisites</a></li>
             <li><a href="#local-signing-process">Local Signing Process</a></li>
@@ -373,16 +379,27 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><h2
-  id="mac-os">
+  </svg></a></p></blockquote></figure><p>The <strong>Build Release</strong> workflow signs Windows builds and signs and notarizes macOS builds when the project signing credentials are available. Release managers can check the signing steps in the run for their tag. The setup below is for maintainers configuring or renewing the signing credentials. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/.github/workflows/build_release.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build Release workflow<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="/Website/pl/dev/tech/release-manager/"
+  class="internal-tooltip">Release manager guide<span class="tooltip">
+        <strong>Release manager duties and checklist</strong><span>Plan a FreeCAD release, coordinate the people doing the work, and follow it through publication and patch maintenance.</span></span></a></p>
+<h2
+  id="macos">
   <a class="heading-anchor"
-    href="#mac-os"
-    title="Mac OS"><svg
+    href="#macos"
+    title="macOS"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Mac OS</h2><h3
+  </svg></a>macOS</h2><h3
   id="prerequisites">
   <a class="heading-anchor"
     href="#prerequisites"
@@ -391,7 +408,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Prerequisites</h3><p>You must be a member of Apple&rsquo;s Developer program to generate and use signing keys. Information can be found at <a
+  </svg></a>Prerequisites</h3><p><span id="mac-os"></span>You must be a member of Apple&rsquo;s Developer program to generate and use signing keys. Information can be found at <a
   href="https://developer.apple.com"
   class="external-link" target="_blank" rel="external noreferrer nofollow">https://developer.apple.com<svg
     class="icon external"
@@ -412,7 +429,7 @@ and install it into one of your Keychains (double-click on the certificate to op
   </svg></a> . This is
 a file that resides on your computer and can be referenced by the notarization upload tool. Run <code>xcrun notarytool store-credentials</code> to store
 the credentials and allow the signing script to access them when running the notary tool.</p>
-<p>Note that the Intel bundles must be signed on an Intel machine, and the ARM bundles must be signed on an ARM machine.</p>
+<p>The release workflow builds and signs the Intel and Apple Silicon bundles on runners of the corresponding architecture.</p>
 <h3
   id="local-signing-process">
   <a class="heading-anchor"
@@ -422,18 +439,30 @@ the credentials and allow the signing script to access them when running the not
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Local Signing Process</h3><p>Once the prerequisites above are met, actually signing the FreeCAD.app bundle is straightforward:</p>
+  </svg></a>Local Signing Process</h3><p>For a local build, use the signing script from the same checkout as the bundle. The macOS bundler runs it from <code>package/bundle/osx</code>, alongside the staged <code>FreeCAD.app</code>, entitlements and disk image settings. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/bundle/osx/create_bundle.sh"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">macOS bundler<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/scripts/macos_sign_and_notarize.zsh"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Signing script and options<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
 <ol>
-<li>Create a folder that represents the final disk image. In general it should have the FreeCAD.app bundle in it, and an alias to /Applications.</li>
-<li>Copy the file <em>src/Tools/macos_sign_and_notarize.sh</em> to the location that contains that folder (not to within the folder itself).</li>
-<li>Edit the script to set the name of the folder as well as the release number information and architecture of your machine.</li>
-<li>Set an environment variable called <code>FREECAD_SIGNING_KEY_ID</code> to the ID of your &ldquo;Developer ID Application&rdquo; certificate. You can find the
-ID by running <code>security find-identity -p basic -v</code>.</li>
-<li>Run the script. This will take several minutes, as it scans the bundle for all shared library and executable objects and signs them with
-the specified certificate. It will automatically create DMG, submit it for notarization, and staple the final authorization from Apple to
-the disk image.</li>
+<li>
+<p>Identify the installed Developer ID Application certificate with <code>security find-identity -v -p codesigning</code> and set <code>FREECAD_SIGNING_KEY_ID</code> to that identity. Store your notarization credentials under a named keychain profile.</p>
+</li>
+<li>
+<p>With the bundle staged and <code>dmgbuild</code> available, run the script from <code>package/bundle/osx</code>. Supply the certificate identity, keychain profile and output filename. For example, if the profile is named <code>FreeCAD</code>:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">../../scripts/macos_sign_and_notarize.zsh -k <span class="s2">&#34;</span><span class="nv">$FREECAD_SIGNING_KEY_ID</span><span class="s2">&#34;</span> -p FreeCAD -o FreeCAD.dmg</span></span></code></pre></div></div><p>The script signs the app, creates the DMG, submits it to Apple for notarization and staples the ticket.</p>
+</li>
 </ol>
-<p>Once complete, the disk image is ready for distribution.</p>
 <h3
   id="github-actions-signing-process">
   <a class="heading-anchor"
@@ -462,11 +491,11 @@ the disk image.</li>
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></li>
-<li>If you are using the FPA&rsquo;s certificate, you should see a key for <code>The FreeCAD project association, Developer ID Application, macOS, Yorik van Havre, 2027/02/01</code>. If you don&rsquo;t have access to that certificate you can generate your own to sign the code as yourself instead. Follow Apple&rsquo;s steps to create a macOS Developer ID Application certificate.</li>
+<li>Select the FPA’s current Developer ID Application certificate for official builds. For a personal build, select or create a Developer ID Application certificate in your own Apple Developer account.</li>
 <li>Click on that certificate and download it. In this example that will be referred to as <code>FPA_Cert.cer</code> but you can call it whatever you want.</li>
 <li>On your Mac, double-click on that file and it will load in the <code>Keychain Access</code> app.</li>
 <li>Select it in that app and use the Export command from the File menu to export a <code>*.p12</code> file. This example will use <code>FPA_Cert.p12</code> but again, you can call it anything you want. When exporting you will be prompted to create a password for that exported file: create a new, unique, high-quality password for it and record it, you will need it again when setting up the GitHub actions environment.</li>
-<li>Base64-encode the contents of that file. This is easiest done in a terminal window: <code>base64 -i ~/Downloads/FPA_Cert.p12 -o ~/Downloads/FPA_Cert.p12.base64_encoded</code> &ndash; this is the completed certificate. In some cases this will be the only thing that needs to be updated in the GitHub actions environment and you can skip to step N.</li>
+<li>Base64-encode the contents of that file. This is easiest done in a terminal window: <code>base64 -i ~/Downloads/FPA_Cert.p12 -o ~/Downloads/FPA_Cert.p12.base64_encoded</code> &ndash; this is the completed certificate. In some cases this will be the only thing that needs to be updated in the GitHub actions environment and you can update the corresponding secrets in step 15.</li>
 <li>Now go to <a
   href="https://developer.apple.com/account/resources/identifiers/list"
   class="external-link" target="_blank" rel="external noreferrer nofollow">https://developer.apple.com/account/resources/identifiers/list<svg
@@ -509,12 +538,11 @@ the disk image.</li>
 <li><code>BUILD_CERTIFICATE_BASE64</code> &ndash; the contents of <code>FPA_Cert.p12.base64_encoded</code> (make sure you don&rsquo;t include the final newline if copying it off the command line)</li>
 <li><code>BUILD_PROVISION_PROFILE_BASE64</code> &ndash; same as the certificate, but for <code>FPA.provisionprofile.base64_encoded</code></li>
 <li><code>DEVELOPER_TEAM_ID</code> &ndash; Either the FPA&rsquo;s team ID (visible in your Apple developer account), or your own ID team ID from Apple</li>
-<li><code>KEYCHAIN_PASSWORD</code> &ndash; An arbitrary password, used on the CI system as the password for the keychain. Anything you want.</li>
 <li><code>P12_PASSWORD</code> &ndash; The password you set when exporting the certificate to the <code>*.p12</code> file.</li>
 <li><code>SIGNING_KEY_ID</code> &ndash; The ID of the certificate associated with <code>BUILD_PROVISION_PROFILE_BASE64</code>. Obtained by running <code>security find-identity -v -p codesigning</code> on a machine with the key installed. It is the SHA hash of the selected key in the displayed list.</li>
 </ul>
 </li>
-<li>Run the &ldquo;Weekly Build&rdquo; GitHub action to generate the signed macOS weeklies based on these settings.</li>
+<li>Check the macOS jobs in the next <strong>Build Release</strong> run. The workflow creates a temporary keychain on each runner and generates its password for that job.</li>
 </ol>
 <h2
   id="windows">
@@ -526,7 +554,7 @@ the disk image.</li>
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Windows</h2><p>FreeCAD is currently signed using an Azure-based system sponsored by the FreeCAD Project Association (FPA). Signing during the GitHub Actions-based build is done using a combination of the <code>azure/login</code> Action provided by the Azure team and the .NET <code>sign</code> executable that is part of Microsoft&rsquo;s .NET family of tools. To examine the actual signing commands, see <a
-  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/rattler-build/windows/create_bundle.sh"
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/bundle/windows/create_bundle.sh"
   class="external-link" target="_blank" rel="external noreferrer nofollow"><code>create_bundle.sh</code><svg
     class="icon external"
     aria-hidden="true"
@@ -649,7 +677,7 @@ the disk image.</li>
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/tri_left.svg#tri_left"></use>
-  </svg>Building release packages</a><a
+  </svg>Release builds and packages</a><a
             class="button prev"
             href="/Website/pl/dev/tech/libpack/"
             title="Poprzedni artykuł">Windows LibPack<svg
@@ -890,9 +918,9 @@ the disk image.</li>
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-04
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/bafc1cb3500e23d9c50ac0582f9377d786f4bb16">bafc1cb350<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

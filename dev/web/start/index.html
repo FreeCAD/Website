@@ -97,7 +97,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-12-04T11:34:50+01:00">
+    <meta property="article:modified_time" content="2026-12-04T12:02:30+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>3 min</span></div></section><nav class="toc">
+  </svg>4 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -321,6 +321,7 @@
           <ul>
             <li><a href="#building">Building</a></li>
             <li><a href="#deployment">Deployment</a></li>
+            <li><a href="#update-release-downloads">Update release downloads</a></li>
             <li><a href="#browser-support">Browser support</a></li>
           </ul>
         </li>
@@ -585,7 +586,7 @@ Have a question or feedback? Feel free to <a
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>, rebuilt automatically by the <code>Main build &amp; deploy</code> workflow whenever <code>main</code> receives a new commit. The built site is stored in the <code>pages</code> branch. Maintainers can also publish a preview of a pull request at <code>https://freecad.github.io/Website/pr-&lt;number&gt;/</code> with the <code>Preview</code> workflow; it is removed when the pull request is closed.</li>
+  </svg></a>, rebuilt by <strong>Deploy to GitHub Pages</strong> when site changes reach <code>main</code>. The built site is stored in the <code>pages</code> branch. Maintainers can also publish a preview of a pull request at <code>https://freecad.github.io/Website/pr-&lt;number&gt;/</code> with the <code>Preview</code> workflow; it is removed when the pull request is closed.</li>
 <li><strong>Staging:</strong> <a
   href="https://staging.freecad.org/"
   class="external-link" target="_blank" rel="external noreferrer nofollow">staging.freecad.org<svg
@@ -603,28 +604,45 @@ Have a question or feedback? Feel free to <a
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a>, on FreeCAD&rsquo;s server.</li>
 </ul>
-<p>Staging and production are updated by the <code>Deploy</code> workflow. It deploys production on every new commit on <code>main</code> and every day, so that posts dated in the future appear within the next day. Staging is deployed by starting the workflow by hand from the repository&rsquo;s Actions tab, and a maintainer must approve the run; production can be deployed the same way. The server then fetches <code>main</code>, builds it with Hugo, and switches the site to the new build only if the build succeeds.</p>
-<figure>
-  <blockquote class="note"><svg
-    class="icon note"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/note.svg#note"></use>
-  </svg>Note<p>Until the new website replaces the current one, <a
-  href="https://www.freecad.org"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">www.freecad.org<svg
+<p>Merging changes to site content or data into <code>main</code> automatically deploys production. A daily deployment also publishes scheduled news posts. The server fetches <code>main</code>, builds it with Hugo and switches the site to the new build when it succeeds. To deploy manually, open <a
+  href="https://github.com/FreeCAD/Website/actions/workflows/deploy.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Deploy to Staging &amp; Production<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> still serves the previous website from the <a
-  href="https://github.com/FreeCAD/FreeCAD-Homepage"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD-Homepage<svg
+  </svg></a>, choose <strong>Run workflow</strong> on <code>main</code> and select the environment. The form defaults to <code>staging</code>. Select <code>production</code> for the public site. Staging runs require maintainer approval.</p>
+<h3
+  id="update-release-downloads">
+  <a class="heading-anchor"
+    href="#update-release-downloads"
+    title="Update release downloads"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Update release downloads</h3><ol>
+<li>After each stable release, including a patch, wait for the platform packages to appear on the FreeCAD GitHub Release. In the Website repository, open <a
+  href="https://github.com/FreeCAD/Website/actions/workflows/data-releases.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Update Releases data<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> repository.</p></blockquote></figure>
+  </svg></a>, choose <strong>Run workflow</strong>, select <code>main</code> and start the run. A separate scheduled run of the same workflow refreshes weekly build links on Wednesdays at 08:08 UTC.</li>
+<li>When the data changes, the workflow opens or updates a pull request for <code>data/releases.json</code>. Verify the tag and platform download URLs, then have a reviewer approve the PR and a maintainer merge it into <code>main</code>.</li>
+<li>The merge starts <a
+  href="https://github.com/FreeCAD/Website/actions/workflows/deploy.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Deploy to Staging &amp; Production<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> automatically. Follow the production run for that merge. After it succeeds, test the links on the <a
+  href="/Website/download/"
+  class="internal-tooltip">public download page<span class="tooltip">
+        <strong>Launch into design!</strong><span>Get FreeCAD and start with freedom right away.</span></span></a> and confirm the version and architectures with the release manager. If production needs a manual redeploy, use <strong>Run workflow</strong> on <code>main</code> and select <code>production</code>.</li>
+</ol>
 <h3
   id="browser-support">
   <a class="heading-anchor"
@@ -901,7 +919,7 @@ Have a question or feedback? Feel free to <a
 <span>
     Modified: 2026-12-04
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/3c0c5644ca8b574b83bf5a071fe11289613dc9e7">3c0c5644ca<svg
+      Commit: <a href="https://github.com/freecad/website/commit/bafc1cb3500e23d9c50ac0582f9377d786f4bb16">bafc1cb350<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
