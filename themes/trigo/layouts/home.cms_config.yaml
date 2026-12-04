@@ -269,8 +269,11 @@ collections:
     thumbnail: {{ "['/{{slug}}.webp', 'cover.image']" }}
     icon: {{ .Page.Params.icon_cms }}
     summary: '{{ "**{{title}}**" }}'
+    {{- /* News and releases are ordered by date: reorder would give each new entry a weight that pins it to the top. */}}
+    {{- if not (in (slice (index site.MainSections 0) (index site.MainSections 3)) $section) }}
     reorder:
       key: weight
+    {{- end }}
     i18n: true
     {{- if eq $section (index site.MainSections 0) }}
     table_columns:
