@@ -50,7 +50,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 {{- end -}}
 
 {{- /* Thumbnail fallbacks for RegularPages. */ -}}
-{{- if and (not $thumbnail) (eq $page.BundleType "single") -}}
+{{- if and (not $thumbnail) $page.IsPage -}}
   {{- $first_section := $page.FirstSection -}}
   {{- $categories := $page.Params.category -}}
   {{- $category := cond (reflect.IsSlice $categories)
@@ -64,7 +64,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
   {{- end -}}
 
   {{- if and (not $thumbnail) $first_section -}}
-    {{- with $first_section.Params.cover.image -}}
+    {{- with $first_section.Params.cover.image | default $first_section.Section -}}
       {{- $thumbnail = ($first_section.Resources.ByType "image").GetMatch (printf "*%s*" .) -}}
     {{- end -}}
   {{- end -}}
@@ -72,15 +72,12 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 {{- with $thumbnail -}}
   {{- $key := partialCached "utils/cache_key.html" $page $page -}}
-
   <figure class="thumbnail">
 
     {{- if reflect.IsImageResource . -}}
-
       {{- partialCached "utils/process_image.html" (dict
         "image" .
         "desc" $page.LinkTitle
-        "attributes" dict
       ) $key -}}
 
     {{- else -}}
