@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore the FreeCAD community's opt-in telemetry, from FreeCAD releases and screen sizes to workbench settings and installed add-ons.">
+<title>Telemetry · FreeCAD Community</title>
+<link rel="icon" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4KPHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiCiAgeG1sbnM6Y2M9Imh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL25zIyIKICB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iCiAgdmVyc2lvbj0iMS4xIgogIGlkPSJmYXZpY29uIgogIHZpZXdCb3g9IjAgMCA0MCA0OCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0ibm9uZSI+CiAgPHRpdGxlPkZyZWVDQUQtc3ltYm9sPC90aXRsZT4KICA8bWV0YWRhdGE+CiAgICA8cmRmOlJERj4KICAgICAgPGNjOldvcmsgcmRmOmFib3V0PSIiPgogICAgICAgIDxkYzp0aXRsZT5GcmVlQ0FELXN5bWJvbDwvZGM6dGl0bGU+CiAgICAgICAgPGRjOmNyZWF0b3I+CiAgICAgICAgICA8Y2M6QWdlbnQ+CiAgICAgICAgICAgIDxkYzp0aXRsZT5TZWJhc3RpYW4gVGFiYXJlcyBBbWF5YSAoc3l0YWJhcmVzYSksIE1heCBXaWxmaW5nZXIgKG1heHd4eXopPC9kYzp0aXRsZT4KICAgICAgICAgIDwvY2M6QWdlbnQ+CiAgICAgICAgPC9kYzpjcmVhdG9yPgogICAgICAgIDxkYzpwdWJsaXNoZXI+CiAgICAgICAgICA8Y2M6QWdlbnQ+CiAgICAgICAgICAgIDxkYzp0aXRsZT5UaGUgRnJlZUNBRCBwcm9qZWN0IGFzc29jaWF0aW9uIEFJU0JMIChGUEEpPC9kYzp0aXRsZT4KICAgICAgICAgIDwvY2M6QWdlbnQ+CiAgICAgICAgPC9kYzpwdWJsaXNoZXI+CiAgICAgICAgPGRjOmRhdGU+MjAyNC0wNi0wMTwvZGM6ZGF0ZT4KICAgICAgICA8ZGM6ZGVzY3JpcHRpb24+QSB3aGl0ZSBsZXR0ZXIgRiBvbiBhIGJhY2tncm91bmQgdGhhdCBpcyBzcGxpdCBkaWFnb25hbGx5IGluIGhhbGYsIGJsdWUgb24gdGhlIGJvdHRvbSB3aXRoIGEgc2hhcGUgb2YgYSBnZWFyIGFuZCByZWQgb24gdGhlIHRvcC48L2RjOmRlc2NyaXB0aW9uPgogICAgICA8L2NjOldvcms+CiAgICA8L3JkZjpSREY+CiAgPC9tZXRhZGF0YT4KICA8cGF0aAogICAgZmlsbD0iIzQxOGZkZSIKICAgIGQ9Im0gNDAsOCAtOCw4IEggMTYgdiA2IGggOCB2IDggaCAtOCB2IDEwIGwgLTgsOCBoIDguMSBjIDAuNiwwIDEuMSwtMC40IDEuMywtMSBsIDEuNSwtNC41IGMgMC4xLC0wLjQgMC41LC0wLjggMC45LC0wLjkgbCAxLjEsLTAuNCBjIDAuNCwtMC4xIDAuOSwtMC4xIDEuMywwLjIgbCAzLjgsMi44IGMgMC41LDAuNCAxLjIsMC40IDEuNywwIGwgMy40LC0yLjUgYyAwLjUsLTAuNCAwLjcsLTEgMC41LC0xLjYgbCAtMS41LC00LjUgYyAtMC4xLC0wLjQgLTAuMSwtMC45IDAuMiwtMS4zIGwgMC43LC0xIGMgMC4zLC0wLjQgMC43LC0wLjYgMS4xLC0wLjYgbCA0LjcsMCBjIDAuNiwwIDEuMSwtMC40IDEuMywtMSBsIDEuMywtNCBjIDAuMiwtMC42IDAsLTEuMiAtMC41LC0xLjYgTCAzNS4xLDIzLjcgYyAtMC40LC0wLjMgLTAuNiwtMC43IC0wLjYsLTEuMSBWIDIxLjQgYyAwLC0wLjUgMC4yLC0wLjkgMC42LC0xLjEgbCA0LjQsLTMuMiBDIDM5LjgsMTYuOSA0MCwxNi40IDQwLDE2IFoiIC8+CiAgPHBhdGgKICAgIGZpbGw9IiNmZjU4NWQiCiAgICBkPSJtIDMyLDAgLTgsOCBoIDggdiA4IEwgNDAsOCBWIDAgWiBNIDgsMzIgMCw0MCB2IDggaCA4IGwgOCwtOCBIIDggWiIgLz4KICA8cGF0aAogICAgZmlsbD0iI2NiMzMzYiIKICAgIGQ9Ik0gOCwwIDAsOCBWIDQwIEwgOCwzMiBWIDggSCAyNCBMIDMyLDAgWiIgLz4KICA8cGF0aAogICAgZmlsbD0iI2ZmZmZmZiIKICAgIGQ9Im0gOCw0MCBoIDggViAzMCBoIDggViAyMiBIIDE2IFYgMTYgSCAzMiBWIDggSCA4IFoiIC8+Cjwvc3ZnPg==">
+<style>:root {
+  color-scheme: light;
+  --ink:#202a3a; --muted:#536376; --line:#d4dde5; --surface:#fff; --soft:#f2f5f8;
+  --blue:#255ca5; --blue-soft:#e7f0fd; --teal:#197a78; --purple:#78579c; --orange:#a6541c;
+  --hero:#e8f0f8; --secondary:var(--ink); --header:var(--surface);
+  font:100%/1.52 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark; --ink:#edf1f6; --muted:#acbbca; --line:#394a5d; --surface:#1a2532; --soft:#222f3d;
+  --blue:#8bbcfc; --blue-soft:#283e59; --teal:#71ccc1; --purple:#bea3eb; --orange:#f8ad78; --hero:#23364a;
+}
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); background:var(--surface)}
+a {color:var(--blue);text-underline-offset:.18em}
+button,input,select {font:inherit;color:inherit}
+button,select,summary {cursor:pointer}
+button,input,select {accent-color:var(--blue)}
+:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
+[hidden] {display:none!important}
+.frame {max-width:1220px;margin-inline:auto;padding-inline:clamp(18px,4vw,64px)}
+.skip {position:absolute;top:-10em;left:1em;z-index:50;background:var(--surface);padding:.6em}
+.skip:focus {top:.4em}
+.site-header {border-bottom:1px solid var(--line);background:var(--header)}
+.site-header .frame {min-height:68px;display:flex;align-items:center;gap:1rem .9rem;justify-content:space-between}
+.brand {display:flex;align-items:center;color:var(--ink);width:141px;flex-shrink:0}
+.brand svg {display:block;width:100%;height:auto}
+.global-nav {display:flex;align-items:center;gap:clamp(.7rem,1.8vw,1.5rem);margin-left:auto}
+.global-nav a {color:var(--muted);font-weight:550;font-size:.91rem;text-decoration:none}
+.global-nav a:hover,.global-nav .active {color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+.global-nav a.donate {border:1px solid var(--line);border-radius:6px;padding:.38rem .8rem;color:var(--ink)}
+.global-controls {display:flex;align-items:center;gap:.5rem}
+.header-btn {border:1px solid var(--line);border-radius:6px;background:var(--surface);min-height:36px;min-width:36px;padding:.28rem .55rem;font-size:.9rem}
+.header-btn:hover {background:var(--soft)}
+.mobile-menu {display:none}
+.hero {background:var(--hero);border-bottom:1px solid var(--line)}
+.hero-grid {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,.65fr);gap:clamp(2rem,8vw,7rem);align-items:center;padding-block:clamp(1.7rem,4.3vw,3.4rem)}
+.crumb {font-size:.87rem;display:flex;align-items:center;gap:.55rem;color:var(--muted);margin-bottom:1rem}
+.crumb a {color:var(--muted);text-decoration:none}.crumb a:hover{text-decoration:underline}
+h1,h2,h3,h4,p {margin:0}
+.hero h1 {font-size:clamp(2.65rem,5.8vw,4.8rem);letter-spacing:-.058em;line-height:1.02;margin:0 0 .8rem;font-weight:720}
+.intro {max-width:39em;font-size:clamp(1rem,1.75vw,1.16rem);color:var(--muted);line-height:1.5}
+.snapshot {margin-top:1.25rem;display:flex;align-items:center;gap:.45rem;font-size:.875rem;font-weight:600}
+.snapshot span{height:.58rem;width:.58rem;border-radius:50%;background:var(--teal)}
+.sample {border-inline-start:1px solid var(--line);padding-inline-start:clamp(1.25rem,3vw,2.2rem)}
+.sample .stat {font-size:clamp(2.2rem,4.2vw,3.4rem);font-weight:690;letter-spacing:-.055em;line-height:1}
+.sample .stat-label {font-size:1rem;font-weight:550;margin:.3rem 0}
+.sample svg {display:block;width:100%;height:65px;overflow:visible}
+.sample .axis-ends {display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.page-layout {display:grid;grid-template-columns:clamp(155px,17vw,205px) minmax(0,1fr);gap:clamp(1.7rem,4vw,4.5rem);align-items:start;padding-block:2.8rem 3rem}
+.page-index {position:sticky;top:1.5rem}
+.page-index .index-title {font-weight:650;margin-bottom:.8rem}
+.page-index a {color:var(--muted);text-decoration:none;display:block;padding:.45rem .75rem;font-size:.92rem;border-inline-start:2px solid var(--line);line-height:1.35}
+.page-index a:hover,.page-index a[aria-current] {color:var(--blue);background:var(--blue-soft);border-color:var(--blue)}
+.index-toggle {display:none}
+.sections {min-width:0}
+.page-section {scroll-margin-top:1.2rem;padding-block:2.6rem 3.2rem;border-top:1px solid var(--line)}
+.page-section:first-child {border-top:0;padding-top:0}
+.page-section:last-child {padding-bottom:0}
+.section-head {margin-bottom:1.45rem}
+.section-head h2 {font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.12;letter-spacing:-.045em;font-weight:680;margin-bottom:.45rem}
+.section-head p {color:var(--muted);max-width:66ch}
+.panels {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.platform-panel {padding:clamp(.85rem,1.55vw,1.35rem);min-width:0}
+.platform-panel+.platform-panel {border-inline-start:1px solid var(--line)}
+.platform-panel h3 {font-size:1.03rem;font-weight:650;line-height:1.25}
+.source-count {color:var(--muted);font-size:.82rem;margin:.2rem 0 1.15rem}
+.panel-track {display:flex;height:.55rem;border-radius:3px;overflow:hidden;margin-bottom:.8rem}
+.platform-row {margin:.55rem 0 0;display:flex;justify-content:space-between;gap:.4rem;align-items:center;font-size:.91rem}
+.platform-row span:first-child{overflow-wrap:anywhere}
+.platform-row b {font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.platform-panel summary {font-size:.85rem;color:var(--blue);margin-top:.75rem}
+.platform-detail {margin-top:.5rem;font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.site-footer {border-top:1px solid var(--line);background:var(--soft);color:var(--muted)}
+.site-footer .frame {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5rem;padding-block:1.4rem;font-size:.87rem}
+.site-footer nav {display:flex;gap:1.2rem;flex-wrap:wrap}
+.site-footer a {color:var(--muted)}
+.method {max-width:74ch;color:var(--muted);margin-bottom:.8rem}
+.sources {display:flex;gap:.75rem 1.2rem;flex-wrap:wrap;font-size:.92rem}
+.noscript {padding:1rem;border:1px solid var(--line);margin-bottom:1rem}
+@media(max-width:850px){
+  .page-layout {display:block;padding-top:1.4rem}
+  .page-index {position:static;margin-bottom:1.8rem;border-bottom:1px solid var(--line);padding-bottom:1rem}
+  .page-index .index-title {display:none}
+  .index-toggle {display:block;color:var(--blue);font-weight:600;border:0;background:none;padding:0;min-height:36px;text-align:left}
+  .page-index nav {display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;padding-top:.5rem}
+  .page-index.open nav {display:grid}
+}
+@media(max-width:730px){
+  .site-header .frame {position:relative;min-height:54px}
+  .brand{width:118px}
+  .global-nav {display:none;position:absolute;inset:100% 0 auto;background:var(--surface);z-index:5;border:1px solid var(--line);padding:.85rem 1.1rem;box-shadow:0 8px 20px #14213718}
+  .global-nav.open {display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .global-nav a {padding:.35rem 0}
+  .global-nav a.donate {border:0;padding:.35rem 0}
+  .mobile-menu {display:inline-block}
+  .hero-grid {grid-template-columns:1fr;gap:1.35rem}
+  .sample {border:0;display:grid;grid-template-columns:minmax(7rem,.75fr) minmax(8rem,1fr);column-gap:1rem;align-items:end;padding:1rem 0 0;border-top:1px solid var(--line)}
+  .sample .stat,.sample .stat-label{grid-column:1;line-height:1.16;margin:0;align-self:center}
+  .sample .stat-label {font-size:.84rem}
+  .sample svg {grid-column:2;grid-row:1;height:36px}
+  .sample .axis-ends {grid-column:2;grid-row:2}
+  .panels {grid-template-columns:1fr}
+  .platform-panel+.platform-panel{border-inline-start:0;border-top:1px solid var(--line)}
+  .platform-panel{padding:1rem}
+  .platform-panel .source-count {margin-bottom:.7rem}
+  .page-section {padding-block:1.9rem 2rem}
+}
+@media print {
+  .site-header,.page-index,.site-footer,.global-controls{display:none}
+  .page-layout{display:block}.hero-grid{grid-template-columns:2fr 1fr}
+}
+
+.fc-cmp {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.fc-cmp [hidden] { display: none !important; }
+.fc-cmp p { margin: 0; }
+.fc-cmp .fc-cmp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .65rem 1rem;
+}
+.fc-cmp .fc-cmp-field {
+  display: grid;
+  gap: .35rem;
+  width: fit-content;
+  max-width: 100%;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.fc-cmp .fc-cmp-field select {
+  max-width: 100%;
+  padding: .43rem 1.6rem .43rem .62rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  min-height: 2.4rem;
+}
+.fc-cmp .fc-cmp-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: .45rem;
+  padding: 2px;
+}
+.fc-cmp .fc-cmp-toggle button {
+  border: 0;
+  border-radius: .3rem;
+  padding: .43rem .65rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fc-cmp .fc-cmp-toggle button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.fc-cmp .fc-cmp-note,
+.fc-cmp .fc-cmp-axis,
+.fc-cmp .fc-cmp-rankhead {
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.fc-cmp .fc-cmp-chart { min-width: 0; }
+.fc-cmp .fc-cmp-release, .fc-cmp .fc-cmp-heat {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .89rem;
+}
+.fc-cmp .fc-cmp-release th, .fc-cmp .fc-cmp-release td {
+  text-align: left;
+  padding: .65rem .55rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+.fc-cmp .fc-cmp-release th:first-child { padding-left: 0; }
+.fc-cmp .fc-cmp-release :is(th,td):last-child { padding-right: 0; }
+.fc-cmp .fc-cmp-release thead th {
+  font-size: .74rem;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fc-cmp .fc-cmp-release tbody th { font-weight: 600; }
+.fc-cmp .fc-cmp-release th:nth-child(2) { width: 54%; }
+.fc-cmp .fc-cmp-release .fc-cmp-numeric { text-align: right; white-space: nowrap; }
+.fc-cmp .fc-cmp-bars {
+  display: grid;
+  gap: 4px;
+}
+.fc-cmp .fc-cmp-track {
+  display: block;
+  height: .36rem;
+  background: var(--soft);
+  border-radius: 2px;
+}
+.fc-cmp .fc-cmp-bar { display: block; height: 100%; border-radius: inherit; }
+.fc-cmp .fc-cmp-first { background-color: var(--blue); }
+.fc-cmp .fc-cmp-second { background-color: var(--teal); }
+.fc-cmp .fc-cmp-swatch {
+  display: inline-block;
+  width: .52rem;
+  height: .52rem;
+  border-radius: 50%;
+  margin-right: .35rem;
+}
+.fc-cmp .fc-cmp-link, .fc-cmp .fc-cmp-width-link {
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  background: none;
+  color: var(--blue);
+  border: 0;
+  width: fit-content;
+  text-align: left;
+  cursor: pointer;
+}
+.fc-cmp .fc-cmp-link { padding: .35rem 0; }
+.fc-cmp .fc-cmp-width-link { padding: .19rem 0; }
+.fc-cmp :is(.fc-cmp-link,.fc-cmp-width-link):hover { text-decoration: underline; }
+.fc-cmp .fc-cmp-fit, .fc-cmp .fc-cmp-widths { display: grid; gap: .85rem; }
+.fc-cmp .fc-cmp-axis { text-align: center; margin: 0 0 .25rem 3.5rem; }
+.fc-cmp .fc-cmp-heat { border-collapse: separate; border-spacing: .24rem; table-layout: fixed; }
+.fc-cmp .fc-cmp-heat :is(th,td) { padding: 0; border: 0; background: transparent; }
+.fc-cmp .fc-cmp-heat th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: .78rem;
+  text-align: center;
+}
+.fc-cmp .fc-cmp-heat th:first-child { width: 3.65rem; text-align: left; }
+.fc-cmp .fc-cmp-cell {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: .3rem;
+  background-color: var(--blue-soft);
+  background-color: color-mix(in srgb, var(--blue) var(--fc-depth), var(--surface));
+  color: var(--ink);
+  padding: .3rem .1rem;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fc-cmp .fc-cmp-cell[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+.fc-cmp .fc-cmp-cell:hover { outline: 1px solid var(--ink); outline-offset: -2px; }
+.fc-cmp .fc-cmp-readout {
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.fc-cmp .fc-cmp-rankhead, .fc-cmp .fc-cmp-rank {
+  display: grid;
+  align-items: center;
+  gap: .6rem;
+}
+.fc-cmp .fc-cmp-rankhead { grid-template-columns: 1fr auto; font-weight: 600; }
+.fc-cmp .fc-cmp-rank {
+  grid-template-columns: minmax(7.75rem, auto) minmax(1.2rem, 1fr) minmax(6.5rem, auto);
+  padding: .45rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .85rem;
+}
+.fc-cmp .fc-cmp-count { text-align: right; white-space: nowrap; }
+.fc-cmp button:focus-visible, .fc-cmp select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .fc-cmp .fc-cmp-release th:nth-child(2) { width: 33%; }
+  .fc-cmp .fc-cmp-release :is(th,td) { padding-left: .25rem; padding-right: .25rem; }
+  .fc-cmp .fc-cmp-heat { border-spacing: .14rem; }
+  .fc-cmp .fc-cmp-heat th:first-child { width: 2.9rem; }
+  .fc-cmp .fc-cmp-rank { grid-template-columns: minmax(6.25rem, auto) minmax(1rem, 1fr) minmax(5.2rem, auto); }
+}
+@media (max-width: 400px) {
+  .fc-cmp .fc-cmp-release th:nth-child(2) { width: auto; }
+  .fc-cmp .fc-cmp-swatch { width: .4rem; height: .4rem; margin-right: .18rem; }
+  .fc-cmp .fc-cmp-cell { font-size: .75rem; }
+  .fc-cmp .fc-cmp-rank { gap: .28rem; }
+}
+
+.fct-preferences {
+  color: var(--ink);
+  min-width: 0;
+}
+
+.fct-preferences .fct-question {
+  display: grid;
+  grid-template-columns: minmax(0, .77fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(1.75rem, 5vw, 5rem);
+  padding: clamp(1.75rem, 4vw, 3rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.fct-preferences .fct-intro,
+.fct-preferences .fct-chart { min-width: 0; }
+
+.fct-preferences .fct-intro h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.fct-preferences .fct-sample,
+.fct-preferences .fct-takeaway { margin: 0; }
+
+.fct-preferences .fct-sample {
+  margin-top: .6rem;
+  color: var(--muted);
+  font-size: .79rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fct-preferences .fct-takeaway {
+  margin-top: 1rem;
+  color: var(--ink);
+  font-size: .94rem;
+  line-height: 1.5;
+  max-width: 42ch;
+}
+
+.fct-preferences .fct-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+
+.fct-preferences .fct-table th,
+.fct-preferences .fct-table td {
+  color: var(--ink);
+  border: 0;
+  text-align: start;
+  background: none;
+  line-height: 1.4;
+  padding: .45rem .5rem;
+  vertical-align: middle;
+}
+
+.fct-preferences .fct-table thead th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: .76rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.fct-preferences .fct-table th:first-child { padding-inline-start: 0; }
+.fct-preferences .fct-table tr > :last-child { padding-inline-end: 0; }
+.fct-preferences .fct-table tbody th { font-weight: 500; overflow-wrap: anywhere; }
+.fct-preferences .fct-table tr[hidden] { display: none; }
+.fct-preferences .fct-table tbody tr + tr { border-top: 1px solid var(--line); }
+.fct-preferences .fct-table thead th + th,
+.fct-preferences .fct-table .fct-num,
+.fct-preferences .fct-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.fct-preferences .fct-details { margin-top: .85rem; }
+.fct-preferences .fct-details > summary,
+.fct-preferences .fct-expand {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--blue);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.fct-preferences .fct-details > summary { padding: .4rem 0; }
+.fct-preferences .fct-details[open] > summary { margin-bottom: .35rem; }
+.fct-preferences .fct-expand {
+  display: block;
+  appearance: none;
+  padding: .4rem 0;
+  margin: .4rem 0 0;
+  background: transparent;
+  border: 0;
+  text-align: start;
+}
+
+.fct-preferences .fct-expand::before { content: '+'; margin-inline-end: .4rem; }
+.fct-preferences .fct-expand[aria-expanded="true"]::before { content: '−'; }
+.fct-preferences .fct-details > summary:hover,
+.fct-preferences .fct-expand:hover { text-decoration: underline; }
+.fct-preferences :is(button, summary):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.fct-preferences .fct-strip {
+  display: flex;
+  height: 1.7rem;
+  border-radius: .25rem;
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.fct-preferences .fct-strip > span { display: block; }
+.fct-preferences .fct-legend {
+  display: grid;
+  gap: .48rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fct-preferences .fct-startup .fct-legend { margin-top: .85rem; }
+.fct-preferences .fct-legend li {
+  display: grid;
+  grid-template-columns: .65rem minmax(0, 1fr) auto;
+  gap: .5rem;
+  align-items: center;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+.fct-preferences .fct-legend-name { overflow-wrap: anywhere; }
+.fct-preferences .fct-swatch { width: .6rem; height: .6rem; border-radius: 50%; }
+.fct-preferences .fct-legend strong { font-weight: 600; }
+
+.fct-preferences .fct-orbit {
+  display: grid;
+  grid-template-columns: minmax(5.75rem, .66fr) minmax(8.5rem, 1fr);
+  align-items: center;
+  gap: clamp(.75rem, 2.4vw, 1.65rem);
+}
+
+.fct-preferences .fct-ring {
+  display: grid;
+  place-items: center;
+  width: min(100%, 10rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-inline: auto;
+}
+
+.fct-preferences .fct-ring-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.fct-preferences .fct-ring-center strong {
+  font-size: clamp(1.12rem, 2.2vw, 1.65rem);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.fct-preferences .fct-ring-center span,
+.fct-preferences .fct-axis-title,
+.fct-preferences .fct-column-caption { color: var(--muted); font-size: .75rem; }
+
+.fct-preferences .fct-axis-title,
+.fct-preferences .fct-column-caption { display: block; }
+.fct-preferences .fct-column-caption { margin-top: 1.8rem; text-align: center; }
+.fct-preferences .fct-column-box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  height: 8.4rem;
+  gap: .45rem;
+  margin-top: 1rem;
+}
+
+.fct-preferences .fct-axis {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  margin-block: -.375rem;
+  font-size: .6875rem;
+  line-height: .75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.fct-preferences .fct-column-list {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%);
+  border-top: 1px solid var(--line);
+}
+
+.fct-preferences .fct-column {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: end;
+  justify-content: center;
+}
+
+.fct-preferences .fct-column-fill {
+  position: relative;
+  width: min(52%, 2.4rem);
+  background: var(--blue);
+  border-radius: 2px 2px 0 0;
+}
+
+.fct-preferences .fct-column-value,
+.fct-preferences .fct-column-name {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fct-preferences .fct-column-value { bottom: calc(100% + .27rem); }
+.fct-preferences .fct-column-name { top: calc(100% + .4rem); }
+.fct-preferences .fct-ranked-table { table-layout: fixed; }
+.fct-preferences .fct-ranked-table thead th:first-child { width: 37%; }
+.fct-preferences .fct-ranked-table thead th:last-child { width: 4.1rem; }
+.fct-preferences .fct-ranked-measure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.6rem;
+  align-items: center;
+  gap: .55rem;
+}
+
+.fct-preferences .fct-track {
+  display: block;
+  height: .42rem;
+  background: var(--soft);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.fct-preferences .fct-track > span { display: block; height: 100%; background: var(--blue); }
+
+@media (max-width: 760px) {
+  .fct-preferences .fct-question { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .fct-preferences .fct-takeaway { margin-top: .55rem; max-width: unset; }
+  .fct-preferences .fct-orbit { max-width: 32rem; }
+}
+
+@media (max-width: 420px) {
+  .fct-preferences .fct-ranked-table thead th:first-child { width: 39%; }
+  .fct-preferences .fct-ranked-table thead th:last-child { width: 3.5rem; }
+  .fct-preferences .fct-ranked-measure { grid-template-columns: minmax(0, 1fr) 3rem; gap: .3rem; }
+  .fct-preferences .fct-column-value { font-size: .6875rem; }
+}
+
+@media (pointer: coarse) {
+  .fct-preferences .fct-details > summary,
+  .fct-preferences .fct-expand { min-height: 44px; align-content: center; }
+}
+
+.telemetry-list {
+  container-type: inline-size;
+  color: var(--ink);
+}
+.telemetry-list [hidden] { display: none !important; }
+.telemetry-list .tl-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.telemetry-list .tl-intro,
+.telemetry-list .tl-note {
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+.telemetry-list .tl-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.telemetry-list .tl-label {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+  width: min(100%, 23rem);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.telemetry-list .tl-search {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: .5rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.telemetry-list .tl-button {
+  min-height: 2.65rem;
+  padding: .5rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.telemetry-list .tl-button:hover { background: var(--soft); }
+.telemetry-list :is(.tl-search, .tl-button, tr):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.telemetry-list .tl-status,
+.telemetry-list .tl-axis {
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.telemetry-list .tl-status { margin: .75rem 0 .5rem; }
+.telemetry-list .tl-table {
+  width: 100%;
+  margin: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.telemetry-list .tl-table tr { background: transparent; }
+.telemetry-list .tl-table :is(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: .63rem .5rem;
+  vertical-align: middle;
+}
+.telemetry-list .tl-table thead th {
+  color: var(--muted);
+  font-size: .77rem;
+  font-weight: 600;
+}
+.telemetry-list .tl-table th:first-child { padding-left: 0; }
+.telemetry-list .tl-table :is(th, td):last-child { padding-right: 0; }
+.telemetry-list .tl-name {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: left;
+}
+.telemetry-list .tl-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.telemetry-list.tl-addons .tl-number { width: 6.5rem; }
+.telemetry-list.tl-workbenches .tl-number { width: 5rem; }
+.telemetry-list.tl-workbenches thead .tl-name { width: 25%; }
+.telemetry-list .tl-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 .35rem;
+  white-space: nowrap;
+}
+.telemetry-list .tl-count-label { display: inline-flex; align-items: center; gap: .36rem; }
+.telemetry-list .tl-key,
+.telemetry-list .tl-dot {
+  width: .55rem;
+  height: .55rem;
+  display: inline-block;
+}
+.telemetry-list .tl-enabled { background: var(--blue); border-radius: 100%; }
+.telemetry-list .tl-disabled { background: var(--purple); }
+.telemetry-list .tl-key.tl-disabled { transform: rotate(45deg); }
+.telemetry-list .tl-track {
+  position: relative;
+  margin: 0 .35rem;
+  height: 1rem;
+  background: linear-gradient(var(--line), var(--line)) center/100% 1px no-repeat;
+}
+.telemetry-list .tl-track > * { position: absolute; top: 50%; }
+.telemetry-list .tl-connector { height: 2px; background: var(--muted); opacity: .55; transform: translateY(-50%); }
+.telemetry-list .tl-dot.tl-enabled { transform: translate(-50%, -50%); }
+.telemetry-list .tl-dot.tl-disabled { transform: translate(-50%, -50%) rotate(45deg); }
+.telemetry-list .tl-tied .tl-enabled { top: 26%; }
+.telemetry-list .tl-tied .tl-disabled { top: 74%; }
+.telemetry-list .tl-more { margin-top: 1rem; }
+.telemetry-list .tl-note { margin: .75rem 0 0; }
+
+@container (max-width: 34rem) {
+  .telemetry-list.tl-addons .tl-number { width: 5.25rem; }
+  .telemetry-list.tl-addons .tl-number:last-child { width: 4.15rem; }
+  .telemetry-list.tl-workbenches .tl-table,
+  .telemetry-list.tl-workbenches thead,
+  .telemetry-list.tl-workbenches tbody { display: block; }
+  .telemetry-list.tl-workbenches tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "label enabled disabled" "axis axis axis";
+    align-items: center;
+    gap: .25rem .75rem;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .telemetry-list.tl-workbenches .tl-table :is(th, td) { padding: 0; border: 0; width: auto; }
+  .telemetry-list.tl-workbenches .tl-name { grid-area: label; }
+  .telemetry-list.tl-workbenches .tl-chart { grid-area: axis; }
+  .telemetry-list.tl-workbenches .tl-number:nth-child(3) { grid-area: enabled; width: 4.4rem; }
+  .telemetry-list.tl-workbenches .tl-number:nth-child(4) { grid-area: disabled; width: 4.6rem; }
+}
+</style>
+<script>try{let c=localStorage.getItem('fc-telemetry-color');document.documentElement.dataset.theme=c||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to telemetry</a>
+<header class="site-header"><div class="frame">
+<a href="https://www.freecad.org/" class="brand" aria-label="FreeCAD homepage"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:cc="http://creativecommons.org/ns#"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  version="1.1"
+  id="wordmark"
+  viewBox="0 0 192 48"
+  fill="none"
+  stroke="none">
+  <metadata>
+    <rdf:RDF>
+      <cc:Work rdf:about="">
+        <dc:date>2024-06-01</dc:date>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>Sebastian Tabares Amaya (sytabaresa), Max Wilfinger (maxwxyz)</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:publisher>
+          <cc:Agent>
+            <dc:title>The FreeCAD project association AISBL (FPA)</dc:title>
+          </cc:Agent>
+        </dc:publisher>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <path
+    fill="var(--secondary)"
+    d="M 57.1,35.9 V 11.9 h 12.2 v 2.1 h -9.8 v 8.7 h 9.4 v 2.2 H 59.6 V 35.9 Z m 15.1,0 V 18.2 h 2.3 v 2.5 c 1.0,-2.0 2.4,-2.9 5.1,-3.0 v 2.3 c -3.4,0.3 -5.1,2.1 -5.1,5.4 V 35.9 Z M 98.9,27.9 H 82.7 c 0.2,3.5 3.3,6.3 6.9,6.3 2.8,0 5.2,-1.6 6.3,-4.0 h 2.4 C 97.1,33.8 93.6,36.3 89.8,36.3 c -5.3,0 -9.3,-4.1 -9.3,-9.3 0,-5.2 4.0,-9.2 9.1,-9.2 3.5,0 6.7,1.8 8.3,4.8 0.7,1.5 1.1,3.0 1.1,5.3 z m -16.0,-2.2 h 13.6 c -0.8,-3.5 -3.4,-5.7 -6.9,-5.7 -3.4,0 -6.1,2.3 -6.7,5.7 z m 37.2,2.2 h -16.1 c 0.2,3.5 3.3,6.3 6.9,6.3 2.8,0 5.2,-1.6 6.3,-4.0 h 2.4 c -1.3,3.7 -4.8,6.3 -8.6,6.3 -5.3,0 -9.3,-4.1 -9.3,-9.3 0,-5.2 4.0,-9.2 9.1,-9.2 3.5,0 6.7,1.8 8.3,4.8 0.7,1.5 1.1,3.0 1.1,5.3 z m -16.0,-2.2 h 13.6 c -0.8,-3.5 -3.4,-5.7 -6.9,-5.7 -3.4,0 -6.1,2.3 -6.7,5.7 z m 36.9,3.6 h 5.2 c -1.9,4.4 -6.2,7.1 -11.0,7.1 -7.0,0 -12.6,-5.5 -12.6,-12.5 0,-6.8 5.5,-12.3 12.3,-12.3 3.0,0 5.9,1.1 8.2,2.9 1.5,1.4 2.2,2.4 3.2,4.5 h -5.0 c -1.6,-2.1 -3.5,-3.1 -6.3,-3.1 -2.4,0 -4.6,1.0 -5.9,2.7 -1.3,1.5 -2.0,3.5 -2.0,5.5 0,4.5 3.6,8.2 8.1,8.2 2.3,0 3.9,-0.8 5.9,-2.9 z m 5.7,6.7 10.0,-24.0 h 3.5 L 170.2,35.9 h -4.9 l -2.5,-6.2 h -8.6 l -2.7,6.2 z m 9.1,-10.4 h 5.2 l -2.5,-7.3 z M 172.8,35.9 V 11.9 h 5.5 c 3.9,0 6.8,0.6 8.7,1.9 C 190.2,15.9 192.0,19.6 192.0,23.9 c 0,5.0 -2.2,9.0 -6.1,10.7 -1.9,1.0 -4.0,1.3 -7.5,1.3 z m 4.5,-4.2 h 1.0 c 2.7,0 4.6,-0.3 5.8,-1.1 2.1,-1.2 3.5,-3.7 3.5,-6.7 0,-3.1 -1.5,-5.7 -3.8,-6.9 -1.4,-0.6 -2.9,-0.8 -5.6,-0.8 h -0.8 z" />
+  <path
+    fill="#418fde"
+    d="m 40,8 -8,8 H 16 v 6 h 8 v 8 h -8 v 10 l -8,8 h 8.1 c 0.6,0 1.1,-0.4 1.3,-1 l 1.5,-4.5 c 0.1,-0.4 0.5,-0.8 0.9,-0.9 l 1.1,-0.4 c 0.4,-0.1 0.9,-0.1 1.3,0.2 l 3.8,2.8 c 0.5,0.4 1.2,0.4 1.7,0 l 3.4,-2.5 c 0.5,-0.4 0.7,-1 0.5,-1.6 L 30.1,35.6 C 30,35.2 30,34.7 30.3,34.3 l 0.7,-1 c 0.3,-0.4 0.7,-0.6 1.1,-0.6 h 4.7 c 0.6,0 1.1,-0.4 1.3,-1 l 1.3,-4 c 0.2,-0.6 0,-1.2 -0.5,-1.6 L 35.1,23.7 C 34.7,23.4 34.5,23 34.5,22.6 v -1.2 c 0,-0.5 0.2,-0.9 0.6,-1.1 l 4.4,-3.2 C 39.8,16.9 40,16.4 40,16 Z" />
+  <path
+    fill="#ff585d"
+    d="m 32,0 -8,8 h 8 v 8 L 40,8 V 0 Z M 8,32 0,40 v 8 h 8 l 8,-8 H 8 Z" />
+  <path
+    fill="#cb333b"
+    d="M 8,0 0,8 V 40 L 8,32 V 8 h 16 l 8,-8 z" />
+  <path
+    fill="#ffffff"
+    d="m 8,40 h 8 V 30 h 8 V 22 H 16 V 16 H 32 V 8 H 8 Z" />
+</svg></a>
+<nav id="global-nav" class="global-nav" aria-label="FreeCAD website">
+<a href="https://www.freecad.org/features/">Features</a><a href="https://www.freecad.org/download/">Download</a><a href="https://www.freecad.org/news/">News</a><a class="active" href="https://www.freecad.org/community/">Community</a><a href="https://www.freecad.org/docs/">Documentation</a><a class="donate" href="https://www.freecad.org/donate/">Donate</a>
+</nav>
+<div class="global-controls"><button class="header-btn" type="button" id="theme" aria-label="Switch color theme" title="Switch color theme"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" style="display:block" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/></svg></button><button type="button" class="header-btn mobile-menu" id="site-menu" aria-expanded="false" aria-controls="global-nav">Menu</button></div>
+</div></header>
+<main id="main">
+<div class="hero"><div class="frame hero-grid">
+<div><nav class="crumb" aria-label="Breadcrumb"><a href="https://www.freecad.org/community/">Community</a><span aria-hidden="true">/</span><span aria-current="page">Telemetry</span></nav>
+<h1>FreeCAD telemetry</h1>
+<p class="intro">Explore the releases, hardware, and interface settings reported by people who opt in to the FreeCAD Telemetry add-on.</p>
+<p class="snapshot"><span aria-hidden="true"></span>Snapshot of 30 November 2026</p></div>
+<div class="sample"><p class="stat">559</p><p class="stat-label">Participants in this snapshot</p><svg role="img" viewBox="0 0 320 67" preserveAspectRatio="none" aria-label="Participants in the 17 published snapshots, May to November 2026. Ranged from 322 to 559 participants."><polygon points="3,65 3.0,37.32 19.1,37.54 27.15,37.54 64.19,43.86 86.73,47.66 101.23,48.51 123.77,45.97 135.04,44.71 170.47,54.84 191.4,56.95 202.67,57.79 215.55,58.0 226.83,55.89 259.03,45.97 283.18,38.38 294.46,31.0 317.0,8.0 317,65" fill="var(--blue)" opacity=".10"/><polyline points="3.0,37.32 19.1,37.54 27.15,37.54 64.19,43.86 86.73,47.66 101.23,48.51 123.77,45.97 135.04,44.71 170.47,54.84 191.4,56.95 202.67,57.79 215.55,58.0 226.83,55.89 259.03,45.97 283.18,38.38 294.46,31.0 317.0,8.0" fill="none" stroke="var(--blue)" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="317.0" cy="8.0" r="3" fill="var(--blue)"/></svg><div class="axis-ends" aria-hidden="true"><span>May 2026</span><span>Nov 2026</span></div></div>
+</div></div>
+<div class="frame page-layout">
+<aside class="page-index" aria-label="Page contents"><p class="index-title">On this page</p><button type="button" class="index-toggle" aria-controls="contents-nav" aria-expanded="false">On this page ▾</button><nav id="contents-nav" aria-label="Telemetry sections"><a href="#platforms">Platforms</a><a href="#releases">Release comparison</a><a href="#screens">Screen size</a><a href="#preferences">Interface preferences</a><a href="#workbenches">Workbenches</a><a href="#addons">Add-ons</a><a href="#about">About the data</a></nav></aside>
+<div class="sections">
+<noscript><p class="noscript">Enable JavaScript to use the comparisons and search, or read the <a href="https://www.freecad.org/community/telemetry/">published telemetry summary</a>.</p></noscript>
+<section id="platforms" class="page-section"><header class="section-head"><h2>Platforms</h2><p>The operating systems, processors, and Python versions in this snapshot.</p></header><div class="panels"><div class="platform-panel"><h3>Operating system</h3><p class="source-count">553 reports</p><div class="panel-track" aria-hidden="true"><span style="width:47.37794%;background:var(--blue)"></span><span style="width:44.66546%;background:var(--teal)"></span><span style="width:7.95660%;background:var(--purple)"></span></div><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--blue);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>Linux</span><b>47.4%</b></p><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--teal);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>Windows</span><b>44.7%</b></p><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--purple);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>macOS</span><b>8.0%</b></p><details><summary>Reported counts</summary><div class="platform-detail"><p>Linux · 262</p><p>Windows · 247</p><p>macOS · 44</p></div></details></div><div class="platform-panel"><h3>Processor architecture</h3><p class="source-count">553 reports</p><div class="panel-track" aria-hidden="true"><span style="width:93.85172%;background:var(--blue)"></span><span style="width:6.14828%;background:var(--teal)"></span></div><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--blue);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>x86-64</span><b>93.9%</b></p><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--teal);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>ARM64</span><b>6.1%</b></p><details><summary>Original labels and counts</summary><div class="platform-detail"><p>x86_64 · 272</p><p>AMD64 · 247</p><p>arm64 · 33</p><p>aarch64 · 1</p></div></details></div><div class="platform-panel"><h3>Python version</h3><p class="source-count">559 reports</p><div class="panel-track" aria-hidden="true"><span style="width:51.34168%;background:var(--blue)"></span><span style="width:40.07156%;background:var(--teal)"></span><span style="width:6.08229%;background:var(--purple)"></span><span style="width:1.61002%;background:var(--orange)"></span><span style="width:0.53667%;background:var(--muted)"></span><span style="width:0.35778%;background:var(--line)"></span></div><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--blue);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>3.11</span><b>51.3%</b></p><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--teal);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>3.13</span><b>40.1%</b></p><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--purple);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>3.14</span><b>6.1%</b></p><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--orange);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>3.12</span><b>1.6%</b></p><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--muted);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>3.10</span><b>0.5%</b></p><p class="platform-row"><span><i aria-hidden="true" style="display:inline-block;background:var(--line);width:.55em;height:.55em;border-radius:2px;margin-right:.4em"></i>3.15</span><b>0.4%</b></p><details><summary>Reported counts</summary><div class="platform-detail"><p>3.11 · 287</p><p>3.13 · 224</p><p>3.14 · 34</p><p>3.12 · 9</p><p>3.10 · 3</p><p>3.15 · 2</p></div></details></div></div></section>
+<section id="releases" class="page-section"><header class="section-head"><h2>Release comparison</h2><p>Compare FreeCAD version reports across two snapshots.</p></header><div id="release-chart"></div></section>
+<section id="screens" class="page-section"><header class="section-head"><h2>Available screen size</h2><p>See how much desktop space was available on the screen displaying FreeCAD.</p></header><div id="screen-chart"></div></section>
+<section id="preferences" class="page-section"><header class="section-head"><h2>Interface preferences</h2><p>Six settings describe how participants configured their copies of FreeCAD.</p></header><div id="preference-charts"></div></section>
+<section id="workbenches" class="page-section"><header class="section-head"><h2>Workbench configuration</h2><p>Compare how often each workbench appeared in the enabled and disabled lists.</p></header><div id="workbench-chart"></div></section>
+<section id="addons" class="page-section"><header class="section-head"><h2>Add-ons</h2><p>Find an installed add-on and see how many participants reported it.</p></header><div id="addon-list"></div></section>
+<section id="about" class="page-section"><header class="section-head"><h2>About the data</h2></header>
+<p class="method">Participants choose which categories to share. Percentages for a single setting use the reports that contain a value for that setting. Add-on percentages use all 559 participants, and one participant can report several add-ons.</p>
+<p class="method">Each snapshot summarizes the opt-in sample on its own date. Changes in counts or shares can also reflect changes in who participated.</p>
+<div class="sources"><a href="https://github.com/FreeCAD/FreeCAD-Telemetry#shared-data">What the add-on collects</a><a href="https://github.com/FreeCAD/Website/blob/6015ee8043b29a7553ee7f88b3c2770bb23400ee/data/telemetry.json">Snapshot data</a><a href="https://github.com/FreeCAD/Website/commits/main/data/telemetry.json">Snapshot history</a></div>
+</section>
+</div></div></main>
+<footer class="site-footer"><div class="frame"><span>© 2026 FreeCAD · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a></span><nav aria-label="Footer"><a href="https://www.freecad.org/community/">Community</a><a href="https://www.freecad.org/community/telemetry/">Published telemetry page</a><a href="#top">Back to top</a></nav></div></footer>
+<script type="application/json" id="snapshot-data">{"$python_version":{"3.10":3,"3.11":287,"3.12":9,"3.13":224,"3.14":34,"3.15":2},"freecad_version":{"0.21.2":3,"1.0.0":10,"1.0.1":3,"1.0.2":9,"1.1.0":11,"1.1.1":16,"1.1.3":37,"1.1.4":266,"1.2.0":2,"2.1.0":1,"2024.1003.0":1,"2024.1006.0":1,"26.3.0":119,"27.1.0":76},"language":{"Chinese":1,"Chinese (Simplified)":14,"Czech":3,"Dutch":4,"English":306,"French":74,"German":79,"Greek":2,"Hungarian":3,"Italian":4,"Japanese":8,"Polish":4,"Portuguese":2,"Portuguese (Brazilian)":5,"Russian":31,"Spanish":8,"Spanish (Argentina)":1,"Swedish":1,"Turkish":1},"machine":{"AMD64":247,"aarch64":1,"arm64":33,"x86_64":272},"mods":{"1nstant Wiki":24,"3DfindIT for FreeCAD":26,"3d_printing_tools":54,"3dfindit":1,"4doverview":3,"4doverview-main":1,"A Workbench Organizer":27,"A2plus":80,"AIGenFurniture Cabinet Generator":19,"AddFC Workbench":54,"Addon Manager":74,"AirplaneDesign":29,"AlphaNest":1,"AluFrame":2,"Animation FreeCAD":21,"Assembly Companion":2,"Assembly2MuJoCo":6,"Assembly3":25,"Assembly4":50,"Assembly4.1":34,"AssemblyCut":16,"AutoConstrain":21,"BCF Plugin":6,"BIM":4,"BananaForScale":20,"Bearings":3,"Bearings Workbench":2,"Behave-Dark Colors":23,"Beltrami":31,"Better Tool Library":11,"Bill of Materials Workbench":54,"Blueprint":1,"BrickFace":2,"Built-In Preference Packs beta":17,"BulletDesigner":8,"CADBase Library":20,"CADWiz":2,"CAM Lathe Turning":1,"Cables Workbench":78,"CadQuery":6,"Calvinball":1,"CamScripts":12,"CarteGrid - Batch export from varset":7,"Catppuccin":18,"CfdOF":69,"Channels":12,"Claude Code Connector (unofficial)":3,"ColorPalette Theme":36,"Constraint Design":24,"Croquis":2,"Cubinets":3,"Curved Shapes":163,"Curves workbench":296,"CutPlane":2,"DFM":49,"DataManager":1,"Defeaturing Workbench":88,"Design456 workbench":22,"DesignProof":15,"DesignSPHysics":10,"Detessellate":45,"DiscordPresence":6,"Dodo":24,"Dracula":27,"DynamicData":41,"EMStudio":19,"EasyProfileFrame":37,"ElectroMagnetic Workbench":28,"ExtremeProLight":1,"Extrusion Library":3,"FCMCUA Motion Control Workbench":4,"FEM_FrontISTR Workbench":8,"FEMbyGEN":20,"Fasteners Workbench":371,"Feeds & Speeds":35,"FeedsAndSpeeds":4,"Fields":1,"File Explorer":22,"FoamCut":12,"Frame and beams workbench":23,"FrameForge":79,"FrameForgeMod":1,"FrameForge_Mod":2,"Free Body":1,"FreeCAD AI":1,"FreeCAD MCP":18,"FreeCAD Ribbon":37,"FreeCAD Robust MCP Bridge":8,"FreeCAD Workspace Themes":10,"FreeCAD documentation":23,"FreeCAD-Beginner-Assistant":6,"FreeCAD-PCB":28,"FreeCAD-WakaTime":4,"FreeCAD-themes":82,"FreeGrid Workbench":50,"FreeWorks":1,"FreekiCAD":5,"FusedFilamentDesign":146,"GDML workbench":9,"GDT":4,"Gear Designer":9,"GearWorkBench":41,"GenSurf":2,"Grid Params Export":1,"Gridfinity Workbench":101,"HVAC":2,"Help":31,"HexFill":24,"History":59,"HoleRepair":1,"IDF":3,"ImportNurbs workbench":6,"InstrumentInput":2,"InvGears workbench":2,"InventorLoader":35,"KiConnect":18,"KicadStepUp Workbench":68,"LC Solid UI":1,"LCInterlocking":36,"Lapidary":5,"LaserBurn":1,"Lattice2 Workbench":81,"LiveSectionAnalyzer":25,"Loobric":11,"MBDWorkbench":7,"MCP Bridge":43,"MOOC":1,"Machines":19,"Maker Workbench":40,"Manipulator Workbench":59,"Marz Workbench":11,"MaxProFrame":5,"Mesh Remodel":73,"MeshRemodel":2,"MeshStudy":9,"MeshToFeatures":16,"Mnesarco Utils":6,"Molding":1,"Motion Control":4,"Movie Workbench":14,"MyCustomPiping":21,"NativeIFC":1,"NeoRibbon":17,"Nesting":10,"NikraDAP":6,"Nodes":17,"Nordic":26,"Nxt":203,"OSAFE":2,"OSH Automated Documentation":24,"Offline Wiki":3,"Ondsel Lens Addon":12,"OpenDark":1,"OpenSCAD Alternate Importer":32,"OpenSKP Import/Export":2,"OpenSW":2,"OpenTheme":279,"Optics":32,"Optics Design Workbench":17,"Parametric Road":9,"Part-o-magic Workbench":7,"PartDesignUpgrade":11,"Parts Library":27,"PiStock":3,"PieMenu":83,"Pimp My FreeCAD":34,"Pimp My PartDesign":1,"Plot":19,"Plot Workbench":3,"Polyhedra":25,"ProDarkThemePack":30,"Quetzal":36,"Quick Measure":84,"Quick Perforate":1,"Ratchet":5,"Reinforcement":23,"Render":58,"Road":14,"RobotCAD":1,"Rocket":24,"Rotary Moulder Workbench":3,"Runner":5,"STEMFIE Workbench":17,"STEP Joint Import":10,"SaveAndRestore":112,"ScanFit":1,"Screencast Keys":1,"SearchBar":67,"ShapeStrings":9,"SheetMetal Workbench":262,"Ship Workbench":21,"ShowRoom":10,"Silk workbench":75,"SimpleCAD":1,"SimplyPrint":7,"SlendiUI":1,"Smooth":1,"Solar":13,"Solid Design":1,"Standard Beams":21,"Step2Body":1,"Stream Deck Addon":9,"StructureTools":5,"SubD Modeler":12,"Supplemental Materials":28,"SvgWorkbench":24,"Taack PLM":7,"Telemetry":525,"Templater":17,"Textured OBJ Importer":10,"Thread Workbench":40,"ThreadProfile":83,"Titleblock Workbench":11,"Tokyo Night Theme":1,"ToolSeek":10,"Trails":1,"Transmogrifier":1,"Trochoid Crown Gear":1,"VWXImport":1,"Vars":24,"Virtual Reality":9,"WandererCAD":1,"WebTools":5,"WeldFeature":1,"Woods":25,"Woodworking":92,"Yaml Workbench":8,"a2plus":5,"addfc":5,"addonmanager":5,"agk":2,"aicopilot":1,"airplanedesign":1,"alternate_openscad":1,"animation":2,"animationfreecad":1,"archtextures":18,"assembly2":1,"assembly3":1,"assembly4":5,"assembly4.1":5,"assemblycompanion.pre_update_backup":1,"autoexpandproperties":1,"autoload":1,"autonamefeatures":2,"bananaforscale":1,"behave-dark-colors":4,"billofmaterials":3,"bim021":1,"bimtester":1,"boltsfc":42,"btl":2,"c:":1,"cables":4,"cadbaselibrary":2,"cadexchanger":22,"cadwiz":1,"cadwiz-backup-before-zip-migration":1,"camassets":1,"camscripts":1,"cfd":13,"cfdof":3,"channels":2,"commandpanel":8,"constraintdesign":1,"cubemenu":9,"cubinets-latest":1,"curvedshapes":5,"curves":14,"curveswb-cn-main.rar":3,"defeaturing":4,"design456":1,"designsphysics":2,"detessellate":1,"dodo":5,"dracula":6,"dxf-library":16,"dynamicdata":6,"easyprofileframe":2,"em":3,"estimate":1,"estimateWB":20,"explodedassembly":35,"fasteners":20,"fcVM-workbench":3,"fcmcua":1,"fcsubdmodelerwb-main":1,"fcvm":1,"feedsandspeeds":1,"feedsandspeeds-master_modded.tar.gz":1,"fem_frontistr":1,"fembygen":1,"ff.zip":1,"flamingo":1,"fmel":1,"foamcut":1,"forgepdm":1,"forms":1,"frame":4,"frameforge":3,"frameforgemod.zip":3,"free2ki":17,"freecad-beginner-assistant":1,"freecad-built-in-themes-beta":7,"freecad-cmdk":2,"freecad-documentation-html":1,"freecad-library":1,"freecad-library-master":1,"freecad-library-master (4)":1,"freecad-library-master.zip":1,"freecad-lithophane-extended":1,"freecad-mcp":2,"freecad-mcp-backup-before-zip-migration":1,"freecad-mcp-bridge":1,"freecad-mcp-bridge.7z":1,"freecad-mcp-main":2,"freecad-microwave":1,"freecad-nxt-0.7.2.zip":1,"freecad-nxt-main.zip":1,"freecad-preferences-presets":2,"freecad-ribbon":2,"freecad-themes":5,"freecad-timber-master":1,"freecad-wakatime":1,"freecad-xr-workbench":1,"freecad.gears":11,"freecad.gears workbench":199,"freecad.optics_design_workbench":2,"freecad_bespokefurniture":1,"freecad_info":1,"freecad_sheetmetal":1,"freecad_sketcharch":3,"freecad_streamdeck_addon":1,"freecad_treeviewlevels":1,"freecaddiscordpresence":1,"freecadmcp":12,"freecadmodimportglobalvars":1,"freegrid":2,"freeworks-0.3.1-alpha":1,"fusedfilamentdesign":5,"gdml":1,"gdt":1,"gitpdm":1,"glass":6,"gmsh-4.15.0-linux64":1,"grabbag":6,"grabbag-master":9,"gridfinity":4,"help":1,"icons":2,"iconthemes":15,"importnurbs":1,"inventorloader":2,"jrTeam":1,"kerkythea":1,"kicadstepupmod":4,"lattice2":4,"lcinterlocking":3,"libredwg-0.13.3.7906-win64":1,"lithophane":24,"macrostartup":2,"makerworkbench":2,"manifest .json":5,"manifest.json":11,"manifest.sync-conflict-20261123-024745-kp4jr23.json":1,"manipulator":6,"mcpbridgeautostart":1,"mes icones":1,"mesh2cad":1,"meshrecon":1,"meshremodel":1,"misproyectos":1,"mnesarcoutils":2,"modernui":10,"movie":2,"mskstartup":1,"multiexport2slicer":1,"musterohneneuberechnung":1,"nativethickness":1,"navigationindicator":2,"neuberechnung":1,"neuberechnungueberspringen":1,"new folder":1,"nikradap":1,"nordicfc":2,"nurbs":5,"nxt":2,"offline-documentation":1,"ondsel-lens":1,"opendesign":1,"opentheme":11,"opticsworkbench":1,"osafe":1,"ose-piping":13,"part-o-magic":1,"parts_library":32,"parts_library.bak":1,"parts_library.pre_update_backup":1,"parts_library_oldzip":1,"pathhelperface":5,"pcb":3,"persistenttoolbars":1,"piemenu":4,"pimpmyfreecad-main":1,"pimpmyfreecad-main.zip":1,"pimpmyfreecad.pre_update_backup":1,"pivy_trackers":4,"plot":3,"pov-ray-rendering":10,"prodarkthemepreferencepack":5,"pyOpTools Workbench":10,"pyoptoolsworkbench":1,"pyramids-and-polyhedrons":3,"pyrate":6,"quetzal":4,"quickmeasure":7,"reinforcement":2,"render":5,"reporting":6,"retr3d":2,"road":2,"robustmcpbridge":1,"rocket":2,"saveandrestore":4,"searchbar":3,"selectortoolbar":10,"sheetmetal":13,"ship":1,"shortcuts":2,"silk":1,"sketchershapes":1,"slic3r-tools":15,"slopedplanesmacro":6,"snapshape":6,"steelcolumn":9,"stemfie":1,"stepParts":16,"structuretools":3,"supportfins":2,"svgworkbench":3,"symbols_library":21,"taack-plm-freecad":1,"tabbar":6,"targetlabworkbench":10,"templater":2,"thickenwb":1,"thicknessextended":1,"threadprofile":3,"titleblock":3,"toSketch":50,"toolbarstyle":12,"tosketch":2,"treeviewlevels-main":2,"ungenutzt":2,"untitled folder":1,"vars":2,"varsetlimits":1,"volumeeditor":2,"vwx_import_0_1 2":1,"vwx_import_0_1_3":1,"vwximport":1,"wanderercad-2.96.129.zip":1,"webtools":4,"woodworking":5,"workfeature":12,"workfeature-backup-before-zip-migration":1,"workfeature-macro":8,"workfeature-macro.txt":1,"yaml-workbench":1,"zztesthook":4},"navigation_orbit_style":{"Free Turntable":22,"Rounded Arcball":186,"Trackball":293,"Trackball Classic":11,"Turntable":39},"navigation_style":{"Blender":105,"CAD":175,"Gesture":77,"Inventor":22,"OpenCascade":1,"OpenSCAD":12,"Revit":15,"SiemensNX":4,"SolidWorks":29,"TinkerCAD":64,"Touchpad":47},"screen_resolution":{"1024x768":2,"1080x1872":2,"1088x614":1,"1097x569":1,"1128x694":1,"1280x1024":5,"1280x672":4,"1280x680":1,"1280x720":3,"1280x752":3,"1280x775":1,"1280x800":1,"1289x815":1,"1360x728":1,"1365x1024":1,"1366x716":1,"1366x728":7,"1366x738":3,"1366x768":4,"1395x875":1,"1401x875":1,"1425x601":3,"1426x903":1,"1440x1000":1,"1440x2560":3,"1440x852":1,"1440x856":1,"1440x869":1,"1440x870":1,"1440x875":2,"1440x900":4,"1440x912":1,"1440x920":1,"1460x948":1,"1470x923":1,"1483x832":1,"1496x938":2,"1504x1003":2,"1512x885":1,"1512x893":1,"1512x895":1,"1512x902":1,"1512x949":3,"1536x779":1,"1536x816":22,"1536x818":2,"1536x824":5,"1536x864":7,"1536x912":4,"1536x928":1,"1600x1200":1,"1600x860":4,"1600x873":1,"1600x900":2,"1603x1002":1,"1603x856":1,"1603x902":2,"1661x1048":1,"1665x1067":2,"1680x1002":2,"1680x1010":2,"1680x1020":1,"1680x1023":1,"1680x1025":1,"1680x1050":3,"1680x964":1,"1707x1019":11,"1707x912":2,"1710x1074":1,"1710x983":1,"1728x1003":1,"1728x1024":1,"1728x1084":1,"1745x982":1,"1755x1057":1,"1755x1097":1,"1755x944":1,"1760x942":1,"1768x1059":1,"1792x1089":1,"1800x1130":2,"1834x1032":1,"1850x1053":1,"1854x1048":5,"1856x1080":1,"1872x1080":1,"1873x1080":1,"1874x1080":2,"1874x1200":1,"1880x1048":6,"1880x1080":1,"1896x1067":1,"1918x1239":1,"1920x1008":1,"1920x1019":1,"1920x1026":1,"1920x1032":67,"1920x1036":3,"1920x1040":23,"1920x1044":3,"1920x1047":1,"1920x1048":2,"1920x1050":5,"1920x1051":2,"1920x1053":2,"1920x1080":47,"1920x1152":1,"1920x1156":1,"1920x1160":2,"1920x1168":5,"1920x1200":16,"1920x983":1,"1966x1059":1,"1966x823":1,"1986x1241":1,"2048x1042":1,"2048x1090":1,"2048x1104":1,"2048x1112":1,"2048x1127":1,"2048x1152":2,"2048x1201":1,"2048x1280":1,"2056x1290":1,"2194x1186":2,"2194x1194":1,"2194x1371":2,"2219x1268":2,"2256x1504":1,"2493x1408":1,"2506x1568":1,"2560x1032":3,"2560x1080":1,"2560x1348":1,"2560x1350":1,"2560x1361":1,"2560x1390":3,"2560x1392":18,"2560x1396":3,"2560x1398":2,"2560x1400":3,"2560x1402":1,"2560x1410":5,"2560x1414":1,"2560x1440":31,"2560x1552":1,"2560x1600":1,"2751x1547":1,"2752x1104":1,"2880x2560":2,"3072x1728":7,"3360x1860":1,"3440x1392":2,"3440x1395":1,"3440x1396":21,"3440x1400":1,"3440x1408":9,"3440x1440":11,"3490x1963":1,"3491x1964":1,"3776x1590":1,"3840x1600":1,"3840x2112":1,"3840x2130":1,"3840x2160":4,"4608x2544":1,"5120x1392":3,"5120x1440":2,"857x643":1},"system":{"Linux":262,"Windows":247,"macOS":44},"theme":{"Behave-dark_1_1_Plus":6,"ColorPalette 2 B":1,"ColorPalette Shadow A":1,"Dark theme":1,"Dark-contrast":1,"Dark-modern":1,"FreeCAD Classic":57,"FreeCAD Dark":183,"FreeCAD Light":141,"Light-modern":6,"NorthernNights":1,"OpenDark":74,"OpenLight":36,"OpenSystem":7,"ProDark":2,"unset":33},"total_users":559,"ui_toolbar_icon_size":{"16":34,"18":2,"20":1,"22":1,"24":438,"32":67,"48":8},"workbench_default":{"$LastModule":10,"Assembly":1,"Assembly4p1":1,"BIM":3,"Draft":3,"ForgePDM":1,"Part":14,"PartDesign":503,"Sketcher":4,"SolidDesign":1,"Start":1,"Woodworking":5},"workbench_disabled_list":{"A2plus":11,"AGK":1,"AirPlaneDesign":1,"AnimationFreeCAD":3,"ArchTexture":2,"Assembly":28,"Assembly3":1,"Assembly4":7,"Assembly4p1":7,"AssemblyCut":2,"BIM":116,"BancoProyectos":1,"Bearings":1,"BillOfMaterialsWB":3,"BulletDesigner":1,"CAM":130,"Cabinet":3,"Cables":7,"CadbaseLibrary":1,"CfdOF":2,"ConstraintDesign":4,"CurvedShapesWB":15,"Curves":12,"DFM":1,"DefeaturingWB":4,"Design456":2,"DesignProof":5,"Detessellate":4,"Draft":29,"DynamicData":6,"EM":2,"EasyProfileFrame":4,"ExplodedAssembly":6,"Fasteners":21,"Fcmcua":1,"Fem":123,"Frame":1,"FrameForge":4,"FreeCAD-Ribbon":4,"FreecadRobustMCPBridge":1,"Gear":7,"GearWorkBenchWB":3,"GenerativeSurfaces":1,"GitPDM":1,"Gridfinity":5,"History":4,"Info":1,"Inspection":309,"Inventor":2,"KiCadStepUpWB":2,"LCInterlocking":5,"Lattice2":7,"Lithophane":1,"LithophaneX":1,"ManipulatorWB":8,"Marz":1,"Material":177,"Mesh":78,"MeshRemodel":6,"MeshStudy":3,"MeshToFeatures":1,"ModernUI":1,"Movie":2,"MyCustomPiping":1,"Nesting":1,"Nodes":2,"None":490,"OpenSCAD":306,"Optics":3,"OpticsDesign":1,"Part":13,"PartDesign":5,"Path":1,"PimpMyPartDesign":2,"Plot":2,"Points":203,"PovRayRendering":1,"Quetzal":4,"QuickMeasure":8,"Reinforcement":5,"Render":14,"ReverseEngineering":192,"Robot":323,"Rocket":2,"SM":10,"ScriptX":3,"SearchBar":1,"Ship":1,"ShowRoom":3,"Silk":8,"SketchArch":1,"Sketcher":16,"SketcherShapes":1,"Slcr":1,"Spreadsheet":64,"StandardBeams":1,"Step2Body":1,"SubDModeler":1,"Surface":60,"SvgClass":5,"TechDraw":37,"Templater":1,"Test":378,"TexturedObj":4,"ThicknessExtended":1,"Thread":2,"ThreadProfile":4,"TitleBlockWB":2,"WBO":1,"WebTools":1,"Weld":1,"Woodworking":10,"WorkFeature":3,"WorkspaceView":1,"_4DOverviewWB":1,"addFC":3,"dodo":4,"estimateWB":2,"toSketch_":1},"workbench_enabled_list":{"A2plus":64,"AGK":1,"AICopilot":1,"AirPlaneDesign":22,"AlphaNesting":1,"AluFrame":2,"AnimationFreeCAD":12,"Arch":3,"ArchTexture":14,"Assembly":447,"Assembly3":16,"Assembly4":33,"Assembly4p1":22,"AssemblyCompanion":2,"AssemblyCut":11,"AssemblyExportToMuJoCo":4,"Assistant":5,"AutoConstrain":1,"BIM":373,"Bearings":4,"BeltramiWB":24,"BillOfMaterialsWB":29,"BulletDesigner":4,"CADENAS3Dfindit":3,"CAM":357,"CETSCD":1,"Cabinet":10,"Cables":49,"CadQuery":3,"CadbaseLibrary":18,"CfdOF":45,"ConstraintDesign":6,"CorridorRoad":3,"Croquis":2,"Cross":1,"Cubinets":1,"CurvedShapesWB":124,"Curves":224,"DFM":26,"DapC":4,"DataManager":1,"DefeaturingWB":60,"Design456":10,"DesignProof":5,"Detessellate":30,"Diff":1,"Draft":453,"DynamicData":21,"EM":13,"EMStudio":7,"EasyProfileFrame":23,"ExplodedAssembly":24,"ExtrusionLibrary":3,"FBD":1,"FEMbyGEN":15,"FMEL":1,"Fasteners":277,"Fcmcua":2,"Fem":372,"Fields":1,"FoamcutWB":5,"ForgePDM":1,"Forms":1,"Frame":17,"FrameForge":42,"FrameForgemod":2,"Free2Ki":1,"FreeCADMCPAddon":18,"FreeGrid":22,"FreecadRobustMCPBridge":4,"FreekiCAD":3,"FrontISTR":3,"GDML_":6,"GDandT":3,"Gear":147,"GearWorkBenchWB":28,"GenerativeSurfaces":2,"GeometricDimensioningAndTolerancing":1,"GridParams":1,"Gridfinity":56,"HVAC":1,"History":38,"HoleRepair":1,"Inspection":172,"InvGears":2,"Inventor":22,"KiCadStepUpWB":43,"KiConnect":4,"LCInterlocking":26,"LCSolidUI":2,"Lapidary":3,"Lattice2":60,"Lithophane":10,"LithophaneX":1,"MBD":3,"Maker":31,"ManipulatorWB":46,"Marz":9,"Material":308,"MaxProFrame":3,"Mesh":415,"MeshRemodel":27,"MeshStudy":2,"MeshToFeatures":8,"Meuble":1,"Microwave":1,"Molding":1,"Motion_Control":1,"Movie":8,"MyCustomPiping":6,"Nesting":3,"Nodes":12,"None":4,"Nurbs":3,"OSHAutoDoc":5,"OpenSCAD":176,"Optics":19,"OpticsDesign":6,"OsePiping":7,"PCB":22,"Part":464,"PartDesign":468,"PartOMagic":3,"Path":2,"PiStock":3,"PimpMyPartDesign":17,"Plot":14,"Points":283,"Polyhydrons":2,"PovRayRendering":7,"PyOpTools":5,"Pyrate":2,"Quetzal":19,"QuickMeasure":46,"Reinforcement":18,"Render":34,"Reporting":5,"ReverseEngineering":291,"RigidityLab":1,"Road":10,"Robot":155,"Rocket":13,"RotaryMoulder":2,"SM":196,"ScriptX":33,"Ship":11,"ShowRoom":5,"Silk":46,"SimplyPrint":4,"SketchArch":1,"Sketcher":459,"Slcr":9,"SnapShape":2,"Solar":5,"SolidDesign":1,"Spreadsheet":429,"StandardBeams":14,"Start":2,"SteelColumn":4,"Stemfie":11,"Step2Body":1,"StepJointImport":1,"StructureTools":5,"SubDModeler":10,"Surface":420,"SvgClass":14,"TaackPLM":4,"TargetLab":1,"TechDraw":448,"Templater":7,"Test":103,"TexturedObj":3,"Thread":28,"ThreadProfile":43,"TitleBlockWB":8,"Trails":1,"Transmogrifier":1,"TrochoidCrownGear":1,"VarSetLimits":1,"Wakatime":2,"Web":2,"Weld":1,"Woodworking":53,"WorkFeature":5,"XR":6,"_4DOverviewWB":3,"addFC":37,"dodo":14,"estimateWB":6,"fcVM":1,"toSketch_":29}}</script>
+<script type="application/json" id="history-data">{"2026-05-19":{"versions":{"0.21.2":1,"1.0.0":9,"1.0.1":4,"1.0.2":31,"1.1.0":73,"1.1.1":222,"1.2.0":76,"2.0.0":1,"2024.1003.0":1,"2024.1006.0":1},"users":420},"2026-05-29":{"versions":{"0.21.2":1,"1.0.0":9,"1.0.1":4,"1.0.2":29,"1.1.0":71,"1.1.1":225,"1.2.0":75,"2.0.0":1,"2024.1003.0":1,"2024.1006.0":1},"users":419},"2026-06-03":{"versions":{"0.21.2":1,"1.0.0":8,"1.0.1":3,"1.0.2":22,"1.1.0":66,"1.1.1":228,"1.2.0":86,"2024.1003.0":1,"2024.1006.0":1},"users":419},"2026-06-26":{"versions":{"0.21.2":1,"1.0.0":3,"1.0.1":5,"1.0.2":23,"1.1.0":54,"1.1.1":217,"1.2.0":65,"2.0.0":2,"2024.1003.0":1,"26.3.0":17},"users":389},"2026-07-10":{"versions":{"1.0.0":5,"1.0.1":6,"1.0.2":15,"1.1.0":40,"1.1.1":216,"1.2.0":34,"2.0.0":2,"2024.1003.0":1,"26.3.0":52},"users":371},"2026-07-19":{"versions":{"0.21.2":1,"1.0.0":5,"1.0.1":5,"1.0.2":19,"1.1.0":34,"1.1.1":215,"1.2.0":26,"2.0.0":2,"2.1.0":2,"2024.1003.0":1,"26.3.0":57},"users":367},"2026-08-02":{"versions":{"0.21.2":2,"1.0.0":4,"1.0.1":2,"1.0.2":17,"1.1.0":31,"1.1.1":180,"1.1.2":31,"1.1.3":30,"1.2.0":14,"2.0.0":2,"2.1.0":2,"2024.1003.0":1,"26.3.0":63},"users":379},"2026-08-09":{"versions":{"0.21.2":2,"1.0.0":4,"1.0.1":2,"1.0.2":20,"1.1.0":27,"1.1.1":137,"1.1.2":16,"1.1.3":100,"1.2.0":13,"2.0.0":2,"2.1.0":2,"2024.1003.0":1,"26.3.0":59},"users":385},"2026-08-31":{"versions":{"0.21.2":2,"1.0.0":2,"1.0.1":1,"1.0.2":7,"1.1.0":14,"1.1.1":42,"1.1.2":6,"1.1.3":179,"1.2.0":8,"2.1.0":2,"2024.1003.0":1,"26.3.0":71},"users":337},"2026-09-13":{"versions":{"0.21.2":2,"1.0.0":3,"1.0.1":3,"1.0.2":7,"1.1.0":12,"1.1.1":40,"1.1.2":6,"1.1.3":172,"1.2.0":7,"2.1.0":2,"2024.1003.0":1,"26.3.0":70},"users":327},"2026-09-20":{"versions":{"0.21.2":2,"1.0.0":4,"1.0.1":3,"1.0.2":10,"1.1.0":16,"1.1.1":35,"1.1.2":4,"1.1.3":171,"1.2.0":7,"2.1.0":2,"2024.1003.0":1,"26.3.0":66},"users":323},"2026-09-28":{"versions":{"0.21.2":1,"1.0.0":7,"1.0.1":2,"1.0.2":10,"1.1.0":16,"1.1.1":25,"1.1.2":3,"1.1.3":183,"1.2.0":7,"2.1.0":1,"2024.1003.0":1,"26.3.0":65},"users":322},"2026-10-05":{"versions":{"0.21.2":2,"1.0.0":6,"1.0.1":1,"1.0.2":16,"1.1.0":17,"1.1.1":22,"1.1.2":2,"1.1.3":126,"1.1.4":69,"1.2.0":6,"2.1.0":1,"2024.1003.0":1,"26.3.0":59,"27.1.0":3},"users":332},"2026-10-25":{"versions":{"0.21.2":3,"1.0.0":5,"1.0.1":2,"1.0.2":14,"1.1.0":15,"1.1.1":20,"1.1.2":2,"1.1.3":82,"1.1.4":140,"1.2.0":6,"2.0.0":1,"2.1.0":1,"2024.1003.0":1,"26.3.0":60,"27.1.0":26},"users":379},"2026-11-09":{"versions":{"0.21.2":2,"1.0.0":7,"1.0.1":2,"1.0.2":12,"1.1.0":8,"1.1.1":18,"1.1.2":1,"1.1.3":40,"1.1.4":215,"1.2.0":4,"2024.1003.0":1,"26.3.0":58,"27.1.0":46},"users":415},"2026-11-16":{"versions":{"0.21.2":2,"1.0.0":8,"1.0.1":3,"1.0.2":11,"1.1.0":8,"1.1.1":19,"1.1.3":37,"1.1.4":221,"1.2.0":3,"2.1.0":1,"2024.1003.0":1,"2024.1006.0":1,"26.3.0":76,"27.1.0":56},"users":450},"2026-11-30":{"versions":{"0.21.2":3,"1.0.0":10,"1.0.1":3,"1.0.2":9,"1.1.0":11,"1.1.1":16,"1.1.3":37,"1.1.4":266,"1.2.0":2,"2.1.0":1,"2024.1003.0":1,"2024.1006.0":1,"26.3.0":119,"27.1.0":76},"users":559}}</script>
+<script>
+(() => {
+  "use strict";
+
+  const number = new Intl.NumberFormat("en");
+  const percentage = new Intl.NumberFormat("en", {style: "percent", maximumFractionDigits: 1});
+  const shortDate = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
+  const fullDate = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+  const formatDate = (date, formatter = shortDate) => formatter.format(new Date(date + "T00:00:00Z"));
+  const total = values => values.reduce((sum, value) => sum + value, 0);
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(caption, className, action) {
+    const node = element("button", className, caption);
+    node.type = "button";
+    node.addEventListener("click", action);
+    return node;
+  }
+
+  function selector(label, options, value) {
+    const field = element("label", "fc-cmp-field", label);
+    const select = element("select");
+    for (const [key, text] of options) select.add(new Option(text, key));
+    select.value = value;
+    field.append(select);
+    return {field, select};
+  }
+
+  function labeledGroup(label, className) {
+    const group = element("div", className);
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", label);
+    return group;
+  }
+
+  function mark(value, maximum, series) {
+    const track = element("span", "fc-cmp-track");
+    track.setAttribute("aria-hidden", "true");
+    const fill = element("span", "fc-cmp-bar fc-cmp-" + series);
+    fill.style.width = (maximum > 0 ? 100 * value / maximum : 0) + "%";
+    track.append(fill);
+    return track;
+  }
+
+  window.renderReleases = function renderReleases(container, data, history) {
+    const dates = Object.keys(history).sort();
+    const root = element("div", "fc-cmp");
+    container.replaceChildren(root);
+    if (dates.length < 2) {
+      root.textContent = "A second dated snapshot is needed for comparison.";
+      return;
+    }
+    const latest = dates.at(-1);
+    const options = dates.map(date => [date, formatDate(date, fullDate)]);
+    const first = selector("First snapshot", options, dates.includes("2026-11-09") && latest !== "2026-11-09" ? "2026-11-09" : dates.at(-2));
+    const second = selector("Second snapshot", options, latest);
+    const controls = element("div", "fc-cmp-controls");
+    const measure = labeledGroup("Measure", "fc-cmp-toggle");
+    let mode = "share";
+    let expanded = false;
+    const modes = [["share", "Share"], ["count", "Report count"]].map(([id, label]) => {
+      const control = button(label, "", () => { mode = id; update(); });
+      measure.append(control);
+      return [id, control];
+    });
+    const coverage = element("p", "fc-cmp-note");
+    coverage.setAttribute("aria-live", "polite");
+    const chart = element("div", "fc-cmp-chart");
+    const more = button("", "fc-cmp-link", () => { expanded = !expanded; update(); });
+    const maxima = {count: 0, share: 0};
+    for (const {versions} of Object.values(history)) {
+      const values = Object.values(versions);
+      if (!values.length) continue;
+      const peak = Math.max(...values);
+      maxima.count = Math.max(maxima.count, peak);
+      maxima.share = Math.max(maxima.share, peak / (total(values) || 1));
+    }
+    const domains = {count: Math.max(50, Math.ceil(maxima.count / 50) * 50), share: Math.max(0.1, Math.ceil(maxima.share * 10) / 10)};
+
+    function update() {
+      for (const option of first.select.options) option.disabled = option.value === second.select.value;
+      for (const option of second.select.options) option.disabled = option.value === first.select.value;
+      for (const [id, control] of modes) control.setAttribute("aria-pressed", String(mode === id));
+      const snapshots = [first.select.value, second.select.value].map(date => {
+        const source = history[date];
+        return {date, versions: source.versions, reports: total(Object.values(source.versions)), users: source.users};
+      });
+      coverage.textContent = snapshots.map(s => formatDate(s.date) + " · " + number.format(s.reports) + " version reports from " + number.format(s.users) + " participants").join("  /  ");
+      const versions = [...new Set(snapshots.flatMap(s => Object.keys(s.versions)))];
+      const peak = version => Math.max(...snapshots.map(s => s.versions[version] ?? 0));
+      versions.sort((a,b) => peak(b) - peak(a) || a.localeCompare(b, "en", {numeric: true}));
+      const format = mode === "share" ? n => percentage.format(n) : n => number.format(n);
+      const table = element("table", "fc-cmp-release");
+      table.setAttribute("aria-label", mode === "share" ? "Share of all version reports in each snapshot" : "Version reports in each snapshot");
+      const head = table.createTHead().insertRow();
+      const headers = ["Release", "0–" + format(domains[mode]) + (mode === "count" ? " reports" : ""), ...snapshots.map(s => formatDate(s.date))];
+      headers.forEach((caption, index) => {
+        const cell = element("th", index < 2 ? "" : "fc-cmp-numeric");
+        cell.scope = "col";
+        if (index > 1) cell.append(element("i", "fc-cmp-swatch fc-cmp-" + (index === 2 ? "first" : "second")));
+        cell.append(document.createTextNode(caption));
+        head.append(cell);
+      });
+      const body = table.createTBody();
+      for (const version of expanded ? versions : versions.slice(0, 5)) {
+        const row = body.insertRow();
+        const name = element("th", "", version);
+        name.scope = "row";
+        row.append(name);
+        const bars = row.insertCell();
+        const stack = element("span", "fc-cmp-bars");
+        bars.append(stack);
+        snapshots.forEach((s, index) => {
+          const count = s.versions[version] ?? 0;
+          const value = mode === "share" ? (s.reports ? count/s.reports : 0) : count;
+          stack.append(mark(value, domains[mode], index ? "second" : "first"));
+          const cell = row.insertCell();
+          cell.className = "fc-cmp-numeric";
+          cell.textContent = mode === "share" && !s.reports ? "—" : format(value);
+        });
+      }
+      chart.replaceChildren(table);
+      more.hidden = versions.length <= 5;
+      more.textContent = expanded ? "Show top 5 releases" : "Show all " + versions.length + " releases";
+      more.setAttribute("aria-expanded", String(expanded));
+    }
+
+    first.select.addEventListener("change", update);
+    second.select.addEventListener("change", update);
+    controls.append(first.field, second.field, measure);
+    root.append(controls, coverage, chart, more);
+    update();
+  };
+
+  window.renderScreens = function renderScreens(container, data) {
+    const pairs = Object.entries(data.screen_resolution).flatMap(([label, count]) => {
+      const match = /^(\d+)\s*[x×]\s*(\d+)$/.exec(label);
+      return match ? [{width: Number(match[1]), height: Number(match[2]), count}] : [];
+    });
+    const reports = total(pairs.map(p => p.count));
+    const root = element("div", "fc-cmp fc-cmp-screens");
+    container.replaceChildren(root);
+    if (!reports) {
+      root.textContent = "No screen sizes were reported.";
+      return;
+    }
+    const countWidths = new Map();
+    for (const {width, count} of pairs) countWidths.set(width, (countWidths.get(width) ?? 0) + count);
+    const ranked = [...countWidths].sort((a,b) => b[1]-a[1] || a[0]-b[0]);
+    const views = labeledGroup("Screen size view", "fc-cmp-toggle");
+    const fit = element("div", "fc-cmp-fit");
+    const widths = element("div", "fc-cmp-widths");
+    function view(showFit) {
+      fit.hidden = !showFit;
+      widths.hidden = showFit;
+      fitButton.setAttribute("aria-pressed", String(showFit));
+      widthsButton.setAttribute("aria-pressed", String(!showFit));
+    }
+    const fitButton = button("Layout coverage", "", () => view(true));
+    const widthsButton = button("Reported sizes", "", () => view(false));
+    views.append(fitButton, widthsButton);
+
+    const fitNote = element("p", "fc-cmp-note", "Each cell shows the share of " + number.format(reports) + " reports meeting both minimum dimensions of available screen space.");
+    const matrix = element("table", "fc-cmp-heat");
+    matrix.setAttribute("aria-label", "Layout coverage by minimum available width and height in pixels");
+    const widthThresholds = [1280,1440,1600,1920];
+    const heightThresholds = [720,800,900,1024,1080];
+    const head = matrix.createTHead().insertRow();
+    const corner = element("th", "", "Height ↓");
+    corner.scope = "col";
+    head.append(corner);
+    for (const w of widthThresholds) {
+      const th = element("th", "", number.format(w));
+      th.scope = "col";
+      head.append(th);
+    }
+    const viewport = element("div", "fc-cmp-matrix");
+    const body = matrix.createTBody();
+    const readout = element("p", "fc-cmp-readout");
+    readout.setAttribute("aria-live", "polite");
+    const cells = [];
+    let picked;
+    for (const h of heightThresholds) {
+      const row = body.insertRow();
+      const label = element("th", "", number.format(h));
+      label.scope = "row";
+      row.append(label);
+      for (const w of widthThresholds) {
+        const count = total(pairs.filter(p => p.width >= w && p.height >= h).map(p => p.count));
+        const share = count / reports;
+        const cell = button(percentage.format(share), "fc-cmp-cell", () => selectCell(cell));
+        cell.style.setProperty("--fc-depth", (3 + share * share * 49).toFixed(1) + "%");
+        const detail = number.format(w) + " × " + number.format(h) + " px or larger · " + number.format(count) + " of " + number.format(reports) + " reports (" + percentage.format(share) + ")";
+        cell.setAttribute("aria-label", detail);
+        cell.setAttribute("aria-pressed", "false");
+        cell.addEventListener("focus", () => selectCell(cell));
+        if (w === 1440 && h === 900) picked = cell;
+        cells.push(cell);
+        row.insertCell().append(cell);
+      }
+    }
+    function selectCell(selected) {
+      for (const cell of cells) cell.setAttribute("aria-pressed", String(cell === selected));
+      readout.textContent = selected.getAttribute("aria-label");
+    }
+    selectCell(picked);
+    viewport.append(element("p", "fc-cmp-axis", "Minimum width (px) →"), matrix);
+    fit.append(fitNote, viewport, readout);
+
+    const widthChooser = selector("Available width", [["all","All widths"], ...[...countWidths.keys()].sort((a,b)=>a-b).map(w=>[String(w),number.format(w)+" px"])], "all");
+    const widthTitle = element("p", "fc-cmp-note");
+    widthTitle.setAttribute("aria-live", "polite");
+    const list = element("div", "fc-cmp-ranks");
+    list.setAttribute("aria-label", "Screen-size distribution");
+    const more = button("", "fc-cmp-link", () => { expanded = !expanded; updateWidths(); });
+    let expanded = false;
+    const shareOf = n => percentage.format(n/reports);
+    function selectWidth(value) {
+      widthChooser.select.value = value;
+      expanded = false;
+      updateWidths();
+    }
+    function updateWidths() {
+      const all = widthChooser.select.value === "all";
+      const w = Number(widthChooser.select.value);
+      const items = all ? ranked : pairs.filter(p => p.width === w).sort((a,b) => b.count-a.count || a.height-b.height).map(p => [p.height,p.count]);
+      widthTitle.textContent = all
+        ? countWidths.size + " widths across " + number.format(reports) + " reports. Select a width to see its reported heights."
+        : number.format(w) + " px wide · " + number.format(countWidths.get(w)) + " of " + number.format(reports) + " reports (" + shareOf(countWidths.get(w)) + ") · " + items.length + (items.length === 1 ? " reported height" : " reported heights");
+      const fragment = document.createDocumentFragment();
+      for (const [dimension,count] of expanded ? items : items.slice(0,6)) {
+        const row = element("div","fc-cmp-rank");
+        const label = all ? number.format(dimension)+" px" : number.format(w)+" × "+number.format(dimension);
+        const caption = all ? button(label, "fc-cmp-width-link", () => { selectWidth(String(dimension)); widthChooser.select.focus(); }) : element("span", "", label);
+        const value = element("span", "fc-cmp-count", number.format(count) + " · " + shareOf(count));
+        row.append(caption, mark(count, reports, "first"), value);
+        fragment.append(row);
+      }
+      list.replaceChildren(fragment);
+      list.setAttribute("aria-label", all ? "Available widths ranked by reports" : "Exact heights for " + w + " pixels wide");
+      more.hidden = items.length <= 6;
+      more.textContent = expanded ? "Show top 6" : "Show all " + items.length + (all ? " widths" : " heights");
+      more.setAttribute("aria-expanded", String(expanded));
+    }
+    const guide = element("div", "fc-cmp-rankhead");
+    guide.append(element("span","","Reported size (px)"), element("span","","Reports · share of all"));
+    widthChooser.select.addEventListener("change", () => selectWidth(widthChooser.select.value));
+    widths.append(widthChooser.field, widthTitle, guide, list, more);
+    root.append(views, fit, widths);
+    updateWidths();
+    view(true);
+  };
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const settings = [
+    ['workbench_default', 'Which workbench is set to open at startup?', 'startup'],
+    ['ui_toolbar_icon_size', 'Which toolbar icon sizes are configured?', 'columns'],
+    ['navigation_style', 'Which navigation style is selected?', 'ranking'],
+    ['navigation_orbit_style', 'How is the 3D view set to orbit?', 'orbit'],
+    ['theme', 'Which interface theme is selected?', 'ranking'],
+    ['language', 'Which language is the interface set to?', 'ranking']
+  ];
+
+  const palette = ['var(--blue)', 'var(--teal)', 'var(--purple)', 'var(--orange)', 'var(--muted)'];
+  const integers = new Intl.NumberFormat('en', { maximumFractionDigits: 0 });
+  const percentages = new Intl.NumberFormat('en', {
+    style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1
+  });
+  let nextInstance = 0;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function noun(count, singular, plural = singular + 's') {
+    return integers.format(count) + ' ' + (count === 1 ? singular : plural);
+  }
+
+  function optionsFor(field, data) {
+    const labelFor = { PartDesign: 'Part Design', '$LastModule': 'Reopen last workbench', unset: 'Unset' };
+    return Object.entries(data[field] || {})
+      .filter(([, count]) => Number.isSafeInteger(count) && count >= 0)
+      .map(([key, count]) => ({
+        key,
+        label: field === 'ui_toolbar_icon_size' ? key + ' px'
+          : Object.hasOwn(labelFor, key) ? labelFor[key] : key.replaceAll('_', ' '),
+        count
+      }))
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'en'));
+  }
+
+  function takeaway(choices, total, type) {
+    const [first, second] = choices;
+    const share = count => percentages.format(count / total);
+    if (!second) return first.label + ' appears in every report for this setting.';
+    if (type === 'startup') {
+      return first.label + ' accounts for ' + share(first.count) + ' of reports. The other ' +
+        noun(choices.length - 1, 'choice') + ' together account for ' + share(total - first.count) + '.';
+    }
+    if (type === 'orbit') {
+      return first.label + ' and ' + second.label + ' together account for ' +
+        share(first.count + second.count) + ' of reports.';
+    }
+    if (type === 'columns') {
+      return first.label + ' is the most common size (' + share(first.count) + '), followed by ' +
+        second.label + ' (' + share(second.count) + ').';
+    }
+    return first.label + ' leads at ' + share(first.count) + ', followed by ' +
+      second.label + ' at ' + share(second.count) + '.';
+  }
+
+  function makeTable(label, headings) {
+    const table = el('table', 'fct-table');
+    table.setAttribute('aria-label', label);
+    const head = table.createTHead().insertRow();
+    for (const title of headings) {
+      const th = el('th', '', title);
+      th.scope = 'col';
+      head.append(th);
+    }
+    return table;
+  }
+
+  function addChoice(row, text) {
+    const th = el('th', '', text);
+    th.scope = 'row';
+    row.append(th);
+  }
+
+  function addNumbers(row, item, total) {
+    row.append(el('td', 'fct-num', percentages.format(item.count / total)),
+      el('td', 'fct-num', integers.format(item.count)));
+  }
+
+  function exactChoices(choices, total, question) {
+    const details = el('details', 'fct-details');
+    details.append(el('summary', '', 'Counts and shares for all ' + noun(choices.length, 'choice')));
+    const table = makeTable(question, ['Choice', 'Share', 'Reports']);
+    const body = table.createTBody();
+    for (const item of choices) {
+      const row = body.insertRow();
+      addChoice(row, item.label);
+      addNumbers(row, item, total);
+    }
+    details.append(table);
+    return details;
+  }
+
+  function legend(choices, total) {
+    const list = el('ul', 'fct-legend');
+    choices.forEach((item, index) => {
+      const li = el('li');
+      const swatch = el('span', 'fct-swatch');
+      swatch.style.backgroundColor = palette[index % palette.length];
+      swatch.setAttribute('aria-hidden', 'true');
+      li.append(swatch, el('span', 'fct-legend-name', item.label),
+        el('strong', 'fct-num', percentages.format(item.count / total)));
+      list.append(li);
+    });
+    return list;
+  }
+
+  function startupChart(choices, total) {
+    const groups = [choices[0]];
+    if (choices.length > 1) groups.push({ label: 'Other choices', count: total - choices[0].count });
+    const block = el('div', 'fct-startup');
+    const strip = el('div', 'fct-strip');
+    strip.setAttribute('aria-hidden', 'true');
+    groups.forEach((item, index) => {
+      const segment = el('span');
+      segment.style.width = (100 * item.count / total) + '%';
+      segment.style.backgroundColor = palette[index];
+      strip.append(segment);
+    });
+    block.append(strip, legend(groups, total));
+    return block;
+  }
+
+  function columns(choices, total) {
+    const frame = el('div', 'fct-columns');
+    frame.append(el('span', 'fct-axis-title', 'Share of reports'));
+    const plot = el('div', 'fct-column-box');
+    const axis = el('div', 'fct-axis');
+    axis.setAttribute('aria-hidden', 'true');
+    for (const value of [100, 75, 50, 25, 0]) axis.append(el('span', '', value + '%'));
+    const group = el('ol', 'fct-column-list');
+    group.setAttribute('aria-label', 'Toolbar icon size in pixels, share of reports');
+    for (const item of choices) {
+      const pct = percentages.format(item.count / total);
+      const column = el('li', 'fct-column');
+      column.setAttribute('aria-label', item.label + ', ' + noun(item.count, 'report') + ', ' + pct);
+      const fill = el('div', 'fct-column-fill');
+      fill.style.height = (100 * item.count / total) + '%';
+      const value = el('span', 'fct-column-value', pct);
+      const name = el('span', 'fct-column-name', item.key);
+      fill.setAttribute('aria-hidden', 'true');
+      name.setAttribute('aria-hidden', 'true');
+      fill.append(value);
+      column.append(fill, name);
+      group.append(column);
+    }
+    plot.append(axis, group);
+    frame.append(plot, el('span', 'fct-column-caption', 'Toolbar icon size (px)'));
+    return frame;
+  }
+
+  function orbitChart(choices, total) {
+    const block = el('div', 'fct-orbit');
+    const ring = el('div', 'fct-ring');
+    ring.setAttribute('aria-hidden', 'true');
+    let cumulative = 0;
+    const stops = choices.map((item, index) => {
+      const start = 100 * cumulative / total;
+      cumulative += item.count;
+      return palette[index % palette.length] + ' ' + start + '% ' + (100 * cumulative / total) + '%';
+    });
+    ring.style.backgroundImage = 'conic-gradient(' + stops.join(', ') + ')';
+    const center = el('div', 'fct-ring-center');
+    center.append(el('strong', '', integers.format(total)), el('span', '', 'reports'));
+    ring.append(center);
+    block.append(ring, legend(choices, total));
+    return block;
+  }
+
+  function ranking(choices, total, question, id) {
+    const block = el('div', 'fct-ranking');
+    const table = makeTable(question, ['Choice', 'Share', 'Reports']);
+    table.classList.add('fct-ranked-table');
+    const body = table.createTBody();
+    body.id = id + '-choices';
+    const remaining = [];
+    choices.forEach((item, index) => {
+      const row = body.insertRow();
+      addChoice(row, item.label);
+      const share = el('td', 'fct-ranked-share');
+      const contents = el('div', 'fct-ranked-measure');
+      const track = el('span', 'fct-track');
+      track.setAttribute('aria-hidden', 'true');
+      const fill = el('span');
+      fill.style.width = (100 * item.count / total) + '%';
+      track.append(fill);
+      contents.append(track, el('span', 'fct-num', percentages.format(item.count / total)));
+      share.append(contents);
+      row.append(share, el('td', 'fct-num', integers.format(item.count)));
+      if (index >= 5) {
+        row.hidden = true;
+        remaining.push(row);
+      }
+    });
+    block.append(table);
+    if (remaining.length) {
+      const button = el('button', 'fct-expand');
+      button.type = 'button';
+      button.setAttribute('aria-controls', body.id);
+      const showLabel = 'Show ' + noun(remaining.length, 'more choice', 'more choices');
+      button.textContent = showLabel;
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') === 'false';
+        for (const row of remaining) row.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? 'Show fewer choices' : showLabel;
+      });
+      block.append(button);
+    }
+    return block;
+  }
+
+  window.renderPreferences = function renderPreferences(container, data) {
+    const instance = ++nextInstance;
+    container.classList.add('fct-preferences');
+    const result = document.createDocumentFragment();
+    for (const [field, question, type] of settings) {
+      const choices = optionsFor(field, data);
+      const total = choices.reduce((sum, item) => sum + item.count, 0);
+      const id = 'fct-pref-' + instance + '-' + field;
+      const section = el('section', 'fct-question');
+      const heading = el('h3', '', question);
+      heading.id = id;
+      section.setAttribute('aria-labelledby', id);
+      const intro = el('div', 'fct-intro');
+      intro.append(heading, el('p', 'fct-sample', noun(total, 'report') + ' · ' + noun(choices.length, 'choice')));
+      section.append(intro);
+      if (total) {
+        intro.append(el('p', 'fct-takeaway', takeaway(choices, total, type)));
+        const chart = el('div', 'fct-chart');
+        if (type === 'ranking') {
+          chart.append(ranking(choices, total, question, id));
+        } else {
+          const ordered = type === 'columns'
+            ? [...choices].sort((a, b) => Number(a.key) - Number(b.key)) : choices;
+          if (type === 'startup') chart.append(startupChart(ordered, total));
+          if (type === 'columns') chart.append(columns(ordered, total));
+          if (type === 'orbit') chart.append(orbitChart(ordered, total));
+          chart.append(exactChoices(ordered, total, question));
+        }
+        section.append(chart);
+      } else {
+        section.append(el('p', 'fct-takeaway', 'No reports are available for this setting.'));
+      }
+      result.append(section);
+    }
+    container.replaceChildren(result);
+  };
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const names = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+  const numbers = new Intl.NumberFormat("en");
+  const shares = new Intl.NumberFormat("en", {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1
+  });
+
+  function node(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function countLabel(kind) {
+    const label = node("span", "tl-count-label");
+    const marker = node("i", "tl-key tl-" + kind);
+    marker.setAttribute("aria-hidden", "true");
+    label.append(marker, kind === "enabled" ? "Enabled" : "Disabled");
+    return label;
+  }
+
+  function nameCell(name) {
+    const cell = node("th", "tl-name", name);
+    cell.scope = "row";
+    return cell;
+  }
+
+  function browser(container, settings) {
+    const wrap = node("div", "telemetry-list tl-" + settings.kind);
+    const toolbar = node("div", "tl-toolbar");
+    const label = node("label", "tl-label");
+    label.append(node("span", "", settings.searchLabel));
+    const input = node("input", "tl-search");
+    input.type = "search";
+    input.placeholder = settings.placeholder;
+    input.autocomplete = "off";
+    label.append(input);
+    const clear = node("button", "tl-button tl-clear", "Clear search");
+    clear.type = "button";
+    clear.hidden = true;
+    toolbar.append(label, clear);
+    const intro = node("p", "tl-intro", settings.intro);
+    const status = node("p", "tl-status");
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-atomic", "true");
+    const table = node("table", "tl-table");
+    const caption = node("caption", "tl-visually-hidden", settings.caption);
+    const head = table.createTHead().insertRow();
+    for (const col of settings.columns) {
+      const th = node("th", col.className);
+      th.scope = "col";
+      th.append(col.label);
+      head.append(th);
+    }
+    const body = table.createTBody();
+    table.prepend(caption);
+    const missing = node("p", "tl-note", "A dash means the workbench has no entry in that list.");
+    const more = node("button", "tl-button tl-more");
+    more.type = "button";
+    wrap.append(intro, toolbar, status, table, missing, more);
+    container.replaceChildren(wrap);
+    let query = "";
+    let limit = settings.initialCount;
+    let matches = settings.initial;
+
+    function paint() {
+      const visible = matches.slice(0, limit);
+      body.replaceChildren(...visible.map(settings.row));
+      table.hidden = !visible.length;
+      clear.hidden = !input.value;
+      missing.hidden = !settings.showMissing || !visible.some(settings.showMissing);
+      more.hidden = visible.length >= matches.length;
+      more.textContent = query ? "Show more matches" : "Show more " + settings.plural;
+      if (!matches.length) {
+        status.textContent = "No " + settings.plural + " match your search.";
+      } else if (query) {
+        status.textContent = "Showing " + visible.length + " of " + matches.length +
+          (matches.length === 1 ? " match" : " matches");
+      } else {
+        status.textContent = "Showing " + visible.length + " of " + matches.length + " " + settings.plural;
+      }
+    }
+
+    function search() {
+      query = input.value.trim().toLowerCase();
+      matches = query
+        ? settings.ordered.filter(entry => entry.name.toLowerCase().includes(query))
+        : settings.initial;
+      limit = query ? settings.increment : settings.initialCount;
+      paint();
+    }
+    input.addEventListener("input", search);
+    clear.addEventListener("click", () => {
+      input.value = "";
+      search();
+      input.focus();
+    });
+    more.addEventListener("click", event => {
+      const previous = Math.min(limit, matches.length);
+      limit += settings.increment;
+      paint();
+      if (event.detail === 0 && body.rows[previous]) {
+        body.rows[previous].tabIndex = -1;
+        body.rows[previous].focus();
+      }
+    });
+    paint();
+  }
+
+  function mark(count, maximum, kind) {
+    const element = node("i", "tl-dot tl-" + kind);
+    element.style.left = 100 * count / maximum + "%";
+    return element;
+  }
+
+  function workbenchRow(entry, maximum) {
+    const row = node("tr");
+    row.append(nameCell(entry.name));
+    const chartCell = node("td", "tl-chart");
+    const chart = node("div", "tl-track");
+    chart.setAttribute("aria-hidden", "true");
+    const { enabled, disabled } = entry;
+    if (enabled !== null && disabled !== null) {
+      const line = node("span", "tl-connector");
+      line.style.left = 100 * Math.min(enabled, disabled) / maximum + "%";
+      line.style.width = 100 * Math.abs(enabled - disabled) / maximum + "%";
+      chart.append(line);
+      if (enabled === disabled) chart.classList.add("tl-tied");
+    }
+    if (enabled !== null) chart.append(mark(enabled, maximum, "enabled"));
+    if (disabled !== null) chart.append(mark(disabled, maximum, "disabled"));
+    chartCell.append(chart);
+    row.append(chartCell);
+    for (const value of [enabled, disabled]) {
+      const cell = node("td", "tl-number");
+      if (value === null) {
+        const dash = node("span", "", "—");
+        dash.setAttribute("aria-hidden", "true");
+        cell.append(dash, node("span", "tl-visually-hidden", "No entry"));
+      } else {
+        cell.textContent = numbers.format(value);
+      }
+      row.append(cell);
+    }
+    return row;
+  }
+
+  window.renderWorkbenches = (container, data) => {
+    const enabled = data.workbench_enabled_list;
+    const disabled = data.workbench_disabled_list;
+    const all = new Set([...Object.keys(enabled), ...Object.keys(disabled)]);
+    all.delete("None");
+    const ordered = Array.from(all, name => ({
+      name, enabled: enabled[name] ?? null, disabled: disabled[name] ?? null
+    })).sort((a, b) => names.compare(a.name, b.name));
+    const featured = ["Sketcher", "BIM", "CAM", "OpenSCAD", "Robot"];
+    const initial = [
+      ...featured.map(name => ordered.find(entry => entry.name === name)).filter(Boolean),
+      ...ordered.filter(entry => !featured.includes(entry.name))
+    ];
+    const largest = ordered.reduce((n, entry) => Math.max(n, entry.enabled ?? 0, entry.disabled ?? 0), 0);
+    const maximum = Math.max(100, Math.ceil(largest / 100) * 100);
+    const axis = node("span", "tl-axis");
+    axis.append(node("span", "", "0"), node("span", "", numbers.format(maximum) + " reports"));
+    browser(container, {
+      kind: "workbenches", plural: "workbenches", searchLabel: "Find a workbench",
+      placeholder: "Search by workbench name", caption: "Workbench counts in reported configuration lists",
+      intro: "Counts show how many reports list each workbench as enabled or disabled.",
+      initial, ordered, initialCount: 5, increment: 10, row: entry => workbenchRow(entry, maximum),
+      showMissing: entry => entry.enabled === null || entry.disabled === null,
+      columns: [
+        { className: "tl-name", label: "Workbench" },
+        { className: "tl-chart", label: axis },
+        { className: "tl-number", label: countLabel("enabled") },
+        { className: "tl-number", label: countLabel("disabled") }
+      ]
+    });
+  };
+
+  window.renderAddons = (container, data) => {
+    const total = data.total_users;
+    const ordered = Object.entries(data.mods)
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || names.compare(a.name, b.name));
+    browser(container, {
+      kind: "addons", plural: "add-ons", searchLabel: "Find an add-on",
+      placeholder: "Search by add-on name", caption: "Installed add-ons reported by participants",
+      intro: "Shares use all " + numbers.format(total) +
+        " telemetry participants. A participant can report several installed add-ons.",
+      ordered, initial: ordered, initialCount: 10, increment: 10,
+      columns: [
+        { className: "tl-name", label: "Add-on" },
+        { className: "tl-number", label: "Participants" },
+        { className: "tl-number", label: "Share" }
+      ],
+      row: entry => {
+        const row = node("tr");
+        const percent = total > 0 ? shares.format(entry.count / total) : "—";
+        row.append(nameCell(entry.name), node("td", "tl-number", numbers.format(entry.count)),
+          node("td", "tl-number", percent));
+        return row;
+      }
+    });
+  };
+})();
+
+</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const data = JSON.parse(byId('snapshot-data').textContent);
+  const history = JSON.parse(byId('history-data').textContent);
+  renderReleases(byId('release-chart'), data, history);
+  renderScreens(byId('screen-chart'), data);
+  renderPreferences(byId('preference-charts'), data);
+  renderWorkbenches(byId('workbench-chart'), data);
+  renderAddons(byId('addon-list'), data);
+
+  function attachToggle(button, target) {
+    function set(open) {
+      button.setAttribute('aria-expanded',String(open));
+      target.classList.toggle('open',open);
+    }
+    button.addEventListener('click',()=>set(button.getAttribute('aria-expanded') !== 'true'));
+    target.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && target.classList.contains('open')){set(false);button.focus()}});
+  }
+  attachToggle(byId('site-menu'),byId('global-nav'));
+  attachToggle(document.querySelector('.index-toggle'),document.querySelector('.page-index'));
+  const root = document.documentElement;
+  function describeTheme() {
+    const label = root.dataset.theme === 'dark' ? 'Use light theme' : 'Use dark theme';
+    byId('theme').setAttribute('aria-label',label);
+    byId('theme').title = label;
+  }
+  describeTheme();
+  byId('theme').addEventListener('click',()=>{
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light':'dark';
+    try {localStorage.setItem('fc-telemetry-color',root.dataset.theme)} catch {}
+    describeTheme();
+  });
+  const links = [...byId('contents-nav').querySelectorAll('a')];
+  const panels = links.map(link => byId(link.hash.slice(1)));
+  let queued = false;
+  function markCurrent(){
+    queued=false;
+    const threshold=Math.min(125,innerHeight*.22);
+    let index=0;
+    panels.forEach((panel,i)=>{if(panel.getBoundingClientRect().top<=threshold) index=i});
+    if (scrollY+innerHeight>=document.documentElement.scrollHeight-3) index=panels.length-1;
+    links.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+  }
+  function queueScroll(){if(!queued){queued=true;requestAnimationFrame(markCurrent)}}
+  addEventListener('scroll',queueScroll,{passive:true});addEventListener('resize',queueScroll);
+  markCurrent();
+})();
+</script></body></html>
