@@ -4,19 +4,10 @@ description: Publishing Addons as repository URL.
 weight: 16
 ---
 
-You can publish your addon's code in a repository and share the repository url with others that can use it to install your addon via the addon manager.
+To distribute an addon directly, publish the source repository and give users its clone URL and the branch to install. The Addon Manager can check that repository for updates.
 
-## Use Cases
+1. Put `package.xml` at the root of the branch you want to distribute.
+2. Ask users to open the Addon Manager preferences and add the URL and branch under **Custom repositories**.
+3. Refresh the Addon Manager, select the addon, and install it.
 
-The `Reference` approach is categorized as `Independent` as you have full control over how and where your addon is distributed.
-
-This approach is the best alternative to being Indexed as users will still be able to use the update functionality of the addon manager while you aren't constrained by it's guidelines.
-
-## Steps
-
-1. Ensure your addon's code is in a publicly accessible repository.
-
-2. Share the repository's url with your users to add to their settings.
-
-    *The url should be in the form of:*
-    `https://<Domain>/<Account>/<Repository>`
+See the [custom repository dialog](https://github.com/FreeCAD/AddonManager/blob/main/AddonManagerOptions_AddCustomRepository.ui) and [maintaining addon updates](updates).

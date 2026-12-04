@@ -4,20 +4,6 @@ description: Reference Library.
 weight: 21
 ---
 
-The FPA maintains a small reference library that is available to contributors.
+The FreeCAD Project Association (FPA) helps contributors consult technical standards. The developer handbook has recorded holdings for ASME Y14.3 (orthographic and pictorial views) and ISO 128-3 (views, sections and cuts). Contact the FPA to check the available edition and request access. [Library record](https://freecad.github.io/DevelopersHandbook/technical/ReferenceLibrary) · [FPA contact](https://fpa.freecad.org/#contact)
 
-Current Holdings:
-
-- ASME Y14_3_2012_R2018 - Orthographic and pictorial views
-- ISO 128-3_2022 - Technical product documentation part 3
-
-To borrow a volume from the library send a message to fpa@freecad.org. If the volume is available,
-you will be given access instructions.
-
-To have a required volume added to the reference library, submit a request specifying the volume,
-price and vendor to fpa@freecad.org.  You should also include a brief summary of why the volume is
-required.  The FPA will evaluate the request and, if funds are available, the volume will be
-purchased and added to the library.
-
-Note that many reference works have limitations on copying and concurrent usage.  For example, ISO
-Standards are restricted to a single user and copying is prohibited.  Please respect these limitations.
+When requesting another publication, include its title and edition, vendor, price and the FreeCAD work that requires it. The FPA reviews requests and can provide the access and copying conditions for a particular volume.

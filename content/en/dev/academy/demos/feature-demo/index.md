@@ -39,14 +39,14 @@ Source: [`package.xml`](Source/package.xml)
 
 ### `freecad/ParametricFeature/__init__.py`
 
-Empty namespace-package marker. See [Addon layout](layout).
+Initializes the addon’s package inside the shared `freecad` namespace. See [Addon layout](layout).
 
 Source: [`__init__.py`](Source/freecad/ParametricFeature/__init__.py)
 
 
 ### `freecad/ParametricFeature/init_gui.py`
 
-Defines `ParametricFeatureWorkbench`. The `Initialize()` method imports the `Commands` module (which registers the command as an import side effect) and adds `"ParametricFeature_CreateBox"` to a toolbar and menu.
+Defines `ParametricFeatureWorkbench`. The `Initialize()` method imports the `commands` module (which registers the command as an import side effect) and adds `"ParametricFeature_CreateBox"` to a toolbar and menu.
 
 Source: [`init_gui.py`](Source/freecad/ParametricFeature/init_gui.py)
 

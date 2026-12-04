@@ -32,32 +32,7 @@ Tell the Addon Manager which file to display by setting the `readme`-typed URL i
 
 ## Supported Markdown
 
-Regardless of whether you use README.md or Overview.md as the Addon Manager's source, note that it does *not* support the complete set of language features that sites like GitHub do. It uses Qt's Markdown parser, which supports the following Markdown elements:
-
-- Headings: `#` through `######`.
-- Paragraphs and line breaks (two trailing spaces, or a backslash before the newline, for a hard break).
-- Emphasis: `*italic*`, `_italic_`, `**bold**`, `__bold__`.
-- Inline code with backticks.
-- Fenced code blocks (triple backticks) and indented code blocks (four leading spaces). Syntax highlighting inside code blocks is not applied.
-- Hyperlinks: `[text](url)` and reference-style `[text][ref]` plus `[ref]: url` definitions.
-- Images: `![alt](path-or-url)`.
-- Unordered lists (`-` or `*`) and ordered lists (`1.`, `2.`), with nesting.
-- Blockquotes (`>`).
-- Horizontal rules (`---` or `***`).
-- Basic tables in GitHub-flavored syntax.
-
-Features the Qt parser does *not* handle reliably or at all: task lists (`- [ ]`), strikethrough, footnotes, definition lists, math expressions, and most other extended GitHub-flavored Markdown. If a piece of formatting matters, test it in the Addon Manager before relying on it.
-
-It also supports a *very* limited subset of HTML elements: their use is discouraged, prefer Markdown whenever possible to ensure the best rendering (and best readability when viewing the raw text data).
-
-- Block: `<p>`, `<div>`, `<blockquote>`, `<pre>`, `<hr>`, `<center>`
-- Headings: `<h1>` through `<h6>`
-- Inline: `<span>`, `<a>`, `<br>`, `<b>`, `<strong>`, `<i>`, `<em>`, `<u>`, `<s>`, `<sub>`, `<sup>`, `<small>`, `<big>`, `<code>`, `<tt>`, `<kbd>`, `<samp>`
-- Lists: `<ul>`, `<ol>`, `<li>`, `<dl>`, `<dt>`, `<dd>`
-- Tables: `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>`
-- Media: `<img>`
-
-Notably absent: `<script>`, `<iframe>`, `<form>` and any of its input controls, `<video>`, `<audio>`, modern semantic tags such as `<article>`, `<section>`, and `<nav>`, and most CSS beyond inline `style="..."` attributes. The full reference is in Qt's [Supported HTML Subset](https://doc.qt.io/qt-6/richtext-html-subset.html) documentation.
+The Addon Manager displays the fetched document in a Qt text browser. Headings, lists, links, images, tables, and fenced code blocks are good starting points. Preview the overview in FreeCAD after changing it, especially if it contains raw HTML or rich media. See the [Addon Manager overview browser](https://github.com/FreeCAD/AddonManager/blob/main/Widgets/addonmanager_widget_readme_browser.py) and [Qt’s supported HTML subset](https://doc.qt.io/qt-6/richtext-html-subset.html).
 
 ## Recommended structure
 

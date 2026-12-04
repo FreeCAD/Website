@@ -4,65 +4,20 @@ description: Python stubs.
 weight: 12
 ---
 
-Python is a dynamically typed language, so there is no error when compiling
-(Yes, Python can compile).
-Compiling/interpreting is an abstract concept, language independent.
-See more on [stackoverflow](https://stackoverflow.com/a/6889798)).
-Instead, an error is reported at runtime
-which may significantly slow down developing process.
-
-To overcome this problem, Python introduced
-[Type Hints](https://peps.python.org/pep-0484/).
-Using an external tool (type checker like
-[Mypy](https://mypy-lang.org/),
-[Pyright](https://github.com/RobertCraigie/pyright-python)
-) it is possible to detect runtime errors.
-
-Also, stub files allow IDE (integrated development environment)
-detect possible names for imported classes or method names.
+Type stubs describe the Python API for editors and type checkers. They provide signatures and completion for objects such as `FreeCAD.Document` without loading FreeCAD into the editor. To execute a script that imports FreeCAD, use a matching FreeCAD runtime.
 
 ## Installation
 
-### PyPi
+Install the project's published stubs into the Python environment used by your editor or type checker.
 
-It is possible to install stubs directly from
-[PyPI](https://pypi.org/project/freecad-stubs/):
-
-```shell
-pip install FreeCAD-stubs
+```sh
+python -m pip install freecad-typings
 ```
 
-### From GitHub repo (especially older versions)
+The package versions track the Python API. The package description records which FreeCAD release generated the stubs. Consult the package index when selecting a release or pre-release. [freecad-typings on PyPI](https://pypi.org/project/freecad-typings/) · [Versioning and publication](https://github.com/FreeCAD/FreeCAD/blob/main/src/Tools/typing/README.md)
 
-To install stubs for older FreeCAD version
-(replace `FreeCAD-0-20` with tag/branch you want),
-you can run:
+## Generate stubs for your checkout
 
-```shell
-pip install git+https://github.com/ostr00000/freecad-stubs.git@FreeCAD-0-20
-```
+For a development checkout, run `src/Tools/typing/check-stubs.sh` from the FreeCAD source root in the configured development environment. The helper generates the public stubs and runs smoke checks. You can point your type checker at `src/Tools/typing/generated/stubs` to work against that checkout.
 
-Or manually using cloning repo:
-
-1. Clone [repo](https://github.com/ostr00000/freecad-stubs):
-
-    ```shell
-    git clone https://github.com/ostr00000/freecad-stubs
-    ```
-
-2. Choose desired version:
-
-   ```shell
-   git checkout FreeCAD-0-20
-   ```
-
-3. And install directly:
-
-   ```shell
-   pip install freecad-stubs
-   ```
-
-## False positives in stubs
-
-Probably not all types are correctly detected.
-[Reporting issues](https://github.com/ostr00000/freecad-stubs/issues) are very welcome.
+To fix a signature, edit its maintained input. These include declarations beside the C++ source and overlays for APIs that need them. Regenerate the output and rerun the checks. [Stub inputs and generator](https://github.com/FreeCAD/FreeCAD/blob/main/src/Tools/typing/README.md) · [Check script](https://github.com/FreeCAD/FreeCAD/blob/main/src/Tools/typing/check-stubs.sh) · [Binding declarations](/dev/tech/python-binding)

@@ -68,7 +68,7 @@ Source: [`commands.py`](Source/freecad/Transmogrifier/commands.py)
 
 ### `freecad/Transmogrifier/__init__.py`
 
-Empty namespace-package marker.
+Initializes the addon’s package inside the shared `freecad` namespace.
 
 Source: [`__init__.py`](Source/freecad/Transmogrifier/__init__.py)
 

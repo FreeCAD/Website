@@ -10,12 +10,12 @@ welcome:
     children:
       - id: donate
         label: Make a donation
-        url: donate
+        url: /donate/
       - id: showcase
         label: Show your projects
-        url: showcase
-      - label: Spread the word
-        url: events
+        url: https://forum.freecad.org/viewforum.php?f=24
+      - label: Find a FreeCAD event
+        url: /community/events/
 
   - id: medium
     label: I can spend a few hours
@@ -25,17 +25,17 @@ welcome:
         children:
           - id: writing
             label: Write tutorials and the user manual
-            url: writing
+            url: /dev/writing/
           - id: localization
             label: Improve translations
-            url: localization
+            url: /dev/localization/
 
       - id: bugs
         label: Report bugs and test new features
         children:
           - id: bug
             label: Report a bug
-            url: https://github.com/FreeCAD/FreeCAD/issues
+            url: https://github.com/FreeCAD/FreeCAD/issues/new/choose
           - id: testing
             label: Provide feedback for new features
             url: https://github.com/FreeCAD/FreeCAD/pulls
@@ -43,11 +43,14 @@ welcome:
       - id: code
         label: Start coding
         children:
+          - id: guidelines
+            label: Read the contributor guidelines
+            url: https://github.com/FreeCAD/FreeCAD/tree/main/contrib/guidelines
           - id: setup
             label: Set up your development environment
-            url: setup
+            url: /dev/setup/
           - id: fix
-            label: Browse first good issues to fix
+            label: Browse good first issues
             url: https://github.com/FreeCAD/FreeCAD/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22Good%20first%20issue%22
 
   - id: long
@@ -55,31 +58,31 @@ welcome:
     children:
       - id: design
         label: Design and UX
-        url: design
+        url: /dev/design/
 
       - id: community
         label: Community and onboarding
         children:
           - id: teams
             label: Join a team
-            url: teams
+            url: /dev/teams/
           - id: web
             label: Help with the website
-            url: web
+            url: /dev/web/
 
       - id: tech
         label: Code and technical development
         children:
           - id: review
             label: Review pull requests
-            url: review
+            url: /dev/code/review/
           - id: addons
             label: Develop addons
-            url: academy
+            url: /dev/academy/
           - id: infra
             label: Help with infrastructure
-            url: infra
+            url: /dev/infra/
   - id: other
     label: Not sure? Reach out to the community.
-    url: community
+    url: /community/
 ---

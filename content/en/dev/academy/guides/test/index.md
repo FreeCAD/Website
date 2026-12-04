@@ -8,7 +8,7 @@ This section describes automated testing strategies for your Addon. Most of them
 
 ## Testing with the Test Workbench
 
-The [Test Workbench](https://wiki.freecad.org/Testing) within FreeCAD is a Python [`unittest`](https://docs.python.org/3/library/unittest.html)-based test runner. If you structure your tests to register themselves with it then a) your tests will appear in the Test Runner GUI in the FreeCAD Test Workbench (for manually-run testing), and b) you can run FreeCADCmd and FreeCAD on the command-line with an argument to run just *your* tests. Then your CI system can use FreeCAD as its test-runner, and you will have access to the full FreeCAD environment during the test runs. This is the path that most addons take.
+FreeCAD's Test Workbench runs Python [`unittest`](https://docs.python.org/3/library/unittest.html) suites. Register your suite to make it available in the graphical test runner and to run it by name from the command line in CI. See the handbook's [Python testing guide](/dev/tech/tests/#python-testing) for an example of application and GUI suite registration.
 
 ### Creating a test framework
 
@@ -42,9 +42,7 @@ class TestMidvale(unittest.TestCase):
 
 ### Writing tests
 
-This really represents general test-writing advice, it's not specific to FreeCAD. But in order for your tests to be at their most useful, it's better to have *lots* of *small* tests, rather than a few big, complex ones. Think of structuring your tests so that each one verifies one specific behavior, or exercises one specific branch of code that wasn't being tested before. Think adversarially! Don't try to write tests to verify the behavior you know is right: instead, try to think of edge cases. **Try** to break your code in the tests! That's when they are at their most useful.
-
-Within the context of FreeCAD, there are a few particular things that are useful to test. For example, if your Addon generates geometry, then you probably want to verify that a) it generates the expected geometry *today*, but also that b) if FreeCAD changes at some point, you catch the change and can update your Addon ASAP. Two good tests of this are to check the bounding box of an expected bit of geometry (because it's cheap to calculate, though of somewhat limited accuracy), and to check the volume of the resulting shape. This is a more expensive, but more accurate, check. Both properties are exposed on every `Part.Shape`; see the FreeCAD wiki's [Topological data scripting](https://wiki.freecad.org/Topological_data_scripting) page for the Part shape API, and the [Scripted objects](https://wiki.freecad.org/Scripted_objects) page for the `Part::FeaturePython` proxy pattern used in the examples below.
+Choose an assertion that would fail if your addon produced the wrong shape. The [FreeCAD testing guidelines](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/testing-and-validation.md#make-tests-discriminate-between-correct-and-incorrect-results) explain how to choose a meaningful expected result. The examples below check the dimensions and volume of a scripted door using the [Part shape API](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/Part/App/TopoShape.pyi). For the `Part::FeaturePython` proxy used in the examples, see [Scripted objects](/dev/academy/guides/objects/).
 
 To check the bounding box, use [`assertAlmostEqual`](https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertAlmostEqual) with a loose tolerance:
 ```
@@ -88,9 +86,9 @@ def test_door_volume(self):
 
 ### Registering your tests
 
-Tests are registered in two different places, depending on whether they need the GUI to be running (really, whether they need a Qt event loop, for example because they use Qt's threading mechanism), or whether they are CLI-only. Generally speaking you should work to divide your Addon into GUI and non-GUI code, in part because testing non-GUI code is typically *much* easier than testing the GUI.
+FreeCAD keeps one list of registered test modules, `FreeCAD.__unit_test__`. Register headless tests during application initialization and GUI tests during GUI initialization. The Test workbench uses the resulting list for the running process. See the [test runner](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/Test/TestApp.py) and an example of [GUI test registration](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/Sketcher/InitGui.py).
 
-So for example, your __init__.py file might contain
+In a namespaced addon, register headless tests in `init.py` (or during package initialization in `__init__.py`).
 ```
 import FreeCAD
 
@@ -106,42 +104,44 @@ FreeCAD.__unit_test__ += [
 
 Your init_gui.py might contain:
 ```
-import FreeCADGui
+import FreeCAD
 
 # Test modules that need a Qt event loop (dialogs, signals, threading) go
 # here instead. These will only be discoverable when FreeCAD is run with
-# its GUI, and must be invoked via `FreeCAD --run-test`, not `freecadcmd`.
+# its GUI, and must be invoked via `FreeCAD --run-test`, not `FreeCADCmd`.
 
-FreeCADGui.__unit_test__ += [
+FreeCAD.__unit_test__ += [
     "freecad.Midvale.tests.test_door_dialog",
 ]
 ```
 
 ### Running your tests on the command line
 
-Once your tests are registered, FreeCAD can run them from the command line and exit with a status code suitable for use in CI. The headless build, `freecadcmd`, is the appropriate option for tests that do not need the GUI:
+Once your tests are registered, FreeCAD can run them from the command line and exit with a status code suitable for use in CI. The headless executable, `FreeCADCmd`, is the appropriate option for tests that do not need the GUI:
 
 ```
-freecadcmd --run-test 0
+FreeCADCmd --run-test 0
 ```
 
 The numeric `0` argument runs every module that has been added to `FreeCAD.__unit_test__`. To run a single module, pass its dotted module name in place of the number:
 
 ```
-freecadcmd --run-test freecad.Midvale.tests.test_door
+FreeCADCmd --run-test freecad.Midvale.tests.test_door
 ```
 
-Tests that require a Qt event loop, those registered via `FreeCADGui.__unit_test__`, must instead be run through the GUI build. The same flag is accepted, and FreeCAD will exit when the test run completes:
+Run GUI-dependent tests with the GUI executable. Use the executable names supplied by your installation (for example, the build tree provides `FreeCADCmd` and `FreeCAD`).
 
 ```
 FreeCAD --run-test freecad.Midvale.tests.test_door_dialog
 ```
 
-In both cases the process exits with status 0 if every test passed and a non-zero status otherwise, which is the behaviour CI runners need in order to fail a build on a broken test. A minimal GitHub Actions step looks like this:
+The headless runner exits with status 0 when the suite passes and 1 when tests fail. Use the process status in CI. GUI runs also depend on a working Qt display backend. See the [application test entry point](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/FreeCADTest.py) and the [GUI test runner](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/MainWindow.cpp).
+
+For an addon’s headless tests, a GitHub Actions step can invoke the module directly.
 
 ```
-- name : Run Midvale tests
-    run  : freecadcmd --run-test 0
+- name: Run Midvale tests
+  run: FreeCADCmd --run-test freecad.Midvale.tests.test_door
 ```
 
 ## Testing outside FreeCAD

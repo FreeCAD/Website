@@ -4,51 +4,19 @@ description: How addons declare, install, and ship third-party code.
 weight: 6
 ---
 
-FreeCAD addons can also take advantage of third-party Python libraries. There are two main way to deal with such dependencies: the [allow-list](#the-python-allow-list) and [vendoring](#vendoring).
+FreeCAD addons can also take advantage of third-party Python libraries. There are two main ways to deal with such dependencies: the [allow-list](#the-python-allow-list) and [vendoring](#vendoring).
 
 ## The Python allow-list
 
-FreeCAD's Addon Manager will only install Python packages that appear on a curated allow-list. This page describes what that list is, where it lives, what format it uses, and how to get a new package added.
+By default, the Addon Manager uses a curated set of Python dependencies. Check that set before choosing a library for an addon.
 
 ### What it is, and why
 
-When your addon declares a Python package as a `<depend>` in its [Manifest](manifest), the Addon Manager looks that package up in a list of explicitly allowed Python dependencies. Packages on the list are installed automatically when a user installs your addon. Packages not on the list are not installed automatically.
-
-The allow-list exists for several reasons:
-
-- **Security.** Arbitrary `pip install` from PyPI is a common supply-chain attack vector. Gating dependencies behind a reviewed list reduces the chance of an addon silently pulling in malicious code.
-- **Version consistency.** Different addons often depend on the same library (numpy, scipy, etc.). If each addon pinned its own version, the user's FreeCAD Python environment would end up with conflicting installs. A shared, version-controlled list lets the ecosystem coordinate. No addon's package requirements conflict with another's, by construction.
-- **Quality control.** Packages that are unmaintained, abandoned, or require compiling against specific system libraries can be kept off the list entirely.
+Declare a Python dependency with `<depend type="python">` in the [manifest](manifest#depend). With the default configuration, the Addon Manager checks requested installations against the vetted versions for FreeCAD’s Python interpreter. This lets addon authors target a shared set of packages. Users who already have a dependency should still test that the installed version works with the addon.
 
 ### Where the list lives
 
-Two lists are maintained in parallel, corresponding to the two supported versions of the Addon Manager currently in the field.
-
-#### FreeCAD v1.1 and later (or Addon Manager 2026.2.19 and later)
-
-The current list lives in the [FreeCAD/Addons](https://github.com/FreeCAD/Addons) repository, split by Python version:
-
-```
-Data/Python/<python-version>/Allowed-Packages
-```
-
-For example, `Data/Python/3.11/Allowed-Packages`. A companion `constraints.txt` in the same directory pins each allowed package to a specific version, so every user gets a consistent install regardless of when they run the Addon Manager. Constraints is generated automatically from the Allowed-Packages file, and is updated automatically by a Dependabot process.
-
-#### Pre-v1.1 (legacy)
-
-Older FreeCAD builds read `ALLOWED_PYTHON_PACKAGES.txt` from the root of the [FreeCAD/FreeCAD-addons](https://github.com/FreeCAD/FreeCAD-addons) repository. That file is still maintained so older FreeCAD versions keep working, but new package requests should go to the new repository above.
-
-### Format
-
-Both files are plain text. Each non-empty, non-comment line is the PyPI package handle:
-
-```
-numpy
-matplotlib
-lxml
-```
-
-Version specifiers and wildcards are not supported in the allow-list itself. Version pinning happens in the companion `constraints.txt`, which the infrastructure maintains centrally so addon authors do not need to 9and indeed, *cannot*) specify versions themselves.
+In the Addons repository, select the directory for the interpreter’s major and minor version. Its `Allowed-Packages` file lists the requested PyPI names. The repository workflow generates `constraints.txt`, which includes exact versions and transitive dependencies. The Addon Manager reads those constraints to determine which packages it can install. See the [Python dependency lists and constraints](https://github.com/FreeCAD/Addons/tree/main/Data/Python), the [update workflow](https://github.com/FreeCAD/Addons/blob/main/.github/workflows/update-constraints.yaml), and the [constraints reader](https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_python_constraints.py).
 
 ### What happens when a dependency is not on the list
 
@@ -69,7 +37,7 @@ Open an issue in the [FreeCAD/Addons](https://github.com/FreeCAD/Addons) reposit
 
 Similar issue templates exist for requesting removal of a package from the list (`Package - Removal`) and for requesting that one package be replaced by another (`Package - Replace`).
 
-There is no formal review SLA. Requests for well-known, well-maintained packages tend to move quickly; more obscure packages may need additional discussion. Ultimate responsibility for the curation of the allow-list falls to the [FreeCAD Maintainers team](maintainers).
+The Addons team reviews requests in the index repository. Track the decision in the issue.
 
 ## Vendoring
 

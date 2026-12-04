@@ -31,6 +31,8 @@ freecad
    └─ command.py       - Command that logs a message on activation.
 ```
 
+The example files are [the manifest](Source/package.xml), [package initializer](Source/freecad/MyAddon/__init__.py), [GUI initializer](Source/freecad/MyAddon/init_gui.py), [command](Source/freecad/MyAddon/command.py), and [manipulator](Source/freecad/MyAddon/manipulator.py). Place them under one addon directory as described in [Addon layout](layout).
+
 ### Pitfalls
 
 Toolbars don't have Ids, they are addressed only by their name, this is problematic because names may change and thus break your code.
@@ -84,13 +86,13 @@ The [Addon Manifest](manifest). Because the addon ships no workbench, no macro, 
 </content>
 ```
 
-`<content>` is required and cannot be empty, so `<other/>` is what an addon of this kind declares. Note that the Addon Manager only recognized `<other/>` from FreeCAD 1.1 onward, which is why the manifest sets `<freecadmin>1.1.0</freecadmin>` even though the manipulator API itself dates back to 1.0. See [feature availability by FreeCAD version](manifest#availability).
+The manifest uses `<other/>` to describe a toolbar extension and declares the oldest FreeCAD version supported by this demo. See [manifest feature availability](manifest#availability).
 
 Source: [`package.xml`](Calvinball/package.xml)
 
 #### `freecad/Calvinball/init_gui.py`
 
-The file FreeCAD runs when starting the GUI. FreeCAD imports `init_gui.py` for every installed addon regardless of what the addon contains, which is what makes a workbench-less addon possible at all.
+The [GUI module loader](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py) imports the optional `init_gui.py` of enabled, supported namespaced addons. Registering a manipulator there lets Calvinball contribute a toolbar without declaring its own workbench.
 
 It registers the icons directory and the manipulator, and that is all.
 

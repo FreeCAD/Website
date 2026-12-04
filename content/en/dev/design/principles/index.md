@@ -4,19 +4,12 @@ description: Design Principles and UI/UX conventions.
 weight: 2
 ---
 
-The following guiding principles are based on various established UI/UX conventions or *laws*.
+Use these heuristics to review an interaction alongside the [FreeCAD command and selection guidelines](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#preserve-selection-focus-and-user-choices).
 
 - Aesthetics - Not a replacement for good design, but helps compensate for minor flaws. Poor aesthetics can ruin an otherwise well designed functional flow.\
 ([*Aesthetic-Usability Effect*](#aesthetic-usability-effect))
 
-- Avoid providing multiple ways to achieve the same goal within a singular workbench. Providing alternative methods seems like a benefit to the user but requires the user to process/understand why two methods exist and how they may differ.\
-"There should be one-- and preferably only one --obvious way to do it."\
-([The Zen of Python](https://peps.python.org/pep-0020/#the-zen-of-python))
-
-- When implementing functionality which is common within other workbenches, a developer should make every effort to ensure behavior of those functions remains consistent with pre-existing implementations.
-
-- Attempt to make user interactions and software responses as fluid and quick as possible. Ideally below 400ms.\
-([*Doherty threshold*](#doherty-threshold))
+- Give immediate feedback that an action has started. Measure slow operations on a representative document and show progress where an operation takes time. [Doherty threshold](#doherty-threshold)
 
 - Avoid making interactive elements too small. The size of elements should be large enough to prevent a majority of 'miss-clicks'.\
 ([*Fitts's Law*](#fitts-law))
@@ -27,7 +20,7 @@ The following guiding principles are based on various established UI/UX conventi
 - Only expose the most common/likely settings or options a user may need by default. Advanced, or infrequently used controls should be hidden but readily accessible. This minimizes time required to make choices and increases efficiency.\
 ([*Hick-Hyman Law*](#hick-hyman-law))
 
-- Minimize superfluous options in exchange for broadly effective defaults. Advanced preferences shall be accessible via the parameter editor instead of the preferences dialog.\
+- Minimize superfluous options in exchange for broadly effective defaults. Group advanced settings by task and make them discoverable when needed.\
 ([*Hick-Hyman Law*](#hick-hyman-law))
 
 - When implementing features or functions which are commonly found in other software, one should consider the method by which they function. Deviations from '*reasonably expected behavior*' shall be clearly justified.\
@@ -59,18 +52,13 @@ Related elements/functions should share similar visual symbology\
 
 - People are more tolerant of usability issues when the design aesthetic is appealing
 
-- "During usability testing, one user encountered many issues while shopping on the FitBit site, ranging from minor annoyances in the interaction design to serious flaws in the navigation. She was able to complete her task, but with difficulty. However, in a post-task questionnaire, she rated the site very highly in ease of use. *"It's the colors they used,"* she said. *"Looks like the ocean, it's calm. Very good photographs."* The positive emotional response caused by the aesthetic appeal of the site helped mask its usability issues."\
-([The Aesthetic-Usability Effect](https://www.nngroup.com/articles/aesthetic-usability-effect/))
-
-- **Takeaway:** Aesthetically pleasing interfaces are worth the investment. Visual designs that appeal to your users have the side effects of making your site appear orderly, well designed, and professional. Users are more likely to want to try a visually appealing site, and they're more patient with minor issues.
+- Observe whether users can actually finish the task as well as asking how they felt about it. An attractive design can influence a subjective ease-of-use rating. [The aesthetic-usability effect](https://www.nngroup.com/articles/aesthetic-usability-effect/)
 
 ## Doherty Threshold
 
-- Summarized as user interactions and software response time hits a psychological 'addictive' state when response is roughly 400ms or slightly less.
+Prompt feedback helps people stay focused. Distinguish the time to acknowledge input from the time to recompute a large model. For example, show that a command is running while the geometry is calculated.
 
-- In the case of FreeCAD, appears to be less relevant, and is incredibly difficult to quantify.
-
-## Fitt's Law
+## Fitts’ law {#fitts-law}
 
 - The time to acquire a target is a function of the distance to and size of the target.
 
@@ -184,7 +172,7 @@ Related elements/functions should share similar visual symbology\
 
 ## Miller's Law
 
-- The average person can only keep 7 (+/- 2) items in their working memory
+- Familiar groups of items are easier to hold in working memory. Capacity varies with the task and the person.
 
 - Takeaways
 

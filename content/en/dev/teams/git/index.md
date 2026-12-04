@@ -1,41 +1,26 @@
 ---
-title: Git and Github
-description: Git and Github.
+title: Reviewing a pull request locally
+description: Fetch a FreeCAD pull request to build and test the proposed revision.
 weight: 6
 ---
 
-## Checking out PRs locally for review
-
-Git can [checkout pull requests from a remote repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/checking-out-pull-requests-locally). This makes it easier to review pull requests locally, and to run tests against them.
-
-## Configuring Git to make checkout easier.
-
-You can modify your .gitconfig file to include the PR namespace.  This allows easier checkout of PRs and also
-shows the PRs in graphical tools like gitk.
-
-### edit the .git/config file
-
-Make sure that you have a remote defined in your .git/config file that corresponds to the main FreeCAD repo.
-Ideally, this remote is named "upstream".  If you don't have this remote defined, you can add it like this:
+From a FreeCAD checkout with the official repository configured as `upstream`, replace `1234` with the pull request number. Fetch its head, then check out that revision with a clean working tree.
 
 ```bash
-[remote "upstream"]
-	url = git@github.com:freecad/freecad.git
-	fetch = +refs/heads/*:refs/remotes/upstream/*
+git fetch upstream refs/pull/1234/head
+git switch --detach FETCH_HEAD
 ```
 
-### add the PR namespace
-add a second fetch line to the upstream remote definition.  This line will fetch the PR namespace from the upstream repo.
-```
-    fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*
-```
+Run the relevant build or tests on that revision. If the author pushes new commits, repeat the fetch and switch. When you finish reviewing, switch back to the branch you were working on with `git switch <branch-name>`. [GitHub's guide to checking out pull requests locally](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/checking-out-pull-requests-locally)
 
-### now you can fetch PRs with the command
+## Fetching pull requests as remote references
+
+If you review many pull requests and want to browse them in Git tools, add this fetch rule once to the existing `upstream` remote. This fetches a reference for every pull request.
+
 ```bash
+git config --add remote.upstream.fetch '+refs/pull/*/head:refs/remotes/upstream/pr/*'
 git fetch upstream
+git switch --detach upstream/pr/1234
 ```
 
-### checkout a PR
-```bash
-git checkout upstream/pr/1234
-```
+Check `git remote -v` for your remote names. If you cloned your fork and have no remote for the FreeCAD repository, configure one with `git remote add upstream https://github.com/FreeCAD/FreeCAD.git`.

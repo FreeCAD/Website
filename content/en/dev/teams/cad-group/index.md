@@ -1,14 +1,9 @@
 ---
 title: CAD Working Group (CWG)
-description: CAD Working Group (CWG)
+description: Advice on engineering standards and professional CAD workflows.
 weight: 2
 ---
 
-### Mission
+Consult the CAD Working Group when a change affects an engineering convention, a modeling workflow or compatibility with existing work. The [design proposal guide](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/design-proposals.md#involve-the-responsible-working-groups) explains what to bring to the discussion.
 
-The role of the CAD working group is to provide input from professional CAD users (both mechanical background and achitectural background). The goal is to propose new features to follow industrial practice, find issues about existing features, and give advice to contributors wanting to solve issues or implement new features. Opinions of the CWG are non-binding.
-
-### Contact Info
-
-The DWG coordinates and engages in real-time discussions on the FreeCAD Discord server and GitHub.
-https://discord.gg/DePggHgxcx
+The group advises on features, industrial practice and the CAD development roadmap. To ask for feedback or join a discussion, use the channels listed in its charter and link the discussion to the issue or pull request. [CAD Working Group charter, contacts and membership](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0008-project-group-structure/README.md#cad-working-group-cwg)

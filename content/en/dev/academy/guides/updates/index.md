@@ -22,4 +22,4 @@ For addons that are still in the early stages of development, it's possible to d
 
 ## Behind-the-Scenes: The Addon Cache
 
-The FreeCAD project maintains a server at [addons.freecad.org](https://addons.freecad.org) that hosts a cached copy of all addons' git repos. This cache is updated every four hours, and forms the basis of the data that the Addon Manager displays to users. The consequence of this is that updates to your indexed addon can take up to four hours to be available to end users via the Addon Manager.
+After a change to the tracked revision, the remote catalog must be regenerated and the user’s Addon Manager must refresh its local data before the update appears. See the [Addon Index](https://github.com/FreeCAD/Addons/blob/main/Data/Index.json) and the [catalog cache generator](https://github.com/FreeCAD/AddonManager/blob/main/AddonCatalogCacheCreator.py).

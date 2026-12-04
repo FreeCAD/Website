@@ -40,13 +40,13 @@ Four methods are recognized:
 
 ## When manipulators run
 
-Every registered manipulator runs on **every workbench activation** (*not* e.g. once at startup, or only for your own workbench). For example, switching from Part to Sketcher and back runs your manipulator three times, and the toolbar and menu trees it edits are rebuilt from scratch each time.
+FreeCAD calls toolbar and menu bar manipulators when it constructs the active workbench UI. It calls context menu manipulators when it prepares a context menu, passing in the recipient. See the [workbench implementation](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Workbench.cpp).
 
 This leads to three guidelines about how manipulator methods should be written:
 
-- **Keep them cheap.** They are instantiated directly in the path of a user action that should feel instant.
-- **They must determine for themselves which workbench they are being called for.** Nothing is passed in; see [Scoping to one workbench](#scoping) below.
-- **Failures are not reported.** FreeCAD catches any exception a manipulator method raises, reports it to the Report view, and carries on with the activation. Your toolbar quietly fails to appear rather than breaking FreeCAD, which is good for users, but unhelpful for *you*. Check the Report view when a manipulator seems to do nothing.
+- **Keep them cheap.** Their methods run directly in the path of a user action that should feel instant.
+- **Check the target workbench.** Toolbar and menu bar callbacks receive no workbench argument. See [Scoping to one workbench](#scoping).
+- **Check the Report view.** FreeCAD reports Python exceptions there and continues activating the workbench. See the [manipulator implementation](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/WorkbenchManipulatorPython.cpp).
 
 ## Return values
 
@@ -153,7 +153,7 @@ The first dictionary creates the toolbar. The rest fill it, and **must come afte
 
 The new toolbar behaves in every respect like a core one. It is visible by default, it gets an entry in the toolbar visibility menu, and the user can move, hide, or restore it normally.
 
-## Scoping to one workbench
+## Scoping to one workbench {#scoping}
 
 Because a manipulator runs on every activation, the code above adds its toolbar to *every* workbench. Restricting it to one means determining which workbench is currently being set up. The correct way of doing this is not the one you are expecting!
 
@@ -192,7 +192,7 @@ def modifyToolBars(self):
 
 Returning an empty list for other workbenches gives exactly the behavior core workbenches get: the toolbar object persists but is hidden, and its entry in the visibility menu is hidden with it.
 
-## Toolbars that appear only in edit mode
+## Toolbars that appear only in edit mode {#edit-mode}
 
 Sketcher's Geometries toolbar appears when a sketch is opened for editing and disappears when the edit session ends. An addon can produce the same behavior for its own toolbar, but not by the route the core uses.
 A manipulator alone cannot express "hidden unless editing". Adding your commands to Sketcher's existing `Geometries` toolbar with `{"append": ..., "toolBar": "Geometries"}` is one way around that, and is reasonable if your commands genuinely belong beside the sketch geometry tools. It is not the only way.

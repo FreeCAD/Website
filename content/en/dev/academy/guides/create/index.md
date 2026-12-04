@@ -37,55 +37,12 @@ For a file-by-file breakdown of what the template ships with, see [Addon layout]
 
 An alternative to the GitHub template, particularly for those interested in creating a full workbench (as opposed to a simpler addon like a theme, macro, or CAM machine), is to use the [cookiecutter](https://cookiecutter.readthedocs.io)-based mechanism in the [`cookie` branch of the template](https://github.com/FreeCAD/Addon-Template/tree/cookie).
 
-To use it, first install [uv](https://github.com/astral-sh/uv) (if you haven't already):
-```bash
-$ curl -LsSf https://astral.sh/uv/install.sh | sh
+Run the generator from the directory where you want the new repository. If you use uv, the command is:
+
+```shell
+uvx cookiecutter https://github.com/FreeCAD/Addon-Template.git --checkout cookie
 ```
 
-Once `uv` is installed, use it to run `cookiecutter` with our tooling:
-```bash
-$ uvx cookiecutter https://github.com/FreeCAD/Addon-Template.git --checkout cookie
-```
+Choose the addon name, Python module name, license, and repository details when prompted. The template maintains the [current prompts and defaults](https://github.com/FreeCAD/Addon-Template/blob/cookie/cookiecutter.json).
 
-Answer the questions as they are presented:
-
-```
-  [1/13] Addon name (MyAddon):
-  [2/13] Project directory (MyAddon):
-  [3/13] Python sub-module name (MyAddon):
-  [4/13] Name of the svg icon file (addon.svg):
-  [5/13] Name of the author/maintainer (me):
-  [6/13] Email of the author/maintainer (me@foobar.com):
-  [7/13] Short description of the addon (MyAddon does something cool.):
-  [8/13] Required pypi dependencies (optional, separated by comma. i.e. numpy,pillow) ():
-  [9/13] Initial version using format major.minor.review (0.1.0):
-  [10/13] Select addon_license
-    1 - LGPL-2.1-or-later
-    2 - LGPL-3.0-or-later
-    3 - GPL-3.0-or-later
-    4 - MIT
-    5 - CC0
-    6 - CC-BY-SA-4.0
-    7 - OTHER
-    Choose from [1/2/3/4/5/6/7] (1):
-  [11/13] Select assets_license
-    1 - CC-BY-SA-4.0
-    2 - CC0
-    3 - LGPL-2.1-or-later
-    4 - LGPL-3.0-or-later
-    5 - GPL-3.0-or-later
-    6 - MIT
-    7 - OTHER
-    Choose from [1/2/3/4/5/6/7] (1):
-  [12/13] Full url of the git repository (https://github.com/me/MyAddon):
-  [13/13] Name of the default git branch (main):
-```
-
-The workbench is generated in a directory under the current directory. The easiest way to install a newly created workbench is to symlink it into the `Mod` directory of your FreeCAD installation:
-
-```bash
-cd [FreeCAD installation directory]/Mod
-ln -s [path to the created workbench] CoolWB
-```
-
-Look for the workbench in the FreeCAD → View → Workbenches menu; it should be there.
+Link or copy the generated directory into the user `Mod` directory of the FreeCAD installation you want to test. Restart FreeCAD and select the workbench. See [Installing your addon locally](install).

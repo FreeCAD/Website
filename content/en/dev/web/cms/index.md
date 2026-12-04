@@ -11,7 +11,7 @@ The FreeCAD website takes advantage of a headless Content Management System (CMS
 
 ## CMS overview
 
-The website content can be managed through a web-based CMS:
+The [website's CMS configuration](https://github.com/FreeCAD/Website/blob/main/themes/trigo/layouts/home.cms_config.yaml) defines the collections, fields, media, languages and editorial workflow available to editors. In the CMS you can:
 
 * Create and edit pages and articles.
 * Update translations.
@@ -27,17 +27,17 @@ Reading the [website guidelines](guidelines) is highly recommended. Thank you!
 
 ## Logging in
 
-Open the [Admin page](/admin/) or if building locally, open the [localhost admin](http://localhost:1313/admin/) address:
+Open the [website CMS](https://www.freecad.org/admin/) or if building locally, open the [localhost admin](http://localhost:1313/admin/) address:
 
 ![CMS login screen](cms-login-1.webp "CMS login screen")
 
 There are two main workflows: a local one (1) and a git server-based one (2).
-Both workflows require a GitHub account, the main git platform currently used by the FreeCAD project for now.
+Local editing in a supported browser uses the files in your clone. A GitHub account is needed to submit a pull request to the Website repository.
 Contributors without write access to the repository, including bloggers, sign in with a token as well and work in a fork (3).
 
 ### 1. Local workflow
 
-- Clone the repository locally as described in the [website building](start#building) fourth step.
+- Clone the repository locally using the [website build instructions](start#building).
 - Click **Work with Local Repository** on the CMS login page.
 - Select the destination of your local repository clone.
 
@@ -60,7 +60,7 @@ This workflow needs write access to the `FreeCAD/Website` repository: a token ca
 
 ![GitHub PAT request](cms-login-2.webp "GitHub PAT request")
 
-- Once the request is approved (a few days may be needed as it is manually validated by the FreeCAD organization owners), click **Sign In Using Access Token** on the CMS login page and provide the PAT code:
+- After the organization approves access, click **Sign In Using Access Token** on the CMS login page and provide the PAT code:
 
 ![Access Token login](cms-login-3.webp "Access Token login")
 

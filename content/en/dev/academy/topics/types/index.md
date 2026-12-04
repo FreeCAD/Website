@@ -4,17 +4,17 @@ description: All the different types of FreeCAD Addons.
 weight: 1
 ---
 
-FreeCAD supports many different types of Addon, with more types added with each subsequent version. The following sections cover each type supported by FreeCAD v1.1, plus the new Machine type forthcoming in v26.3. Where a type has substantive details of its own, this page links to a dedicated detail page. Note that on this page the "type" corresponds to the various XML tags available in the Manifest file: where appropriate, the more "conceptual" types are discussed separately (e.g. there is no "theme" XML tag, but a theme is indeed a conceptually-specific type of Preference Pack).
+The names below describe items in the manifest’s `<content>` element. FreeCAD preserves these names for the workbenches and tools that read them. A theme, for example, is a preference pack with additional metadata. See the [FreeCAD metadata parser](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Metadata.cpp).
 
 ## Workbench addon
 
-Adds a set of related tools centered on a particular topic (architecture, sheet metal, boat design, etc.). A Workbench generally has its own toolbars and menus when activated, and is added to the Workbenches menu in FreeCAD. This is the most complex and sophisticated Addon type, and one of the original addon types. In many cases older addons are labeled "workbenches" even if they do no actually implement a FreeCAD Workbench in the technical sense of a class that derives from `Workbench`.
+Adds a set of related tools centered on a particular topic (architecture, sheet metal, boat design, etc.). A Workbench generally has its own toolbars and menus when activated, and is added to the Workbenches menu in FreeCAD. This is the most complex and sophisticated Addon type, and one of the original addon types. In many cases older addons are labeled "workbenches" even if they do not actually implement a FreeCAD Workbench in the technical sense of a class that derives from `Workbench`.
 
 ## Macro
 
 Conceptually, a macro is a short Python snippet in a `.FCMacro` file that adds a one-off tool or automates a specific task. Nothing in FreeCAD or the Addon Manager enforces this definition, and in reality the line between a "macro" and a "workbench" is blurry, with some macros consisting of multiple files and complex UI elements.
 
-The Addon Manager copies and FCStd files it finds into your User Macros directory so they appear in the Macros dialog when it is launched. Optionally, the Addon Manager can automatically add a toolbar icon for one-click access to the macro. Note that there are multiple ways of distributing a Macro: as a standalone Addon is one option (the one that give the author the most control over it), but macros can also be submitted to the [FreeCAD Macros](https://github.com/FreeCAD/FreeCAD-Macros) repository. This is particularly useful for small single-file macro projects that don't need or want the extended infrastructure of a full Addon.
+When installing a package, the Addon Manager copies `.FCMacro` files into the user's macro directory, except for packages containing preference packs. The files then appear in the Macros dialog. A small single-file project can also submit its macro to the [FreeCAD Macros repository](https://github.com/FreeCAD/FreeCAD-Macros). See the [installer](https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_installer.py).
 
 ## Preference pack
 
@@ -26,7 +26,11 @@ An addon that serves only to install other Addons (and their dependencies). No d
 
 ## Machine
 
-**Forthcoming in FreeCAD v26.3.** A definition of a physical CNC machine, used by the CAM workbench for multi-axis operations and machine-based postprocessing. A Machine addon ships one or more `.fcm` files: JSON documents describing the machine's kinematics and axis configuration, its working envelope, the recommended postprocessor, and any G-code customization options. The `<machine>` content item in `package.xml` points at a subdirectory where the `.fcm` files live, and the CAM workbench discovers them at startup. The canonical example is the community-curated [FreeCAD/Machines](https://github.com/FreeCAD/Machines) repository. See [Machines](machines) for the full pattern.
+A definition of a physical CNC machine, used by the CAM workbench for multi-axis operations and machine-based postprocessing. A Machine addon ships one or more `.fcm` files: JSON documents describing the machine's kinematics and axis configuration, its working envelope, the recommended postprocessor, and any G-code customization options. The `<machine>` content item in `package.xml` points at a subdirectory where the `.fcm` files live, and CAM discovers them when it loads available machine definitions. The canonical example is the community-curated [FreeCAD/Machines](https://github.com/FreeCAD/Machines) repository. See [Machines](machines) for the full pattern.
+
+## CAM postprocessor
+
+A CAM postprocessor converts toolpaths into output for a particular controller. In a build that supports addon postprocessor discovery, declare `<Postprocessor>` under `<content>` with a `<subdirectory>` pointing to the folder containing the postprocessor scripts. Use the capital P shown here. CAM checks this exact name when constructing its search path. See [CAM’s postprocessor path discovery](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/CAM/Path/Preferences.py).
 
 ## Other
 

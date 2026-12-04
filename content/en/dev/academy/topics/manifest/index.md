@@ -4,21 +4,21 @@ description: Manifest file to describe Addons metadata.
 weight: 5
 ---
 
-Addons should be distributed with a manifest file describing their contents. FreeCAD uses this metadata to determine what resources to load and what dependencies to install (among other things). The file also provides information used to display the addon in the [Addon Manager](https://wiki.freecad.org/Std_AddonMgr).
+Addons should be distributed with a manifest file describing their contents. FreeCAD uses this metadata to determine what resources to load and what dependencies to install (among other things). The file also provides information used to display the addon in the [Addon Manager](https://github.com/FreeCAD/AddonManager).
 
 ## Overall file format
 
-This document currently describes file format version 1. This is the only file format at the time of this writing.
+This page describes `package.xml` format 1. Check the [FreeCAD metadata parser](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Metadata.cpp) for the branch you target and the [Addon Manager metadata reader](https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_metadata.py) for how the manager interprets the file.
 
 *NOTE: The original XML format and contents of this page were based on [REP 149](https://ros.org/reps/rep-0149.html).*
 
-The metadata file must be a valid, well-formed XML 1.0 document. It must be called `package.xml`, and must exist in the base directory of each of the software package's displayed branches (as specified by the [FreeCAD-addons AddonCatalog.json file](https://github.com/FreeCAD/FreeCAD-addons/blob/master/AddonCatalog.json)) in its git repository. Each branch is expected to contain an independent `package.xml` file that pertains specifically to that branch (e.g. a "development" branch should specify a version number that makes it clear it is a development branch, etc.). All understood XML tags are in lowercase, but unrecognized tags are **not** an error. Most tags are optional, and some only apply to certain types of package contents (for example, only Workbenches currently provide a `classname` element). Unneeded or unrecognized elements are ignored.
+Place a well-formed XML 1.0 file named `package.xml` at the root of each published revision. Each branch or tag can describe a different version of the addon. The [Addon Index](https://github.com/FreeCAD/Addons/blob/main/Data/Index.json) identifies which revisions the Addon Manager offers.
 
 Any file path specified in `package.xml` must use the slash (`/`) as the directory separator: on systems that expect a different separator during execution (e.g. Windows) FreeCAD will automatically convert to the correct separator.
 
-## Feature availability by FreeCAD version
+## Feature availability by FreeCAD version {#availability}
 
-The manifest format has been stable since its introduction in FreeCAD 0.20, and most of the tags described on this page are understood by every FreeCAD version that reads `package.xml` at all. A small number of features arrived later. Those are listed below; anything not in this table has been available since 0.20.
+The following examples describe additions to format 1. A content type can be parsed before the relevant workbench knows how to use it. For a release-specific answer, select that release tag in the metadata parser and in the workbench that consumes the content.
 
 | Feature                                                                     | Available from |
 |-----------------------------------------------------------------------------|----------------|
@@ -31,7 +31,7 @@ The manifest format has been stable since its introduction in FreeCAD 0.20, and 
 | `bundle` and `other` [`<content>`](#content) types                          | 1.1            |
 | `machine` [`<content>`](#content) type                                      | 26.3           |
 
-Using a newer feature does not prevent an addon from working on an older FreeCAD. As noted above, unrecognized tags and attributes are ignored rather than treated as errors, so a manifest that declares `machine` content parses correctly on FreeCAD 1.0: the content item simply has no effect there. Version gating therefore applies to the individual feature, not to the addon as a whole, and there is rarely any reason to avoid a newer tag purely on compatibility grounds.
+The format preserves the names of content types. Their behavior depends on the consumer. For example, CAM reads machine definitions on builds that implement machine addon discovery.
 
 When an addon genuinely cannot function on an older FreeCAD release, exclude those versions explicitly with [`<freecadmin>`](#freecadmin) rather than relying on a tag being ignored. See [FreeCAD version compatibility](compatibility) for the full set of version-targeting strategies.
 
@@ -55,7 +55,7 @@ The `<package>` tag is the only top-level element allowed in the manifest and th
 
 #### Required tags
 
-The following tags must be present in the `<package>` element:
+For an addon you intend to publish, provide the following package metadata. The core XML parser also accepts partial manifests, so successful parsing alone does not validate a catalog submission. See [index requirements](addons-index).
 
 - [`<name>`](#name)
 - [`<version>`](#version)
@@ -63,11 +63,11 @@ The following tags must be present in the `<package>` element:
 - [`<description>`](#description)
 - [`<maintainer>`](#maintainer)
 - [`<license>`](#license)
-- [`<icon>`](#icon)
 - [`<content>`](#content)
 
 #### Optional tags
 
+- [`<icon>`](#icon) (recommended for display)
 - [`<url>`](#url)
 - [`<author>`](#author)
 - [`<depend>`](#depend)
@@ -151,7 +151,7 @@ Commonly-used license strings for other non-code resources (typically in a `LICE
 - `CC-BY-SA-4.0`
 - `CC0-1.0`
 
-**Backwards-compatibility note:** The Addon Manager will attempt to normalize license identifiers that do not exactly match an SPDX license string. This will sometimes result in a license ID that yields a non-FSF-Libre or non-OSI-approved license: for example `LGPL2` will be normalized to `LGPL-2.0`, which is a non-FSF-Libre license: what was probably intended was `LGPL-2.1-or-later`.
+Use the exact SPDX identifier from the license that covers the file. The [Addon Manager license reader](https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_licenses.py) recognizes some historical spellings. That normalization affects display only.
 
 #### Attributes
 
@@ -162,7 +162,7 @@ Commonly-used license strings for other non-code resources (typically in a `LICE
 
 **REQUIRED**
 
-The `<content>` tag describes the actual contents of the package. It has no attributes, and contains any number of children. Those children can have arbitrary tag names, only some of which may be recognized by FreeCAD. FreeCAD currently supports `workbench`, `macro`, `preferencepack`, `bundle`, `machine`, and `other` elements. The first three have been recognized since FreeCAD 0.20; `bundle` and `other` were added in 1.1, and `machine` in 26.3. Each child is then defined recursively by this standard, containing any or all of the elements allowed for the root `<package>` node. For example, a theme:
+The `<content>` element contains one child per item. Each item can carry its own metadata. The item names are case-sensitive. Workbenches and the Addon Manager consume different types. See [Types of addon](types) for the recognized spellings, including CAM’s `<Postprocessor>`. A theme, for example, is a preference pack:
 
 ```xml
 <content>
@@ -232,7 +232,7 @@ then the `package.xml` file expects:
 
 **Optional**
 
-Provided for convenience to other tools, any number of other files may be listed here. Their use depends on the type of content. In a macro content item, each file entry is a single macro, and will be copied into the user's Macros installation directory by the [Addon Manager](https://wiki.freecad.org/Std_AddonMgr).
+Use a `<file>` entry to identify a file belonging to the content item. The Addon Manager’s package installer scans the installed tree for `.FCMacro` files and copies them to the user macro directory. It skips that step for packages containing preference packs so their setup macros stay private to the pack. See the [macro installation code](https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_installer.py).
 
 
 #### `<type>` {#type}
@@ -250,7 +250,7 @@ A Uniform Resource Locator for the package's website, bug tracker, source reposi
 
 When specifying the `readme` type, a raw link to a plain Markdown version of the README should be provided. For example, on GitHub, this is a `raw`-type link such as `https://github.com/FreeCAD/Addons/raw/main/README.md`, or on a GitLab instance, `https://gitlab.com/opensimproject/cfdof/-/raw/master/README.md` (note the slightly different URL format between the two).
 
-It is a good idea to include `<url>` tags pointing users to your package's online resources. The website is commonly a wiki page on `wiki.freecad.org` where users can find and update information about the package, for example. The Addon Manager lists these URLs and provides clickable links to them in the package description.
+Use `<url>` tags to link to your addon's maintained resources, such as its documentation, source repository and issue tracker. The Addon Manager displays these links in the package description.
 
 #### Attributes
 
@@ -273,13 +273,13 @@ The name of a person who is an author of the package, as acknowledgement of thei
 
 **Multiple allowed**, at least one required for bundles.
 
-Declares a dependency on another FreeCAD Addon or internal workbench, or Python package. The named dependency is first checked against the list of known Addons (e.g. those available either from the official FreeCAD Addons git repository, or those in a custom user-specified repository). The check is against the canonical name of the Addon. If a `package.xml` file is present for that Addon, the name is that package's `<name>` element. An exact match is required. If no match is found it is checked against the list of known internal workbenches (both installed and uninstalled). Finally, if the named dependency has not been located in the previous two steps it is assumed to be a Python package dependency. Note that not all dependency-related features are fully implemented yet.
+Use the `type` attribute to specify whether the dependency is an external addon, an internal FreeCAD module, or a Python package. An untyped dependency uses automatic resolution. See the [Addon Manager dependency resolver](https://github.com/FreeCAD/AddonManager/blob/main/Addon.py) and [Python dependencies](dependency).
 
-A `bundle` content item is expected to contain multiple `depends` lines, one for each external addon being "bundled". Note that the bundling is not literal, in the sense that the bundle is not expected to actually contain the source code of the dependency, but only to declare that it must be installed by the Addon Manager as part of installing the bundle.
+A `bundle` content item is expected to contain multiple `<depend>` elements, one for each external addon being "bundled". Note that the bundling is not literal, in the sense that the bundle is not expected to actually contain the source code of the dependency, but only to declare that it must be installed by the Addon Manager as part of installing the bundle.
 
 #### Attributes
 
-All dependencies and relationships may restrict their applicability to particular versions. For each comparison operator an attribute can be used. Two of these attributes can be used together to describe a version range.
+The manifest format accepts the following version comparison attributes. Installation support depends on the dependency type and Addon Manager version. Python package versions come from the [per-interpreter constraints](dependency). See the [dependency resolver](https://github.com/FreeCAD/AddonManager/blob/main/Addon.py).
 
 - `version_lt="VERSION"` (optional): The dependency to the package is restricted to versions less than the stated version number.
 - `version_lte="VERSION"` (optional): The dependency to the package is restricted to versions less or equal than the stated version number.
@@ -291,29 +291,7 @@ All dependencies and relationships may restrict their applicability to particula
 
 ##### Type: internal
 
-The following internal workbenches are available as dependencies (that is, if a user has a version of FreeCAD without one of these workbenches, typically because they self-compiled, you can prevent installation of your addon by declaring a dependency on it):
-
-- `assembly`
-- `bim`
-- `cam`
-- `draft`
-- `fem`
-- `import`
-- `material`
-- `mesh`
-- `openscad`
-- `part`
-- `partdesign`
-- `plot`
-- `points`
-- `reverseengineering`
-- `robot`
-- `sketcher`
-- `spreadsheet`
-- `techdraw`
-- `tux`
-- `web`
-
+Declare an internal module when your addon needs functionality supplied by the FreeCAD installation. For example, use `<depend type="internal">cam</depend>` for CAM. Look up the exact identifiers in the [Addon Manager’s internal workbench mapping](https://github.com/FreeCAD/AddonManager/blob/main/Addon.py).
 
 ### `<conflict>` {#conflict}
 
@@ -344,19 +322,19 @@ A simple text tag used for categorization when using a package manager. Multiple
 
 ### `<freecadmin>` {#freecadmin}
 
-The minimum version of FreeCAD required to use this package/element, as a semantic version 2.0 string in the format `MAJOR.MINOR.BUILD`. This tag may be used to specify that a particular branch of this addon should only be shown to users of a specific FreeCAD version (or later). It may be combined with `<freecadmax>` to set a specific valid range.
+An inclusive lower bound on the FreeCAD version supported by the package or workbench item. Coordinate published branch bounds with the [Addon Index](addons-index). See [Version compatibility](compatibility).
 
 
 ### `<freecadmax>` {#freecadmax}
 
-The maximum version of FreeCAD required to use package/element, as a semantic version 2.0 string in the format `MAJOR.MINOR.BUILD`. This tag may be used to specify that a particular branch of this addon should only be shown to users of a specific FreeCAD version (or earlier). It may be combined with `<freecadmin>` to set a specific valid range. Note that it is an exact version string, so to indicate that the addon supports an entire minor release, the "patch" component should be chosen to be a suitably large number (e.g. `1.0.99` to support the entire 1.0.x release series).
+An inclusive upper bound. Omit it if you have no known upper limit. The [compatibility guide](compatibility) explains how this bound affects installation and startup.
 
 
 ### `<pythonmin>` {#pythonmin}
 
 **Available from FreeCAD 0.21**
 
-The minimum version of Python required to use package/element, as a semantic version 2.0 string in the format `MAJOR.MINOR`. The Addon Manager will not permit an Addon to be installed on a system running a version of Python before this one. Only Python 3.x versions are supported. Although you may specify a three-component version, only the minor number is considered during the compatibility check.
+Set the minimum Python version your addon needs, for example `<pythonmin>3.11</pythonmin>`. The [Addon Manager installer](https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_installer_gui.py) compares it with the Python interpreter running FreeCAD.
 
 ## Examples
 
@@ -475,7 +453,7 @@ A simple workbench-only package (for example, to add a metadata file to a packag
       <conflict condition="$BuildRevision==24267">Do not use with build 24267</conflict>
 
       <!-- Python package dependencies (no support for version information) -->
-      <depend>matplotlib</depend>
+      <depend type="python">matplotlib</depend>
       <depend>some_other_package</depend> <!-- Assumed to be a Python dependency because it's unrecognized -->
     </workbench>
   </content>

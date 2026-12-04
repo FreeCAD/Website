@@ -40,10 +40,10 @@ The file format can be one of:
 
 - flamegraph: outputs an SVG image with limited timing information
 - speedscope: creates a file that can be opened with the open-source [speedscope](https://github.com/jlfwong/speedscope) application, which provides an interactive viewer with zooming and detailed function information. It's also conveniently hosted at https://www.speedscope.app/
-- raw: outputs raw function calls in text format
+- raw: outputs sampled stacks in text format
 - chrometrace: outputs a file that can be opened in Chrome-based browsers by entering `chrome://tracing` in the address bar.
 
-On Linux and Mac, if you get a permission error running `py-spy`, you need to use `sudo` to run it, e.g. `sudo py-spy record ...`. This is because it works by reading memory from a different Python process, which might be blocked by the operating system for security reasons.
+The profiler needs permission to inspect the FreeCAD process. See the upstream platform notes if attaching fails. [py-spy installation and permissions](https://github.com/benfred/py-spy#when-do-you-need-to-run-as-sudo)
 
 After the profiler starts, run the action that executes the code you want to profile, e.g. confirm the task panel dialog. When done, you may either wait for the configured duration to elapse, or press CTRL+C to quit and write the output file.
 
