@@ -16,6 +16,7 @@ cover:
 {{< group css_class="group-card" >}}
 
 ![Download FreeCAD - Chris Rogers](arrow.svg)
+{popover=false}
 
 ### Download and start right away
 
@@ -28,6 +29,7 @@ Install the latest stable release for Windows, macOS, or GNU/Linux and start des
 {{< group css_class="group-card" >}}
 
 ![Explore FreeCAD - Chris Rogers](lens.svg)
+{popover=false}
 
 ### Discover and get inspired
 
@@ -40,6 +42,7 @@ From engineering, product design, and BIM to manufacturing, simulation, and much
 {{< group css_class="group-card" >}}
 
 ![Learn FreeCAD - Chris Rogers](book.svg)
+{popover=false}
 
 ### Learn, refine, and share
 

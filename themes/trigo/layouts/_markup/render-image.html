@@ -8,12 +8,17 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
   - Support local or remote image and video resources.
   - Add optional caption and popover lightbox.
+  - Disable the popover lightbox for a single image with the block
+    attribute {popover=false}.
 
   @returns {template.HTML}
 
   @examples
 
     ![caption](path/to/image.jpg "image description")
+
+    ![caption](path/to/icon.svg)
+    {popover=false}
 
 */ -}}
 
@@ -22,7 +27,6 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 {{- $destination := .Destination -}}
 {{- $desc := .PlainText -}}
 {{- $title := .Title -}}
-{{- $attributes := .Attributes -}}
 
 {{- /* {{- $id := printf "img-%03d" .Ordinal -}} NOTE: See https://github.com/gohugoio/hugo/issues/14670 */ -}}
 {{- $page.Store.Add "id" 1 -}}
@@ -30,6 +34,18 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 {{- $url := urls.Parse $destination -}}
 
 {{- $popover := site.Params.show_popover | default true -}}
+
+{{- /* Image attributes, minus the "popover" switch, which is not an HTML attribute. */ -}}
+{{- $attributes := dict -}}
+{{- range $attr, $value := .Attributes -}}
+  {{- if eq $attr "popover" -}}
+    {{- if eq (printf "%v" $value) "false" -}}
+      {{- $popover = false -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $attributes = merge $attributes (dict $attr $value) -}}
+  {{- end -}}
+{{- end -}}
 {{- $zoom := i18n "image_zoom" | default "Zoom image" -}}
 {{- $close := i18n "image_close" | default "Close image viewer" -}}
 {{- $video_fallback := i18n "video_fallback" | default "Your browser does not support the video tag." -}}

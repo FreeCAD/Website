@@ -148,6 +148,18 @@ With caption:
 
 ![Alternative text](PartDesign.webp "Caption text")
 
+Clicking an image opens an enlarged view. To disable this for one image, such as a decorative icon, add the `{popover=false}` attribute on the line after it:
+
+```text {file=Markdown}
+![](symbol.svg)
+{popover=false}
+```
+
+***How it renders:***
+
+![](symbol.svg)
+{popover=false}
+
 For more advanced functionality, use Hugo's built-in [Figure shortcode](https://gohugo.io/shortcodes/figure/).
 
 ## Links
