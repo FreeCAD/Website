@@ -6,7 +6,7 @@ weight: 1
 
 The most important Team in FreeCAD development is the **Maintainers Team**.
 
-Several working groups assist the maintainers by focusing on key areas. While these groups do not have formal oversight of the FreeCAD code base, the maintainers frequently ask them to review Pull Requests and may defer to the working groups for expert opinion. The working groups are self-governing and generally open to contributors.
+Several working groups assist the maintainers by focusing on key areas. While these groups do not have formal oversight of the FreeCAD code base, the maintainers frequently ask them to review Pull Requests and may defer to the working groups for expert opinion. The working groups are self-governing and generally open to contributors. The [Meetings repository](https://github.com/FreeCAD/Meetings) hosts agendas and minutes for developer and working group meetings.
 
 ## The Current Team of Maintainers
 
@@ -84,6 +84,10 @@ Individual maintainers have two primary duties:
 
 All open PRs should have at least one maintainer identified in the 'Assignees' field.  PRs should not be assigned to a maintainer. Instead, maintainers should self-assign PRs. If a PR does not have an assigned maintainer in a reasonable time, the author may comment and ask for a maintainer.
 
+### Working with the release manager
+
+Agree with the release manager who will cut the branch, merge the version changes and tag each candidate, stable release and patch. Confirm the commit SHA and the published release URL in the coordination issue so the build and website owners can check the downloads. [Release manager duties and checklist](/dev/tech/release-manager) · [Release builds and packages](/dev/tech/packages)
+
 ## Code Review Process
 
 Anyone who wishes to participate in the code review process may do so, but all participants should strive to uphold the tenets of CONTRIBUTING -- Maintainers are responsible for guiding the review process, and should assist in keeping the discussions on-task. Important qualities to evaluate during a code review are:
@@ -156,6 +160,8 @@ When possible Maintainers should use the web-based PR merge system on GitHub to 
 Every Monday, FreeCAD maintainers meet on a Jitsi call for an hour to go through the list of open pull requests and apply the ones that are ready for merging. The recurring event is [available in the FreeCAD calendar](calendar).
 
 The call moderator opens the list of all open PRs, then the team of moderators goes through them in reverse chronological order: they look at submitted patches, discuss whether further changes need to happen, and collectively reach decision on merging or postponing the merge.
+
+During release stabilization, use the manually ordered release priority view. Start with blockers and their fixes, then regression fixes, approved PRs and other bug fixes. Coordinate backports and late changes with the release manager. [Release priority view](https://github.com/orgs/FreeCAD/projects/40/views/11) · [Release manager checklist](/dev/tech/release-manager#stabilization-and-pr-triage)
 
 This event is open for everybody. Developers whose patches are undergoing review are encouraged to join the call in case maintainers have questions about the code / design decisions.
 
