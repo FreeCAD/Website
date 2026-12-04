@@ -1,5 +1,4 @@
 ---
-weight: 1
 title: FreeCAD 26.3 is out!
 date: 2026-12-03
 draft: false
