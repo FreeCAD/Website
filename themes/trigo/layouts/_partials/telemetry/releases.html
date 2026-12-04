@@ -1,0 +1,71 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+{{- $history := .history | default dict -}}
+{{- if and (not $history) .data.freecad_version -}}
+  {{- $history = dict "" (dict "versions" .data.freecad_version "users" .data.total_users) -}}
+{{- end -}}
+{{- $snapshots := slice -}}
+{{- range $date, $snapshot := $history -}}
+  {{- $reports := 0 -}}
+  {{- range $snapshot.versions }}{{ $reports = add $reports . }}{{ end -}}
+  {{- $coverage := i18n "telemetry_release_coverage" (dict "Reports" (lang.FormatNumber 0 $reports) "Users" (lang.FormatNumber 0 $snapshot.users)) -}}
+  {{- $label := i18n "telemetry_release_share" -}}
+  {{- with $date }}{{ $label = time.Format ":date_medium" . }}{{ end -}}
+  {{- $snapshots = $snapshots | append (dict "date" $date "label" $label "reports" $reports "coverage" $coverage "versions" $snapshot.versions) -}}
+{{- end -}}
+{{- with $snapshots -}}
+  {{- $selected := last 2 . -}}
+  {{- $peaks := newScratch -}}
+  {{- $peaks.Set "versions" dict -}}
+  {{- range $selected -}}
+    {{- range $name, $count := .versions -}}
+      {{- $peaks.SetInMap "versions" $name (math.Max $count (index ($peaks.Get "versions") $name | default 0)) -}}
+    {{- end -}}
+  {{- end -}}
+  <section id="releases" class="telemetry-comparison" data-history="{{ $history | jsonify }}" data-limit="{{ site.Params.telemetry.chart_entries | default 5 }}">
+    <h2>{{ i18n "telemetry_release_comparison" }}</h2>
+    <p>{{ i18n "telemetry_release_description" }}</p>
+    {{- if gt (len .) 1 }}
+      <div class="telemetry-comparison-controls" data-release-controls hidden>
+        {{- range $index, $initial := $selected }}
+          <label>{{ i18n (cond (eq $index 0) "telemetry_first_snapshot" "telemetry_second_snapshot") }}
+            <select data-snapshot>
+              {{- range $snapshots }}
+                <option value="{{ .date }}" data-coverage="{{ .coverage }}" data-total="{{ .reports }}" {{ if eq .date $initial.date }}selected{{ end }}>{{ .label }}</option>
+              {{- end }}
+            </select>
+          </label>
+        {{- end }}
+        <label>{{ i18n "telemetry_release_measure" }}
+          <select data-measure>
+            <option value="share">{{ i18n "telemetry_release_share" }}</option>
+            <option value="count">{{ i18n "telemetry_release_count" }}</option>
+          </select>
+        </label>
+      </div>
+    {{- end }}
+    <table class="telemetry-release-table">
+      <thead><tr><th scope="col">{{ i18n "version" }}</th>
+        {{- range $selected }}
+          <th scope="col"><span>{{ .label }}</span><small>{{ .coverage }}</small></th>
+        {{- end }}
+      </tr></thead>
+      <tbody>
+        {{- range partial "telemetry/entries.html" ($peaks.Get "versions") }}
+          {{- $version := .name }}
+          <tr><th scope="row">{{ $version }}</th>
+            {{- range $selected }}
+              {{- $count := index .versions $version | default 0 }}
+              {{- $share := div (float $count) (math.Max .reports 1) }}
+              <td><span>{{ if .reports }}{{ partial "telemetry/percent.html" (slice $count .reports) }}{{ else }}—{{ end }}</span><i aria-hidden="true" style="--fill: {{ printf "%.4f%%" (mul $share 100) | safeCSS }}"></i></td>
+            {{- end }}
+          </tr>
+        {{- end }}
+      </tbody>
+    </table>
+    <button type="button" data-release-expand data-more="{{ i18n "telemetry_release_all" }}" data-less="{{ i18n "telemetry_release_fewer" }}" aria-expanded="false" hidden>{{ i18n "telemetry_release_all" }}</button>
+  </section>
+{{- end -}}

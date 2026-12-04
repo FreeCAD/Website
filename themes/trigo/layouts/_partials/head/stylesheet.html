@@ -11,12 +11,13 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 */ -}}
 
 
-{{- with resources.Get "css/main.css" -}}
+{{- $name := . -}}
+{{- with resources.Get (printf "css/%s.css" $name) -}}
   {{- $options := dict
     "loaders" (dict ".png" "dataurl" ".svg" "dataurl")
     "minify" (not hugo.IsDevelopment)
     "sourceMap" (cond hugo.IsDevelopment "linked" "none")
-    "targetPath" "css/styles.css"
+    "targetPath" (printf "css/%s.css" (cond (eq $name "main") "styles" $name))
     "vars" (site.Params.style | default dict)
   -}}
   {{- with . | css.Build $options -}}

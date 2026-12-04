@@ -1,0 +1,62 @@
+/*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/
+
+@import './telemetry-comparisons.css';
+@import './telemetry-preferences.css';
+@import './telemetry-lists.css';
+
+.telemetry-summary {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--gap) / 4);
+  z-index: 1;
+}
+
+.telemetry-summary svg {
+  width: 12rem;
+  color: var(--accent);
+}
+
+.telemetry {
+  width: min(var(--width), 100%);
+  margin-inline: auto;
+  padding: var(--gap);
+  color: var(--primary);
+}
+
+.telemetry-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--gap) / 2) var(--gap);
+  padding-block: var(--gap);
+}
+
+.telemetry > section {
+  padding-block: var(--gap) calc(2 * var(--gap));
+  border-block-start: var(--border);
+  scroll-margin-top: var(--header-height);
+}
+
+.telemetry [hidden] { display: none !important; }
+
+.telemetry-platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--gap);
+}
+
+.telemetry-platforms section {
+  background: var(--entry);
+  border-radius: var(--radius);
+  padding: var(--gap);
+}
+
+.telemetry-platforms h3, .telemetry-platforms p { margin: 0; }
+.telemetry-platforms dl { margin: var(--gap) 0; }
+.telemetry-platforms dl > div { display: flex; justify-content: space-between; gap: var(--gap); }
+.telemetry-platforms dd { margin: 0; font-variant-numeric: tabular-nums; }
+.telemetry-platforms summary { cursor: pointer; color: var(--accent); }
