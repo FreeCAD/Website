@@ -8,7 +8,17 @@ Maintainers review and merge contributions to the FreeCAD application. Administr
 
 ## The current team of maintainers
 
-The public roster published on 4 December 2026 lists maintainer and administrator profiles. For current membership, FEP-0008 points to the FreeCAD organization's Maintainers team, which requires GitHub sign-in and team visibility. Anyone can reach maintainers on a public issue or pull request. [Public roster and profiles](https://github.com/FreeCAD/Website/blob/bafc1cb3500e23d9c50ac0582f9377d786f4bb16/content/en/dev/teams/maintainers/index.md#the-current-team-of-maintainers) · [GitHub Maintainers team](https://github.com/orgs/FreeCAD/teams/maintainers) · [FPA source code access procedure](https://fpa.freecad.org/handbook/process/source_code_access.html)
+### Maintainers
+
+Anyone can ask for a maintainer's review on a public issue or pull request. [FreeCAD Maintainers team](https://github.com/orgs/FreeCAD/teams/maintainers)
+
+{{< team-members "maintainers" >}}
+
+### Project administrators {#admins}
+
+Project administrators are the owners of the FreeCAD GitHub organization. [Organization owners on GitHub](https://github.com/orgs/FreeCAD/people?query=role%3Aowner) · [FPA source code access procedure](https://fpa.freecad.org/handbook/process/source_code_access.html)
+
+{{< team-members "owners" >}}
 
 ## Code review process
 

@@ -8,7 +8,7 @@ weight: 6
 
 Keep frequently used commands within reach and group related actions together. When several commands have similar functions, a grouped action can expose the common choice directly and keep the alternatives in its menu. See [FreeCAD actions](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Action.h) and the [guidelines on reusing command groups](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#reuse-quantity-preference-and-command-widgets).
 
-Design for both vertical and horizontal placement. A workbench switch can change which toolbars are visible, and users can customize the layout. A new tool should remain usable at different icon sizes and alongside other toolbars. If a custom widget is needed, check its keyboard interaction, theme and scaling with the Design Working Group. [Toolbar manager](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/ToolBarManager.cpp) · [Toolbar customization dialog](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Dialogs/DlgToolbarsImp.cpp)
+Design for both vertical and horizontal placement. A workbench switch can change which toolbars are visible, and users can customize the layout. A new tool should remain usable at different icon sizes and alongside other toolbars. If a custom widget is needed, check its keyboard interaction, theme and scaling with the [Design Working Group](/dev/teams/design-group/). [Toolbar manager](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/ToolBarManager.cpp) · [Toolbar customization dialog](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Dialogs/DlgToolbarsImp.cpp)
 
 ## Dock windows
 
