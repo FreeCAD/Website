@@ -158,21 +158,19 @@ The deployed server copy must be updated manually by an admin.
 
 ### `releases.py`
 
-Python3 script to fetch and process FreeCAD release metadata from the GitHub Releases API.
-Produce a JSON data file suitable for use in the Hugo website with cache from existing data to avoid unnecessary processing.
+The release-data PR workflow uses this Python 3 script to update stable releases and release candidates in `data/releases.json`. For weekly builds, GitHub Actions runs the script with `--weeklies` and publishes `weeklies.json` to the website repository’s `weekly-downloads` branch before deploying. Hugo reads that file when building staging or production. Local builds and GitHub Pages previews can use a generated `data/weeklies.json` in their checkout.
 
 **Features:**
 
 - Fetch all FreeCAD/FreeCAD releases with pagination
 - Optional GitHub token authentication to avoid API rate limits (not required for now)
-- Reuse unchanged release data based on release update
 - Classify downloadable assets by platform, architecture, and package type
-- Write cleaned JSON to `data/releases.json`
 
 **Usage:**
 
 ```sh
-python3 releases.py
+python3 tools/workflows/releases.py            # Prepare changes for a release-data PR
+python3 tools/workflows/releases.py --weeklies # Refresh weekly downloads for a local build
 ```
 
 **Output Example:**

@@ -14,7 +14,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 {{- $page := . -}}
 
-{{- $releases := after 1 (sort (where hugo.Data.releases.releases "prerelease" true) "published" "desc") -}}
+{{- $releases := after 1 (partialCached "utils/prereleases.html" .) -}}
 
 {{- if and $releases (not $page.Params.redirect) -}}
 

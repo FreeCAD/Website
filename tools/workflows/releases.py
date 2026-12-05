@@ -6,13 +6,14 @@
 """
 Fetch and process FreeCAD releases data as JSON for website use.
 
-- Download release and downloadable assets metadata from GitHub.
-- Reuse existing releases data if possible.
-- Classify assets in dictionaries by platform, architecture, and package.
-- Transform data into clean key-value maps.
+By default, update stable releases and release candidates for review.
+With --weeklies, refresh weekly downloads in the build checkout.
 """
 
 
+from __future__ import annotations
+
+import argparse
 import json
 import logging
 import os
@@ -29,6 +30,7 @@ API_RELEASES: str = f"https://api.github.com/repos/{REPOSITORY}/releases"
 
 ROOT: Path = Path(__file__).resolve().parents[2]
 OUTPUT_JSON: Path = ROOT / "data/releases.json"
+WEEKLIES_JSON: Path = ROOT / "data/weeklies.json"
 
 USER_AGENT: str = "github-release-exporter/1.0"
 TIMEOUT: int = 120
@@ -76,19 +78,14 @@ def github_api_get(url: str) -> tuple[Any, dict[str, str]]:
             with urlopen(request, timeout=TIMEOUT) as response:
                 encoding: str = response.headers.get_content_charset() or "utf-8"
                 data: Any = json.loads(response.read().decode(encoding))
-                headers: dict[str, str] = dict(response.headers.items())
+                headers: dict[str, str] = {k.lower(): v for k, v in response.headers.items()}
                 return data, headers
 
         except HTTPError as exc:
             last_error = exc
 
             if exc.code == 403 and exc.headers.get("X-RateLimit-Remaining") == "0":
-                reset: str | None = exc.headers.get("X-RateLimit-Reset")
-                if reset:
-                    wait: int = max(int(reset) - int(time.time()) + 1, 1)
-                    logger.warning("Rate limit reached, waiting %s seconds.", wait)
-                    time.sleep(wait)
-                    continue
+                raise RuntimeError("GitHub API rate limit exhausted.") from exc
 
             if exc.code >= 500 and attempt < MAX_RETRIES:
                 time.sleep(attempt * 2)
@@ -139,13 +136,12 @@ def fetch_releases() -> list[dict[str, Any]]:
         for release in data:
             tag = release.get("tag_name")
 
-            if tag in SKIPPED_TAGS:
-                logger.info("Skipping release '%s'", tag)
+            if release.get("draft") or tag in SKIPPED_TAGS:
                 continue
 
             releases.append(release)
 
-        url = next_page_url(headers.get("Link"))
+        url = next_page_url(headers.get("link"))
 
     return releases
 
@@ -159,20 +155,12 @@ def load_existing_data() -> dict[str, dict[str, Any]]:
     try:
         with OUTPUT_JSON.open(encoding="utf-8") as f:
             data = json.load(f)
-    except json.JSONDecodeError:
-        logger.warning("Ignoring invalid JSON: %s", OUTPUT_JSON)
-        return {}
-
-    releases = data.get("releases", [])
-
-    if not isinstance(releases, list):
-        return {}
-
-    return {
-        release["tag"]: release
-        for release in releases
-        if isinstance(release, dict) and "tag" in release
-    }
+        releases = data["releases"]
+        if not isinstance(releases, list):
+            raise ValueError("expected a releases list")
+        return {release["tag"]: release for release in releases}
+    except (ValueError, KeyError, TypeError) as err:
+        raise RuntimeError(f"Invalid release catalogue {OUTPUT_JSON}: {err}") from err
 
 
 def build_asset(
@@ -252,7 +240,7 @@ def classify_asset(asset: dict[str, Any]) -> tuple[str, str, str] | None:
 
 def build_release(
     release: dict[str, Any],
-    latest_tag: str,
+    latest_tag: str | None,
     existing_release: dict[str, Any] | None,
 ) -> dict[str, Any]:
     """Convert release data into simpler JSON for web use."""
@@ -268,6 +256,8 @@ def build_release(
                     existing_assets[asset["url"]] = asset
 
     for raw_asset in release.get("assets", []):
+        if raw_asset.get("state", "uploaded") != "uploaded":
+            continue
 
         filename: str = raw_asset["name"]
 
@@ -302,54 +292,60 @@ def build_release(
     }
 
 
+def refresh_weeklies(
+    raw_releases: list[dict[str, Any]], existing: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Rebuild all published weekly packages, including late uploads."""
+    weeklies = []
+    for raw in raw_releases:
+        tag = raw["tag_name"]
+        if tag.startswith("weekly-") and raw.get("prerelease"):
+            release = build_release(raw, None, existing.get(tag))
+            if release["assets"]:
+                weeklies.append(release)
+
+    if not weeklies:
+        raise RuntimeError("No published weekly builds with downloadable packages found.")
+    return weeklies
+
+
+def refresh_reviewed_releases(
+    raw_releases: list[dict[str, Any]], existing: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Update releases for the PR, preserving the checked-in weekly history."""
+    reviewed = [raw for raw in raw_releases if not raw["tag_name"].startswith("weekly-")]
+    latest = next((raw for raw in reviewed if not raw.get("prerelease")), None)
+    if latest is None:
+        raise RuntimeError("No stable releases found.")
+
+    releases = [release for tag, release in existing.items() if tag.startswith("weekly-")]
+    for raw in reviewed:
+        tag = raw["tag_name"]
+        stored = existing.get(tag)
+        if stored and stored.get("updated") == raw.get("updated_at"):
+            stored["latest"] = tag == latest["tag_name"]
+            releases.append(stored)
+        else:
+            releases.append(build_release(raw, latest["tag_name"], stored))
+    return releases
+
+
 def main() -> int:
     """Generate releases JSON file."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--weeklies", action="store_true", help="Refresh weekly packages for a site build")
+    args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
     try:
-        raw_releases: list[dict[str, Any]] = fetch_releases()
-
-        latest_release: dict[str, Any] | None = next(
-            (
-                release
-                for release in raw_releases
-                if not release.get("draft") and not release.get("prerelease")
-            ),
-            None,
-        )
-
-        if latest_release is None:
-            raise RuntimeError("No stable releases found.")
-
-        releases: list[dict[str, Any]] = []
-        existing_data = load_existing_data()
-        latest_tag: str = latest_release["tag_name"]
-        reused = 0
-
-        for rel in raw_releases:
-
-            tag: str = rel["tag_name"]
-            existing_release = existing_data.get(tag)
-
-            if (
-                existing_release
-                and existing_release.get("updated") == rel.get("updated_at")
-            ):
-                existing_release["latest"] = tag == latest_tag
-                releases.append(existing_release)
-                reused += 1
-                continue
-
-            if existing_release:
-                logger.info("Rebuilding data for release '%s'", tag)
-            else:
-                logger.info("Adding data for release '%s'", tag)
-
-            release = build_release(rel, latest_tag, existing_release)
-            releases.append(release)
-
-        if reused:
-            logger.info("Reusing existing data for %d releases", reused)
+        existing = load_existing_data()
+        raw_releases = fetch_releases()
+        if args.weeklies:
+            releases = refresh_weeklies(raw_releases, existing)
+            destination = WEEKLIES_JSON
+        else:
+            releases = refresh_reviewed_releases(raw_releases, existing)
+            destination = OUTPUT_JSON
 
         # Sort and store oldest to newest for minimal Git diffs.
         releases.sort(key=lambda item: item["published"])
@@ -360,17 +356,17 @@ def main() -> int:
             "releases": releases,
         }
 
-        OUTPUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+        destination.parent.mkdir(parents=True, exist_ok=True)
 
-        temporary = OUTPUT_JSON.with_suffix(".tmp")
+        temporary = destination.with_suffix(".tmp")
 
         with temporary.open("w", encoding="utf-8") as output:
             json.dump(document, output, indent=2, ensure_ascii=False)
             output.write("\n")
 
-        temporary.replace(OUTPUT_JSON)
+        temporary.replace(destination)
 
-        logger.info("Generated %s", OUTPUT_JSON)
+        logger.info("Generated %s", destination)
         return 0
 
     except RuntimeError as err:

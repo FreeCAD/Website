@@ -1,0 +1,18 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+{{- $prereleases := where hugo.Data.releases.releases "prerelease" true -}}
+{{- with partialCached "utils/weekly_downloads.html" . -}}
+  {{- /* Replace the checked-in weekly snapshot and keep reviewed release candidates. */ -}}
+  {{- $releases := . -}}
+  {{- range $prereleases -}}
+    {{- if not (hasPrefix .tag "weekly-") -}}
+      {{- $releases = $releases | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $prereleases = $releases -}}
+{{- end -}}
+{{- return (sort $prereleases "published" "desc") -}}

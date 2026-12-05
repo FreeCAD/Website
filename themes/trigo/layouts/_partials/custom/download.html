@@ -30,7 +30,9 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
   {{- end -}}
 
 {{- else if and $page.IsSection (not $page.Parent.IsHome) -}}
-  {{- $release = index (sort (where $releases_data "prerelease" true) "published" "desc") 0 -}}
+  {{- with partialCached "utils/prereleases.html" . -}}
+    {{- $release = index . 0 -}}
+  {{- end -}}
 
 {{- else -}}
   {{- $release = index (where $releases_data "latest" true) 0 -}}

@@ -76,7 +76,13 @@ Merging changes to site content or data into `main` automatically deploys produc
 
 ### Update release downloads
 
-1. After each stable release, including a patch, wait for the platform packages to appear on the FreeCAD GitHub Release. In the Website repository, open [Update Releases data](https://github.com/FreeCAD/Website/actions/workflows/data-releases.yaml), choose **Run workflow**, select `main` and start the run. A separate scheduled run of the same workflow refreshes weekly build links on Wednesdays at 08:08 UTC.
+Before each staging or production deployment, GitHub Actions fetches weekly downloads from `FreeCAD/FreeCAD` and publishes changed links to the website repository’s `weekly-downloads` branch. Hugo reads those links during its normal build. The daily production deployment runs at 11:11 UTC. To pick up a late package sooner, run **Deploy to Staging & Production** on `main` and select `production`. [Unstable downloads](/download/unstable)
+
+For a local build, run `python3 tools/workflows/releases.py --weeklies` before Hugo to fetch the same data. Offline builds can use the weekly links included in the checkout.
+
+Stable releases, patches and release candidates use the following review process.
+
+1. Once the platform packages appear on the FreeCAD GitHub Release, open [Update Releases data](https://github.com/FreeCAD/Website/actions/workflows/data-releases.yaml) in the Website repository, choose **Run workflow**, select `main` and start the run. The workflow also checks for changes on Wednesdays at 08:08 UTC.
 2. When the data changes, the workflow opens or updates a pull request for `data/releases.json`. Verify the tag and platform download URLs, then have a reviewer approve the PR and a maintainer merge it into `main`.
 3. The merge starts [Deploy to Staging & Production](https://github.com/FreeCAD/Website/actions/workflows/deploy.yaml) automatically. Follow the production run for that merge. After it succeeds, test the links on the [public download page](/download) and confirm the version and architectures with the release manager. If production needs a manual redeploy, use **Run workflow** on `main` and select `production`.
 

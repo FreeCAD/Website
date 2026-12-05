@@ -177,6 +177,10 @@ jobs:
           PR_NUMBER="${PR_NUMBER:-unknown}"
           echo "PREVIEW_BASE_URL=${BASE}pr-${PR_NUMBER}/" >> $GITHUB_ENV
 
+      - name: Refresh weekly downloads
+        run: python3 tools/workflows/releases.py --weeklies
+        continue-on-error: true
+
       - name: Build Hugo project
         run: |
           hugo \
