@@ -4,32 +4,26 @@ description: Guidelines for code formatting in C++ and Python.
 weight: 3
 ---
 
-FreeCAD is written primarily in C++ and Python (with a few files in other languages such as CMake). To smooth the process of merging new contributions it is desirable to minimize formatting changes to existing code, and to use a uniform code formatting style when writing new code. Eventually we expect to standardize the codebase on specific coding styles using Clang Format for C++ and a Python code-formatter (such as Black), but that is a work-in-progress and _should not_ be applied to existing otherwise-untouched code.
+FreeCAD runs formatting and hygiene checks on selected paths. The hook configuration defines the versions, arguments, included directories and exclusions for the branch you are changing. [Hook configuration](https://github.com/FreeCAD/FreeCAD/blob/main/.pre-commit-config.yaml) · [Module and toolchain conventions](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/writing-code.md#respect-module-and-toolchain-conventions)
 
 ## Copyright
 
-Every file in the FreeCAD project should contain [SPDX Annotations][copyright] if possible.
-
-C++ and Python source files are currently also required to have [Copyright Headers][copyright].
+Follow the handbook guidance on new file headers and preserve existing authorship. [SPDX annotations and header examples](/dev/code/copyright)
 
 ## Setting up pre-commit
 
-For the sections of the code that have already been auto-formatted, we use [git pre-commit hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) to enforce that formatting. We use the [pre-commit](https://pre-commit.com/) framework to install and manage our hooks. All developers should install pre-commit following the [instructions here](build). When making a new commit, the hooks examine your changed files and ensure that they follow the appropriate formatting for the section of code you are working on. You do not need to manually yourself with your code's formatting as you develop, and may code it as you like (or as your IDE likes...). The hook will ensure that your finished code conforms to project requirements.
+From the source root of a [Pixi checkout](/dev/setup/build#pixi), run `pixi run pre-commit install`. With a separately installed pre-commit, run `pre-commit install` instead. The hooks check staged files when you commit. Inspect any edits they make and stage the changes you intend to keep.
 
-Not all of FreeCAD currently uses these hooks: it is up to the Maintainers in charge of a particular Workbench or subdirectory to work with their development team to migrate their code's formatting to the automated tools, and to then enable the hooks on their subdirectory.
-
-Currently the following sections of code are covered by pre-commit: `src/Mod/AddonManager`, `src/Tools`, and `tests/src`.
+To check specific files before committing, pass their repository-relative paths to `pixi run pre-commit run --files`.
 
 ## C++
 
-FreeCAD's codebase currently includes a [.clang-format](https://github.com/FreeCAD/FreeCAD/blob/master/.clang-format) file. Many IDEs will automatically apply these settings when editing files. To minimize disruption of other developers, only new or significantly-refactored code should have the formatting automatically applied. Code not being worked on should not be automatically formatted at this time.
-
-For naming conventions, please see [Naming Things](review#naming-things).
+The C++ hook uses clang-format. Configure your editor to read the [repository style](https://github.com/FreeCAD/FreeCAD/blob/main/.clang-format). For additional checks such as clang-tidy, consult the [lint workflow](https://github.com/FreeCAD/FreeCAD/blob/main/.github/workflows/sub_lint.yml).
 
 ## Python
 
-There is no unified Python coding style agreed upon for the FreeCAD codebase: each module currently has its own style. Developers working on an existing module should format their code in the prevailing style of the module they are working in.
+The Python formatting hook uses Black. The hook definition specifies the arguments and excluded files. Follow the style already used in surrounding code for paths outside hook coverage. [Python formatting hook](https://github.com/FreeCAD/FreeCAD/blob/main/.pre-commit-config.yaml)
 
 ## Inline documentation
 
-You will find a mix of different generations of comment-based inline documentation systems in the code base depending on when the code was written.  As of 2024 it is preferred that you write [doxygen](https://www.doxygen.nl/manual/docblocks.html) compatible comment documentation.  For methods, including the @param and @return as appropriate is highly recommended.
+Document the contract of public APIs and explain any parameters, ownership rules or return values that callers need to know. The [C++ API documentation examples](/dev/code/cpp#api-documentation) illustrate FreeCAD's Doxygen conventions.

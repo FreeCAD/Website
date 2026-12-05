@@ -4,32 +4,12 @@ description: Dealing with Property Changes. A brief introduction.
 weight: 8
 ---
 
-Recommended reading:
-
-- The Application Module
-- [Property in the wiki](https://wiki.freecad.org/Property)
-
 ## The App side
 
-- When a Property's value changes, its PropertyContainer (eventually a DocumentObject) executes the onChanged method with the Property as a parameter.  This is where you will take appropriate action based on the new property value.
-- Be cautious when inserting logic into onChanged and execute as it is possible to create a loop.
+FreeCAD represents persistent feature inputs and outputs as properties. When a property changes, its container receives `onChanged(const App::Property* prop)`. In a derived feature, retain the base class behavior and compare `prop` to the address of the property you handle. Writing to properties can trigger more change notifications.
 
-```c++
-void myFeature::execute()
-{
-    MyProperty->setValue(foo());
-}
-void myFeature::onChanged(App::Property property)
-{
-    if (property == MyProperty) {
-        execute();
-    }
-}
-```
-- The other interesting method involving property changes is mustExecute.   This is where you control whether or not your object participates in the next recompute cycle.
+A feature computes its result in `execute()` during document recompute. Its `mustExecute() const` override can request recomputation when a relevant input is touched. Calling `execute()` directly from a notification can re-enter the same path and bypass normal recompute ordering. Inspect a feature with the same dependency and persistence requirements. [DocumentObject contracts](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/DocumentObject.h) · [Part Design fillet implementation](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/FeatureFillet.cpp)
 
 ## The Gui side
 
-- On the Gui side, we must look first at your derived ViewProvider, which is attached to your DocumentObject.  The ViewProvider is notified of changed properties for both itself and the DocumentObject it belongs to.
-- For properties belonging to the ViewProvider (those on the View tab in the PropertyEditor), the relevant method is again onChanged.
-- Whenever a DocumentObject Property changes, the updateData method of its attached ViewProvider is called.
+A view provider has properties of its own and observes its document object. Handle changes to a view provider property in `onChanged`. To update the display after a document property changes, use `updateData`. Keep calculations needed by headless callers in the App layer. [View provider interface](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/ViewProvider.h) · [Document and geometry guidelines](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/documents-and-geometry.md)

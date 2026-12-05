@@ -4,36 +4,17 @@ description: FreeCAD development tool set.
 weight: 1
 ---
 
-- C++ and Python
-
-- [Qt](https://www.qt.io/): a cross platform development framework
-
-- [OpenCascade](https://occt3d.com/open-cascade-technology/): a geometry library
-
-- [Coin3d](https://www.coin3d.org/): a [scenegraph](https://wiki.freecad.org/Scenegraph) manager based on OpenInventor that handles drawing in the 3d window.
-
-- [Pivy](https://wiki.freecad.org/Pivy): a Python binding for Coin3d
+FreeCAD uses C++ and Python. Qt provides application and GUI facilities, Open CASCADE Technology supplies the geometry kernel and Coin3D renders the scene graph. Python code can access Qt through PySide and Coin through Pivy. [Dependencies and build configuration](/dev/setup/dependencies) · [Source tree](/dev/tech/src)
 
 ## Modifying FreeCAD
 
-- The process for submitting changes to FreeCAD is described in the [CONTRIBUTING](https://github.com/freecad/freecad/blob/master/CONTRIBUTING.md) file in the root of the source tree.
+- To build the application, start with the [build environment](/dev/setup/build).
+- To change a built-in feature, find its owning module and how it registers application and GUI behavior. [Architecture guidelines](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/architecture.md) · [Feature checklist](/dev/tech/checklist)
+- To make an addon or a Python workbench, follow the [Addon Academy](/dev/academy).
+- To submit a fix, follow the [contribution workflow](/dev/setup/workflow) and the [FreeCAD Contribution Process](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md).
 
-- [Creating a WorkBench](https://wiki.freecad.org/Workbench_creation)
+## API references
 
-- The [PowerUser's hub](https://wiki.freecad.org/Power_users_hub) in the FreeCAD wiki contains good information about Python scripting and workbench creation
-
-## See Also
-
-- [Wiki Developer Hub](https://wiki.freecad.org/Developer_hub)
-
-- [Compiling](https://wiki.freecad.org/Developer_hub#Compiling_FreeCAD)
-
-- [Useful Python Modules](https://wiki.freecad.org/Extra_python_modules)
-
-- [OpenCascade Tutorials](http://opencascade.wikidot.com/romansarticles)
-
-- [OpenCascade overview presentation](https://dev.opencascade.org/sites/default/files/pdf/Topology.pdf)
-
-- [OpenCasacde online documentation](https://dev.opencascade.org/doc/overview/html/index.html)
-
-- [Scripted Objects](https://wiki.freecad.org/Scripted_objects)
+- [Open CASCADE documentation](https://dev.opencascade.org/doc/overview/html/index.html)
+- [Qt documentation](https://doc.qt.io/)
+- [FreeCAD’s Python API signatures](/dev/tech/python-stubs/) · [Python bindings in the core](/dev/tech/python-binding/)

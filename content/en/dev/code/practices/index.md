@@ -1,24 +1,15 @@
 ---
 title: Code Best Practices
-description: Code Best Practices.
+description: Find the contributor guidelines and hands-on development references for FreeCAD.
 weight: 1
 ---
 
-Although this chapter is not FreeCAD specific, it is provided here to help both developers and code reviewers to ensure
-clean and easily maintainable code. The practices presented should be treated like food recipes - you can play with them,
-alter them - but every change should be thoughtful and intentional.
+Use the [FreeCAD contributor guidelines](https://github.com/FreeCAD/FreeCAD/tree/main/contrib/guidelines) to find guidance on the part of the application you are changing. If you are preparing your first pull request, the [FreeCAD Contribution Process](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md) describes how to submit it and how maintainers review it.
 
-While this guideline might not be consistently followed throughout all of the existing codebase, adhering to these practices
-moving forward will help improve the overall quality of the code and make future contributions more maintainable. Consider it
-as inspiration for the better future.
-
-## For Developers
-If you are a developer and want to read what we consider as good code please consult practices mentioned below. These guidelines
-try to define what the good code is and how it should be written.
-
-- For C++ see [C++ practices](cpp)
-- For Python see [Python practices](python)
-
-## For Reviewers
-For reviews it is good to have a set of concrete rules that are easy to follow. If you want to learn how to review code, or
-simply want to learn how we check code please consult the [reviewer guide](review).
+| Task | Handbook reference |
+| --- | --- |
+| Write or document a C++ API | [C++ examples and Doxygen conventions](/dev/code/cpp/) |
+| Work with FreeCAD’s Python modules | [Naming, packaging and typing](/dev/code/python/) |
+| Set up formatting for a checkout | [Formatting hooks and editor configuration](/dev/code/formatting/) |
+| Add a source file | [Copyright and SPDX examples](/dev/code/copyright/) |
+| Review a change | [Code review guide](/dev/code/review/) |

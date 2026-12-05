@@ -123,7 +123,7 @@ Second Term
 ***How it renders:***
 
 First Term
-: Lorem est tota propiore conpellat pectoribus de pectora summo. Redit teque digerit hominumque toris verebor lumina non cervice subde tollit usus habet Arctonque, furores quas nec ferunt. Quoque montibus nunc caluere tempus inhospita parcite confusaque translucet patri vestro qui optatis lumine cognoscere flos nubis! Fronde ipsamque patulos Dryopen deorum.
+: This is the definition of the first term.
 
 Second Term
 : This is the definition of the second term.
@@ -281,7 +281,7 @@ For a list of supported languages and the names to use, please see the [Chroma d
 
 ### Line numbers
 
-To set line numbers, set the `linenos` attribute to `table` and optionally set `linenostart` to the starting line number:
+To set line numbers, set the `linenos` attribute to `inline` and optionally set `linenostart` to the starting line number:
 
 ````text {file=Markdown}
 ```python {linenos=inline,linenostart=42}
@@ -404,7 +404,7 @@ def main():
 Alerts are a Markdown extension based on the blockquote syntax that you can use to emphasize critical information.
 [GitHub-style alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) are supported.
 
-Please make sure you are using [Hugo v0.146.0](https://github.com/gohugoio/hugo/releases/tag/v0.146.0) or later.
+The [theme render hook](https://github.com/FreeCAD/Website/blob/main/themes/trigo/layouts/_markup/render-blockquote.html) controls how alerts appear.
 
 ```text {file=Markdown}
 > [!NOTE]
@@ -444,7 +444,7 @@ Please make sure you are using [Hugo v0.146.0](https://github.com/gohugoio/hugo/
 
 Hugo uses [Goldmark](https://github.com/yuin/goldmark) for Markdown parsing.
 Markdown rendering can be configured in `hugo.yaml` under `markup.goldmark`.
-See Hugo documentation on [Configure Markup](https://gohugo.io/getting-started/configuration-markup/).
+See the [website markup settings](https://github.com/FreeCAD/Website/blob/main/config/_default/hugo.yaml) and [Hugo markup configuration](https://gohugo.io/configuration/markup/).
 
 ## Learning Resources
 

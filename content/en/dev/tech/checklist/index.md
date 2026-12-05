@@ -4,86 +4,22 @@ description: Checklist for adding a new feature to an existing workbench in C++.
 weight: 5
 ---
 
-The checklist itemizes the tasks involved in adding a wholly new feature to an
-existing module (workbench). It assumes that the existing workbench (myModule)
-and the new feature are written in C++.
-
-The module code is divided into an App portion that deals with the document and
-its objects and a Gui portion that deals with visual aspects. Our source tree looks
-like this:
-
-```txt
-FreeCAD/src
-    Mod
-        myModule
-            myModuleTest
-                TestmyModuleApp.py
-                TestmyModuleGui.py
-                myFeatureTest.py
-            App
-                AppmyModule.cpp
-                myFeature.cpp
-                myFeature.h
-                myFeaturePy.xml
-                myFeaturePyImp.cpp
-            Gui
-                GuimyModule.cpp
-                ViewProvidermyFeature.cpp
-                ViewProvidermyFeature.h
-                TaskmyFeature.cpp
-                TaskmyFeature.h
-                TaskmyFeature.ui
-```
+Use a neighboring feature in the same workbench to identify which pieces your change needs. Part Design's Fillet is a complete example of a C++ document feature with a task panel and automated tests.
 
 ## App changes
 
-- new myModule/App/myFeature.cpp
-- new myModule/App/myFeature.h
-- new myModule/App/myFeaturePy.xml
-- new myModule/App/myFeaturePyImp.cpp
-
-- edit myModule/App/CMakeLists.txt
-  + add new source files
-- edit myModule/App/AppmyModule.cpp
-  + add include(s) for new objects
-  + add init calls for new objects
+- Define the document object, its persistent properties and its recompute behavior in the workbench's App layer. Keep it usable by headless clients. [Fillet declaration](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/FeatureFillet.h) · [Fillet implementation](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/FeatureFillet.cpp)
+- Add the files to the build and register the type where the module initializes its other features. If you expose a new Python API, follow the [binding guide](/dev/tech/python-binding). [App build rules](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/CMakeLists.txt) · [Type registration](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/AppPartDesign.cpp)
 
 ## Gui changes
 
-- new myModule/Gui/ViewProvidermyFeature.cpp
-- new myModule/Gui/ViewProvidermyFeature.h
-- new myModule/Gui/TaskmyFeature.cpp
-- new myModule/Gui/TaskmyFeature.h
-- new myModule/Gui/TaskmyFeature.ui
-
-- edit myModule/Gui/CMakeLists.txt
-  + add new source files
-- edit myModule/Gui/AppmyModuleGui.cpp
-  + add includes for new objects
-  + add init calls for new objects
-- edit myModule/Gui/CommandXXXX.cpp
-  + add new command
-- edit myModule/Gui/Workbench.cpp
-  + add new command to menu & toolbar
-
-- new myModule/Gui/Resources/icons/myModule_myFeature.svg
-- edit myModule/Gui/Resources/myModule.qrc
-  + add icon to list
+- Add a view provider when the feature requires its own representation or editing behavior. A task panel can use a Qt Designer form. [Fillet view provider](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/ViewProviderFillet.cpp) · [Task panel implementation](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/TaskFilletParameters.cpp) · [Designer form](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/TaskFilletParameters.ui)
+- Register the view provider, command, icons and toolbar or menu entry as needed. Mark user-visible strings for [translation](/dev/tech/translations). [GUI initialization](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/AppPartDesignGui.cpp) · [Commands](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/Command.cpp) · [Workbench menus and toolbars](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/Workbench.cpp) · [Qt resources](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/Resources/PartDesign.qrc)
 
 ## Test changes
 
-- new test script myModule/myModuleTest/myFeatureTest.py
-- edit myModule/myModuleTest/TestmyModuleApp.py _and/or_ myModule/myModuleTest/TestmyModuleGui.py
-  + add import for myFeatureTest
-- edit myModule/CMakeLists.txt
-  + add myFeatureTest.py to list
-- new unit tests
-  + ????
+Add a test that builds a model, executes the new operation and verifies an observable result. Include the behavior for changed inputs or an invalid selection when relevant. Register new test files and run the suite from the build that includes your change. [Fillet tests](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/PartDesignTests/TestFillet.py) · [Running and registering tests](/dev/tech/tests)
 
 ## Documentation changes
 
-- new wiki.freecad.org/myModule_myFeature
-- edit wiki.freecad.org/myModule_Workbench
-  + add new entry in module overview
-- edit predecessor and successor wiki entries
-  + update next and previous article pointers
+Document the command's inputs, result and any selection requirements in the user documentation. Link the new command from its workbench overview and describe user-visible changes in the release notes. Include the before and after UI in the pull request when applicable. [Writing command documentation](/dev/writing/) · [Contribution requirements](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md)

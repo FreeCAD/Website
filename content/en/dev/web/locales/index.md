@@ -4,94 +4,20 @@ description: Translate content and configure locales for the website.
 weight: 7
 ---
 
-The FreeCAD website and the Trigo theme support multiple languages using Hugo's [multilingual mode](https://gohugo.io/content-management/multilingual/).
+## Translate a page
 
-## Enable multi-language
+Find the English original under `content/en/`. Create or edit the file at the same path under the target language directory. For example, the French homepage is `content/fr/_index.md`. Translate the visible text, including titles, descriptions and image captions. Keep page paths, shortcode names, and resource filenames intact. The [CMS translation editor](cms#manage-translations) offers the same page-by-page workflow.
 
-To make the Hugo project multi-language, configure the supported languages:
+The site mounts the language directory first, then uses the English tree for missing pages and shared resources. Keep an image used in every language next to the English page. See the [content mounts](https://github.com/FreeCAD/Website/blob/main/config/_default/module.yaml).
 
-```yaml {file="hugo.yaml"}
-defaultContentLanguage: en
-languages:
-  en:
-    label: English
-    weight: 1
-  fr:
-    label: Français
-    weight: 2
-  ja:
-    label: 日本語
-    weight: 3
-```
+## Translate theme strings
 
-> [!NOTE]
-> Before a new language is enabled, the main sections and navigation pages (Homepage, Features, Download, News, Community, Documentation and Donate) and the Theme strings must be translated.
->
-> Want to add a new language? Please use the provided [feature issue](https://github.com/FreeCAD/Website/issues) template indicating who will translate and proof-read/review.
+Interface labels such as navigation controls live in [the theme's translation tables](https://github.com/FreeCAD/Website/tree/main/themes/trigo/i18n). Keep each English identifier and translate its value. Preserve any template variables in the string.
 
-## Manage content translations
+The website's [Crowdin configuration](https://github.com/FreeCAD/Website/blob/main/crowdin.yml) lists exactly which files are synchronized. The [translation workflow](https://github.com/FreeCAD/Website/blob/main/.github/workflows/crowdin.yml) can be run manually and opens a pull request with the results.
 
-Hugo supports multiple approaches to managing translations. The FreeCAD website currently uses the [translation by content directory](https://gohugo.io/content-management/multilingual/#translation-by-content-directory).
+When translating a Markdown page with Hugo shortcodes, translate the visible text and preserve the shortcode syntax. The FPA discussed this issue when evaluating Crowdin for website content. See the [website translation discussion](https://github.com/FreeCAD/Meetings/blob/main/meetings/fpa/2026-11-05/minutes.md#new-website-translation).
 
-### Translation by content directory
+## Enable a language
 
-Each locale has its own content directory as configured by their `contentDir` parameter.
-
-The current FreeCAD website configuration defined separate root content directories for each locale:
-
-{{< tree >}}
-  {{< branch label="/content" >}}
-    {{< branch label="en" state="open" >}}
-      {{< leaf label="_index.md  ← / (English homepage)" >}}
-      {{< branch label="docs" state="open" >}}
-        {{< leaf label="_index.md  ← /docs/ (English docs section)" >}}
-      {{< /branch >}}
-    {{< /branch >}}
-    {{< branch label="fr" state="open" >}}
-      {{< leaf label="_index.md  ← / (French homepage)" >}}
-      {{< branch label="docs" state="open" >}}
-        {{< leaf label="_index.md  ← /docs/ (French docs section)" >}}
-      {{< /branch >}}
-    {{< /branch >}}
-    {{< branch label="ja" state="open" >}}
-      {{< leaf label="_index.md  ← / (Japanese homepage)" >}}
-      {{< branch label="docs" state="open" >}}
-        {{< leaf label="_index.md  ← /docs/ (Japanese docs section)" >}}
-      {{< /branch >}}
-    {{< /branch >}}
-  {{< /branch >}}
-{{< /tree >}}
-
-This allows to use content mounts in the project configuration, where missing translated content uses the default language site as fallback (i.e. `en` for English).
-
-### Translation by filename
-
-Hugo also supports managing translations by filename. With a file `content/docs/_index.en.md` in English, the file `content/docs/_index.fr.md` contains the French translation. This approach is currently not used for the FreeCAD website.
-
-{{< tree >}}
-  {{< branch label="/content" >}}
-    {{< leaf label="_index.en.md  ← / (English homepage)" >}}
-    {{< leaf label="_index.fr.md  ← / (French homepage)" >}}
-    {{< leaf label="_index.ja.md  ← / (Japanese homepage)" >}}
-    {{< branch label="docs" state="open" >}}
-      {{< leaf label="_index.en.md  ← /docs/ (English docs section)" >}}
-      {{< leaf label="_index.fr.md  ← /docs/ (French docs section)" >}}
-      {{< leaf label="_index.ja.md  ← /docs/ (Japanese docs section)" >}}
-    {{< /branch >}}
-  {{< /branch >}}
-{{< /tree >}}
-
-## Theme strings translations
-
-To translate theme strings, i18n translation tables are used. YAML data files for each locale are stored in the `i18n` directory and define the string identifier and the translated value.
-
-```yaml {file="i18n/fr.yaml"}
-- id: title
-  translation: "Titre"
-```
-
-## Reference
-
-- [Hugo Multilingual Mode](https://gohugo.io/content-management/multilingual/)
-- [Hugo Multilingual Part 1: Content translation](https://www.regisphilibert.com/blog/2018/08/hugo-multilingual-part-1-managing-content-translation/)
-- [Hugo Multilingual Part 2: Strings localization](https://www.regisphilibert.com/blog/2018/08/hugo-multilingual-part-2-i18n-string-localization/)
+Check both the [default language settings](https://github.com/FreeCAD/Website/blob/main/config/_default/languages.yaml) and the [production overrides](https://github.com/FreeCAD/Website/blob/main/config/production/languages.yaml) to see where a language is enabled. For a new locale, open a [website feature request](https://github.com/FreeCAD/Website/issues/new/choose) identifying a translator and reviewer. Check that the locale has a content mount, preview the site in that language, and verify the navigation, homepage and theme labels before enabling it for visitors.

@@ -31,7 +31,7 @@ class MinimalWorkbench(FreeCADGui.Workbench):
         self.appendMenu("Minimal", ["Minimal_Hello"])
 
     def GetClassName(self):
-        """Required for Python workbenches. Must return this *exact* string, DO NOT MODIFY."""
+        """Return the default C++ class for a Python workbench."""
         return "Gui::PythonWorkbench"
 
 

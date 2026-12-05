@@ -1,44 +1,21 @@
 ---
-title: Interface Primary Elements
-description: Interface Primary Elements.
+title: Interface elements
+description: Design toolbars and task panels that work across FreeCAD workbenches.
 weight: 6
 ---
 
 ## Toolbars
 
-Toolbar management in complex technical software such as CAD poses unique challenges as there are often hundreds of potential tools, functions, or features which may require ready access within the GUI. The [Pareto-Principle](principles#pareto-principle) (80/20 rule) should be the basis for how toolbars are populated. The 80/20 rule states that 20% of the input results in 80% of the output. This would imply that 20% of a set of tools get 80% of the use. While this may not be a perfect correlating principle, it should help guide a critical thought process about which tools go onto a toolbar and also how they are organized.
+Keep frequently used commands within reach and group related actions together. When several commands have similar functions, a grouped action can expose the common choice directly and keep the alternatives in its menu. See [FreeCAD actions](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Action.h) and the [guidelines on reusing command groups](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#reuse-quantity-preference-and-command-widgets).
 
-**Toolbar Organization Guidelines:**
+Design for both vertical and horizontal placement. A workbench switch can change which toolbars are visible, and users can customize the layout. A new tool should remain usable at different icon sizes and alongside other toolbars. If a custom widget is needed, check its keyboard interaction, theme and scaling with the [Design Working Group](/dev/teams/design-group/). [Toolbar manager](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/ToolBarManager.cpp) · [Toolbar customization dialog](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Dialogs/DlgToolbarsImp.cpp)
 
-- Inverse functions (example: functionally similar additive and subtractive operations) should be combined into single tools wherever practicable. Switching between inverse modes should be done with a boolean control such as a toggle/checkbox within the related TaskPanel rather than resulting in separate tools. It minimizes space on toolbars and simplifies icon development.
+## Dock windows
 
-- In accordance with the [Pareto Principle](principles#pareto-principle), where a group of related functions consist of one which covers a majority of cases, a Menu Button should be formed to group those related functions into a single toolbar slot. The most common or likely to be used function should be presented as the default from that group on the toolbar.
+A dock window can move, float or share a dock area with other panels. Group controls by the task they support and keep their layout usable at different widths. Allow users to expand secondary settings while keeping common inputs visible. [Layout zones](/dev/design/zones)
 
-- Toolbars should be broken into logical groupings, both visually(iconography), and functionally. Avoid use of many specialized toolbars in favor of more moderate sized toolbars. ie. one for basic functionality, and one for advanced. (80/20 rule helps here as well. Ideally there would be no more than 3 QToolBars in horizontal orientation or 2 toolbars in a vertical. Those are not hard requirements however.
+### Task panels
 
-**Toolbar Buttons:**
+For a command that edits the document, use the task dialog framework's standard buttons and accept/reject handling. The base dialog supplies OK and Cancel and defaults to controls at the top. The framework also supports task-specific button sets and positions. Explain what accepting will commit and verify that canceling restores the previous state. [TaskDialog interface](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/TaskView/TaskDialog.h) · [Default position](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/TaskView/TaskDialog.cpp) · [Task view implementation](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/TaskView/TaskView.cpp)
 
-- Should consist of only QToolButton or QMenuButton widgets. Other widgets may be used in special circumstances. The developer must ensure that the introduced widget is visually consistent and does not stand out above other tools. Features adding custom widget to toolbars shall be reviewed by the design working group.
-
-- Toolbars which toggle/indicate a funtional state can do so via change in icon (color or inclusion of an indicator)
-
-- Deviations in prescribed widget types allocated to a tool bar must only be accepted after consensus is reached between applicable developers and a thorough review by the design team.
-
-## Dock Windows
-
-These are the dockable panels that typically reside docked to the left, right or bottom edges of the FreeCAD UI.
-
-#### Task Panels:
-
-These panels are a quintessential component of FreeCAD's interface. A task panel is the means by which a user interacts with the current task being performed. Ranging from controlling sketch elements, defining parameters for a feature such as a Chamfer or set up parameters for CNC machining. These critical components **must** be uniform in both layout and sizing. A default width, in accordance with the UI [zones and layout](zones) definitions is established at 360 pixels.
-
-Here are general guidelines to be followed for a task panel:
-
-- "Ok" and "Cancel" buttons *shall* be located at the top of each panel with a centered alignment.\
-Alternative button configurations are inconsistent and not acceptable.
-
-- Minimize the width of the panel as much as possible through good use of space, arrangement of widgets, and [naming](naming).
-
-- Developers should use the approriate interactive control widgets to ensure a consistent experience throughout
-
-- Task Panels can potentially include enormous amounts of information and advanced settings/controls. Utilizing FreeCAD's custom [QSInt](https://freecad.github.io/SourceDoc/d9/d11/namespaceQSint.html) widget class, which provides a 'rolling up' of portions of the panel, is encouraged. Follow the [80/20 rule](principles#pareto-principle), and by default only expose the most commonly needed controls/data to avoid overwhelming users with information/settings when they are not needed. This allows the user to expand more advanced settings, controls or information when the need arises.
+For dimension fields, follow the [quantity widget example](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#reuse-quantity-preference-and-command-widgets) to set the unit and bind the control to a property.

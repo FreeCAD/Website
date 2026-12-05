@@ -26,15 +26,7 @@ For anything more involved, move to one of the interactive options below.
 
 Python's standard library provides `pdb`, an interactive command-line debugger, and a built-in `breakpoint()` that drops into it by default. In a regular Python script, calling `breakpoint()` halts execution at that line and presents a `(Pdb)` prompt for stepping, inspecting variables, and continuing.
 
-Inside FreeCAD, the practical experience is uneven and depends on how the process was launched:
-
-- **Launched from a terminal on Linux or macOS:** `pdb` may attach its I/O to that terminal. The GUI freezes and debugger commands are typed into the launching shell. This is platform-dependent and has not been recently confirmed in print.
-- **Launched from a GUI shortcut on Windows:** the FreeCAD process typically has no console attached. `sys.stdin` is unusable and a `breakpoint()` call hangs.
-- **From the embedded Python console panel:** historically not a working `pdb` terminal. An [early forum thread](https://forum.freecad.org/viewtopic.php?t=231) (2008) describes `pdb.set_trace()` triggering the debugger but with input arriving via a modal dialog box, and breakpoints not surviving across event dispatches. [Bug 826](https://tracker.freecad.org/view.php?id=826) (closed/fixed in FreeCAD 0.14, May 2013) removed the dialog-box requirement, but the current upstream [Debugging wiki page](https://wiki.freecad.org/Debugging) does not mention `breakpoint()` or `pdb.set_trace()` at all and jumps straight to remote debuggers. The wiki also documents a user-defined helper that prints a message and then triggers a divide-by-zero exception as a halt-and-inspect substitute, which is a strong hint that stock `pdb` is not currently a smooth path from the console panel.
-
-For anything beyond a single inspection, and any time you are working on Windows or relying on the embedded Python console, attach `debugpy` (below).
-
-If you find a current, reliable way to drive `pdb` from FreeCAD's Python console, both this page and the upstream wiki would benefit from a writeup of the steps.
+A `pdb` session needs an interactive input stream. How you launch FreeCAD determines whether you have an attached terminal. If your build has no interactive terminal, use the IDE attachment workflow below.
 
 ## Reading the Report view
 
@@ -52,14 +44,7 @@ For step-through debugging with persistent breakpoints, variable inspection, and
 
 ### One-time setup
 
-`debugpy` is the Microsoft-maintained successor to the older `ptvsd` package. Install it into the Python environment FreeCAD imports from. The most reliable approach is to run pip from inside FreeCAD's own Python console, so that the install lands wherever FreeCAD's interpreter looks:
-
-```py
-import subprocess, sys
-subprocess.check_call([sys.executable, "-m", "pip", "install", "debugpy"])
-```
-
-If your FreeCAD's bundled Python lacks `pip`, install `debugpy` into your system Python and add that location to FreeCAD's import path with `sys.path.append`.
+Install `debugpy` in the Python environment used by your development build, then try `import debugpy` in FreeCAD’s Python console. In a Pixi checkout, run installation and debugging commands from that checkout’s environment. Packaged builds can use a different interpreter from the system Python. See [debugpy’s installation and attachment instructions](https://github.com/microsoft/debugpy) and [FreeCAD’s development setup](/dev/setup/).
 
 ### Code-side setup
 
@@ -128,11 +113,9 @@ PyCharm's remote-debug workflow operates on the same principle, using either `de
 
 The general "freeze FreeCAD with `wait_for_client()`, attach the IDE, hit breakpoints" pattern is identical.
 
-## Legacy approaches
+## Debugging native code
 
-The FreeCAD wiki's [Debugging page](https://wiki.freecad.org/Debugging) documents older tooling: `ptvsd` (the predecessor to `debugpy`, no longer maintained), `winpdb` (a standalone Python GUI debugger, also unmaintained), and LiClipse with PyDev. All three still work in principle. `debugpy` with VS Code or PyCharm covers the same use cases with current, actively-supported tooling.
-
-For C++ crashes inside FreeCAD itself rather than Python errors in your addon, the same wiki page's `gdb` instructions remain useful. That is out of scope for addon-level debugging.
+If an addon triggers a crash inside FreeCAD's C++ code, run your local FreeCAD build under a native debugger. Follow the handbook setup for [VS Code](/dev/setup/vscode/#launching-the-built-executable-and-debugging) or [CLion](/dev/setup/clion/#debugging).
 
 ## See also
 

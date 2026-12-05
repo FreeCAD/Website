@@ -35,7 +35,7 @@ Source: [`package.xml`](Source/package.xml)
 
 ### `freecad/MinimalWorkbench/__init__.py`
 
-Nearly empty. It only has to exist so that `freecad/MinimalWorkbench/` is treated as a proper Python package (as opposed to the enclosing `freecad/`, which is intentionally *not* a package).
+Nearly empty. It only has to exist so that `freecad/MinimalWorkbench/` is treated as a proper Python package within the shared `freecad` namespace package.
 
 Source: [`__init__.py`](Source/freecad/MinimalWorkbench/__init__.py)
 
@@ -45,8 +45,8 @@ The file FreeCAD runs when starting the GUI. It:
 
 - Defines `MinimalWorkbench`, a subclass of `FreeCADGui.Workbench`.
 - Sets `MenuText`, `ToolTip`, and `Icon` (what the user sees in the Workbench selector). Note that in a "real" addon we encourage [translating these strings](translate). The `Icon` attribute must be an absolute path resolved at class-definition time, so the file computes it from `__file__` rather than relying on a later `addIconPath` call.
-- Defines `Initialize()`, which imports the `Commands` module (whose import side-effect is registering the command) and appends the command to a toolbar and menu.
-- Returns `"Gui::PythonWorkbench"` from `GetClassName()`, which is required for Python workbenches. Do not modify that return string!
+- Defines `Initialize()`, which imports the `commands` module (whose import side-effect is registering the command) and appends the command to a toolbar and menu.
+- Explicitly returns `Gui::PythonWorkbench` from `GetClassName()`, the same value supplied by `FreeCADGui.Workbench`.
 - Registers the workbench instance via `FreeCADGui.addWorkbench()`.
 
 Source: [`init_gui.py`](Source/freecad/MinimalWorkbench/init_gui.py)

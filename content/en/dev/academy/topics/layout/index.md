@@ -6,7 +6,7 @@ weight: 4
 
 There are two common ways to lay out a FreeCAD addon: a **Modern**, namespaced structure used by the current addon templates, and a **Legacy** structure that keeps Python files at the top level with `Init.py` and `InitGui.py`.
 
-New addons should use the Modern layout -- this is what the [Addon-Template](https://github.com/FreeCAD/Addon-Template) produces if it is use to create the addon from scratch (the recommended workflow). It places the addon's code in its own namespace rather than in FreeCAD's global namespace, and it opens up the possibility of using standard Python packaging tools (such as `pip` and `uv`) for installing the addon and managing its development dependencies.
+New addons should use the Modern layout -- this is what the [Addon-Template](https://github.com/FreeCAD/Addon-Template) produces if it is used to create the addon from scratch (the recommended workflow). It places the addon's code in its own namespace rather than in FreeCAD's global namespace, and it opens up the possibility of using standard Python packaging tools (such as `pip` and `uv`) for installing the addon and managing its development dependencies.
 
 The two layouts at a glance:
 
@@ -51,8 +51,8 @@ MyAddon/
 
 ### Code
 
-- `freecad/MyAddon/__init__.py`: package initializer; runs when the namespace is first imported.
-- `freecad/MyAddon/init_gui.py`: registers the Workbench, toolbars, and commands with FreeCAD's GUI.
+- `freecad/MyAddon/__init__.py` initializes the package when it is imported. FreeCAD also imports the optional `freecad/MyAddon/init.py` during application startup. Register application-only features there so headless sessions can use them. See the [FreeCAD module loader](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/FreeCADInit.py).
+- `freecad/MyAddon/init_gui.py` is the optional GUI entry point. Register workbenches and other GUI integrations there. See the [GUI module loader](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py).
 
 Additional Python modules for the addon's tools and commands also live inside `freecad/MyAddon/`.
 
@@ -64,13 +64,7 @@ Additional Python modules for the addon's tools and commands also live inside `f
 
 ## Legacy
 
-The legacy layout predates the namespaced packaging and is still supported for legacy addons. New Addons should use the Modern layout to ensure their commands do not pollute the global namespace.
-
-From the wiki's [Workbench creation](https://wiki.freecad.org/Workbench_creation) page:
-
-> You need a folder, with any name you like, placed in the user Mod directory, with an `Init.py` file, and, optionally an `InitGui.py` file. The `Init.py` file is executed when FreeCAD starts, and the `InitGui.py` file is executed immediately after, but only when FreeCAD starts in GUI mode. That's all it needs for FreeCAD to find your workbench at startup and add it to its interface.
-
-The workbench's directory should look like this (at a minimum):
+Use the [modern layout](#modern) for a new workbench. In an existing legacy installation, look for the startup scripts at the root of the addon's folder in the user `Mod` directory. For example:
 
 ```
 MyWorkbench/
@@ -81,10 +75,8 @@ MyWorkbench/
 
 Of course any real workbench will likely have many more files, subdirectories, resources, etc., but none of that is dictated by FreeCAD. Any additional Python files sit alongside `Init.py` and `InitGui.py` at the top level of the addon folder.
 
-- `Init.py`: executed even when FreeCAD is running in console mode; typically used for file importers, exporters, and other non-GUI setup.
-- `InitGui.py`: executed only when FreeCAD starts in GUI mode; registers the Workbench class with FreeCAD's UI.
-
-The wiki describes this as "the classic way of creating a new workbench." Unless you are maintaining an existing legacy addon, prefer the Modern layout above.
+- The [application loader](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/FreeCADInit.py) runs `Init.py` when present, including in console sessions. Use it for file importers, exporters and other application setup.
+- The [GUI loader](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py) runs `InitGui.py` when present during GUI startup. A workbench registers its class here.
 
 ## Related
 

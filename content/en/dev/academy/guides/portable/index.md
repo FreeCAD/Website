@@ -12,14 +12,10 @@ The `Portable` approach is categorized as `Independent` as you have full control
 
 This approach can be useful if you for example want to install your addon on an offline system or send it to someone by file.
 
-## Steps
+## Creating and installing the archive
 
-1. Locate your addon's repository folder.
+1. Archive the addon directory so the ZIP contains one top-level folder, for example `MyAddon/package.xml`.
+2. Share the archive with the recipient. Include a checksum if they need to verify the transfer.
+3. Extract it into the target installation’s user `Mod` directory. Check that the manifest is at `Mod/MyAddon/package.xml` and restart FreeCAD. See [Installing your addon locally](install).
 
-2. Create a ZIP archive of the folder.
-
-    *Make sure no additional sub-folder is added*
-
-3. Provide the archive to your users.
-
-    *Preferably with its checksum for security*
+For a single macro, copy the `.FCMacro` file into the user macro directory instead. See the [macro demo](macro-demo).

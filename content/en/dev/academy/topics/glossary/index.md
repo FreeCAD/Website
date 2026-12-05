@@ -46,7 +46,7 @@ Mod
 : Short for "module." Refers both to an installed addon and to the `Mod/` directory where addons live. Sometimes used as a shorthand for "Addon".
 
 Mod directory
-: The filesystem location FreeCAD scans for installed addons. On Windows typically `%APPDATA%\FreeCAD\Mod\`; on Linux `~/.local/share/FreeCAD/Mod/`; on macOS `~/Library/Application Support/FreeCAD/Mod/`. Programmatically: `FreeCAD.getUserAppDataDir() + "Mod"`.
+: A directory FreeCAD scans for modules. Use the Python console to find the running build’s user addon directory. See [Installing your addon locally](install).
 
 Placement
 : A combined translation + rotation applied to an object. Expressed as an `App.Placement`.
@@ -82,7 +82,7 @@ Transaction
 : A group of document changes that can be undone and redone as a unit. Bracketed by `Document.openTransaction()` / `commitTransaction()`.
 
 User App Data directory
-: FreeCAD's per-user data root, where preferences, recent-documents state, and the `Mod/` directory live. Accessible via `App.getUserAppDataDir()`.
+: The application data directory returned by `App.getUserAppDataDir()`. Its `Mod` subdirectory holds user-installed addons.
 
 ViewProvider
 : The visual representation of a DocumentObject in the 3D view and tree. Paired with a FeaturePython object to define how it's drawn, iconified, and interacted with.
@@ -113,22 +113,22 @@ Addon Manager
 : FreeCAD's built-in tool for discovering, installing, updating, and removing addons. Found under **Tools → Addon Manager**.
 
 Allow-list
-: The list of Python packages the Addon Manager will install automatically as addon dependencies. Python deps not on the list require manual user installation, and risk conflict with other addons and their dependencies.
+: The vetted packages the Addon Manager can install under its default configuration. The versions are selected for FreeCAD’s Python interpreter. See [Dependencies](dependency).
 
 CalVer
 : Calendar-based versioning (e.g. `2026.04.23`). One of the two version schemes the manifest accepts.
 
 Content item
-: A `<workbench>`, `<macro>`, `<preferencepack>`, `<bundle>`, or `<other>` element inside a manifest's `<content>` block, declaring one discrete piece of functionality the addon ships.
+: A child of the manifest’s `<content>` element describing what the addon supplies. See [Types of addon](types) for examples.
 
 Cookiecutter
-: A Python-based template generator used by the [workbench starter kit](https://github.com/FreeCAD/freecad.workbench_starterkit). See [Creating](create).
+: A Python project generator used by the [addon template’s cookie branch](https://github.com/FreeCAD/Addon-Template/tree/cookie). See [Creating](create).
 
 GitHub Template
 : GitHub's built-in feature for turning a repository into a one-click template for new repos. The [Addon-Template](https://github.com/FreeCAD/Addon-Template) uses this mechanism.
 
 Legacy addon
-: The older addon layout with `Init.py` / `InitGui.py` at the top level of the addon folder. Deprecated, but still supported.
+: The older addon layout with `Init.py` / `InitGui.py` at the top level of the addon folder. FreeCAD continues to load this layout.
 
 Manifest (package.xml)
 : The XML metadata file at the root of an addon describing its contents, dependencies, license, and presentation metadata. See [Addon Manifest](manifest).
@@ -160,7 +160,7 @@ pyproject.toml
 : The standard Python project metadata file ([PEP 517](https://peps.python.org/pep-0517/) / [PEP 621](https://peps.python.org/pep-0621/)).
 
 PySide / PySide6
-: Official Python bindings for Qt. Addon GUI code should import from these (via FreeCAD's wrappers) rather than from PyQt. FreeCAD provides wrappers that insulate Addon developers from needing to update their addon to accommodate new major versions of Qt by using `import PySide` rather than, e.g. `import PySide6`.
+: Qt’s official Python bindings. In FreeCAD, use the `PySide` import path that its build provides. See [Qt and PySide](qt).
 
 Qt
 : The cross-platform application framework FreeCAD's GUI is built on.
@@ -172,7 +172,7 @@ Qt Linguist
 : Qt's translation tool. Edits `.ts` files (XML translation source) and compiles them to `.qm` (binary, loaded at runtime).
 
 Qt Resource System (.qrc)
-: A mechanism for embedding icons and other assets into compiled Python modules. Compiled with `pyside-rcc` / `pyside6-rcc`. Generally not usable by Addons.
+: Qt’s system for bundling files under resource paths such as `:/icons/logo.svg`. See [Icons & resources](icons) for packaging options.
 
 requirements.txt
 : A plain-text list of Python dependencies, consumable by `pip install -r`.

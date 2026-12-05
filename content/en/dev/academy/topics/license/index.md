@@ -8,11 +8,11 @@ Which license(s) to choose for your Addon is a complicated, and personal, decisi
 
 ## Basic recommendation
 
-If you have no other preferences, the majority of code in the FreeCAD project is licensed `LGPL-2.1-or-later`. At its most basic, this allows anyone to re-use the licensed code as long as they license their changes to that code under the same license. Unlike the GPL, the LGPL permits proprietary code to link against LGPL-licensed libraries without being forced to adopt the LGPL itself, so it does not exert control over other code added to a project, or require that *all* other involved code be licensed under the same terms. It does *not* prohibit commercial use, as long as any changes the commercial entity makes to the LGPL-licensed code are *also* licensed under the LGPL. Using the `LGPL-2.1-or-later` license would make it easy to incorporate your code into FreeCAD's core if that was a desirable outcome at some future time.
+FreeCAD uses `LGPL-2.1-or-later` for much of its source. If you intend to contribute addon code upstream, check the project license and the headers of the files you plan to modify. See [FreeCAD’s license](https://github.com/FreeCAD/FreeCAD/blob/main/LICENSE) and the [GNU LGPL 2.1 text](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html).
 
 ## Non-code contributions
 
-While the LGPL is a reasonable license for source code (its designed use-case), it is somewhat awkward for non-code resources. For many non-code resources, the Creative Commons family of licenses provides a clearer explanation of the rights and responsibilities of licensees. The most common in the FreeCAD ecosystem is `CC-BY-SA-4.0`, the "Creative Commons Attribution-ShareAlike" license. It requires attribution to the original creator *and* requires that any derivative works be licensed under the same terms. The `-SA` ("Share-Alike") clause is important: without it (i.e., using plain `CC-BY-4.0`), someone could take your assets, modify them, and re-license the derivatives under more restrictive terms, which typically defeats the intent of pairing a copyleft code license with an open asset license.
+Assets can have their own license. For example, CC BY-SA 4.0 covers attribution and sharing adaptations under the same terms. See the [Creative Commons license](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Separate licenses for code and assets
 
@@ -34,8 +34,8 @@ There are *many* licenses in the world, each designed to fit a particular use-ca
 
 ## Including the license file
 
-Most open-source licenses require that the full license text be distributed alongside the code. This applies to MIT, BSD, Apache, the GPL/LGPL family, and the Creative Commons family (CC0 is the main exception, as it waives its requirements altogether). In practice, you should almost always include a `LICENSE` file (or `LICENSE-Code` and `LICENSE-Assets` per the section above) in your repository and reference it from your [Manifest](manifest)'s `<license>` entry via the `file` attribute.
+Include the applicable license texts and notices with your addon and point to them from the manifest. Check each license for its distribution requirements.
 
 ## Common license pitfalls in the FreeCAD Addon Manager
 
-The Addon Manager formally only recognizes official SPDX license tags. However, due to the long history of FreeCAD addons, many of which pre-date the SPDX standard, the Addon Manager attempts to "normalize" license strings that don't follow that standard. This normalization process is specifically designed to be conservative, delivering the license descriptor that is the *most restrictive* available given a particular unrecognized string. For example, `LGPL2` is normalized to `LGPL-2.0`, a non-FSF-Libre license. What the author probably intended was `LGPL-2.1-or-later`. As a general rule, Addon authors should work to ensure that their Addon's license ID is an officially-recognized SPDX identifier, or they risk inadvertently selecting a more restrictive license than they intended.
+Use the SPDX identifier from the license that covers the file. The Addon Manager recognizes some older spellings for display. It cannot infer the author’s licensing intent. See the [license reader](https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_licenses.py) and the [SPDX license list](https://spdx.org/licenses/).

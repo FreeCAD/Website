@@ -31,7 +31,7 @@ For complete runnable examples that exercise these patterns end to end, see the 
 
 Reference material on how addons fit into FreeCAD.
 
-- [Types of addon](types): workbench, macro, preference pack, bundle, and other.
+- [Types of addon](types): workbenches, macros, preference packs, bundles, and CAM extensions.
 
 - [Layout of an Addon](layout): modern namespaced layout, legacy layout, and the `package.xml` manifest.
 
@@ -51,7 +51,7 @@ Worked examples with runnable source code.
 
 - [Minimal Workbench](workbench-demo): a complete but stripped-down workbench, suitable as a starting point for a new one.
 
-- [Parametric Feature](feature-demo): a custom document object with an `execute()` method and its own ViewProvider.
+- [Parametric Feature](feature-demo): a custom document object with an `execute()` method and the default shape view provider.
 
 - [Preferences Page](preference-demo): an addon-supplied page under **Edit → Preferences** driven by a Qt Designer `.ui` file.
 
@@ -65,4 +65,4 @@ Worked examples with runnable source code.
 ## Community
 
 - [Discord](https://discord.com/channels/870877411049357352/1458130438294999174)
-- [Forum](https://forum.freecad.org/viewforum.php?f=65)y
+- [Forum](https://forum.freecad.org/viewforum.php?f=65)

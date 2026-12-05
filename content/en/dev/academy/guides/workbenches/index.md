@@ -137,14 +137,7 @@ The capitalization matters. Comparing against `"view"` matches nothing, and does
 
 ### `GetClassName()`
 
-Python workbenches must return the literal string `"Gui::PythonWorkbench"` from `GetClassName`. This tells FreeCAD's C++ core that the workbench is implemented in Python:
-
-```py
-def GetClassName(self):
-    return "Gui::PythonWorkbench"
-```
-
-Do not change this return value. Changing it will break workbench discovery.
+`FreeCADGui.Workbench.GetClassName()` already returns `Gui::PythonWorkbench`. A Python workbench deriving from this base can inherit the method. Examples that explicitly return that string have the same behavior. See the [Workbench base class](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py).
 
 ## Registering the workbench
 
@@ -168,7 +161,7 @@ Your [`package.xml`](manifest) must declare a `<workbench>` content item whose `
 </content>
 ```
 
-FreeCAD uses `<classname>` to dynamically create your workbench's icon from its `Icon` attribute. If the name in the manifest does not match the class name in `init_gui.py`, your workbench will still load, but its icon will not.
+Use the registered class name for this field. The legacy directory loader uses it to find an existing workbench and apply its metadata icon. Namespaced addons register their workbench in `init_gui.py` and can provide its `Icon` there. See the [GUI module loader](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py).
 
 ## Populating the workbench
 

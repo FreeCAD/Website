@@ -6,7 +6,7 @@ weight: 17
 
 ## Official release packages
 
-Publishing a GitHub Release in `FreeCAD/FreeCAD` starts **Build Release** through the `release: published` event. Publish an RC as a pre-release or a stable version as **Latest**. Both attach their downloads to the published release under its exact tag. Pushing a tag or saving a draft alone does not start the build. [Build Release workflow for 26.3.0](https://github.com/FreeCAD/FreeCAD/blob/bdfd04f951df2520c80ef7229a83e37b1d89d4a2/.github/workflows/build_release.yml) · [Release manager checklist](release-manager)
+Publishing a GitHub Release in `FreeCAD/FreeCAD` starts **Build Release** through the `release: published` event. Publish an RC as a pre-release or a stable version as **Latest**. Both attach their downloads to the published release under its exact tag. Pushing a tag or saving a draft alone does not start the build. [Current Build Release workflow](https://github.com/FreeCAD/FreeCAD/blob/main/.github/workflows/build_release.yml) · [Build Release workflow for 26.3.0](https://github.com/FreeCAD/FreeCAD/blob/bdfd04f951df2520c80ef7229a83e37b1d89d4a2/.github/workflows/build_release.yml) · [Release manager checklist](release-manager)
 
 The weekly schedule and **Run workflow** use the development-build path. On the default branch this produces a dated `weekly-YYYY.MM.DD` pre-release. On another branch, a manual run uses the branch name with unsupported characters replaced by hyphens, followed by the date. To retry an RC or stable job, use its original release run. [Build Release runs](https://github.com/FreeCAD/FreeCAD/actions/workflows/build_release.yml)
 

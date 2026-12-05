@@ -1,17 +1,10 @@
 ---
-title: Glossary of Terms
-description: Glossary of Terms.
+title: Glossary of terms
+description: Terms for FreeCAD interface elements and their behavior.
 weight: 5
 ---
 
-- **Widget:** Widgets are the individual components for creating user interfaces in FreeCAD. Widgets can display data and status information, receive user input, and provide a container for other widgets that should be grouped together. FreeCAD uses the QtWidget toolkit.
-
-- **Element:** A primary component of the FreeCAD User Interface consisting of a combination of widgets to support navigation and feature execution providing a means for user interaction.
-
-- **Panel:** A window element which can be docked to the edge of the screen in a static position.
-
-- **Main View / 3D View:** This is the main view area of the users screen where work is displayed and these two terms are largely interchangeable within FreeCAD.
-
-- **Contrast:** Difference between colors. For accessibility, contrast refers strictly to the difference in tone. A difference of 40 in tone guarantees a [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) contrast ratio ≥ 3.0; a difference of 50 in tone guarantees a contrast ratio ≥ 4.5. FreeCAD makes extensive use of colors and high contrast ratios should be a developers goal.
-
-- **Design guidelines:** Guidelines are descriptive written and illustrated docs that demonstrate usage and behavior mainly through examples. They're the long-form discussion of specs that help designers and developers with problem-solving and decision-making.
+- **Widget.** A Qt interface component, such as a button, a numeric input or a container for related controls. [Qt Widgets](https://doc.qt.io/qt-6/qtwidgets-index.html)
+- **Dockable panel.** A window that can be attached to the main window or floated. For example, **Model** contains the tree view and property editor. **Tasks** displays controls for the active task. [Dock window and task panel design](/dev/design/elements/#dock-windows)
+- **Main view area.** The part of the main window that hosts document views. A 3D view is one kind of document view. A spreadsheet is another. [Layout zones](/dev/design/zones/)
+- **Contrast.** For an accessibility check, measure the contrast ratio from the relative luminance of the displayed foreground and background colors. W3C describes the calculation and the different criteria for text and interface components. [Text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)

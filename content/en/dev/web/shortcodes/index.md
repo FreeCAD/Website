@@ -8,7 +8,7 @@ weight: 5
 >
 > They allow to add specialized content to pages or format their layout with ease.
 
-The Trigo theme provides several custom shortcodes detailed below.
+The examples below use the website’s [Trigo shortcode templates](https://github.com/FreeCAD/Website/tree/main/themes/trigo/layouts/_shortcodes). Each template defines its accepted arguments and defaults.
 
 > [!NOTE]
 > Additional shortcodes are also provided directly by Hugo.
@@ -416,22 +416,22 @@ Press {{< kbd key="CTRL+ALT+Delete" >}} to end the session.
 Trigo shortcode to link to a git commit or pull request (short commit hash or #id respectively).
 
 ```html {file="markdown"}
-A git commit: {{</* git "https://gitlab.com/user/repo/-/commit/abcdef123456" */>}},
+A git commit: {{</* git "https://github.com/FreeCAD/Website/commit/e5820729a081be1ed2ab534fe30149e6dbb5b708" */>}},
 
-and a pull request: {{</* git url="https://github.com/user/repo/pull/123" */>}}.
+and a pull request: {{</* git url="https://github.com/FreeCAD/Website/pull/132" */>}}.
 ```
 
 ***How it renders:***
 
-A commit: {{< git "https://gitlab.com/user/repo/-/commit/abcdef123456" >}},
+A commit: {{< git "https://github.com/FreeCAD/Website/commit/e5820729a081be1ed2ab534fe30149e6dbb5b708" >}},
 
-and a pull request: {{< git url="https://github.com/user/repo/pull/123" >}}.
+and a pull request: {{< git url="https://github.com/FreeCAD/Website/pull/132" >}}.
 
 ***`git` arguments:***
 
 | Position | Argument| Type | Default | Options | Example value |
 | --- | --- | --- | --- | --- | --- |
-| 0 | url | string | **required** | | "https://github.com/user/repo/pull/123" |
+| 0 | url | string | **required** | | `https://github.com/FreeCAD/Website/pull/132` |
 
 ## PDF
 
@@ -496,18 +496,11 @@ You can optionally specify a start and/or stop time.
 
 {{< peertube url="https://toobnix.org/w/5jBegFpNbffA1nhmp32kqR" >}}
 
-***`peertube` arguments:***
+Use the video URL as the first positional argument or supply named arguments as shown above. Playback options such as `start`, `stop`, `width`, and `autoplay` use named arguments. The [PeerTube template](https://github.com/FreeCAD/Website/blob/main/themes/trigo/layouts/_shortcodes/peertube.html) lists all options and their defaults.
 
-| Position | Argument| Type | Default | Options | Example value |
-| --- | --- | --- | --- | --- | --- |
-| 0 | url | string | **required** | | "https://toobnix.org/w/5jBegFpNbffA1nhmp32kqR" |
-| 1 | start | string  | *optional* | | "30s" |
-| 2 | stop | string  | *optional* | | "2m15s" |
-| 3 | width | int[px] | 0=responsive | | 1280 |
-| 4 | autoplay | boolean | `false` | | `true` |
-| 5 | mute | boolean | `false` | | `true` |
+## Mastodon
 
-By default, videos are displayed responsively, lazy-loaded, and allow fullscreen playback.
+Use `toot` with a public post URL to embed the post. The template fetches the post when Hugo builds the site. See the [Mastodon template](https://github.com/FreeCAD/Website/blob/main/themes/trigo/layouts/_shortcodes/toot.html) for the expected URL format and the optional preview card.
 
 ## YouTube
 
@@ -519,9 +512,7 @@ Hugo built-in shortcode to embed a YouTube video.
 
 ***How it renders:***
 
-{{</* youtube id=a9biWv_M8p8 title="My video title" start=30 loading=lazy */>}}
-
-{{< youtube id=a9biWv_M8p8 >}}
+{{< youtube id=a9biWv_M8p8 title="My video title" start=30 loading=lazy >}}
 
 For more information, see [Hugo's YouTube shortcode](https://gohugo.io/shortcodes/youtube/).
 

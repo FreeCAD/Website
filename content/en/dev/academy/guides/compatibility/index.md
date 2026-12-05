@@ -15,15 +15,15 @@ The simplest compatibility tool is the pair of `<freecadmin>` and `<freecadmax>`
 <freecadmax>1.99.99</freecadmax>
 ```
 
-The Addon Manager filters out incompatible addons before showing them to the user, so a user running FreeCAD 1.0 will not see an addon whose `<freecadmin>` is `1.1.0`. Both tags are optional; omitting them means "no lower bound" or "no upper bound" respectively.
+The bounds are inclusive. Omit a bound to leave that end of the range open. The Addon Manager filters available branches using the separate `freecad_min` and `freecad_max` fields in the index. Keep those fields in step with the manifest. See the [catalog compatibility checks](https://github.com/FreeCAD/AddonManager/blob/main/AddonCatalog.py).
 
 `<freecadmax>` takes an exact version. To declare support for an entire minor release, use a generously large patch component (the canonical example is `1.0.99` to cover the entire 1.0.x series).
 
-These constraints are checked at install time, not at runtime. They prevent installation, but they do not prevent loading: a user with a too-new FreeCAD who already has the addon installed will keep loading it, and is responsible for any breakage. For runtime checks, see below.
+At startup FreeCAD also checks the installed package metadata. It skips an unsupported addon and checks the bounds on individual workbench entries in legacy packages. A manually installed copy can therefore be present on disk and still be unavailable. See the [FreeCAD module loader](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/FreeCADInit.py) and [GUI module loader](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py).
 
 ## Multi-branch addons
 
-A single addon repository can support multiple FreeCAD versions through multiple git branches, each with its own `package.xml`. The Addon Manager reads every branch listed in the FreeCAD-addons `Index.json` file (which also contains `freecad_min` and `freecad_max` information) and displays only those whose requirements intersect the current running FreeCAD version.
+A repository can publish multiple branches, each with its own manifest. Each entry in the [Addon Index](https://github.com/FreeCAD/Addons/blob/main/Data/Index.json) names the revision and can specify the FreeCAD versions for which the Addon Manager offers it.
 
 A suggested layout:
 

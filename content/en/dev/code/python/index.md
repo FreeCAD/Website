@@ -4,52 +4,18 @@ description: Python Practices.
 weight: 5
 ---
 
-## Naming conventions - PEP8
+## Naming and packaging
 
-Using well known conventions makes easier for other developers to understand your code and maintain it in the future.
-
-* [PEP 8 – Style Guide for Python Code](https://peps.python.org/pep-0008/)
-
-## Namespacing
-
-Use proper namespacing to avoid conflicts with existing packages. It is preferred to put any FreeCAD code in a sub-module of the `freecad` base namespace.
-
-- [Python Modules Documentation](https://docs.python.org/3/tutorial/modules.html#packages)
-- [Python Packaging Namespace Packages Guide](https://packaging.python.org/en/latest/guides/packaging-namespace-packages/)
+Follow the module's naming conventions and preserve existing public names that macros or addons may call. Start with PEP 8 for new internal Python code. New-style addons can place their package under the `freecad` namespace. Core workbenches also expose established top-level modules, such as `Part`, which scripts import directly. [Writing code for FreeCAD](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/writing-code.md) · [PEP 8](https://peps.python.org/pep-0008/) · [Addon layout](/dev/academy/topics/layout)
 
 ## Tooling
 
-### Code formatting and linting
-
-- **Ruff**: (modern and fast)
-
-  [Ruff Documentation](https://docs.astral.sh/ruff/)
-
-- **Black**
-
-  [Black Documentation](https://black.readthedocs.io/en/stable/)
-
-  Main FreeCAD repo uses `black` with `--linelength=100` in the pre-commit hook, so if you are submitting code to main, take that into account.
-
-
-### Project management
-
-The modern tooling for python is `uv`, it replaces `pip` and manage dependencies, project metadata, virtual environments, etc... and it is 10x faster than pip.
-
-[uv Documentation](https://docs.astral.sh/uv/)
+For Python files in the FreeCAD repository, see the [formatting hook and setup instructions](/dev/code/formatting/#python). Addon repositories can configure their own tooling.
 
 ## Typing
 
-Type hints makes the code safer and more easy to maintain and refactor.
-
-- [typing cheat sheet](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html)
-
-There are many static  type checkers:
-
-- [mypy](https://mypy-lang.org/) (maybe the most common)
-- [pyright](https://github.com/microsoft/pyright) (Microsoft)
-- [ty](https://github.com/astral-sh/ty) (New and fast)
+Add type hints when they clarify what a public method accepts or returns. FreeCAD publishes stubs for the C++ APIs exposed to Python. Type checking can catch a wrong argument type before you run a workbench in FreeCAD. [Installing or generating FreeCAD stubs](/dev/tech/python-stubs)
 
 ## Python versions
 
-Current supported python versions in FreeCAD are 3.10+, but some addons may not work with latest python versions.
+Use the Python interfaces available in the FreeCAD versions your code targets. The core build checks the interpreter and development headers in CMake, while a Pixi checkout installs its own selected interpreter. [Python configuration](https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/SetupPython.cmake) · [Pixi environment](https://github.com/FreeCAD/FreeCAD/blob/main/pixi.toml) · [Addon compatibility](/dev/academy/guides/compatibility)
