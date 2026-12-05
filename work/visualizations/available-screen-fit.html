@@ -1,0 +1,58 @@
+<section id="freecad-screen-fit" data-viz-composition>
+  <div data-viz-container></div>
+  <script type="application/json" data-viz-chart>
+    {
+      "id": "freecad-screen-fit-grid",
+      "title": "Which screen sizes fit?",
+      "description": "Share of 553 reported screens meeting both minimum dimensions. FreeCAD snapshot, 30 Nov 2026.",
+      "summary": "At least 1920 × 1024 pixels are available in 352 reports. Raising the minimum height to 1080 pixels leaves 238 reports.",
+      "height": 320,
+      "spec": {
+        "type": "heatmap",
+        "x": "width",
+        "xLabel": "Minimum width (px)",
+        "y": "height",
+        "yLabel": "Minimum height (px)",
+        "value": "share",
+        "valueFormat": {"style": "percent", "maximumFractionDigits": 1},
+        "xOrder": [1280, 1440, 1600, 1920],
+        "yOrder": [720, 800, 900, 1024, 1080],
+        "colorDomain": [0, 1],
+        "showValues": true,
+        "tooltipFields": [
+          {"field": "fit", "label": "Reports meeting both minima"},
+          {"field": "total", "label": "Reports with a screen size"}
+        ]
+      },
+      "columns": ["width", "height", "share", "fit", "total"],
+      "rows": [
+        [1280, 720, 0.969258589511754, 536, 553],
+        [1440, 720, 0.9095840867992767, 503, 553],
+        [1600, 720, 0.779385171790235, 431, 553],
+        [1920, 720, 0.64376130198915, 356, 553],
+        [1280, 800, 0.9276672694394213, 513, 553],
+        [1440, 800, 0.9077757685352622, 502, 553],
+        [1600, 800, 0.779385171790235, 431, 553],
+        [1920, 800, 0.64376130198915, 356, 553],
+        [1280, 900, 0.8245931283905967, 456, 553],
+        [1440, 900, 0.8119349005424955, 449, 553],
+        [1600, 900, 0.7667269439421338, 424, 553],
+        [1920, 900, 0.6419529837251357, 355, 553],
+        [1280, 1024, 0.7233273056057866, 400, 553],
+        [1440, 1024, 0.7124773960216998, 394, 553],
+        [1600, 1024, 0.7070524412296564, 391, 553],
+        [1920, 1024, 0.6365280289330922, 352, 553],
+        [1280, 1080, 0.46112115732368897, 255, 553],
+        [1440, 1080, 0.46112115732368897, 255, 553],
+        [1600, 1080, 0.45569620253164556, 252, 553],
+        [1920, 1080, 0.43037974683544306, 238, 553]
+      ]
+    }
+  </script>
+</section>
+<script type="module">
+  import { mountChart } from "https://persistent.oaistatic.com/plugins/visualize/charts/1.8.1/element.js";
+  const root = document.getElementById("freecad-screen-fit");
+  const config = JSON.parse(root.querySelector("[data-viz-chart]").textContent);
+  mountChart(root.querySelector("[data-viz-container]"), config);
+</script>

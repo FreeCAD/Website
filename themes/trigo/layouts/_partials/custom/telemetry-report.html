@@ -1,0 +1,30 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+{{- with hugo.Data.telemetry -}}
+  {{- $report := dict "data" . "history" (hugo.Data.telemetry_history | default dict) -}}
+  <div class="telemetry">
+    <nav class="telemetry-nav" aria-label="{{ i18n "on_page" }}">
+      <strong>{{ i18n "on_page" }}</strong>
+      {{- range $section := slice
+        (slice "platforms" "telemetry_platforms")
+        (slice "releases" "telemetry_release_comparison")
+        (slice "screens" "telemetry_available_screen")
+        (slice "preferences" "telemetry_pref_title")
+        (slice "workbenches" "telemetry_workbenches")
+        (slice "addons" "telemetry_addons")
+        (slice "about" "telemetry_about") -}}
+        <a href="#{{ index $section 0 }}">{{ i18n (index $section 1) }}</a>
+      {{- end -}}
+    </nav>
+    {{- partial "telemetry/platforms.html" $report -}}
+    {{- partial "telemetry/releases.html" $report -}}
+    {{- with .screen_resolution -}}
+      {{- partial "telemetry/screens.html" . -}}
+    {{- end -}}
+    {{- partial "telemetry/preferences.html" $report -}}
+    {{- partial "telemetry/lists.html" $report -}}
+  </div>
+{{- end -}}

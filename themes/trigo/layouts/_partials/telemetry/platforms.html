@@ -1,0 +1,48 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+<section id="platforms" aria-labelledby="telemetry-platforms-title">
+  <h2 id="telemetry-platforms-title">{{ i18n "telemetry_platforms" }}</h2>
+  <div class="telemetry-platforms">
+    {{- range $field := slice "system" "machine" "$python_version" -}}
+      {{- with index $.data $field -}}
+        {{- $raw := . -}}
+        {{- $groups := newScratch -}}
+        {{- $total := 0 -}}
+        {{- range $name, $count := . -}}
+          {{- $label := $name -}}
+          {{- if eq $field "machine" -}}
+            {{- if in (slice "amd64" "x86_64") (lower $name) -}}
+              {{- $label = "x86-64" -}}
+            {{- else if in (slice "aarch64" "arm64") (lower $name) -}}
+              {{- $label = "ARM64" -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $groups.Add $label $count -}}
+          {{- $total = add $total $count -}}
+        {{- end -}}
+        <section>
+          <h3>{{ i18n (printf "telemetry_platform_%s" (strings.TrimPrefix "$" $field)) }}</h3>
+          <p>{{ i18n "telemetry_report_count" (dict "Total" (lang.FormatNumber 0 $total)) }}</p>
+          {{- $rows := slice -}}
+          {{- range partial "telemetry/entries.html" $groups.Values -}}
+            {{- $rows = $rows | append (dict "label" .name
+              "width" (div (mul 100.0 .value) (math.Max 1 $total))
+              "percent" (partial "telemetry/percent.html" (slice .value $total))) -}}
+          {{- end -}}
+          {{- partial "telemetry/composition.html" (dict "rows" $rows "chart" "strip") -}}
+          <details>
+            <summary>{{ i18n "telemetry_original_counts" }}</summary>
+            <dl>
+              {{- range partial "telemetry/entries.html" $raw -}}
+                <div><dt>{{ .name }}</dt><dd>{{ lang.FormatNumber 0 .value }}</dd></div>
+              {{- end -}}
+            </dl>
+          </details>
+        </section>
+      {{- end -}}
+    {{- end -}}
+  </div>
+</section>
