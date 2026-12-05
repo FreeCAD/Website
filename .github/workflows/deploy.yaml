@@ -3,9 +3,8 @@
 #
 # Website deployment to the FreeCAD staging or production containers.
 #
-# Production automatically deploys on every push to main and daily, so that
-# blog posts dated in the future appear within the next day (the site is built
-# without them until their date).
+# Production deploys on site changes to main and daily to refresh weekly
+# download links and publish scheduled news posts.
 #
 # Either environment can also be deployed by workflow_dispatch. The chosen
 # environment supplies the host, account, and key, and its protection rules
@@ -52,7 +51,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  weekly-downloads:
+    name: Publish weekly download data
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-weekly-downloads
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Fetch weekly downloads from FreeCAD
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/workflows/releases.py --weeklies
+          mkdir -p "$RUNNER_TEMP/weekly-downloads"
+          cp data/weeklies.json "$RUNNER_TEMP/weekly-downloads/"
+
+      - name: Publish the weekly download catalogue
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ github.token }}
+          publish_branch: weekly-downloads
+          publish_dir: ${{ runner.temp }}/weekly-downloads
+          enable_jekyll: true
+          commit_message: Refresh weekly download links
+
   deploy:
+    needs: weekly-downloads
+    # A failed refresh leaves the previous catalogue available for this build.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment || 'production' }}
     timeout-minutes: 10

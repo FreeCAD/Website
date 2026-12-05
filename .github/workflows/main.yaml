@@ -121,6 +121,12 @@ jobs:
           BASE="${BASE%/}/"
           echo "BASE_URL=${BASE}" >> $GITHUB_ENV
 
+      - name: Refresh weekly downloads
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/workflows/releases.py --weeklies
+        continue-on-error: true
+
       - name: Build Hugo project
         run: |
           hugo \

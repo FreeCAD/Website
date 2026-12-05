@@ -21,26 +21,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Restore Releases cache
-        id: cache-restore
-        uses: actions/cache/restore@v6
-        with:
-          path: .cache/releases
-          key: releases-${{ github.ref_name }}
-          restore-keys: |
-            releases-${{ github.ref_name }}-
-            releases-
-
       - name: Setup Python
         uses: actions/setup-python@v7
 
-      - name: Install dependencies
-        run: |
-          pip install requests
-
-      - name: Run Releases script
-        run: |
-          python tools/workflows/releases.py
+      - name: Update stable releases and release candidates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/workflows/releases.py
 
       - name: Get date
         id: date
@@ -56,12 +43,6 @@ jobs:
           commit-message: "Action: Update Releases data - ${{ steps.date.outputs.date }}"
           title: "Action: Update Releases data - ${{ steps.date.outputs.date }}"
           body: |
-            Automated update of Releases data.
+            Review the download links for stable releases and release candidates.
           branch: automation/update-releases-${{ steps.date.outputs.date }}
           delete-branch: true
-
-      - name: Save Releases cache
-        uses: actions/cache/save@v6
-        with:
-          path: .cache/releases
-          key: releases-${{ github.ref_name }}

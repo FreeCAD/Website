@@ -1,0 +1,53 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+{{- $weeklies := slice -}}
+{{- if hugo.Data.weeklies -}}
+  {{- $weeklies = hugo.Data.weeklies.releases -}}
+{{- else if and (not hugo.IsServer) (in (slice "production" "staging") hugo.Environment) -}}
+  {{- $url := site.Params.weekly_downloads_url | default "https://api.github.com/repos/FreeCAD/Website/contents/weeklies.json?ref=weekly-downloads" -}}
+  {{- /* Revalidate on manual deployments even when Hugo's file cache is still fresh. */ -}}
+  {{- $headers := dict "Accept" "application/vnd.github.raw+json" "Cache-Control" "no-store, no-cache" -}}
+  {{- $snapshot := "weekly-downloads.json" -}}
+  {{- range slice "GitHub" "previous deployment" -}}
+    {{- $content := "" -}}
+    {{- if eq . "GitHub" -}}
+      {{- if not (site.Params.allow_remote | default true) -}}{{- continue -}}{{- end -}}
+      {{- $response := try (resources.GetRemote $url (dict "headers" $headers "timeout" "10s")) -}}
+      {{- with $response.Value -}}{{- $content = string .Content -}}{{- end -}}
+    {{- else -}}
+      {{- $path := path.Join "public" $snapshot -}}
+      {{- with (try (os.ReadFile $path)).Value -}}{{- $content = . -}}{{- end -}}
+    {{- end -}}
+    {{- with $content -}}
+      {{- $parsed := try (transform.Unmarshal (dict "format" "json") .) -}}
+      {{- with $parsed.Value -}}
+        {{- if and (reflect.IsMap .) (eq (printf "%v" .repository) "FreeCAD/FreeCAD") (reflect.IsSlice .releases) .releases -}}
+          {{- $weeklies = .releases -}}
+          {{- range $weeklies -}}
+            {{- if not (and
+              (reflect.IsMap .)
+              (eq (printf "%T" .tag) "string") (hasPrefix .tag "weekly-")
+              (eq (printf "%T" .prerelease) "bool") .prerelease
+              (eq (printf "%T" .published) "string") (try (time.AsTime .published)).Value
+              (reflect.IsMap .assets) .assets
+            ) -}}
+              {{- $weeklies = slice -}}
+              {{- break -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $weeklies -}}
+      {{- /* The server keeps public/ in place while Hugo renders the next deployment. */ -}}
+      {{- (resources.FromString $snapshot $content).Publish -}}
+      {{- break -}}
+    {{- end -}}
+    {{- if eq . "GitHub" -}}{{- warnf "Weekly downloads unavailable from %s, using the last available snapshot" $url -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $weeklies -}}
