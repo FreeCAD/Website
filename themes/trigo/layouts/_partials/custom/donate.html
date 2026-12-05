@@ -42,7 +42,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
       <label
         class="button"
         for="monthly">
-        {{- i18n "donate_monthly" | default "Monthly sponsor" -}}
+        {{- i18n "donate_monthly" | default "Monthly sponsorship" -}}
       </label>
     </fieldset>
 
@@ -156,10 +156,11 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
         <label
           class="button messages monthly default"
           id="message-monthly-default">
-          {{- i18n "donate_monthly_default" | default "Choose the monthly sponsorship" -}}
+          {{- i18n "donate_monthly_default" | default "Choose a monthly sponsorship amount" -}}
         </label>
 
         {{- range $pay := $payment -}}
+          {{- $label := $pay.label | default $pay.platform -}}
           {{- if $pay.url -}}
             {{- range $type := slice "once" "monthly" -}}
               {{- if not (or (eq $type "once") $pay.monthly_type) -}}
@@ -182,7 +183,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
                   formaction="{{ $pay.url }}"
                   formmethod="get"
                   formtarget="_blank">
-                  {{- $pay.platform -}}
+                  {{- $label -}}
                 </button>
 
               {{- else -}}
@@ -191,7 +192,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
                   href="{{ $pay.url }}"
                   target="_blank"
                   rel="external noreferrer nofollow">
-                  {{- $pay.platform -}}
+                  {{- $label -}}
                 </a>
               {{- end -}}
             {{- end -}}
@@ -203,7 +204,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
               class="button payment both"
               popovertarget="donation-popover-{{ lower $pay.platform }}"
               popovertargetaction="toggle">
-              {{- $pay.platform -}}
+              {{- $label -}}
             </button>
 
             <div

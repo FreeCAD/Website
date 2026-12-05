@@ -22,7 +22,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
   {{- $checksum_title := i18n "copy_checksum" | default "Copy SHA-256 checksum to clipboard" -}}
 
   {{- $unstable_notice := i18n "unstable_notice" |
-    default "Unstable builds contain experimental changes to test bugfixes, regressions, and recently implemented features. They can crash and corrupt files." -}}
+    default "Use unstable builds to try new features, test bug fixes, and check for regressions. These builds can crash and corrupt files." -}}
   {{- $notprod_notice := i18n "notprod_notice" |
     default "Not recommended for production!" -}}
   {{- printf "> [!IMPORTANT]\n> %s\n>\n> ***%s***" $unstable_notice $notprod_notice | $.Page.RenderString -}}
@@ -41,6 +41,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
         <p class="release-title">
           <strong>{{- $release.name -}}</strong>
           <span>{{- $release.published | time.Format ":date_long" }}</span>
+          · <a href="{{ $release.url }}">{{ i18n "all_release_files" | default "All release files" }}</a>
         </p>
 
 
@@ -62,7 +63,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
                         target="_blank"
                         rel="external noreferrer nofollow">
                         {{- partialCached "utils/icon.html" $platform.os $platform.os -}}
-                        <strong>{{ i18n (printf "%s_%s" $package $arch) | default (printf "%s %s" $arch $package | title) }}</strong>
+                        <strong>{{ partial "utils/download_label.html" (dict "package" $package "arch" $arch "name" $asset.name) }}</strong>
                         <span>{{ partial "utils/format_filesize.html" $asset.size }}</span>
                       </a>
 

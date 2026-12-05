@@ -11,7 +11,7 @@ icon_cms: bolt
 
 {{< group >}}
 
-FreeCAD is made primarily to design objects for the real world. FreeCAD uses real-world units, from microns to kilometers, inches or feet, offers tools to produce, edit, and export solid precise models for 3D printing, CNC machining, 2D drawings, Building Information Modeling, perform Finite Element Analyses, extract data for Bills of Materials and manufacturing, and much much more.
+FreeCAD uses real-world units, from microns to kilometers, as well as inches and feet. Create, edit, and export precise solid models for 3D printing or CNC machining. You can also produce 2D drawings, design buildings with building information modeling (BIM) tools, run finite element analyses, and extract data for bills of materials and manufacturing.
 
 {{< button url="https://wiki.freecad.org/Workbenches" label="Workbenches for every workflow" icon="gear" >}}
 
@@ -27,7 +27,7 @@ FreeCAD is made primarily to design objects for the real world. FreeCAD uses rea
 
 {{< group >}}
 
-FreeCAD features an advanced geometry engine based on Open CASCADE Technology. It supports solids, Boundary Representation (BRep) objects, Non-Uniform Rational Basis Spline (NURBS) curves and surfaces, and offers a wide range of tools to create and modify them via complex Boolean operations, fillets, shape cleaning and plenty more.
+FreeCAD's geometry engine is based on Open CASCADE Technology. It supports boundary representation (BRep) solids and non-uniform rational B-spline (NURBS) curves and surfaces. You can combine solids with Boolean operations, round edges with fillets, and clean up shapes.
 
 {{< button url="https://en.wikipedia.org/wiki/Boundary_representation" label="Geometric objects for every task" icon="packages" >}}
 
@@ -39,7 +39,7 @@ FreeCAD features an advanced geometry engine based on Open CASCADE Technology. I
 
 {{< group >}}
 
-All FreeCAD objects are natively parametric, meaning their shape can be based on properties such as numeric values, texts, many data types, or even other objects allowing complex custom parametric behavior. All shape changes are recalculated on demand, recorded by an undo/redo stack, and allow to maintain a precise modelling history. New parametric objects are easy to code thanks to Python code that allows to perform just about anything in FreeCAD, from simple one-line commands in the integrated Python console to recording macros, developing custom tools up to fully featured workbenches.
+Parametric objects in FreeCAD can use dimensions, expressions, and references to other objects to define their shape. Change a dimension and recompute the model to update the features that depend on it. With Python, you can create your own parametric objects, run commands in the integrated console, record macros, and develop custom tools or entire workbenches.
 
 {{< button url="https://wiki.freecad.org/Property" label="Properties everywhere!" icon="category" >}}
 
@@ -55,9 +55,9 @@ All FreeCAD objects are natively parametric, meaning their shape can be based on
 
 ![DIY colorimeter - Khazuar](colorimeter.webp)
 
-FreeCAD allows to import and export models and data to dozens of different file formats such as STEP, IGES, OBJ, STL, DXF, SVG, SHP, DAE, IFC or OFF, NASTRAN, VRML, OpenSCAD CSG and many more, in addition to FreeCAD's native FCStd file format. Addon workbenches can also add more file formats.
+In addition to its native FCStd format, FreeCAD can exchange models and data in dozens of formats, including STEP, IGES, OBJ, STL, DXF, SVG, SHP, DAE, IFC, OFF, NASTRAN, VRML, and OpenSCAD CSG. Addon workbenches can support additional formats.
 
-{{< button url="https://wiki.freecad.org/Category:File_Formats" label="Limitless in and output" icon="file" >}}
+{{< button url="https://wiki.freecad.org/Category:File_Formats" label="Explore supported file formats" icon="file" >}}
 
 {{< /group >}}
 
@@ -69,7 +69,7 @@ FreeCAD allows to import and export models and data to dozens of different file 
 
 {{< group >}}
 
-FreeCAD offers dedicated workbenches for a variety of purposes such as CSG modeling, simple 2D CAD drafting, NURBS surfaces, architectural BIM modeling, 3D printing, CAM and CNC, point clouds, working with OpenSCAD files, designing industrial robot trajectories, doing Finite Element Analyses, and much more. FreeCAD also provides easy tools to install and manage Addon workbenches and macros developed by the users community.
+FreeCAD offers dedicated workbenches for CSG modeling, 2D drafting, NURBS surface modeling, BIM, 3D printing, CAM, and finite element analysis. You can also work with point clouds and OpenSCAD files or design industrial robot trajectories. Use the Addon Manager to install and manage workbenches and macros developed by the FreeCAD community.
 
 {{< button url="addons" label="External community addons" icon="puzzle" >}}
 
@@ -83,7 +83,7 @@ FreeCAD offers dedicated workbenches for a variety of purposes such as CSG model
 
 {{< button url="community" label="Join today" icon="people" >}}
 
-FreeCAD is made for everybody, by everybody. Developed and maintained by a community of developers, users, professionals, hobbyists, translators, all united to improve and have fun with FreeCAD. No commercial driven decisions, no urge to upgrade or lock into a specific workflow or ecosystem. FreeCAD and the files and data produced are yours truly, forever!
+FreeCAD is made for everybody, by everybody. Developers, users, professionals, hobbyists, and translators work together to improve FreeCAD and have fun using it. You can choose when to upgrade and which workflows and tools to use. The files and data you create are yours to keep.
 
 {{< /group >}}
 

@@ -51,6 +51,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
     <p class="release-title">
       <strong>{{- printf "%s %s" $download_title $release.tag -}}</strong>
       <span>{{- $release.published | time.Format ":date_long" }}</span>
+      · <a href="{{ $release.url }}">{{ i18n "all_release_files" | default "All release files" }}</a>
     </p>
 
     <div class="download-box">
@@ -86,7 +87,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
                       target="_blank"
                       rel="external noreferrer nofollow">
                       {{- partialCached "utils/icon.html" "download" "download" -}}
-                      <strong>{{ i18n (printf "%s_%s" $package $arch) | default (printf "%s %s" $arch $package | title) }}</strong>
+                      <strong>{{ partial "utils/download_label.html" (dict "package" $package "arch" $arch "name" $asset.name) }}</strong>
                       <span>{{ partial "utils/format_filesize.html" $asset.size }}</span>
                     </a>
 

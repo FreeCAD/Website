@@ -1,0 +1,16 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+{{- $label := i18n (printf "%s_%s" .package .arch) | default (printf "%s %s" .arch .package | title) -}}
+{{- if and (eq .package "dmg") (eq .arch "arm") -}}
+  {{- with findRESubmatch `(?i)-macOS(\d+)(?:-|\.)` .name 1 -}}
+    {{- $label = printf "%s (macOS %s+)" $label (index . 0 1) -}}
+  {{- end -}}
+{{- end -}}
+{{- if in (lower .name) "-experimental" -}}
+  {{- $label = printf "%s (%s)" $label (i18n "experimental" | default "experimental") -}}
+{{- end -}}
+{{- return $label -}}

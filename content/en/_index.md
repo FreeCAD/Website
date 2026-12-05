@@ -33,7 +33,7 @@ Install the latest stable release for Windows, macOS, or GNU/Linux and start des
 
 ### Discover and get inspired
 
-From engineering, product design, and BIM to manufacturing, simulation, and much more.
+Explore engineering, product design, BIM, manufacturing, and simulation with FreeCAD.
 
 {{< button url="features" label="Explore features" icon="stars" css_class="accent" >}}
 
@@ -100,13 +100,13 @@ Prepare technical drawings, 3D-printable files, toolpaths for machining, and pro
 
 ### Test, analyze, iterate, and optimize
 
-Connect geometry to simulations and engineering workflows, including Finite Element Analysis.
+Connect geometry to simulations and engineering workflows, including finite element analysis.
 
 {{< /group >}}
 
 {{< /block >}}
 
-{{< block title="Free to use, open to contribute." css_class="accent-2" >}}
+{{< block title="Free to use, open to contributions" css_class="accent-2" >}}
 
 {{< group css_class="group-card" >}}
 
@@ -124,7 +124,7 @@ Ask questions, exchange ideas, and meet FreeCAD users and contributors around th
 
 Explore the code, report issues, collaborate on improvements, and help shape what comes next.
 
-{{< button url="https://github.com/freecad" label="Browse the source" icon="code" css_class="accent" >}}
+{{< button url="https://github.com/FreeCAD/FreeCAD" label="Browse the source" icon="code" css_class="accent" >}}
 
 {{< /group >}}
 
