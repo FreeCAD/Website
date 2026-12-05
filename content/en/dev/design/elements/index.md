@@ -16,7 +16,7 @@ Toolbar management in complex technical software such as CAD poses unique challe
 
 **Toolbar Buttons:**
 
-- Use the [existing command and menu widgets](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#reuse-quantity-preference-and-command-widgets). Other widgets may be used in special circumstances. The developer must ensure that the introduced widget is visually consistent and does not stand out above other tools. Review custom toolbar widgets with the Design Working Group.
+- Use the [existing command and menu widgets](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#reuse-quantity-preference-and-command-widgets). Other widgets may be used in special circumstances. The developer must ensure that the introduced widget is visually consistent and does not stand out above other tools. Review custom toolbar widgets with the [Design Working Group](/dev/teams/design-group/).
 
 - Toolbars which toggle/indicate a functional state can do so via change in icon (color or inclusion of an indicator)
 

@@ -4,11 +4,13 @@ description: Addon coordination
 weight: 5
 ---
 
-[Addon Index](https://github.com/FreeCAD/Addons) · [Addon developer meetings](https://github.com/FreeCAD/Meetings/tree/main/meetings/addon-developers) · [FPA coordinator role](https://github.com/FreeCAD/FPA/blob/main/jobs/addon_ecosystem_coordinator.md)
+[Addon Index](https://github.com/FreeCAD/Addons) · [FPA coordinator role](https://github.com/FreeCAD/FPA/blob/main/jobs/addon_ecosystem_coordinator.md)
+
+For changes that affect several addons, use the [addon developer meetings](https://github.com/FreeCAD/Meetings/tree/main/meetings/addon-developers). The [Addon Developers team on GitHub](https://github.com/orgs/FreeCAD/teams/freecad-addon-developers) is also tagged in [release announcements](https://github.com/FreeCAD/FreeCAD/discussions/32821) so authors can test their addons before release.
 
 ## Unmaintained Addons
 
-Contact the maintainer listed in the package manifest to ask if they intend to continue maintenance.
+Contact the maintainer listed in the [package manifest](/dev/academy/topics/manifest/#maintainer) to ask if they intend to continue maintenance.
 
 ### Adoption
 

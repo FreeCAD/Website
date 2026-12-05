@@ -8,61 +8,17 @@ Several [working groups](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposal
 
 ## The Current Team of Maintainers
 
-This is the list of **current** maintainers & admins.
-
 ### Maintainers
 
-`Adrián Insaurralde Avalos` [GitHub][GitHub-AdrianInsAval] [Forum][Forum-AdrianInsAval]
+Anyone can ask for a maintainer's review on a public issue or pull request. [FreeCAD Maintainers team](https://github.com/orgs/FreeCAD/teams/maintainers)
 
-`Benjamin Nauck` [GitHub][GitHub-Hyarion] [Forum][Forum-Hyarion]
+{{< team-members "maintainers" >}}
 
-`Billy Huddleston` [GitHub][GitHub-Connor9220] [Forum][Forum-Connor]
+### Project administrators {#admins}
 
-`Kacper Donat` [GitHub][GitHub-Kadet] [Forum][Forum-Kadet]
+Project administrators are the owners of the FreeCAD GitHub organization. [Organization owners on GitHub](https://github.com/orgs/FreeCAD/people?query=role%3Aowner) · [FPA source code access procedure](https://fpa.freecad.org/handbook/process/source_code_access.html)
 
-`Louis Gombert` [GitHub][GitHub-Lgt2x] [Forum][Forum-lgtx]
-
-`Pieter Hijma` [GitHub][GitHub-pieterhijma] [Forum][Forum-pieterhijma]
-
-`Roy-043` [GitHub][GitHub-Roy] [Forum][Forum-Roy]
-
-`WandererFan` [GitHub][GitHub-WandererFan] [Forum][Forum-WandererFan]
-
-### Admins
-
-`Brad Collette` [GitHub][GitHub-Sliptonic] [Forum][Forum-Sliptonic]
-
-`Chris Hennes` [GitHub][GitHub-Chennes] [Forum][Forum-Chennes]
-
-`Werner Mayer` [GitHub][GitHub-WMayer] [Forum][Forum-WMayer]
-
-`Yorik van Havre` [GitHub][GitHub-Yorik] [Forum][Forum-Yorik]
-
-[GitHub-AdrianInsAval]: https://github.com/adrianinsaval 'GitHub'
-[GitHub-WandererFan]: https://github.com/WandererFan 'GitHub'
-[GitHub-Sliptonic]: https://github.com/sliptonic 'GitHub'
-[GitHub-Hyarion]: https://github.com/hyarion 'GitHub'
-[GitHub-Chennes]: https://github.com/chennes 'GitHub'
-[GitHub-WMayer]: https://github.com/wwmayer 'GitHub'
-[GitHub-Yorik]: https://github.com/yorikvanhavre 'GitHub'
-[GitHub-Kadet]: https://github.com/kadet1090 'GitHub'
-[GitHub-Roy]: https://github.com/Roy-043 'GitHub'
-[GitHub-Connor9220]: https://github.com/Connor9220 'GitHub'
-[GitHub-PieterHijma]: https://github.com/pieterhijma 'GitHub'
-[GitHub-Lgt2x]: https://github.com/Lgt2x 'GitHub'
-
-[Forum-AdrianInsAval]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=19302 'Forum'
-[Forum-WandererFan]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=1375 'Forum'
-[Forum-Sliptonic]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=708 'Forum'
-[Forum-Hyarion]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=34430 'Forum'
-[Forum-Chennes]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=11959 'Forum'
-[Forum-WMayer]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=69 'Forum'
-[Forum-Kadet]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=60296 'Forum'
-[Forum-Yorik]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=68 'Forum'
-[Forum-Roy]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=22936 'Forum'
-[Forum-Connor]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=53853 'Forum'
-[Forum-pieterhijma]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=49078 'Forum'
-[Forum-lgtx]: https://forum.freecad.org/memberlist.php?mode=viewprofile&u=85993 'Forum'
+{{< team-members "owners" >}}
 
 ## The Role of a Maintainer
 
