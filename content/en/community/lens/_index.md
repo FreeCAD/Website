@@ -1,6 +1,6 @@
 ---
 title: Lens
-description: Collaborative CAD web platform.
+description: Share FreeCAD projects and track their versions on the Lens test server.
 weight: 5
 redirect: https://lens.freecad.org/
 icon: lens

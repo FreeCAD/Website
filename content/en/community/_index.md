@@ -10,7 +10,7 @@ icon_cms: groups
 
 {{< group css_class="group-inline" >}}
 
-{{< button url="https://forum.freecad.org/" label="Users Forum" icon="forum" >}}
+{{< button url="https://forum.freecad.org/" label="FreeCAD Forum" icon="forum" >}}
 
 {{< button url="https://social.freecad.org/@freecad" label="Mastodon" icon="mastodon" >}}
 

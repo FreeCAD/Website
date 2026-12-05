@@ -7,30 +7,25 @@ icon: heart
 icon_cms: favorite
 ---
 
-### Donations Frequently Asked Questions
+### Frequently asked questions about donations {#donations-frequently-asked-questions}
 
 {{< details summary="Why donate to FreeCAD?" name="faq" >}}
 
-FreeCAD is run entirely by community members. All donations go to the non-profit [FreeCAD Project Association AISBL](https://fpa.freecad.org/) (FPA), which are then used for its [Initiatives](https://fpa.freecad.org/programs.html), including but not limited to:
-
-- Development grants
-- Travel grants
-- Bug bounty payouts
-- Infrastructure
+FreeCAD is run entirely by community members. Donations to the non-profit [FreeCAD Project Association AISBL](https://fpa.freecad.org/) (FPA) help pay for infrastructure and [programs](https://fpa.freecad.org/programs.html) such as development grants, travel grants, and rewards for fixing known bugs.
 
 {{< /details >}}
 
 {{< details summary="How is the money spent?" name="faq" >}}
 
-Check out the [FPA Bookkeeping](https://fpa.freecad.org/handbook/process/bookkeeping/overview.html) to see how the resources are allocated.
+The FPA publishes its [budgets and financial reports](https://fpa.freecad.org/finances), including a breakdown of income and expenses for each year.
 
 {{< /details >}}
 
-{{< details summary="How to donate?" name="faq" >}}
+{{< details summary="How can I donate?" name="faq" >}}
 
-It is possible to commit to monthly donations called *sponsorship* or make one-time donations using the payment methods provided by the form on the top of this page. Monthly *sponsorship* grants a sponsor level depending on the amount.
+Use the form at the top of this page to make a one-time donation or become a monthly sponsor. Your monthly donation amount determines your sponsorship tier.
 
-The FPA accepts donations from individuals and corporations alike. Donations solely aimed at placing companies' links on the Donate page are not accepted. Sponsors must have some form of relationship with the FreeCAD project.
+The FPA accepts donations from individuals and companies. Sponsoring companies must have a connection to the FreeCAD project. The FPA does not accept donations made solely to place a link on this page.
 
 For more details, visit [Accepting donations](https://fpa.freecad.org/handbook/process/accepting-donations.html).
 
@@ -49,8 +44,8 @@ For more details, visit [Accepting donations](https://fpa.freecad.org/handbook/p
 
 {{< details summary="Other ways to support" name="faq" >}}
 
-As a open and community project, everyone can get involved with FreeCAD: contributions such as bug reports, testing, translations, documentation, development, outreach, and many more are always welcome.
+Anyone can contribute to FreeCAD by reporting bugs, testing, translating, writing documentation, developing features, or helping with outreach.
 
-FreeCAD swag can also be bought via the [official shop](shop). Each purchase contains a small €/$ 2.00 donation to the FPA, with the possibility to increase this amount if desired.
+Each purchase from the [official FreeCAD shop](shop) includes a small donation to the FPA. You can increase the donation at checkout.
 
 {{< /details >}}

@@ -75,8 +75,8 @@ This release makes FreeCAD more responsive on large models, makes Part Design an
 {{< block title="CAM goes multi-axis" css_class="accent-1" >}}
 
 - 3+2 indexed machining on tilted work planes, with new ==Planar Surface== and ==Rotary Surface== operations for 3D and 4th-axis surfacing.
-- A machine library and editor with toolheads, rotary axes and limits, and a new machine-based post processing pipeline, plus generic and Heidenhain Klartext posts.
-- A feeds and speeds helper calculating from material and tool geometry within the machine's limits.
+- A machine library and editor with toolheads, rotary axes and limits, and a new machine-based post-processing pipeline with generic and Heidenhain Klartext post-processors.
+- A helper calculates feeds and speeds from the material and tool geometry within the machine's limits.
 - A redesigned Job panel, the simulator as a proper window inside the main interface, and posting only the selected operations.
 
 {{< carousel images="multiaxis.webp, rotary.webp" >}}
@@ -120,8 +120,8 @@ This release makes FreeCAD more responsive on large models, makes Part Design an
 {{< block title="Under the hood" css_class="accent-4" >}}
 
 - Addons can use the toponaming API introduced internally in 1.0, as well as transparent previews.
-- The Addon Manager uses git for very large addons, so updating the Parts Library only fetches what changed.
-- FreeCAD builds against OpenCASCADE 8 while retaining OpenCASCADE 7 compatibility.
+- The Addon Manager uses Git for very large addons, so updating the Parts Library fetches only what changed.
+- FreeCAD builds against Open CASCADE Technology 8 and remains compatible with version 7.
 - Hundreds of bug fixes across every workbench.
 
 {{< /block >}}
