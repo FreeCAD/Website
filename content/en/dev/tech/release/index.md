@@ -4,11 +4,11 @@ description: How FreeCAD schedules releases, stabilizes a branch and decides whe
 weight: 14
 ---
 
-<span id="major-and-minor-releases"></span>FreeCAD creates three release branches each year. Each branch goes through stabilization, public release candidates (RCs), a stable release and, when fixes are available, patch releases. FEP-0003 defines the schedule and release decisions. Use the [release manager duties and checklist](release-manager) to plan and coordinate the cycle, the [communication templates](release-messages) to prepare announcements, and [release builds and packages](packages) to prepare a tag and verify its downloads. [FEP-0003 — FreeCAD Release Schedule and Process](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md)
+FreeCAD creates three release branches each year. Each branch goes through stabilization, public release candidates (RCs), a stable release and, when fixes are available, patch releases. FEP-0003 defines the schedule and release decisions. Use the [release manager duties and checklist](release-manager) to plan and coordinate the cycle, the [communication templates](release-messages) to prepare announcements, and [release builds and packages](packages) to prepare a tag and verify its downloads. [FEP-0003 — FreeCAD Release Schedule and Process](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md)
 
 ## Plan from the branch date
 
-<span id="major-releases"></span><span id="announcement-preparation"></span><span id="announcement-milestone"></span><span id="final-feature-submission-stage"></span>Work back from the branch date to [prepare the release](release-manager#before-branching). The [branch announcement](release-messages#branch-announcement) tells contributors when to flag release-relevant changes and which branch to test.
+Work back from the branch date to [prepare the release](release-manager#before-branching). The [branch announcement](release-messages#branch-announcement) tells contributors when to flag release-relevant changes and which branch to test.
 
 | Branch date | Release series | Focus |
 | --- | --- | --- |
@@ -20,12 +20,12 @@ weight: 14
 
 ## Stabilize and decide when to ship
 
-- <span id="pr-review-milestone"></span><span id="pr-merge-phase"></span>**After branching**, maintainers prioritize blockers, regressions and fixes for the release branch in [PR triage](release-manager#stabilization-and-pr-triage). Allow two to four weeks for stabilization. Publish RC1 by the end of that period even if blockers remain. Give testers the exact RC and the list of known issues.
-- <span id="release-candidates"></span>**At RC1**, freeze the user interface on all active release branches. Plan subsequent candidates about two weeks apart. The overall target is two or three candidates and a stable release roughly four to six weeks after branching. Update the public estimate as testing progresses. [Preparing and publishing a candidate](release-manager#release-candidates)
+- **After branching**, maintainers prioritize blockers, regressions and fixes for the release branch in [PR triage](release-manager#stabilization-and-pr-triage). Allow two to four weeks for stabilization. Publish RC1 by the end of that period even if blockers remain. Give testers the exact RC and the list of known issues.
+- **At RC1**, freeze the user interface on all active release branches. Plan subsequent candidates about two weeks apart. The overall target is two or three candidates and a stable release roughly four to six weeks after branching. Update the public estimate as testing progresses. [Preparing and publishing a candidate](release-manager#release-candidates)
 - **For a regular release**, aim to ship after RC3. The release manager reviews outstanding blockers with maintainers. In exceptional cases a noncritical fix may be deferred. A blocker that causes data loss cannot be deferred.
 - **For a quality-focused release**, address every blocker before shipping. Fix it or explicitly remove its blocker designation with a documented reason. FEP-0003 leaves the general definition of a blocker open.
-- <span id="final-release"></span><span id="release-announcement"></span>**When the release is ready**, [publish the stable release and verify the downloads](release-manager#stable-release-and-build-verification), then give the [channel owners](release-messages#handoff-to-channel-owners) the signal to announce it.
-- <span id="minor-releases"></span><span id="creation-of-release-milestone"></span><span id="create-a-backport-pr"></span><span id="creating-the-minor-version-release"></span>**After stable**, collect [backports](release-manager#stabilization-and-pr-triage) on the supported release branch. Plan one [patch release](release-manager#patch-releases) per month if backports have landed since the last release. Normal support ends when the next release branches. [FEP-0003 specification](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md#specification)
+- **When the release is ready**, [publish the stable release and verify the downloads](release-manager#stable-release-and-build-verification), then give the [channel owners](release-messages#handoff-to-channel-owners) the signal to announce it.
+- **After stable**, collect [backports](release-manager#stabilization-and-pr-triage) on the supported release branch. Plan one [patch release](release-manager#patch-releases) per month if backports have landed since the last release. Normal support ends when the next release branches. [FEP-0003 specification](https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0003-release-schedule/README.md#specification)
 
 ## How the 26.3 series shipped {#how-263-shipped}
 
