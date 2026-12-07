@@ -19,7 +19,10 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 */ -}}
 
+{{- if eq hugo.Context.MarkupScope "plain" -}}
+  {{- .PlainText -}}
 
+{{- else -}}
 {{- $url := urls.Parse .Destination -}}
 {{- $href := $url.String -}}
 {{- $is_fragment := false -}}
@@ -87,3 +90,5 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
     {{- end -}}
   {{- end -}}
 </a>
+
+{{- end -}}

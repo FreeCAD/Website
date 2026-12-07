@@ -18,7 +18,8 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 */ -}}
 
 
-{{- $src := cond (.IsNamedParams) (.Get "src") (.Get 0) -}}
+{{- if ne hugo.Context.MarkupScope "plain" -}}
+  {{- $src := cond (.IsNamedParams) (.Get "src") (.Get 0) -}}
 
 {{- if $src -}}
 
@@ -85,4 +86,6 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 {{- else -}}
   {{- warnf "%q shortcode: missing required 'src' argument on %s" .Name .Position -}}
+{{- end -}}
+
 {{- end -}}
