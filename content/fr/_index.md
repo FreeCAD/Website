@@ -5,7 +5,7 @@ buttons:
   - link: download
     label: Télécharger FreeCAD
   - link: 26-3
-    label: Découvrir les nouveautés
+    label: Découvrir les nouveautés de la version 26.3
 cover:
   image: fc.webp
   caption: Logo FreeCAD avec engrenages - Chris Rogers
@@ -16,8 +16,9 @@ cover:
 {{< group css_class="group-card" >}}
 
 ![Télécharger FreeCAD - Chris Rogers](arrow.svg)
+{popover=false}
 
-### Télécharger et commencer aussitôt
+### Télécharger et commencer sans attendre
 
 Installez la dernière version stable pour Windows, macOS ou GNU/Linux et démarrez la conception.
 
@@ -28,18 +29,20 @@ Installez la dernière version stable pour Windows, macOS ou GNU/Linux et démar
 {{< group css_class="group-card" >}}
 
 ![Découvrir FreeCAD - Chris Rogers](lens.svg)
+{popover=false}
 
 ### Découvrir et laisser libre cours à son inspiration
 
 De l'ingénierie à la conception de produits, en passant par le BIM, la fabrication, la simulation et bien plus encore.
 
-{{< button url="features" label="Explorer les fonctionnalités" icon="stars" css_class="accent" >}}
+{{< button url="features" label="Explorer les fonctions" icon="stars" css_class="accent" >}}
 
 {{< /group >}}
 
 {{< group css_class="group-card" >}}
 
 ![Apprendre FreeCAD - Chris Rogers](book.svg)
+{popover=false}
 
 ### Apprendre, se perfectionner et partager
 
@@ -61,7 +64,7 @@ Pour développer vos compétences et optimiser vos processus de travail, consult
 
 ### Des pièces et assemblages robustes
 
-Créez des modèles paramétriques précis, des composants et assemblages réutilisables .
+Créez des modèles paramétriques précis, des composants réutilisables et des assemblages.
 
 {{< /group >}}
 
@@ -71,9 +74,9 @@ Créez des modèles paramétriques précis, des composants et assemblages réuti
 
 ![Modèle BIM d'une maison - Benoit Flaig](bim.webp)
 
-### Le BIM au service de l'environnement bâti
+### Le BIM au service du bâti
 
-Modélisation de bâtiments et construction détaillée grâce aux standards ouverts IFC.
+Modélisation de bâtiments et construction détaillée grâce à des flux de travail IFC ouverts.
 
 {{< /group >}}
 
@@ -95,7 +98,7 @@ Préparez des dessins techniques, des projets prêts pour l'impression 3D, des p
 
 ![Analyse par méthode des éléments finis d'une roue - NewJoker](analysis.webp)
 
-### Tester, analyser, itérer et optimiser
+### Tester, analyser, réitérer et optimiser
 
 Connectez la géométrie aux simulations et aux processus d'ingénierie, notamment l'analyse par éléments finis.
 
