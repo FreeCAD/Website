@@ -81,6 +81,17 @@ Hugo also supports managing translations by filename. With a file `content/docs/
   {{< /branch >}}
 {{< /tree >}}
 
+## Translating with Crowdin
+
+The section pages (every `_index.md` outside `dev/`, `author/` and `admin/`, drafts excluded) and the theme strings are translated on [Crowdin](https://freecad.crowdin.com).
+
+Translators never see Markdown: `tools/workflows/crowdin.py` extracts the text of each English page into one Crowdin file per page, with context for every string, and rebuilds the translated pages from the English page and the translations. Front matter keys, shortcodes, links and images always come from the English page. The `Update Crowdin translations` workflow runs this round trip and opens a pull request with the updated `content/<lang>/` pages and theme strings.
+
+> [!IMPORTANT]
+> Translated copies of these pages are regenerated on every sync. Fix a translation in Crowdin rather than in `content/<lang>/`, or the change will be overwritten. Change the page layout in the English page only.
+
+See the [tools documentation](https://github.com/FreeCAD/Website/tree/main/tools#crowdinpy) for the script's options.
+
 ## Theme strings translations
 
 To translate theme strings, i18n translation tables are used. YAML data files for each locale are stored in the `i18n` directory and define the string identifier and the translated value.

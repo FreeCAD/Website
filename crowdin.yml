@@ -5,15 +5,15 @@ base_url_env: CROWDIN_API_BASE_URL
 preserve_hierarchy: true
 
 files:
-  # Homepage content
-  - source: "/content/en/_index.md"
-    dest: "/Website content/homepage.md"
-    translation: "/content/%two_letters_code%/_index.md"
-
-  # Top Sections' content (disabled for now)
-  # - source: "/content/en/**/_index.md"
-  #  dest: "/Website content/**/%original_file_name%"
-  #  translation: "/content/%two_letters_code%/**/%original_file_name%"
+  # Page strings extracted by tools/workflows/crowdin.py (see SOURCE_GLOBS there
+  # for which pages are included). Never point Crowdin at content/*.md directly:
+  # its Markdown parser exposes Hugo shortcode parameters to translators.
+  # One flat file per page, named after its path: about/faq/_index.md is
+  # about.faq.json, the homepage is homepage.json.
+  - source: "/crowdin_work/en/*.json"
+    dest: "/Website content/%original_file_name%"
+    translation: "/crowdin_work/%two_letters_code%/%original_file_name%"
+    type: chrome
 
   # Theme UI strings
   - source: "/themes/trigo/i18n/en.yaml"
