@@ -213,4 +213,28 @@ python3 releases.py
 
 ---
 
+### `crowdin.py`
+
+Python3 script that sits between the Hugo content and Crowdin, so translators only ever see prose: never front matter keys, shortcode syntax, URLs, or other markup.
+Used by the `Update Crowdin translations` workflow; standard library only.
+
+**Features:**
+
+- Split each selected English page (`SOURCE_GLOBS` minus `EXCLUDED_DIRS` and drafts) into translatable strings: front matter fields (`FRONT_MATTER_FIELDS`), text parameters of shortcodes (`SHORTCODE_PARAMS`), headings, paragraphs, list items, quotes, table cells and image alt texts
+- Mask non-prose inside strings (link targets, inline code, HTML, inline shortcodes, Markdown attributes) as `{0}`, `{1}`... placeholders, and drop any translation that does not keep them all
+- Write Chrome JSON to `crowdin_work/` with a description per string (page, line, kind, section, placeholder meanings) that Crowdin shows as context
+- Rebuild `content/<lang>/` pages from the English page plus the downloaded translations, so the page structure always follows English; untranslated strings stay in English
+- Optionally align existing hand-made translations with the English structure and upload them, to bootstrap Crowdin without losing work
+- Only write pages for languages in `config/_default/languages.yaml`, and remove untracked theme string files Crowdin downloads for other languages
+
+**Usage:**
+
+```sh
+python3 tools/workflows/crowdin.py extract [--translations]  # before upload
+python3 tools/workflows/crowdin.py apply                     # after download
+python3 tools/workflows/crowdin.py check                     # parser round-trip test
+```
+
+---
+
 ### `script.py`

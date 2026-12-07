@@ -6,10 +6,19 @@ on:
   #    - main
 
   workflow_dispatch:
+    inputs:
+      upload_existing:
+        description: "Also upload translations already in content/<lang> (one-time bootstrap)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   pull-requests: write
+
+concurrency:
+  group: crowdin
+  cancel-in-progress: false
 
 jobs:
   crowdin:
@@ -18,26 +27,50 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
 
       - name: Get date
         id: date
         run: echo "date=$(date -u +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
 
+      - name: Extract page strings
+        run: python tools/workflows/crowdin.py extract ${{ inputs.upload_existing && '--translations' || '' }}
+
       - name: Synchronize with Crowdin
         uses: crowdin/github-action@v3
         with:
           upload_sources: true
-          upload_translations: true
+          upload_translations: ${{ inputs.upload_existing }}
+          auto_approve_imported: ${{ inputs.upload_existing }}
           download_translations: true
-          create_pull_request: true
-          localization_branch_name: crowdin
-          pull_request_title: "Crowdin: Update translations - ${{ steps.date.outputs.date }}"
-          pull_request_body: "Automated translation update by Crowdin GH Action."
-          pull_request_base_branch_name: main
+          push_translations: false
+          create_pull_request: false
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CROWDIN_PROJECT_ID: ${{ vars.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
           CROWDIN_API_BASE_URL: ${{ vars.CROWDIN_API_BASE_URL }}
+
+      - name: Take ownership of downloaded files
+        run: sudo chown -R "$(id -u):$(id -g)" .
+
+      - name: Rebuild translated pages
+        run: python tools/workflows/crowdin.py apply
+
+      - name: Create Pull Request with updated translations
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          add-paths: |
+            content/
+            themes/trigo/i18n/*.yaml
+          commit-message: "Crowdin: Update translations - ${{ steps.date.outputs.date }}"
+          title: "Crowdin: Update translations - ${{ steps.date.outputs.date }}"
+          body: |
+            Automated translation update from Crowdin.
+
+            Pages are rebuilt from the English source by `tools/workflows/crowdin.py apply`;
+            see the workflow log for per-page coverage and any dropped translations.
+          branch: crowdin
+          delete-branch: true
