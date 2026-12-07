@@ -33,7 +33,8 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 */ -}}
 
 
-{{- $url := cond (.IsNamedParams) (.Get "url") (.Get 0) -}}
+{{- if ne hugo.Context.MarkupScope "plain" -}}
+  {{- $url := cond (.IsNamedParams) (.Get "url") (.Get 0) -}}
 
 {{- if $url -}}
 
@@ -183,6 +184,8 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 {{- else -}}
   {{- warnf "%q shortcode: missing required 'url' argument on %s" .Name .Position -}}
+{{- end -}}
+
 {{- end -}}
 
 

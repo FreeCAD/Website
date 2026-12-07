@@ -15,16 +15,10 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 {{- $path := (strings.TrimPrefix "/" (printf `%s/fedishare.html` site.LanguagePrefix)) -}}
 {{- $page := resources.Get "html/fedishare.html" -}}
 {{- $page := $page | resources.ExecuteAsTemplate $path (.GetPage "/") -}}
-{{- $desc := .Description |
-  default (.Content |
-  partial "utils/strip_tooltips.html" |
-  replaceRE `<button[^>]*>[^<]*</button>` "" |
-  replaceRE `<title[^>]*>[^<]*</title>` "" |
-  replaceRE `<figcaption[^>]*>[^<]*</figcaption>` "") |
-  htmlUnescape |
-  plainify |
-  truncate 200
--}}
+{{- $desc := or .Description (.Markup "plain").Render.Summary.Text site.Params.site_description -}}
+{{- with $desc | plainify | htmlUnescape | truncate 150 -}}
+  {{- $desc = trim . "\n\r\t " -}}
+{{- end -}}
 
 {{- $tags := slice -}}
 {{- with .Params.tags -}}
@@ -34,8 +28,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
       {{- $tags = $tags | append $tag -}}
     {{- end -}}
   {{- end -}}
-  {{- $tags = printf "\n%s" (delimit $tags " ") -}}
-  {{- $desc = printf "%s%s" $desc $tags | urlquery -}}
+  {{- $desc = printf "%s\n%s" $desc (delimit $tags " ") | urlquery -}}
 {{- end -}}
 
 {{- $url := printf "%s#title=%s&description=%s&url=%s"
