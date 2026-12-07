@@ -97,7 +97,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-12-04T12:02:30+01:00">
+    <meta property="article:modified_time" content="2026-12-07T13:04:33+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -497,7 +497,7 @@
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a> built <code>bdfd04f</code>.</li>
 <li>Check the <code>upload_src</code> job and the release’s <strong>Assets</strong> list. The <code>freecad_source_&lt;tag&gt;.tar.gz</code> asset includes the pinned submodules. Give downstream packagers this archive.</li>
-<li><span id="conda-builds-for-linux-mac-and-windows"></span>Compare the platform matrix in the workflow at the tag with the files on the release page. Each primary job compiles in a locked Pixi environment and uploads its own packages. The experimental Windows job runs separately and can fail while the overall workflow still passes. <a
+<li>Compare the platform matrix in the workflow at the tag with the files on the release page. Each primary job compiles in a locked Pixi environment and uploads its own packages. The experimental Windows job runs separately and can fail while the overall workflow still passes. <a
   href="https://github.com/FreeCAD/FreeCAD/tree/main/package/bundle"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Build and bundling scripts<svg
     class="icon external"
@@ -515,11 +515,11 @@
   </thead>
   <tbody>
       <tr>
-          <td><span id="linux"></span><span id="conda-1"></span>Linux</td>
+          <td>Linux</td>
           <td>x86-64 and ARM64 AppImages, each with a <code>.zsync</code> file for updates</td>
       </tr>
       <tr>
-          <td><span id="macos"></span><span id="conda"></span>macOS</td>
+          <td>macOS</td>
           <td>Intel disk image and two Apple Silicon disk images targeting different macOS versions</td>
       </tr>
       <tr>
@@ -590,9 +590,9 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Build a Windows installer locally</h2><p><span id="windows-installer"></span><span id="creating-a-windows-installer-for-freecad"></span>To package a local Windows build, start with an installed FreeCAD tree and the installer sources from the same checkout.</p>
+  </svg></a>Build a Windows installer locally</h2><p>To package a local Windows build, start with an installed FreeCAD tree and the installer sources from the same checkout.</p>
 <ol>
-<li><span id="install-nsis"></span>Install NSIS 3 with large-string and logging support as described in the <a
+<li>Install NSIS 3 with large-string and logging support as described in the <a
   href="https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/README.md"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Windows installer instructions<svg
     class="icon external"
@@ -600,7 +600,7 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a>.</li>
-<li><span id="build-the-installer"></span>From <code>package/WindowsInstaller</code>, set <code>FILES_FREECAD</code> to the directory containing the staged <code>bin/freecadcmd.exe</code>. For a LibPack build, also set <code>FILES_DEPS</code> to the directory with the MSVC redistributables. You can supply both settings to <code>makensis</code> with <code>/D</code>. <a
+<li>From <code>package/WindowsInstaller</code>, set <code>FILES_FREECAD</code> to the directory containing the staged <code>bin/freecadcmd.exe</code>. For a LibPack build, also set <code>FILES_DEPS</code> to the directory with the MSVC redistributables. You can supply both settings to <code>makensis</code> with <code>/D</code>. <a
   href="https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/Settings.nsh"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Installer settings<svg
     class="icon external"
@@ -860,9 +860,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-12-04
+    Modified: 2026-12-07
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/bafc1cb3500e23d9c50ac0582f9377d786f4bb16">bafc1cb350<svg
+      Commit: <a href="https://github.com/freecad/website/commit/e5013b05eec00ed9dc3c0e02afb2a22807c05e39">e5013b05ee<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
