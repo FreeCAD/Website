@@ -8,7 +8,7 @@ weight: 6
 
 SPDX annotations declare metadata about the file they are placed in, like the license of the content contained within, the copyright holders or where the content originates from.
 
-Generally every file whose format allows adding comments should contain SPDX annotations.
+Generally every file whose format allows adding comments should contain SPDX annotations. [Licensing, ownership and credit](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md#4-licensing-ownership-and-credit)
 
 ### Placement
 
@@ -85,7 +85,7 @@ You just wrote a new `.cpp` file from scratch and want to license it under the s
 
 #### 2. External C++ Source File
 
-You want to include some pre-existing code licensed under a compatible but different license to what FreeCAD uses by default.
+You want to include some pre-existing code licensed under a compatible but different license to what FreeCAD uses by default. [Contribution requirements](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md#5-contribution-requirements)
 
 ```c++
 // SPDX-License-Identifier: MIT
@@ -123,13 +123,13 @@ You have a Python script with a Shebang declaration.
 
 ### Icons
 
-Icons should have whatever license the author intended, for example `CC-BY-SA-4.0`.
+Use a license compatible with the project and preserve the icon creator’s attribution and license.
 
 In `svg` files this is declared via metadata, not as a SPDX comment.
 
 ### Documentation
 
-Besides the wiki, currently we don't license documentation, however you might want to consider putting it under the `Unlicense` or `CC-BY-SA-4.0`.
+Use the license and attribution instructions for the publication you are contributing to. The website specifies the license for its content and how to credit an author in front matter. [Website licensing guidelines](/dev/web/guidelines#licensing)
 
 ## Copyright Headers
 

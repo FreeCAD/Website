@@ -29,15 +29,11 @@ freecad/MyAddon/resources/
     └── TableOfStuff.csv
 ```
 
-## Do not ship compiled Qt resources
+## Choosing a resource format
 
-Qt's resource system supports bundling assets into a compiled `.rcc` file, or into a generated Python module via `pyside-rcc` / `pyside6-rcc`. **Do not use this mechanism in a FreeCAD addon.**
+Ship the plain SVG files in your addon directory and reference them at runtime.
 
-Compiled Qt resource files are tied to the Qt major version they were compiled against: a resource file built with Qt5 tools cannot be loaded by a Qt6 runtime, and vice versa. Because different FreeCAD builds ship with different Qt versions, and Qt major versions change over time, a compiled resource that works today will silently break for some users and may break for everyone after FreeCAD's next Qt upgrade.
-
-Ship the plain SVG files in your addon directory and reference them at runtime. FreeCAD loads them using its current Qt runtime, so there is no version coupling.
-
-**NOTE**: Qt Designer `.ui` files often reference icons via Qt resource paths like `:/icons/foo.svg`. Those references assume a compiled resource is loaded. If you use `.ui` files, set widget icons in Python code after loading the `.ui` rather than embedding resource-path references in the form itself.
+If you use Qt resources, register the bundle before loading a form that references a path such as `:/icons/foo.svg`. Generated Python modules import a specific Qt binding. For binary bundles, check that the target Qt runtime supports the resource format and compression used by your build. See [Qt’s resource system](https://doc.qt.io/qt-6/resources.html).
 
 ## Registering icons at runtime
 

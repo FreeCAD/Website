@@ -4,7 +4,7 @@ description: FreeCAD interface themes as Preference pack Addons.
 weight: 2
 ---
 
-A theme is a specialized [Preference pack]() that ships a Qt stylesheet and (typically) a matching set of preference values, overlay icons, and a stylesheet for FreeCAD's overlay panels. Applying a theme switches FreeCAD's entire visual appearance with a single click. Mechanically, a theme is a `<preferencepack>` content item in `package.xml` with and added `<type>Theme</type>` XML tag. This `<type>` element is what makes the pack appear in FreeCAD's theme selector (rather than only in the plain Preference-pack list).
+A theme is a specialized [preference pack](types#preference-pack) that ships a Qt stylesheet and (typically) a matching set of preference values, overlay icons, and a stylesheet for FreeCAD's overlay panels. Applying a theme switches FreeCAD's entire visual appearance with a single click. Mechanically, a theme is a `<preferencepack>` content item in `package.xml` with an added `<type>Theme</type>` XML tag. This `<type>` element is what makes the pack appear in FreeCAD's theme selector (rather than only in the plain Preference-pack list).
 
 The same Part Design example with two different themes from the OpenTheme addon applied:
 
@@ -107,10 +107,7 @@ The convention is to put each theme in its own subdirectory and declare each as 
 
 ![FreeCAD's theme picker showing multiple themes from installed addons](theme-picker.webp)
 
-Current addons show two different patterns:
-
-- **`FreeCAD-themes`** ships seven themes (Behave-dark, Dark-contrast, Darker, ProDark, Dark-modern, Light-modern, Behave-dark_1_1_Plus) from a single repo, one subdirectory per theme.
-- **`OpenTheme`** ships two `<type>Theme</type>` packs (OpenDark, OpenLight) plus a third plain preference pack (`OpenPreferences`) of recommended companion settings without `<type>Theme</type>`. This pattern lets a user adopt the look without the opinionated settings, or vice versa.
+To inspect installed packs and see how FreeCAD identifies a theme, follow the [preference pack manager](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/PreferencePackManager.cpp). Each named theme should have its own manifest entry, so users can select it individually.
 
 ## Tagging and discovery
 

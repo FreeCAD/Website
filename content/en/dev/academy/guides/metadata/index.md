@@ -65,22 +65,9 @@ Visual examples carry significant weight in the Addon Manager. A single well-cho
 
 **Location.** The recommended path is `Resources/Media/` at the repository root, matching the convention that the [Overview](overview) page uses. The wider ecosystem is not strict about this path; consistency within a single repository matters more than alignment with any one location.
 
-**Reference style.** Images displayed in the Addon Manager must be referenced by absolute URL. The Addon Manager fetches the markdown over HTTP and resolves relative paths against the URL it fetched, which generally does not produce a working link to the image. The canonical form for GitHub-hosted images is:
+**Reference style.** The [Addon Manager](https://github.com/FreeCAD/AddonManager/blob/main/Widgets/addonmanager_widget_readme_browser.py) fetches the Markdown over HTTP and resolves relative paths against the URL it fetched. For example, `Resources/Documents/Overview.md` can refer to `../Media/toolbar.png`. You can also use an absolute URL.
 
-```
-![Toolbar layout](https://raw.githubusercontent.com/<account>/<repo>/<branch>/Resources/Media/toolbar.png)
-```
-
-Avoid two patterns that appear in some existing addons:
-
-- **Blob URLs with a `?raw=true` query parameter.** They render unreliably across markdown engines.
-- **`user-images.githubusercontent.com` URLs from GitHub's drag-and-drop uploader.** These are tied to an upload session rather than to your repository, and a future GitHub policy change could orphan them.
-
-For images displayed only in the repository's `README.md` rather than in the Addon Manager, both relative and absolute URLs work. Using the same absolute-URL convention throughout is the simplest way to keep the Overview and the README consistent.
-
-**Sizing.** The Addon Manager panel is typically 400 to 600 pixels wide on default layouts. Source images at approximately 1024 pixels wide downscale cleanly and remain legible. Significantly wider images scroll horizontally rather than fitting the panel.
-
-For animated demonstrations, the same width applies. Reduce frame rate or duration before reducing dimensions; a smaller image that conveys the workflow is more useful than a large image that is too heavy to render smoothly.
+**Sizing.** Large images are scaled to fit the available panel width. For animated demonstrations, reduce frame rate or duration before reducing dimensions; a smaller image that conveys the workflow is more useful than a large image that is too heavy to render smoothly.
 
 **Naming.** Descriptive, lowercase, hyphenated filenames produce readable file trees and useful `<img alt>` fallback text:
 

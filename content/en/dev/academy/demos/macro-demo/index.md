@@ -39,7 +39,7 @@ Source: [`package.xml`](Source/package.xml)
 
 The macro itself. A `.FCMacro` file is an ordinary Python file with the `.FCMacro` extension; FreeCAD treats it as a script that runs from top to bottom each time the user invokes it.
 
-The file conventionally begins with a block of `__title__` / `__author__` / `__version__` / `__date__` / `__license__` module-level constants, which FreeCAD's macro browser displays alongside the macro name.
+The file conventionally begins with a block of `__title__` / `__author__` / `__version__` / `__date__` / `__license__` module-level constants. See the [Addon Manager macro parser](https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_macro_parser.py) for the fields it reads.
 
 Source: [`Vexorg.FCMacro`](Source/Vexorg.FCMacro)
 

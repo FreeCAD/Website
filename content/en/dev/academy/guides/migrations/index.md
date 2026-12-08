@@ -15,9 +15,9 @@ When a user saves a `.FCStd` containing one of your custom objects, FreeCAD stor
 - The object's **type** (e.g., `Part::FeaturePython`).
 - The **module and class name** of your Python proxy (e.g., `freecad.MyAddon.box.ParametricBox`).
 - Each **property's name, type, and value**.
-- Whatever your `__getstate__` returned (FreeCAD passes this back to `__setstate__` on load).
+- Any state your `dumps` method returned.
 
-On load, FreeCAD recreates the document object, instantiates the proxy by looking up the saved module and class, calls `__setstate__`, and recomputes. Anything that changed between save and load is your problem to handle.
+On load, FreeCAD recreates the document object and instantiates the proxy by looking up the saved module and class. If there is saved state and the proxy defines [`loads`](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/PropertyPythonObject.cpp), FreeCAD passes it that state. Anything that changed between save and load is your problem to handle.
 
 ## Common changes and how to handle their migrations
 
@@ -115,7 +115,7 @@ def onDocumentRestored(self, obj):
 
 Each `_migrate_one_step` handles a single version transition (`0 -> 1`, `1 -> 2`, and so on). This makes migration code easier to reason about than a single function trying to handle every legacy state at once.
 
-Mark the `SchemaVersion` property's group as `"Internal"` (or hide it via `obj.setEditorMode("SchemaVersion", 2)` for a fully hidden property) so users do not see or edit it.
+The property group controls where the editor displays the version. Set `obj.setEditorMode("SchemaVersion", 1)` to make it read-only in the editor or use mode `2` to hide it.
 
 ## What not to do
 

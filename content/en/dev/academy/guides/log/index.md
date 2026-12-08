@@ -1,14 +1,14 @@
 ---
 title: Code - Logging & Console
-description:
+description: Send diagnostics and user notifications through the FreeCAD console.
 weight: 10
 ---
 
-FreeCAD provides its own console logging facility via `FreeCAD.Console` (also accessible as `App.Console`). These functions write to the Report view and, when FreeCAD is launched from a terminal, to stdout / stderr.
+FreeCAD provides its own console logging facility via `FreeCAD.Console` (also accessible as `App.Console`). Output in the Report view, terminal and log file depends on the [console observer settings](https://github.com/FreeCAD/FreeCAD/blob/main/src/Base/Console.cpp).
 
 ## Logging levels
 
-FreeCAD exposes four logging levels. Each takes a string and requires an explicit trailing newline.
+FreeCAD exposes the following [logging methods](https://github.com/FreeCAD/FreeCAD/blob/main/src/Base/FreeCAD.Console.module.pyi). Include a trailing newline to put each message on its own line.
 
 ### `PrintMessage`
 
@@ -29,7 +29,7 @@ FreeCAD.Console.PrintLog(f"Recomputing with {len(sources)} inputs\n")
 
 ### `PrintWarning`
 
-Warnings that do not prevent the operation from completing. Shown in the Report view in yellow. Use when something unexpected happened but the addon continued anyway.
+Warnings that do not prevent the operation from completing. Use when something unexpected happened but the addon continued anyway.
 
 ```py
 FreeCAD.Console.PrintWarning("No active document; using default\n")
@@ -37,26 +37,26 @@ FreeCAD.Console.PrintWarning("No active document; using default\n")
 
 ### `PrintError`
 
-Errors. Shown in the Report view in red. Use for conditions that prevented the requested operation from completing successfully. Note that `PrintError` only prints, it does not raise an exception or halt execution.
+Errors. Use for conditions that prevented the requested operation from completing successfully. Note that `PrintError` only prints, it does not raise an exception or halt execution.
 
 ```py
 FreeCAD.Console.PrintError(f"Failed to parse file {path}: {exc}\n")
 ```
 
-## Logging is not user-facing communication
+## User-facing messages {#logging-is-not-user-facing-communication}
 
-Console output is for *developers* --- you, and users who are actively troubleshooting a problem --- not for the general user. In particular:
+**Do not use `PrintMessage` or `PrintError` to communicate important decisions or results to the user.** Many users never open the Report view, and even those who do may have it disabled or hidden during normal work. For notifications, see `PrintUserWarning` and `PrintNotification` in the [console API](https://github.com/FreeCAD/FreeCAD/blob/main/src/Base/FreeCAD.Console.module.pyi).
 
-- **Do not use `PrintMessage` or `PrintError` to communicate important decisions or results to the user.** Many users never open the Report view, and even those who do may have it disabled or hidden during normal work. And it's noisy. FreeCAD's developers have not always been as judicious in their use of these warnings as users might prefer. If a serious error has occurred, that should be communicated via a dedicate GUI element, not buried in the incomprehensible text stream of the Report View.
-- **Logging strings are typically not translated.** Writing log output in English is the norm in FreeCAD. As a general rule the Console is not translated, whereas strings displayed in dialogs *are*.
-
-For user-visible feedback, e.g. "Are you sure?", "File saved", "This operation requires a selected face", etc., your addon should use Qt's dialog classes. `QMessageBox` provides ready-made information / warning / critical / question dialogs, and these *should* be translated.
+For user-visible feedback, e.g. "Are you sure?", "File saved", "This operation requires a selected face", etc., your addon can use Qt's dialog classes. `QMessageBox` provides ready-made information / warning / critical / question dialogs, and these *should* be translated.
 
 ```py
+import FreeCAD
+import FreeCADGui
 from PySide import QtWidgets
 
+translate = FreeCAD.Qt.translate
 QtWidgets.QMessageBox.warning(
-    None,
+    FreeCADGui.getMainWindow(),
     translate("MyAddon", "Selection required"),
     translate("MyAddon", "Please select a face before running this command."),
 )

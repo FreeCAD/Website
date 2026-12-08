@@ -4,7 +4,7 @@ description: Example messages for branching, testing release candidates, and ann
 weight: 16
 ---
 
-The [release manager guide](/dev/tech/release-manager) explains when to send each message. Keep the drafts and publishing time in the coordination issue so everyone works from the same version. Fill in the placeholders and remove any optional lines that do not apply. The [26.3 coordination issue](https://github.com/FreeCAD/Assets/issues/12) shows how the drafts changed as builds became available.
+The [release manager guide](/dev/tech/release-manager) explains when to send each message. Keep the drafts and publishing time in the coordination issue so everyone works from the same version. Use the release-notes link for the series recorded in that issue. Fill in the placeholders and remove any optional lines that do not apply. The [26.3 coordination issue](https://github.com/FreeCAD/Assets/issues/12) shows how the drafts changed as builds became available.
 
 Use the two-part series name for branching and candidates, for example `27.1` and `27.1 RC1`. Use the full three-part version in stable release titles and tags, including the initial zero, for example `27.1.0`, followed by `27.1.1` for the first patch.
 
@@ -15,7 +15,7 @@ Post the dates where contributors, addon authors and users will see them. For th
 ```text
 FreeCAD <series> branches on <date>. We expect the first release candidate by <date> and aim to publish the stable release in <target window>.
 
-If your change needs to ship in <series>, mark the PR ready for review and tag <coordinator> before branching. Please add the user-visible change to <wiki release notes URL>.
+If your change needs to ship in <series>, mark the PR ready for review and tag <coordinator> before branching. Please add the user-visible change to <release notes URL>.
 
 After branching, weekly builds from main will become <next development version>. Fixes go to main first. Ask for the label “backport <release branch>” on fixes needed in <series>.
 
@@ -72,7 +72,7 @@ FreeCAD <stable version> is out!
 - <Workbench or command>: <what users can now do>.
 - <Workbench or command>: <what changed in a familiar workflow>.
 
-Full release notes: <wiki release notes URL>
+Full release notes: <release notes URL>
 Download: https://www.freecad.org/download
 Watch the release video: <public video URL>
 
@@ -92,7 +92,7 @@ FreeCAD <stable version> is available for Linux, macOS and Windows. With <featur
 <Describe another change using an actual modeling workflow. Mention any changed default or migration step readers need to know.>
 
 See it in action: <public video URL>
-Read the full release notes: <wiki release notes URL>
+Read the full release notes: <release notes URL>
 Get FreeCAD: https://www.freecad.org/download
 
 Thanks to everyone who built, tested, translated, documented or supported this release. Donations help fund FreeCAD development: https://freecad.org/donate
@@ -113,7 +113,7 @@ Follow with the highlights and verified links. Send the highlights as a single a
 ```text
 FreeCAD <stable version> lets you <feature a community member will recognize>. There are also improvements to <workbench or workflow> and fixes for <common issue>.
 
-📋 Release notes: <wiki release notes URL>
+📋 Release notes: <release notes URL>
 ⬇️ Download: <https://www.freecad.org/download>
 ❤️ Support FreeCAD: <https://freecad.org/donate>
 
@@ -135,7 +135,7 @@ For example, the 26.3.0 highlights can be shortened to leave room for all three 
 
 ```text
 #FreeCAD 26.3.0 is out! Edit multiple documents at once, measure mass properties and add text in Sketcher.
-Notes: https://wiki.freecad.org/Release_notes_26.3
+Highlights: https://www.freecad.org/releases/26-3/
 Download: https://www.freecad.org/download
 Donate: https://freecad.org/donate
 ```
@@ -156,7 +156,7 @@ Support FreeCAD: https://freecad.org/donate
 
 There are two occasions to update the [FreeCAD version history](https://en.wikipedia.org/wiki/FreeCAD#Release_history) and [FreeCAD on Wikidata](https://www.wikidata.org/wiki/Q251322).
 
-1. Once RC1 is published **and** `main` has advanced, add the next development version to the Wikipedia history and preview information, and to Wikidata as a development version. Cite the merged version-bump PR and a public record for that series, such as its milestone or wiki notes. Keep the current stable version in place. [Example development-version PR](https://github.com/FreeCAD/FreeCAD/pull/32855)
+1. Once RC1 is published **and** `main` has advanced, add the next development version to the Wikipedia history and preview information, and to Wikidata as a development version. Cite the merged version-bump PR and a public record for that series, such as its milestone or branch announcement. Keep the current stable version in place. [Example development-version PR](https://github.com/FreeCAD/FreeCAD/pull/32855)
 2. When stable ships, use the public release as the reference for its version, publication date and a short factual summary. On Wikidata, set the new stable version to preferred rank and return the previous stable version to normal rank. [Example dated release record](https://github.com/FreeCAD/FreeCAD/releases/tag/1.1.4)
 
 Use the first two passages for the entries. The last line is a handoff to the FreeCAD project channel after the edits.
