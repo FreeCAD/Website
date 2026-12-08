@@ -47,8 +47,8 @@
     name="description"
     content="あなた自身の自由でオープンソースのパラメトリックモデラー"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/ja/dev/academy/guides/compatibility/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -402,9 +402,23 @@
   href="/Website/ja/dev/academy/topics/manifest/"
   class="internal-tooltip">Manifest</a>. They tell the Addon Manager the range of FreeCAD versions an addon supports, expressed as <code>MAJOR.MINOR.PATCH</code>:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;freecadmin&gt;</span>1.1.0<span class="nt">&lt;/freecadmin&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;freecadmax&gt;</span>1.99.99<span class="nt">&lt;/freecadmax&gt;</span></span></span></code></pre></div></div><p>The Addon Manager filters out incompatible addons before showing them to the user, so a user running FreeCAD 1.0 will not see an addon whose <code>&lt;freecadmin&gt;</code> is <code>1.1.0</code>. Both tags are optional; omitting them means &ldquo;no lower bound&rdquo; or &ldquo;no upper bound&rdquo; respectively.</p>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;freecadmax&gt;</span>1.99.99<span class="nt">&lt;/freecadmax&gt;</span></span></span></code></pre></div></div><p>Both tags are optional; omitting them means &ldquo;no lower bound&rdquo; or &ldquo;no upper bound&rdquo; respectively. The bounds are inclusive.</p>
 <p><code>&lt;freecadmax&gt;</code> takes an exact version. To declare support for an entire minor release, use a generously large patch component (the canonical example is <code>1.0.99</code> to cover the entire 1.0.x series).</p>
-<p>These constraints are checked at install time, not at runtime. They prevent installation, but they do not prevent loading: a user with a too-new FreeCAD who already has the addon installed will keep loading it, and is responsible for any breakage. For runtime checks, see below.</p>
+<p>At startup, the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/FreeCADInit.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD module loader<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> skips installed addons outside these bounds. The <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">GUI loader<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> also checks individual legacy workbench entries.</p>
 <h2
   id="multi-branch-addons">
   <a class="heading-anchor"
@@ -414,7 +428,21 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Multi-branch addons</h2><p>A single addon repository can support multiple FreeCAD versions through multiple git branches, each with its own <code>package.xml</code>. The Addon Manager reads every branch listed in the FreeCAD-addons <code>Index.json</code> file (which also contains <code>freecad_min</code> and <code>freecad_max</code> information) and displays only those whose requirements intersect the current running FreeCAD version.</p>
+  </svg></a>Multi-branch addons</h2><p>A single addon repository can support multiple FreeCAD versions through multiple git branches, each with its own <code>package.xml</code>. The Addon Manager reads the branches listed in the <a
+  href="https://github.com/FreeCAD/Addons/blob/main/Data/Index.json"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Index<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> (which also contains <code>freecad_min</code> and <code>freecad_max</code> information) and displays only those whose requirements match the running FreeCAD version. See the <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/AddonCatalog.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">catalog compatibility checks<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <p>A suggested layout:</p>
 <table>
   <thead>
@@ -828,9 +856,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

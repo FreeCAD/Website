@@ -47,8 +47,8 @@
     name="description"
     content="Dealing with Property Changes. A brief introduction."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/es/dev/tech/properties/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -370,10 +370,13 @@
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></p></blockquote></figure><p>Recommended reading:</p>
 <ul>
-<li>The Application Module</li>
 <li><a
-  href="https://wiki.freecad.org/Property/es"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Property in the wiki<svg
+  href="/Website/es/dev/tech/app/"
+  class="internal-tooltip">The Application Module<span class="tooltip">
+        <strong>Application Module</strong><span>Overview of application module structure.</span></span></a></li>
+<li><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/DocumentObject.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Document objects and properties<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
@@ -390,20 +393,16 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>The App side</h2><ul>
-<li>When a Property&rsquo;s value changes, its PropertyContainer (eventually a DocumentObject) executes the onChanged method with the Property as a parameter.  This is where you will take appropriate action based on the new property value.</li>
-<li>Be cautious when inserting logic into onChanged and execute as it is possible to create a loop.</li>
-</ul>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c++" data-lang="c++"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">myFeature</span><span class="o">::</span><span class="n">execute</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="n">MyProperty</span><span class="o">-&gt;</span><span class="n">setValue</span><span class="p">(</span><span class="n">foo</span><span class="p">());</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">myFeature</span><span class="o">::</span><span class="n">onChanged</span><span class="p">(</span><span class="n">App</span><span class="o">::</span><span class="n">Property</span> <span class="n">property</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">property</span> <span class="o">==</span> <span class="n">MyProperty</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="n">execute</span><span class="p">();</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div><ul>
-<li>The other interesting method involving property changes is mustExecute.   This is where you control whether or not your object participates in the next recompute cycle.</li>
+<li>When a Property&rsquo;s value changes, its PropertyContainer calls <code>onChanged(const App::Property* prop)</code> with the Property as a parameter.  This is where you will take appropriate action based on the new property value.</li>
+<li>Be cautious when inserting logic into <code>onChanged</code> and <code>execute</code> as it is possible to create a loop.</li>
+<li>The other interesting method involving property changes is <code>mustExecute() const</code>.   This is where you control whether or not your object participates in the next recompute cycle. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/FeatureFillet.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Part Design fillet implementation<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></li>
 </ul>
 <h2
   id="the-gui-side">
@@ -416,8 +415,15 @@
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>The Gui side</h2><ul>
 <li>On the Gui side, we must look first at your derived ViewProvider, which is attached to your DocumentObject.  The ViewProvider is notified of changed properties for both itself and the DocumentObject it belongs to.</li>
-<li>For properties belonging to the ViewProvider (those on the View tab in the PropertyEditor), the relevant method is again onChanged.</li>
-<li>Whenever a DocumentObject Property changes, the updateData method of its attached ViewProvider is called.</li>
+<li>For properties belonging to the ViewProvider (those on the View tab in the PropertyEditor), the relevant method is again <code>onChanged</code>.</li>
+<li>Whenever a DocumentObject Property changes, the <code>updateData</code> method of its attached ViewProvider is called. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/ViewProvider.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">View provider interface<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></li>
 </ul>
 </div><footer class="single-footer">
     <nav class="pagination"><a
@@ -669,9 +675,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

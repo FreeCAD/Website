@@ -45,10 +45,10 @@
 </noscript><title>FreeCAD | Code - Preferences pages</title>
   <meta
     name="description"
-    content="Your own free and open-source parametric modeler"><link
+    content="Register a Qt Designer preferences page and read its saved parameters."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/dev/academy/guides/preference/"><link
@@ -93,11 +93,11 @@
     title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/dev/academy/guides/preference/">
   <meta property="og:site_name" content="FreeCAD">
   <meta property="og:title" content="Code - Preferences pages">
-  <meta property="og:description" content="A preferences page lets users configure your addon from the standard Edit → Preferences dialog. FreeCAD does most of the work for you: Qt Designer forms containing FreeCAD’s Gui::Pref* family of widgets automatically save their values to (and restore them from) the parameter store.">
+  <meta property="og:description" content="Register a Qt Designer preferences page and read its saved parameters.">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -222,7 +222,7 @@
 </div></div>
 </header><main><section class="hero">
 
-    <h2 class="title">Code - Preferences pages</h1><div class="metadata"><span class="meta"><svg
+    <h2 class="title">Code - Preferences pages</h1><h3 class="description">Register a Qt Designer preferences page and read its saved parameters.</h3><div class="metadata"><span class="meta"><svg
     class="icon time"
     aria-hidden="true"
     focusable="false">
@@ -391,7 +391,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>The three pieces</h2><p>Every preferences page is made up of three components:</p>
+  </svg></a>The three pieces</h2><p>You can also register a <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGui.module.pyi"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Python preferences dialog class<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. A Designer-based preferences page is made up of three components:</p>
 <ol>
 <li><strong>A Qt Designer <code>.ui</code> file</strong> describing the page layout, using <code>Gui::Pref*</code> widgets for every value you want saved into the FreeCAD parameter system.</li>
 <li><strong>A registration call</strong> in <code>init_gui.py</code> that tells FreeCAD where to find the <code>.ui</code> file for the preference page.</li>
@@ -407,7 +414,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Designing the <code>.ui</code> form</h2><p>Create the preferences page as a standard Qt Designer form. For every value the user should configure, usse a widget from FreeCAD&rsquo;s <code>Gui::Pref*</code> family instead of the corresponding plain Qt widget. The most common ones are <code>Gui::PrefCheckBox</code>, <code>Gui::PrefComboBox</code>, <code>Gui::PrefSpinBox</code>, <code>Gui::PrefDoubleSpinBox</code>, <code>Gui::PrefLineEdit</code>, and <code>Gui::PrefColorButton</code>; the full set mirrors Qt&rsquo;s basic input widgets. <strong>NOTE:</strong> To use the <code>Gui::Pref*</code> widgets directly in Qt Designer you will need to install FreeCAD&rsquo;s Designer plugin. As an alternative you can edit the <code>.ui</code> XML by hand after saving the original using the basic Qt widget set.</p>
+  </svg></a>Designing the <code>.ui</code> form</h2><p>Create the preferences page as a standard Qt Designer form. For every value the user should configure, use a widget from FreeCAD&rsquo;s <code>Gui::Pref*</code> family instead of the corresponding plain Qt widget. The most common ones are <code>Gui::PrefCheckBox</code>, <code>Gui::PrefComboBox</code>, <code>Gui::PrefSpinBox</code>, <code>Gui::PrefDoubleSpinBox</code>, <code>Gui::PrefLineEdit</code>, and <code>Gui::PrefColorButton</code>; the full set mirrors Qt&rsquo;s basic input widgets. <strong>NOTE:</strong> To use the <code>Gui::Pref*</code> widgets directly in Qt Designer you will need to install FreeCAD&rsquo;s Designer plugin. As an alternative you can edit the <code>.ui</code> XML by hand after saving the original using the basic Qt widget set.</p>
 <p>Each <code>Gui::Pref*</code> widget has two custom properties that control how it&rsquo;s persisted:</p>
 <ul>
 <li><strong><code>prefEntry</code></strong>: the key name the value is stored under.</li>
@@ -464,7 +471,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Sidebar icon</h2><p>FreeCAD looks for a file named <code>preferences-&lt;modulename&gt;.svg</code> (all lowercase) on the registered icon path to use as the sidebar icon for your preferences group. For a group named <code>&quot;MyAddon&quot;</code>, the icon file should be <code>preferences-myaddon.svg</code>. See <a
+  </svg></a>Sidebar icon</h2><p>FreeCAD looks for a file named <code>preferences-&lt;group&gt;.svg</code> (based on the lowercase group name with spaces replaced by underscores) on the registered icon path to use as the sidebar icon for your preferences group. For a group named <code>&quot;MyAddon&quot;</code>, the icon file should be <code>preferences-myaddon.svg</code>. See <a
   href="/Website/dev/academy/guides/icons/"
   class="internal-tooltip">Icons &amp; resources<span class="tooltip">
         <strong>Code - Icons &amp; Resources</strong></span></a> for details on registering the icon path.</p>
@@ -507,7 +514,7 @@
       </tr>
       <tr>
           <td><code>Gui::PrefComboBox</code></td>
-          <td><code>params.GetInt(key, default)</code> (stores the selected index)</td>
+          <td><code>params.GetInt(key, default)</code> (stores the selected index by default)</td>
           <td><code>params.SetInt(key, value)</code></td>
       </tr>
       <tr>
@@ -517,6 +524,14 @@
       </tr>
   </tbody>
 </table>
+<p>If you set <code>prefType</code> on a <code>Gui::PrefComboBox</code>, read the parameter using the matching type. For example, an integer-typed combo box stores the selected item&rsquo;s integer data, while one with the default settings stores the selected index. See <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/PrefWidgets.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PrefComboBox save and restore<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <p>Always pass a default value to the getter. FreeCAD returns the default if the user has never opened the preferences dialog (in which case no value has been written yet):</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">auto_link</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">GetInt</span><span class="p">(</span><span class="s2">&#34;AutoLinkBendRadius&#34;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></span></span></code></pre></div></div><p>SheetMetal&rsquo;s <a
   href="https://github.com/shaise/FreeCAD_SheetMetal/blob/master/SheetMetalTools.py"
@@ -777,7 +792,7 @@
     focusable="false">
     <use href="/Website/svg/rss.svg#rss"></use>
   </svg></a><a
-  href="/Website/fedishare.html#title=Code&#43;-&#43;Preferences&#43;pages&amp;description=A%20preferences%20page%20lets%20users%20configure%20your%20addon%20from%20the%20standard%20Edit%20%e2%86%92%20Preferences%20dialog.%20FreeCAD%20does%20most%20of%20the%20work%20for%20you:%20Qt%20Designer%20forms%20containing%20FreeCAD%e2%80%99s%20Gui::Pref*%20family%20of%20%e2%80%a6&amp;url=https://FreeCAD.github.io/Website/dev/academy/guides/preference/"
+  href="/Website/fedishare.html#title=Code&#43;-&#43;Preferences&#43;pages&amp;description=Register%20a%20Qt%20Designer%20preferences%20page%20and%20read%20its%20saved%20parameters.&amp;url=https://FreeCAD.github.io/Website/dev/academy/guides/preference/"
   title="Share on the Fediverse"
   target="_blank" rel="external noreferrer nofollow"><svg
     class="icon fediverse"
@@ -819,9 +834,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

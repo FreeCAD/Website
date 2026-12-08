@@ -47,8 +47,8 @@
     name="description"
     content="Commonly used terms and their definitions."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/es/dev/academy/topics/glossary/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -384,7 +384,9 @@
 <dt id="mod">Mod</dt>
 <dd>Short for &ldquo;module.&rdquo; Refers both to an installed addon and to the <code>Mod/</code> directory where addons live. Sometimes used as a shorthand for &ldquo;Addon&rdquo;.</dd>
 <dt id="mod-directory">Mod directory</dt>
-<dd>The filesystem location FreeCAD scans for installed addons. On Windows typically <code>%APPDATA%\FreeCAD\Mod\</code>; on Linux <code>~/.local/share/FreeCAD/Mod/</code>; on macOS <code>~/Library/Application Support/FreeCAD/Mod/</code>. Programmatically: <code>FreeCAD.getUserAppDataDir() + &quot;Mod&quot;</code>.</dd>
+<dd>The filesystem location FreeCAD scans for installed addons. See <a
+  href="/Website/es/dev/academy/guides/install/"
+  class="internal-tooltip">Installing your addon locally</a> to find the user <code>Mod</code> directory.</dd>
 <dt id="placement">Placement</dt>
 <dd>A combined translation + rotation applied to an object. Expressed as an <code>App.Placement</code>.</dd>
 <dt id="preference-pack">Preference pack</dt>
@@ -408,7 +410,7 @@
 <dt id="transaction">Transaction</dt>
 <dd>A group of document changes that can be undone and redone as a unit. Bracketed by <code>Document.openTransaction()</code> / <code>commitTransaction()</code>.</dd>
 <dt id="user-app-data-directory">User App Data directory</dt>
-<dd>FreeCAD&rsquo;s per-user data root, where preferences, recent-documents state, and the <code>Mod/</code> directory live. Accessible via <code>App.getUserAppDataDir()</code>.</dd>
+<dd>The application data directory returned by <code>App.getUserAppDataDir()</code>. Its <code>Mod</code> subdirectory holds user-installed addons.</dd>
 <dt id="viewprovider">ViewProvider</dt>
 <dd>The visual representation of a DocumentObject in the 3D view and tree. Paired with a FeaturePython object to define how it&rsquo;s drawn, iconified, and interacted with.</dd>
 <dt id="workbench">Workbench</dt>
@@ -458,15 +460,21 @@
 <dt id="addon-manager">Addon Manager</dt>
 <dd>FreeCAD&rsquo;s built-in tool for discovering, installing, updating, and removing addons. Found under <strong>Tools → Addon Manager</strong>.</dd>
 <dt id="allow-list">Allow-list</dt>
-<dd>The list of Python packages the Addon Manager will install automatically as addon dependencies. Python deps not on the list require manual user installation, and risk conflict with other addons and their dependencies.</dd>
+<dd>The vetted packages the Addon Manager can install under its default configuration. The versions are selected for FreeCAD’s Python interpreter. See <a
+  href="/Website/es/dev/academy/topics/dependency/"
+  class="internal-tooltip">Dependencies<span class="tooltip">
+        <strong>Dependencies</strong><span>How addons declare, install, and ship third-party code.</span></span></a>.</dd>
 <dt id="calver">CalVer</dt>
 <dd>Calendar-based versioning (e.g. <code>2026.04.23</code>). One of the two version schemes the manifest accepts.</dd>
 <dt id="content-item">Content item</dt>
-<dd>A <code>&lt;workbench&gt;</code>, <code>&lt;macro&gt;</code>, <code>&lt;preferencepack&gt;</code>, <code>&lt;bundle&gt;</code>, or <code>&lt;other&gt;</code> element inside a manifest&rsquo;s <code>&lt;content&gt;</code> block, declaring one discrete piece of functionality the addon ships.</dd>
+<dd>A <code>&lt;workbench&gt;</code>, <code>&lt;macro&gt;</code>, <code>&lt;preferencepack&gt;</code>, <code>&lt;bundle&gt;</code>, <code>&lt;machine&gt;</code>, <code>&lt;Postprocessor&gt;</code>, or <code>&lt;other&gt;</code> element inside a manifest&rsquo;s <code>&lt;content&gt;</code> block, declaring one discrete piece of functionality the addon ships. See <a
+  href="/Website/es/dev/academy/topics/types/"
+  class="internal-tooltip">Types of addon<span class="tooltip">
+        <strong>Types of Addon</strong><span>All the different types of FreeCAD Addons.</span></span></a>.</dd>
 <dt id="cookiecutter">Cookiecutter</dt>
 <dd>A Python-based template generator used by the <a
-  href="https://github.com/FreeCAD/freecad.workbench_starterkit"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">workbench starter kit<svg
+  href="https://github.com/FreeCAD/Addon-Template/tree/cookie"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">addon template<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
@@ -484,7 +492,7 @@
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a> uses this mechanism.</dd>
 <dt id="legacy-addon">Legacy addon</dt>
-<dd>The older addon layout with <code>Init.py</code> / <code>InitGui.py</code> at the top level of the addon folder. Deprecated, but still supported.</dd>
+<dd>The older addon layout with <code>Init.py</code> / <code>InitGui.py</code> at the top level of the addon folder. Still supported.</dd>
 <dt id="manifest-packagexml">Manifest (package.xml)</dt>
 <dd>The XML metadata file at the root of an addon describing its contents, dependencies, license, and presentation metadata. See <a
   href="/Website/es/dev/academy/topics/manifest/"
@@ -563,7 +571,9 @@
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a>).</dd>
 <dt id="pyside--pyside6">PySide / PySide6</dt>
-<dd>Official Python bindings for Qt. Addon GUI code should import from these (via FreeCAD&rsquo;s wrappers) rather than from PyQt. FreeCAD provides wrappers that insulate Addon developers from needing to update their addon to accommodate new major versions of Qt by using <code>import PySide</code> rather than, e.g. <code>import PySide6</code>.</dd>
+<dd>Official Python bindings for Qt. In FreeCAD, use the <code>PySide</code> import path that its build provides. See <a
+  href="/Website/es/dev/academy/guides/qt/"
+  class="internal-tooltip">Qt and PySide</a>.</dd>
 <dt id="qt">Qt</dt>
 <dd>The cross-platform application framework FreeCAD&rsquo;s GUI is built on.</dd>
 <dt id="qt-designer">Qt Designer</dt>
@@ -571,7 +581,9 @@
 <dt id="qt-linguist">Qt Linguist</dt>
 <dd>Qt&rsquo;s translation tool. Edits <code>.ts</code> files (XML translation source) and compiles them to <code>.qm</code> (binary, loaded at runtime).</dd>
 <dt id="qt-resource-system-qrc">Qt Resource System (.qrc)</dt>
-<dd>A mechanism for embedding icons and other assets into compiled Python modules. Compiled with <code>pyside-rcc</code> / <code>pyside6-rcc</code>. Generally not usable by Addons.</dd>
+<dd>Qt’s system for bundling files under resource paths such as <code>:/icons/logo.svg</code>. See <a
+  href="/Website/es/dev/academy/guides/icons/"
+  class="internal-tooltip">Icons &amp; resources</a> for packaging options.</dd>
 <dt id="requirementstxt">requirements.txt</dt>
 <dd>A plain-text list of Python dependencies, consumable by <code>pip install -r</code>.</dd>
 <dt id="ui-file">.ui file</dt>
@@ -852,9 +864,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

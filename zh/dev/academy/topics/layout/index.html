@@ -47,8 +47,8 @@
     name="description"
     content="How to structure an Addon directory."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/zh/dev/academy/topics/layout/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -358,7 +358,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> produces if it is use to create the addon from scratch (the recommended workflow). It places the addon&rsquo;s code in its own namespace rather than in FreeCAD&rsquo;s global namespace, and it opens up the possibility of using standard Python packaging tools (such as <code>pip</code> and <code>uv</code>) for installing the addon and managing its development dependencies.</p>
+  </svg></a> produces if it is used to create the addon from scratch (the recommended workflow). It places the addon&rsquo;s code in its own namespace rather than in FreeCAD&rsquo;s global namespace, and it opens up the possibility of using standard Python packaging tools (such as <code>pip</code> and <code>uv</code>) for installing the addon and managing its development dependencies.</p>
 <p>The two layouts at a glance:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Modern (recommended)          Legacy
 </span></span><span class="line"><span class="cl">MyAddon/                      MyAddon/
@@ -405,8 +405,22 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Code</h3><ul>
-<li><code>freecad/MyAddon/__init__.py</code>: package initializer; runs when the namespace is first imported.</li>
-<li><code>freecad/MyAddon/init_gui.py</code>: registers the Workbench, toolbars, and commands with FreeCAD&rsquo;s GUI.</li>
+<li><code>freecad/MyAddon/__init__.py</code> initializes the package when it is imported. FreeCAD also imports the optional <code>freecad/MyAddon/init.py</code> during application startup. Register application-only features there so headless sessions can use them. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/FreeCADInit.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD module loader<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</li>
+<li><code>freecad/MyAddon/init_gui.py</code> is the optional GUI entry point. Register workbenches and other GUI integrations there. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">GUI module loader<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</li>
 </ul>
 <p>Additional Python modules for the addon&rsquo;s tools and commands also live inside <code>freecad/MyAddon/</code>.</p>
 <h3
@@ -439,32 +453,29 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Legacy</h2><p>The legacy layout predates the namespaced packaging and is still supported for legacy addons. New Addons should use the Modern layout to ensure their commands do not pollute the global namespace.</p>
-<p>From the wiki&rsquo;s <a
-  href="https://wiki.freecad.org/Workbench_creation/zh"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Workbench creation<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> page:</p>
-<figure>
-  <blockquote class="quote"><svg
-    class="icon quote"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/quote.svg#quote"></use>
-  </svg>Quote<p>You need a folder, with any name you like, placed in the user Mod directory, with an <code>Init.py</code> file, and, optionally an <code>InitGui.py</code> file. The <code>Init.py</code> file is executed when FreeCAD starts, and the <code>InitGui.py</code> file is executed immediately after, but only when FreeCAD starts in GUI mode. That&rsquo;s all it needs for FreeCAD to find your workbench at startup and add it to its interface.</p>
-</blockquote></figure>
-<p>The workbench&rsquo;s directory should look like this (at a minimum):</p>
+<p>The startup scripts go at the top level of the addon folder in the user <code>Mod</code> directory:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">MyWorkbench/
 </span></span><span class="line"><span class="cl">├─ Init.py
 </span></span><span class="line"><span class="cl">├─ InitGui.py
 </span></span><span class="line"><span class="cl">└─ package.xml</span></span></code></pre></div></div><p>Of course any real workbench will likely have many more files, subdirectories, resources, etc., but none of that is dictated by FreeCAD. Any additional Python files sit alongside <code>Init.py</code> and <code>InitGui.py</code> at the top level of the addon folder.</p>
 <ul>
-<li><code>Init.py</code>: executed even when FreeCAD is running in console mode; typically used for file importers, exporters, and other non-GUI setup.</li>
-<li><code>InitGui.py</code>: executed only when FreeCAD starts in GUI mode; registers the Workbench class with FreeCAD&rsquo;s UI.</li>
+<li><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/FreeCADInit.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>Init.py</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>: executed even when FreeCAD is running in console mode; typically used for file importers, exporters, and other non-GUI setup.</li>
+<li><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>InitGui.py</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>: executed only when FreeCAD starts in GUI mode; registers the Workbench class with FreeCAD&rsquo;s UI.</li>
 </ul>
-<p>The wiki describes this as &ldquo;the classic way of creating a new workbench.&rdquo; Unless you are maintaining an existing legacy addon, prefer the Modern layout above.</p>
 <h2
   id="related">
   <a class="heading-anchor"
@@ -730,9 +741,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

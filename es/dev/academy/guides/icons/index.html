@@ -47,8 +47,8 @@
     name="description"
     content="Tu propio modelador paramétrico libre y de código abierto"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/es/dev/academy/guides/icons/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>3 min</span></div></section><nav class="toc">
+  </svg>2 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -365,7 +365,7 @@
       <ul>
         <li><a href="#use-svg">Use SVG</a></li>
         <li><a href="#where-icons-go">Where icons go</a></li>
-        <li><a href="#do-not-ship-compiled-qt-resources">Do not ship compiled Qt resources</a></li>
+        <li><a href="#choosing-a-resource-format">Choosing a resource format</a></li>
         <li><a href="#registering-icons-at-runtime">Registering icons at runtime</a></li>
         <li><a href="#common-consumers">Common consumers</a></li>
       </ul>
@@ -419,18 +419,23 @@
 </span></span><span class="line"><span class="cl">│   └── WowLookAtThisThing.png
 </span></span><span class="line"><span class="cl">└── data/
 </span></span><span class="line"><span class="cl">    └── TableOfStuff.csv</span></span></code></pre></div></div><h2
-  id="do-not-ship-compiled-qt-resources">
+  id="choosing-a-resource-format">
   <a class="heading-anchor"
-    href="#do-not-ship-compiled-qt-resources"
-    title="Do not ship compiled Qt resources"><svg
+    href="#choosing-a-resource-format"
+    title="Choosing a resource format"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Do not ship compiled Qt resources</h2><p>Qt&rsquo;s resource system supports bundling assets into a compiled <code>.rcc</code> file, or into a generated Python module via <code>pyside-rcc</code> / <code>pyside6-rcc</code>. <strong>Do not use this mechanism in a FreeCAD addon.</strong></p>
-<p>Compiled Qt resource files are tied to the Qt major version they were compiled against: a resource file built with Qt5 tools cannot be loaded by a Qt6 runtime, and vice versa. Because different FreeCAD builds ship with different Qt versions, and Qt major versions change over time, a compiled resource that works today will silently break for some users and may break for everyone after FreeCAD&rsquo;s next Qt upgrade.</p>
-<p>Ship the plain SVG files in your addon directory and reference them at runtime. FreeCAD loads them using its current Qt runtime, so there is no version coupling.</p>
-<p><strong>NOTE</strong>: Qt Designer <code>.ui</code> files often reference icons via Qt resource paths like <code>:/icons/foo.svg</code>. Those references assume a compiled resource is loaded. If you use <code>.ui</code> files, set widget icons in Python code after loading the <code>.ui</code> rather than embedding resource-path references in the form itself.</p>
+  </svg></a>Choosing a resource format</h2><p>Ship the plain SVG files in your addon directory and reference them at runtime.</p>
+<p>If you use Qt resources, register the bundle before loading a form that references a path such as <code>:/icons/foo.svg</code>. Generated Python modules import a specific Qt binding. For binary bundles, check that the target Qt runtime supports the resource format and compression used by your build. See <a
+  href="https://doc.qt.io/qt-6/resources.html"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Qt’s resource system<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <h2
   id="registering-icons-at-runtime">
   <a class="heading-anchor"
@@ -715,9 +720,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

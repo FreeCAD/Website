@@ -47,8 +47,8 @@
     name="description"
     content="Seu próprio modelador paramétrico livre e de código aberto"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/pt/dev/academy/guides/install/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -405,30 +405,14 @@
   </svg></a>Finding the user Mod directory</h2><p>The simplest way to find the correct path is to ask FreeCAD. In the Python console (<strong>View → Panels → Python console</strong>), run:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">FreeCAD</span><span class="o">,</span> <span class="nn">os</span>
 </span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">FreeCAD</span><span class="o">.</span><span class="n">getUserAppDataDir</span><span class="p">(),</span> <span class="s2">&#34;Mod&#34;</span><span class="p">))</span></span></span></code></pre></div></div><p>This is the authoritative path for the running FreeCAD version. Install your addon as a subdirectory of whatever it prints.</p>
-<p>If you need the path without a running FreeCAD, the conventions for v1.x releases are:</p>
-<table>
-  <thead>
-      <tr>
-          <th>OS</th>
-          <th>Path</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Windows</td>
-          <td><code>%APPDATA%\FreeCAD\v&lt;MAJOR&gt;-&lt;MINOR&gt;\Mod\</code></td>
-      </tr>
-      <tr>
-          <td>Linux</td>
-          <td><code>~/.local/share/FreeCAD/v&lt;MAJOR&gt;-&lt;MINOR&gt;/Mod/</code></td>
-      </tr>
-      <tr>
-          <td>macOS</td>
-          <td><code>~/Library/Application Support/FreeCAD/v&lt;MAJOR&gt;-&lt;MINOR&gt;/Mod/</code></td>
-      </tr>
-  </tbody>
-</table>
-<p>The version segment uses a <strong>dash</strong>, not a dot: FreeCAD 26.3 lives at <code>v26-3</code>, not <code>26.3</code>. (An unversioned <code>Mod/</code> sibling also exists at some of these paths for legacy reasons, but new work should use the versioned directory matching the FreeCAD build you are testing against.) This versioning scheme was added in FreeCAD 1.1.</p>
+<p>The directory depends on the platform, user profile, and FreeCAD build. For a build you are testing, use the value printed above. See <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/ApplicationDirectories.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD’s directory selection<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <h2
   id="installing">
   <a class="heading-anchor"
@@ -491,7 +475,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Iterating on your code</h2><p>FreeCAD runs every addon&rsquo;s <code>init_gui.py</code> once at startup. Most changes you make after that point require a restart to take effect:</p>
+  </svg></a>Iterating on your code</h2><p>FreeCAD runs your addon&rsquo;s <code>init_gui.py</code> during GUI startup if the addon is enabled and compatible. Most changes you make after that point require a restart to take effect:</p>
 <ul>
 <li>Changes to <code>init_gui.py</code> (Workbench class, toolbars, menus).</li>
 <li>Changes to command registration.</li>
@@ -514,7 +498,7 @@
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Common pitfalls</h2><p><strong>Stale <code>__pycache__</code> files.</strong> Python caches compiled bytecode in <code>__pycache__</code> directories next to your source files. After a large refactor (renamed classes, restructured imports), clear them out.</p>
 <p><strong>Windows symlinks and Git.</strong> If your working tree is a git clone, symlinking the clone into <code>Mod/</code> works fine. But if you switch branches, FreeCAD may end up looking at a very different addon state than you expect. When debugging, note which branch is checked out.</p>
-<p><strong>Multiple FreeCAD versions.</strong> Each FreeCAD version has its own <code>v&lt;MAJOR&gt;-&lt;MINOR&gt;/Mod/</code> directory. An addon installed in the v1.1 Mod directory is invisible to FreeCAD 26.3, and vice versa. For cross-version testing, either install into each version&rsquo;s Mod directory separately, or symlink once per version pointing at the same working tree.</p>
+<p><strong>Multiple FreeCAD versions.</strong> Check the printed directory in each build. If the paths differ, install or symlink the addon into each directory where you want to test it.</p>
 <p><strong><code>package.xml</code> errors.</strong> If the Addon Manager reports your addon as broken a missing required tag or a bad SPDX license identifier is the usual cause.</p>
 <h2
   id="uninstalling">
@@ -777,9 +761,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

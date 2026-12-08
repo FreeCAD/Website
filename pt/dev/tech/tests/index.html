@@ -47,8 +47,8 @@
     name="description"
     content="Automated Testing."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/pt/dev/tech/tests/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>8 minutos</span></div></section><nav class="toc">
+  </svg>2 minutos</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -348,10 +348,9 @@
   <ul>
     <li>
       <ul>
-        <li><a href="#references">References</a></li>
-        <li><a href="#terminology">Terminology</a></li>
         <li><a href="#python-testing">Python Testing</a></li>
         <li><a href="#c-testing">C++ Testing</a></li>
+        <li><a href="#what-ci-runs">What CI runs</a></li>
       </ul>
     </li>
   </ul>
@@ -370,107 +369,15 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><p>FreeCAD uses two different automated testing mechanisms, depending on the language being tested. The oldest, and most well-used test framework is the Python <code>unittest</code> system, which hooks directly into the FreeCAD Test Workbench, but can only test Python code (and Python wrappers to C++ code). The second is the standalone Google Test C++ testing framework, which generates individual executables for each part of the test suite, and is used to directly test C++ code without having to wrap it in Python.</p>
-<h2
-  id="references">
-  <a class="heading-anchor"
-    href="#references"
-    title="References"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>References</h2><p>Some good references about automated testing&hellip;</p>
-<p>Videos:</p>
-<ul>
-<li><a
-  href="https://www.youtube.com/watch?v=SAM4rWaIvUQ"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Back to Basics: C++ Testing - Amir Kirsh - CppCon 2022 - YouTube.<svg
+  </svg></a></p></blockquote></figure><p>The Python <code>unittest</code> system hooks directly into the FreeCAD Test Workbench. The standalone Google Test C++ framework generates individual executables for each part of the test suite. FreeCAD also uses Qt tests for GUI behavior.</p>
+<p><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/testing-and-validation.md"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD testing guidelines<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-<li><a
-  href="https://www.youtube.com/watch?v=CktRuMALe2A"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Practical Advice for Maintaining and Migrating Working Code - Brian Ruth - CppCon 2021 - YouTube.<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-<li><a
-  href="https://www.youtube.com/watch?v=FjwayiHNI1w"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">The Science of Unit Tests - Dave Steffen - CppCon 2020 - YouTube.<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-<li><a
-  href="https://www.youtube.com/watch?v=EZ05e7EMOLM"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">TDD, Where Did It All Go Wrong (Ian Cooper)<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-</ul>
-<p>Books:</p>
-<ul>
-<li><a
-  href="https://www.amazon.com/Test-Driven-Development-Kent-Beck/dp/0321146530"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Kent Beck. Test Driven Development by Example. ISBN 9780321146533<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-<li><a
-  href="https://www.amazon.com/Working-Effectively-Legacy-Michael-Feathers/dp/0131177052"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Michael Feathers. Working Effectively with Legacy Code. ISBN 0131177052.<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-<li><a
-  href="https://www.amazon.com/Modern-Programming-Test-Driven-Development-Better/dp/1937785483/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Jeff Langr. Modern C++ Programming with Test-Driven Development: Code Better, Sleep Better. ISBN 1937785483.<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-</ul>
-<h2
-  id="terminology">
-  <a class="heading-anchor"
-    href="#terminology"
-    title="Terminology"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Terminology</h2><p>Test writers have a few terms that are often used, but whose precise definitions aren&rsquo;t well-agreed-upon. The internet is full of arguments about what a &ldquo;unit&rdquo; is in
-&ldquo;unit testing&rdquo; for example. To Kent Beck, author of Test Driven Development (the seminal book on the subject), the &ldquo;unit&rdquo; is <em>the test itself</em>. In his concept, every test must be wholly isolated from
-every other test. They must be able to be run singly, or as part of an entire suite. While that advice has remained, in later years various TDD advocates have suggested that the
-function, method, or class under test is the &ldquo;unit&rdquo;. Consider that if you don&rsquo;t feel like getting into a flame war on the internet, just don&rsquo;t use the word &ldquo;unit&rdquo; at all!</p>
-<p>A &ldquo;Mock&rdquo; is a replacement class or method that is simpler to construct, easier to reason about, contains code for inspection of who called it with what arguments, and ideally is faster than the class or method it replaces.
-For example, writing tests of code that normally downloads files from an internet location, a Mock class will typically be implemented to fake those returns results so the tests don&rsquo;t require a network connection
-(and run more quickly and reliably). In Python most test writers use the <code>unittest.Mock.MagicMock</code> class to automatically generated any needed mock on the fly. In Google Test you can use the
-<a
-  href="https://google.github.io/googletest/reference/mocking.html"
-  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>MOCK_METHOD</code><svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> macro to achieve some of the same effect.</p>
-<p>A &ldquo;Fake&rdquo; is similar to a mock, but typically doesn&rsquo;t bother with the introspection code, it is there simply to replace the existing class, but the test is not interested in how it is used. Rarely used in Python because
-of the ease of generating a Mock.</p>
-<p>A &ldquo;Stub&rdquo; is a method that simply provides a canned answer for a given input. Sometimes instrumented, but often simply used to replace a more complex function with a simple, predictable response. For example, a random-number
-generator may be replaced with a function that simply returns &ldquo;42&rdquo; every time so that the results are deterministic (and therefore more easily testable).</p>
+  </svg></a></p>
 <h2
   id="python-testing">
   <a class="heading-anchor"
@@ -480,42 +387,46 @@ generator may be replaced with a function that simply returns &ldquo;42&rdquo; e
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Python Testing</h2><p>Most Python workbenches in FreeCAD already have at least a rudimentary test suite, so no additional cMake setup should be required beyond simply adding your test file(s) to the cMakeLists.txt file. In addition, in Python it is very easy
-to create Mock functions and objects to reduce the dependency on external code, and/or to ensure you are testing only the isolated bit of code that you mean to. A typical Python test file might look like this:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># SPDX-License-Identifier: LGPL-2.1-or-later</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">unittest</span>
-</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">unittest.mock</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># Optional, allows your IDE to locate the appropriate test files to run outside FreeCAD if the code doesn&#39;t</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># depend on a FreeCAD import</span>
-</span></span><span class="line"><span class="cl"><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&#34;../../&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># Here &#34;Version&#34; is the name of the class being tested</span>
-</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">TestVersion</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="n">MODULE</span> <span class="o">=</span> <span class="s2">&#34;test_metadata&#34;</span>  <span class="c1"># file name without extension</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="k">pass</span> <span class="c1"># Or do any setup you want to run before every test, creating objects, etc.</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="k">pass</span> <span class="c1"># Or to any cleanup work you need</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">test_from_file</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="s2">&#34;&#34;&#34;When loading from a file, the from_bytes function is called with the expected data&#34;&#34;&#34;</span>
-</span></span><span class="line"><span class="cl">        <span class="kn">from</span> <span class="nn">addonmanager_metadata</span> <span class="kn">import</span> <span class="n">MetadataReader</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">        <span class="n">MetadataReader</span><span class="o">.</span><span class="n">from_bytes</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">temp</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">temp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">b</span><span class="s2">&#34;Some data&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">            <span class="n">temp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">            <span class="n">MetadataReader</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">temp</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">MetadataReader</span><span class="o">.</span><span class="n">from_bytes</span><span class="o">.</span><span class="n">called</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">            <span class="n">MetadataReader</span><span class="o">.</span><span class="n">from_bytes</span><span class="o">.</span><span class="n">assert_called_once_with</span><span class="p">(</span><span class="sa">b</span><span class="s2">&#34;Some data&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">            <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">temp</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></span></span></code></pre></div></div><p>If you are developing a FreeCAD module, place the above in a file inside your module, and register your test with FreeCAD&rsquo;s Test Workbench by adding this in your Init.py file:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD.__unit_test__ += [&#34;my_file&#34;]</span></span></code></pre></div></div><p>Then you can run your tests either from inside FreeCAD, using the Test workbench and running the &ldquo;Self Test&rdquo; command, or from the command line by issuing:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD -t my_file</span></span></code></pre></div></div><h2
+  </svg></a>Python Testing</h2><p>Most Python workbenches in FreeCAD already have at least a rudimentary test suite. If you add a file, list it in <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/CMakeLists.txt"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">CMakeLists.txt<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/TestPartDesignApp.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">import it into the test suite<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. Register application suites in <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Init.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Init.py<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and GUI-only suites in <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/InitGui.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">InitGui.py<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<p>With the executables from your build on the path, run the registered suite by name. These examples run the Part Design application and GUI suites respectively.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">FreeCADCmd -t TestPartDesignApp
+</span></span><span class="line"><span class="cl">FreeCAD -t TestPartDesignGui</span></span></code></pre></div></div><p><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/testing-and-validation.md#make-tests-discriminate-between-correct-and-incorrect-results"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Shape assertions and document cleanup example<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<h2
   id="c-testing">
   <a class="heading-anchor"
     href="#c-testing"
@@ -524,109 +435,63 @@ to create Mock functions and objects to reduce the dependency on external code, 
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>C++ Testing</h2><p>In an ideal world, a C++ test would be perfectly isolated from any external dependencies, which would be replaced with minimal, instrumented &ldquo;mock&rdquo; versions of themselves. However,
-this almost always requires that the code under test has been <em>designed</em> for testing, which is usually not the case for our existing code. In many cases you must add tests for the existing
-functionality and implementation, with all its deficiencies, before you can begin to refactor the code to make the tests better. There are many strategies for doing those &ldquo;dependency injections&rdquo;,
-and over time we aspire to refactor FreeCAD such that it is possible, but developers are also encouraged to remember that:</p>
-<ul>
-<li>&ldquo;A journey of a thousand miles begins with a single step&rdquo;</li>
-<li>&ldquo;How do you eat an elephant? One bite at a time.&rdquo;</li>
-<li>&ldquo;Perfect is the enemy of good&rdquo;</li>
-</ul>
-<p>A single not-perfect test is better than no test at all (in nearly 100% of cases). As a general rule, a single test should verify a single piece of functionality
-of the code (though sometimes that &ldquo;functionality&rdquo; is encompassed by multiple functions. For example, you will typically test getters and setters in pairs). Because your test functions will not
-themselves be &ldquo;under test&rdquo; it is critical that they be as short, simple, and self-explanatory as possible. A common idiom to use is &ldquo;Arrange-Act-Assert&rdquo;, which in our test
-framework looks like this:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c++" data-lang="c++"><span class="line"><span class="cl"><span class="c1">// TEST(ClassName, testMethodName), where &#34;testMethodName&#34; is some desciptive indication
-</span></span></span><span class="line"><span class="cl"><span class="c1">// of what is being tested. In simple cases in may simply be the name of the method being
-</span></span></span><span class="line"><span class="cl"><span class="c1">// tested. In more complex cases, it may be a longer statement of the input and expected
-</span></span></span><span class="line"><span class="cl"><span class="c1">// test result (e.g. `toConstStringWithBadDataThrowsException`)
-</span></span></span><span class="line"><span class="cl"><span class="n">TEST</span><span class="p">(</span><span class="n">MappedName</span><span class="p">,</span> <span class="n">toConstString</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="c1">// Arrange
-</span></span></span><span class="line"><span class="cl">    <span class="c1">// create a MappedName instance and a size variable
-</span></span></span><span class="line"><span class="cl">    <span class="n">Data</span><span class="o">::</span><span class="n">MappedName</span> <span class="n">mappedName</span><span class="p">(</span><span class="n">Data</span><span class="o">::</span><span class="n">MappedName</span><span class="p">(</span><span class="s">&#34;TEST&#34;</span><span class="p">),</span> <span class="s">&#34;POSTFIXTEST&#34;</span><span class="p">);</span>
-</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">size</span> <span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="c1">// Act
-</span></span></span><span class="line"><span class="cl">    <span class="c1">// invoke the method
-</span></span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="kt">char</span><span class="o">*</span> <span class="n">temp</span> <span class="o">=</span> <span class="n">mappedName</span><span class="p">.</span><span class="n">toConstString</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="p">);</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="c1">// Assert
-</span></span></span><span class="line"><span class="cl">    <span class="c1">// compare the actual result to expected results
-</span></span></span><span class="line"><span class="cl">    <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">QByteArray</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">QByteArray</span><span class="p">(</span><span class="s">&#34;TEST&#34;</span><span class="p">));</span>
-</span></span><span class="line"><span class="cl">    <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div><p>While you can write a series of standalone tests, it is often more convenient to group them together into a &ldquo;test fixture.&rdquo; This is a class that your test is derived from, which can
-be used both to do setup and teardown, as well as to easily run all tests in the fixture without running the entire suite. Most IDEs recognize Google Test code and will offer the ability
-to run both individual tests as well as entire fixtures very easily from the IDE&rsquo;s interface. An example test fixture and associated tests:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c++" data-lang="c++"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: LGPL-2.1-or-later
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;gtest/gtest.h&#34;</span><span class="cp">
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;App/IndexedName.h&#34;</span><span class="cp">
-</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;App/MappedElement.h&#34;</span><span class="cp"> </span><span class="c1">// This is the class under test
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1">// This class is the &#34;Test Fixture&#34; -- each test below is subclassed from this class
-</span></span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">MappedElementTest</span><span class="o">:</span> <span class="k">public</span> <span class="o">::</span><span class="n">testing</span><span class="o">::</span><span class="n">Test</span>
-</span></span><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl"><span class="k">protected</span><span class="o">:</span>
-</span></span><span class="line"><span class="cl">    <span class="c1">// void SetUp() override {}
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="c1">// void TearDown() override {}
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="k">static</span> <span class="n">Data</span><span class="o">::</span><span class="n">MappedElement</span> <span class="n">givenMappedElement</span><span class="p">(</span><span class="k">const</span> <span class="kt">char</span><span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span><span class="o">*</span> <span class="n">name</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="n">Data</span><span class="o">::</span><span class="n">IndexedName</span> <span class="n">indexedName</span> <span class="p">{</span><span class="n">index</span><span class="p">};</span>
-</span></span><span class="line"><span class="cl">        <span class="n">Data</span><span class="o">::</span><span class="n">MappedName</span> <span class="n">mappedName</span> <span class="p">{</span><span class="n">name</span><span class="p">};</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">{</span><span class="n">indexedName</span><span class="p">,</span> <span class="n">mappedName</span><span class="p">};</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">};</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1">// Use the TEST_F macro to set up your test&#39;s subclass, derived from MappedElementTest
-</span></span></span><span class="line"><span class="cl"><span class="n">TEST_F</span><span class="p">(</span><span class="n">MappedElementTest</span><span class="p">,</span> <span class="n">constructFromNameAndIndex</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="c1">// Arrange
-</span></span></span><span class="line"><span class="cl">    <span class="n">Data</span><span class="o">::</span><span class="n">IndexedName</span> <span class="n">indexedName</span> <span class="p">{</span><span class="s">&#34;EDGE1&#34;</span><span class="p">};</span>
-</span></span><span class="line"><span class="cl">    <span class="n">Data</span><span class="o">::</span><span class="n">MappedName</span> <span class="n">mappedName</span> <span class="p">{</span><span class="s">&#34;OTHER_NAME&#34;</span><span class="p">};</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="c1">// Act
-</span></span></span><span class="line"><span class="cl">    <span class="n">Data</span><span class="o">::</span><span class="n">MappedElement</span> <span class="n">mappedElement</span> <span class="p">{</span><span class="n">indexedName</span><span class="p">,</span> <span class="n">mappedName</span><span class="p">};</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="c1">// Assert
-</span></span></span><span class="line"><span class="cl">    <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">mappedElement</span><span class="p">.</span><span class="n">index</span><span class="p">,</span> <span class="n">indexedName</span><span class="p">);</span>
-</span></span><span class="line"><span class="cl">    <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">mappedElement</span><span class="p">.</span><span class="n">name</span><span class="p">,</span> <span class="n">mappedName</span><span class="p">);</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">TEST_F</span><span class="p">(</span><span class="n">MappedElementTest</span><span class="p">,</span> <span class="n">moveConstructor</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="c1">// Arrange
-</span></span></span><span class="line"><span class="cl">    <span class="k">auto</span> <span class="n">originalMappedElement</span> <span class="o">=</span> <span class="n">givenMappedElement</span><span class="p">(</span><span class="s">&#34;EDGE1&#34;</span><span class="p">,</span> <span class="s">&#34;OTHER_NAME&#34;</span><span class="p">);</span>
-</span></span><span class="line"><span class="cl">    <span class="k">auto</span> <span class="n">originalName</span> <span class="o">=</span> <span class="n">originalMappedElement</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">auto</span> <span class="n">originalIndex</span> <span class="o">=</span> <span class="n">originalMappedElement</span><span class="p">.</span><span class="n">index</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="c1">// Act
-</span></span></span><span class="line"><span class="cl">    <span class="n">Data</span><span class="o">::</span><span class="n">MappedElement</span> <span class="n">newMappedElement</span> <span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">originalMappedElement</span><span class="p">)};</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="c1">// Assert
-</span></span></span><span class="line"><span class="cl">    <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">originalName</span><span class="p">,</span> <span class="n">newMappedElement</span><span class="p">.</span><span class="n">name</span><span class="p">);</span>
-</span></span><span class="line"><span class="cl">    <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="n">originalIndex</span><span class="p">,</span> <span class="n">newMappedElement</span><span class="p">.</span><span class="n">index</span><span class="p">);</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div><p>To run the tests, either directly run the executables that are generated (they are placed in the <code>$BUILD_DIR/test</code> subdirectory), or use your IDE&rsquo;s test discovery functionality to run just the tests for
-the code you are working on. FreeCAD&rsquo;s Continuous Integration (CI) suite will always run the full test suite, but it is advisable that before submitting a PR you run all tests on your local
-machine first.</p>
-<p>The test directory structure exactly matches that of FreeCAD as a whole. To prevent ever having to link the entirety of FreeCAD and all of its tests into a single executable (at some point in the future
-when we have better test coverage!), the breakdown of the test executables mimics that of FreeCAD itself, with individual workbenches being compiled into their own test runners. To add a test runner to
-a workbench that does not have one, a developer should add a new target for their WB to the end of the cMakeLists.txt file at the top of the <code>tests</code> directory structure, e.g.</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cmake" data-lang="cmake"><span class="line"><span class="cl"><span class="nb">add_executable</span><span class="p">(</span><span class="s">Sketcher_tests_run</span><span class="p">)</span><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">src/Mod/Sketcher</span><span class="p">)</span><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="nb">target_include_directories</span><span class="p">(</span><span class="s">Sketcher_tests_run</span> <span class="s">PUBLIC</span> <span class="o">${</span><span class="nv">EIGEN3_INCLUDE_DIR</span><span class="o">}</span><span class="p">)</span><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">Sketcher_tests_run</span> <span class="s">gtest_main</span> <span class="o">${</span><span class="nv">Google_Tests_LIBS</span><span class="o">}</span> <span class="s">Sketcher</span><span class="p">)</span></span></span></code></pre></div></div><p>Note that it can be tempting to further group functionality using <a
-  href="https://google.github.io/googletest/advanced.html#value-parameterized-tests"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">value parameterized tests<svg
+  </svg></a>C++ Testing</h2><p>Configure your build with <code>ENABLE_DEVELOPER_TESTS=ON</code> and build the affected target. CTest discovers the registered tests, which depend on the workbenches and GUI options you enabled. In a Pixi default build, list the tests, then use a name or pattern from that list to run a subset.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pixi run ctest --test-dir build/relWithDebInfo -N
+</span></span><span class="line"><span class="cl">pixi run ctest --test-dir build/relWithDebInfo -R Sketcher --output-on-failure</span></span></code></pre></div></div><p>While you can write a series of standalone tests, it is often more convenient to group them together into a &ldquo;test fixture.&rdquo; This is a class that your test is derived from, which can
+be used both to do setup and teardown, as well as to easily run all tests in the fixture without running the entire suite. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/tests/src/App/MappedElement.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">MappedElement test fixture<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>.  A key measure here is to assess whether the grouping benefits the writer or the reader of the tests.  Since a test is for use by a future programmer to figure out why it failed, it&rsquo;s okay and often preferred to be more pedantic and more repetitive rather than super efficient.  The reader should be able to figure out your test just by reading it, and maybe the test fixture.  If more work is required then the test is likely too complex.</p>
+  </svg></a></p>
+<p>Use <code>pixi run test</code> for the configured CTest suite. To run a single Google Test directly, start the module’s test executable, for example <code>Base_tests_run --gtest_filter=Axis.TestMove</code>. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/tests/src/Base/Axis.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Axis test fixture<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/tests/CMakeLists.txt"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Qt and Google Test registration<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
+<h2
+  id="what-ci-runs">
+  <a class="heading-anchor"
+    href="#what-ci-runs"
+    title="What CI runs"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>What CI runs</h2><p><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/.github/workflows/CI_primary.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Primary CI<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/.github/workflows/sub_buildUbuntu.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Ubuntu test jobs<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/.github/scripts/run_gui_tests.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">GUI suite runner<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
 </div><footer class="single-footer">
     <nav class="pagination"><a
             class="button next"
@@ -877,9 +742,9 @@ a workbench that does not have one, a developer should add a new target for thei
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

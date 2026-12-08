@@ -47,8 +47,8 @@
     name="description"
     content="Naming Convention and Writing Style."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/zh/dev/design/naming/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>4 分钟</span></div></section><nav class="toc">
+  </svg>1 分钟</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -305,20 +305,7 @@
     <use href="/Website/svg/file.svg#file"></use>
   </svg>
         <span>本页内容</span>
-      </p><nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li>
-          <ul>
-            <li><a href="#language">Language</a></li>
-            <li><a href="#ui-text-style">UI Text Style</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ul>
-</nav></div>
+      </p><nav id="TableOfContents"></nav></div>
 </nav><div class="content"><figure>
   <blockquote class="note"><svg
     class="icon note"
@@ -333,86 +320,29 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><p>Due to the technical nature associated with CAD and advanced programming, it is easy to fall into the trap of using terminology that is either overly descriptive or seems obvious as a developer but is obscure to the layman. Additionally, with so many functions at a user&rsquo;s disposal within FreeCAD, screen space comes at a high premium, and text strings can quickly change a UI/UX from being concise and efficient to awkwark and unpleasant. The following guidelines should be considered when naming/labeling functions, features and other various addons.</p>
-<p><em>NOTE: This area is highly subjective as FreeCAD is translated into many languages, however English is considered the standard by which naming will be assessed. It will be up to various translators to best adhere to these guidelines as best as possible.</em></p>
-<p>Efforts should be made to conserve space within the UI in order to prevent elements from needing to be resized from workbench-to-workbench or dialog-to-dialog. Word choices should be reviewed before merging a pull-request with text elements in the GUI.</p>
-<h3
-  id="language">
-  <a class="heading-anchor"
-    href="#language"
-    title="Language"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Language</h3><ul>
-<li>
-<p>Use the shortest descriptive words possible for a function. Single words are preferred, however this will not always be possible. For example use <code>Additive cube</code> instead of &ldquo;Add additive Cube&rdquo; or &ldquo;Create new additive cube&rdquo; for naming the command. Tooltips can be more descriptive, but concepts and functionality should be explained in the documentation.</p>
-</li>
-<li>
-<p>Do not use verbs in the command name itself where not needed and try to avoid &ldquo;Create&rdquo;, &ldquo;Add&rdquo;, &ldquo;Insert&rdquo; in the command name. Example: <code>New File</code> is sufficient, the command should not say &ldquo;Create new file&rdquo;. It can be relevant if the action is not obvious, e.g. <code>Insert image</code> (just &ldquo;Image&rdquo; would not be enough). Instead of verbs use nouns in the command name, where the most important word should be in the beginning: <code>Horizontal constraint</code> instead of &ldquo;Constrain horizontal&rdquo; (otherwise all similar commands start with constraint).</p>
-</li>
-<li>
-<p>Use third-person present tense in tooltips or hints. <code>Creates</code>, <code>adds</code>, <code>sends</code>, <code>opens</code>, etc. and write tooltips and hints as complete sentences, starting with the verb where possible.</p>
-</li>
-<li>
-<p>Describe the action or result in tooltips: say what the command does and what is needed (e.g. active body or selection), do not only repeat its name. Be specific if possible: instead of &ldquo;Add sketch&rdquo; write <code>Adds a new sketch to the active body</code>.</p>
-</li>
-<li>
-<p>If a text is valid for one or multiple actions use always plural, e.g. <code>Creates holes based on the selected profiles</code> not &ldquo;Creates hole(s) based on the selected profile(s)&rdquo;.</p>
-</li>
-<li>
-<p>Do not add additional information which is obvious or list multiple steps like &ldquo;Select one or more line(s) click this button, add dimension&rdquo;. Better: <code>Inserts a dimension for the selected lines</code>.</p>
-</li>
-<li>
-<p>Avoid redundant descriptions of states in tooltips and notes. Example: instead of &ldquo;If checked by the user, the view is updated automatically&rdquo;, &ldquo;If active,&hellip;&rdquo; or &ldquo;This option controls&hellip;&rdquo; use <code>Updates view atomatically</code>.</p>
-</li>
-<li>
-<p>Avoid addressing the user directly or in third person. Do not write &ldquo;Click this button&rdquo; in the tooltip or &ldquo;Select something then do this&rdquo;. Instead describe in a short sentence what the command does with which inputs without asking the user directly.</p>
-</li>
-<li>
-<p>Broadly accepted and understood acronyms can be used in place of full words (e.g. <code>CAD</code> or <code>ISO</code>), however, these should be scrutinized closely by the design and development teams to avoid obscure references.</p>
-</li>
-<li>
-<p>Write numbers in arabic numerals (<code>0, 1, 2,...</code>) not spelled out (&ldquo;one, two,&hellip;&rdquo;)</p>
-</li>
-<li>
-<p>For concepts already used within FreeCAD, use the same wording so those concepts remain consistent wherever possible.</p>
-</li>
-<li>
-<p>Avoid using common programming terms, preference should be given towards more plain language words.</p>
-</li>
-<li>
-<p>For all user-facing strings add comments to help adding context for translators <code>//: Sketcher: Command name for new line</code>. More info in the <a
-  href="https://doc.qt.io/qt-6/i18n-source-translation.html#add-comments-for-translators"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Qt docs<svg
+  </svg></a></p></blockquote></figure><p>Due to the technical nature associated with CAD and advanced programming, it is easy to fall into the trap of using terminology that is either overly descriptive or seems obvious as a developer but is obscure to the layman. Additionally, with so many functions at a user&rsquo;s disposal within FreeCAD, screen space comes at a high premium, and text strings can quickly change a UI/UX from being concise and efficient to awkward and unpleasant. The <a
+  href="https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0007-consistent-language/README.md#specification"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FEP-0007 language guidelines<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>.</p>
-</li>
-</ul>
-<h3
-  id="ui-text-style">
-  <a class="heading-anchor"
-    href="#ui-text-style"
-    title="UI Text Style"><svg
-    class="icon hash"
+  </svg></a> should be considered when naming/labeling functions, features and other various addons.</p>
+<p>Efforts should be made to conserve space within the UI in order to prevent elements from needing to be resized from workbench-to-workbench or dialog-to-dialog. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#apply-the-language-rules-in-context"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Word choices<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>UI Text Style</h3><p>Use <strong>sentence case</strong> for all user-facing UI text, including buttons, menu items, tooltips, labels, and settings. Sentence case means only the first word and proper nouns are capitalized, and complete sentences end with a period. This makes the user interface visually less distracting and easier to read. For the same reason, avoid contractions like for example &ldquo;don&rsquo;t&rdquo; or &ldquo;can&rsquo;t&rdquo; - write <code>do not</code> and <code>cannot</code> instead.</p>
-<p><strong>Do not use periods</strong> at the end of <strong>short</strong> UI strings like menu items, button labels, and checkbox texts. Use a period on tooltips and longer text elements, if they contain a full sentence. Omit the period if the tooltip is a short phrase or label.</p>
-<p><strong>Do not capitalize commands or object names</strong> unless it is a technical term that is capitalized in general.</p>
-<p><strong>Use ellipsis (&hellip;)</strong> at the end of menu items when specific input from the user is required for the action.</p>
-<p><strong>Example:</strong></p>
-<ul>
-<li><code>Constrains new geometry automatically. It is recommended to leave it enabled for most workflows.</code> - Complete sentences end with a period.</li>
-<li><code>New file</code> - This is just a short label. A tooltip for that command button would be &ldquo;Creates a new file&rdquo;.</li>
-<li><code>Save as...</code> - The function requires user input to function.</li>
-<li><code>Addon manager</code> - This is not a simple action, so no ellipsis.</li>
-</ul>
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> should be reviewed before merging a pull-request with text elements in the GUI.</p>
+<p>See also <a
+  href="/Website/zh/dev/design/hints/"
+  class="internal-tooltip">input hints<span class="tooltip">
+        <strong>Input Hints</strong><span>Input Hints Guidelines.</span></span></a> and <a
+  href="/Website/zh/dev/tech/translations/"
+  class="internal-tooltip">translations<span class="tooltip">
+        <strong>Code for Translation</strong><span>How to write code with strings that should be translated.</span></span></a>.</p>
 </div><footer class="single-footer">
     <nav class="pagination"><a
             class="button next"
@@ -663,9 +593,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
@@ -676,10 +606,6 @@
     src="/Website/js/chroma.min.842573af8008a7246a70331c3c4b782f52a0cf1996a73da7671c3f342987bb46.js"
     type="text/javascript"
     defer integrity="sha256-hCVzr4AIpyRqcDMcPEt4L1KgzxmWpz2nZxw/NCmHu0Y=" crossorigin="anonymous">
-  </script><script
-    src="/Website/js/zh/copy.min.57c093ec71dcdb38c069f157cd427ffcde6aa69884ed3da8e43df4acea5a3187.js"
-    type="text/javascript"
-    defer integrity="sha256-V8CT7HHc2zjAafFXzUJ//N5qppiE7T2o5D30rOpaMYc=" crossorigin="anonymous">
   </script><script
     src="/Website/js/toc.min.5a299bdad6ec07b3eb9654a70e505a32e3cdba2d571221cb928e1e55cbf22eb0.js"
     type="text/javascript"

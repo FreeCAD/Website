@@ -47,8 +47,8 @@
     name="description"
     content="How bloggers write and publish news posts on the FreeCAD website."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/es/dev/web/publish/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-12-03T11:29:08-06:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>5 min</span></div></section><nav class="toc">
+  </svg>4 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -343,7 +343,14 @@
   </svg></a></p></blockquote></figure><p>News posts are written in the website&rsquo;s <a
   href="/Website/es/dev/web/cms/"
   class="internal-tooltip">CMS<span class="tooltip">
-        <strong>Content Management System</strong><span>How to use the Sveltia CMS for the FreeCAD website.</span></span></a> and stored in the website&rsquo;s git repository like any other page. Bloggers listed in the repository&rsquo;s <code>.github/bloggers.yml</code> file can publish their own posts without waiting for a review, as long as a post stays within the limits described below. Anything outside them is reviewed by a maintainer first, via the normal PR workflow.</p>
+        <strong>Content Management System</strong><span>How to use the Sveltia CMS for the FreeCAD website.</span></span></a> and stored in the website&rsquo;s git repository like any other page. Bloggers listed in the repository&rsquo;s <a
+  href="https://github.com/FreeCAD/Website/blob/main/.github/bloggers.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>.github/bloggers.yml</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> file can publish their own posts without waiting for a review, as long as a post stays within the limits described below. Anything outside them is reviewed by a maintainer first, via the normal PR workflow.</p>
 <p>To be added to the list of bloggers, submit a PR adding your name to that file and Maintainers will review the request.</p>
 <h2
   id="signing-in">
@@ -360,13 +367,17 @@
 <ul>
 <li>Give it a name and an expiration date.</li>
 <li>Select <strong>only</strong> the <code>public_repo</code> scope, no others.</li>
-<li>Copy the token and keep it somewhere safe &ndash; a password manager, a printout under your mattress, etc.</li>
+<li>Copy the token and keep it somewhere safe, such as a password manager.</li>
 </ul>
 </li>
 <li>Open the <a
-  href="/Website/es/admin/"
-  class="internal-tooltip">Admin page<span class="tooltip">
-        <strong>FreeCAD Admin CMS</strong></span></a>, click <strong>Sign In Using Access Token</strong>, and paste the token. The sign-in dialog also links to GitHub&rsquo;s page for <em>fine-grained</em> tokens: don&rsquo;t use that link, because working from a fork needs the classic token from step 1.</li>
+  href="https://www.freecad.org/admin/"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Admin page<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>, click <strong>Sign In Using Access Token</strong>, and paste the token. The sign-in dialog also links to GitHub&rsquo;s page for <em>fine-grained</em> tokens: don&rsquo;t use that link, because working from a fork needs the classic token from step 1.</li>
 <li>The first time you sign in, the CMS asks to create a fork of the repository on your account: click <strong>Fork</strong>. Without the fork you can&rsquo;t sign in.</li>
 </ol>
 <p>The token is stored in your browser. Anyone who has it can act as you on public GitHub repositories, so don&rsquo;t share it, and revoke it in the same GitHub settings page if it may have leaked. When it expires, create a new one the same way and sign in again.</p>
@@ -381,24 +392,47 @@
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Writing a post</h2><p>In the <strong>News</strong> collection, click <strong>New</strong>. The fields:</p>
 <ul>
-<li><strong>Title</strong> and <strong>Description</strong>: the description is shown in post lists and link previews.</li>
-<li><strong>Date</strong>: the publication date (a date only, without a time). A post dated today appears a few minutes after it is published. A post dated in the future appears on that date: the date starts at midnight UTC, and the website is rebuilt at least once a day, at 11:11 UTC, so the post is online by then.</li>
-<li><strong>Draft</strong> checkbox: generally, leave it off. A post with this box ticked is never shown on the website, even after it is published, and we don&rsquo;t really use this feature (yet?). It is unrelated to the Draft <em>status</em> described under <a
-  href="/Website/es/dev/web/publish/#publishing"
-  class="internal-tooltip hash-link"><svg
-    class="icon hash"
+<li>
+<p><strong>Title</strong> and <strong>Description</strong>: the description is shown in post lists and link previews.</p>
+</li>
+<li>
+<p><strong>Date</strong> is the publication date. A future-dated post appears on the first production build after its date arrives. See the <a
+  href="https://github.com/FreeCAD/Website/blob/main/.github/workflows/deploy.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">deployment schedule<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg>Publishing</a>.</li>
-<li><strong>Author</strong>: choose yourself from the list. The list only has people who already have an author page; if you aren&rsquo;t on it, ask a maintainer to add yours before your first post.</li>
-<li><strong>Category</strong>: one of Announcement, Event, Feature, Showcase, Tutorial or Update. A post must have one.</li>
-<li><strong>Tags</strong>: any number, or none.</li>
-<li><strong>Cover</strong>: an image and a caption, used in post lists and at the top of the post.</li>
-<li><strong>Body</strong>: the post itself, in the rich text editor or in <a
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+</li>
+<li>
+<p><strong>Draft</strong> is a page setting. Leave it off when a post should appear on the site. To keep editing before submission, use the editorial workflow&rsquo;s draft status.</p>
+</li>
+<li>
+<p><strong>Author</strong>: choose yourself from the list. The list only has people who already have an author page; if you aren&rsquo;t on it, ask a maintainer to add yours before your first post.</p>
+</li>
+<li>
+<p><strong>Category</strong>: choose the category that fits the post from the <a
+  href="https://github.com/FreeCAD/Website/tree/main/content/en/category"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">website categories<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+</li>
+<li>
+<p><strong>Tags</strong>: any number, or none.</p>
+</li>
+<li>
+<p><strong>Cover</strong>: an image and a caption, used in post lists and at the top of the post.</p>
+</li>
+<li>
+<p><strong>Body</strong>: the post itself, in the rich text editor or in <a
   href="/Website/es/dev/web/markdown/"
   class="internal-tooltip">Markdown<span class="tooltip">
-        <strong>Markdown Syntax Guide</strong><span>How to use basic Markdown syntax and formatting.</span></span></a>.</li>
+        <strong>Markdown Syntax Guide</strong><span>How to use basic Markdown syntax and formatting.</span></span></a>.</p>
+</li>
 </ul>
 <p>Images and videos are uploaded from the Body and Cover fields and stored next to the post.</p>
 <p>Leave the <strong>Link Title</strong> field empty.</p>
@@ -434,18 +468,21 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>What publishes without review</h3><p>A post publishes on its own when:</p>
-<ul>
-<li>it changes only files under <code>content/&lt;language&gt;/news/</code>, at most 25 of them, and only Markdown posts and WebP, PNG, JPEG or MP4 files, each at most 5 MB (SVG images can potentially contain scripts, so they get reviewed);</li>
-<li>its frontmatter uses only the fields above;</li>
-<li>its HTML, if any, is limited to <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;strong&gt;</code> and <code>&lt;br&gt;</code>, and has no additional attributes. This includes code blocks, so a code sample showing HTML or XML tags gets reviewed;</li>
-<li>its shortcodes are the ones the editor&rsquo;s buttons insert: the theme&rsquo;s own shortcodes and YouTube (see <a
-  href="/Website/es/dev/web/shortcodes/"
-  class="internal-tooltip">Shortcodes<span class="tooltip">
-        <strong>Shortcodes</strong><span>Bundled Trigo Theme and Hugo shortcodes to enhance content.</span></span></a>);</li>
-<li>its links use ordinary web addresses (no <code>javascript:</code> or <code>data:</code> links);</li>
-<li>the website builds with it.</li>
-</ul>
+  </svg></a>What publishes without review</h3><p>A post publishes on its own when it passes the <a
+  href="https://github.com/FreeCAD/Website/blob/main/tools/workflows/publish_news.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">publication checks<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and the <a
+  href="https://github.com/FreeCAD/Website/blob/main/.github/workflows/publish-news.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Publish News workflow<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> builds the website successfully.</p>
 <p>Everything else is still welcome: it just goes to review first, as a normal PR.</p>
 </div><footer class="single-footer">
     <nav class="pagination"><a
@@ -697,9 +734,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-12-03
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/3890a18dda0bf19b116ba09f97fec31ca43a771e">3890a18dda<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

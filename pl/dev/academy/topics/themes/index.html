@@ -47,8 +47,8 @@
     name="description"
     content="FreeCAD interface themes as Preference pack Addons."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/pl/dev/academy/topics/themes/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -352,9 +352,13 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></p></blockquote></figure><p>A theme is a specialized <a
-  href=""
-  class="internal-tooltip">Preference pack<span class="tooltip">
-        <strong>FreeCAD</strong><span>Twoje własne, darmowe oprogramowanie o otwartym kodzie źródłowym do parametrycznego modelowania 3D, służące do projektowania i tworzenia rzeczywistych obiektów.</span></span></a> that ships a Qt stylesheet and (typically) a matching set of preference values, overlay icons, and a stylesheet for FreeCAD&rsquo;s overlay panels. Applying a theme switches FreeCAD&rsquo;s entire visual appearance with a single click. Mechanically, a theme is a <code>&lt;preferencepack&gt;</code> content item in <code>package.xml</code> with and added <code>&lt;type&gt;Theme&lt;/type&gt;</code> XML tag. This <code>&lt;type&gt;</code> element is what makes the pack appear in FreeCAD&rsquo;s theme selector (rather than only in the plain Preference-pack list).</p>
+  href="/Website/pl/dev/academy/topics/types/#preference-pack"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>preference pack</a> that ships a Qt stylesheet and (typically) a matching set of preference values, overlay icons, and a stylesheet for FreeCAD&rsquo;s overlay panels. Applying a theme switches FreeCAD&rsquo;s entire visual appearance with a single click. Mechanically, a theme is a <code>&lt;preferencepack&gt;</code> content item in <code>package.xml</code> with an added <code>&lt;type&gt;Theme&lt;/type&gt;</code> XML tag. This <code>&lt;type&gt;</code> element is what makes the pack appear in FreeCAD&rsquo;s theme selector (rather than only in the plain Preference-pack list).</p>
 <p>The same Part Design example with two different themes from the OpenTheme addon applied:</p>
 <figure class="image"><button
           aria-label="Powiększ obraz"
@@ -667,11 +671,14 @@
     <use href="/Website/svg/important.svg#important"></use>
   </svg><span class="tooltip">FreeCAD’s theme picker showing multiple themes from installed addons</span>
           </div>
-        </figcaption></figure><p>Current addons show two different patterns:</p>
-<ul>
-<li><strong><code>FreeCAD-themes</code></strong> ships seven themes (Behave-dark, Dark-contrast, Darker, ProDark, Dark-modern, Light-modern, Behave-dark_1_1_Plus) from a single repo, one subdirectory per theme.</li>
-<li><strong><code>OpenTheme</code></strong> ships two <code>&lt;type&gt;Theme&lt;/type&gt;</code> packs (OpenDark, OpenLight) plus a third plain preference pack (<code>OpenPreferences</code>) of recommended companion settings without <code>&lt;type&gt;Theme&lt;/type&gt;</code>. This pattern lets a user adopt the look without the opinionated settings, or vice versa.</li>
-</ul>
+        </figcaption></figure><p>To inspect installed packs and see how FreeCAD identifies a theme, follow the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/PreferencePackManager.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">preference pack manager<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. Each named theme should have its own manifest entry, so users can select it individually.</p>
 <h2
   id="tagging-and-discovery">
   <a class="heading-anchor"
@@ -955,9 +962,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

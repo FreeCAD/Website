@@ -47,8 +47,8 @@
     name="description"
     content="Dein eigener freier und Open-Source parametrischer Modellierer"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/de/dev/academy/guides/qt/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>6 Minuten</span></div></section><nav class="toc">
+  </svg>5 Minuten</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -400,15 +400,22 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Which Qt binding to import</h2><p>FreeCAD 1.x ships with Qt6 and the PySide6 Python binding. However, Addons should <em>not</em> import <code>PySide6</code> directly. Instead, import from FreeCAD&rsquo;s <code>PySide</code> compatibility shim:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">PySide</span> <span class="kn">import</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QtWidgets</span></span></span></code></pre></div></div><p>FreeCAD provides a top-level <code>PySide</code> module that re-exports whichever real binding is installed. Using it means your addon code keeps working across FreeCAD releases that bump the Qt major version (Qt5 to Qt6, Qt6 to some future Qt7) without your having to change every import. In cases where you want to be able to run your code <em>outside</em> FreeCAD as well, or where you want to get your IDE to provide code-completion for Qt methods, etc. you can use the Addon Manager&rsquo;s strategy:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">try:
-</span></span><span class="line"><span class="cl">    from PySide6 import QtCore, QtWidgets # ... etc. etc.
-</span></span><span class="line"><span class="cl">except ImportError:
-</span></span><span class="line"><span class="cl">    try:
-</span></span><span class="line"><span class="cl">        from PySide2 import QtCore, QtWidgets
-</span></span><span class="line"><span class="cl">    except ImportError:
-</span></span><span class="line"><span class="cl">        from PySide import QtCore, QtWidgets  # If this fails, just die</span></span></code></pre></div></div><p>(though note that when Qt7 is released you&rsquo;ll then have to add another branch, or shift from PySide 2 and 6 to 6 and 7, etc.).</p>
+  </svg></a>Which Qt binding to import</h2><p>Import from FreeCAD&rsquo;s <code>PySide</code> compatibility shim:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">PySide</span> <span class="kn">import</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QtWidgets</span></span></span></code></pre></div></div><p>FreeCAD provides a top-level <code>PySide</code> module that <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/SetupShibokenAndPyside.cmake"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">re-exports the binding selected at build time<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. If you also want to run your code <em>outside</em> FreeCAD, see the <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/PySideWrapper.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager&rsquo;s strategy<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <p>For UI-form loading specifically, use <code>FreeCADGui.PySideUic</code>:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">form</span> <span class="o">=</span> <span class="n">FreeCADGui</span><span class="o">.</span><span class="n">PySideUic</span><span class="o">.</span><span class="n">loadUi</span><span class="p">(</span><span class="s2">&#34;path/to/form.ui&#34;</span><span class="p">)</span></span></span></code></pre></div></div><p>See below for the full pattern.</p>
 <h2
@@ -456,10 +463,10 @@
 </span></span><span class="line"><span class="cl">        <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">text</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl">        <span class="c1"># ...</span>
 </span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></span></span></code></pre></div></div><p><code>loadUi</code> returns the top-level widget from the <code>.ui</code> file. Child widgets defined in Qt Designer are accessible as attributes of that top-level widget using the <code>objectName</code> you set in Qt Designer.</p>
-<p><strong>Do not put <code>:/...</code> resource-path icon references into your <code>.ui</code> file.</strong> Those assume a compiled <code>.rcc</code> resource is loaded. FreeCAD addons do not ship compiled resources (see <a
+<p>Resource paths such as <code>:/icons/foo.svg</code> in a Designer form require a registered Qt resource. With the plain SVG layout used in these guides, set addon icons from their filesystem paths after loading the form. See <a
   href="/Website/de/dev/academy/guides/icons/"
   class="internal-tooltip">Icons &amp; resources<span class="tooltip">
-        <strong>Code - Icons &amp; Resources</strong></span></a> for why). Either omit icons from the <code>.ui</code> and set them in Python code after loading, or use plain filesystem paths.</p>
+        <strong>Code - Icons &amp; Resources</strong></span></a>.</p>
 <h2
   id="creating-widgets-programmatically">
   <a class="heading-anchor"
@@ -496,7 +503,7 @@
 <p><code>QMessageBox.information</code>, <code>QMessageBox.warning</code>, <code>QMessageBox.question</code>, and <code>QMessageBox.critical</code> cover most simple cases without needing to build anything yourself. See <a
   href="/Website/de/dev/academy/guides/log/"
   class="internal-tooltip">Logging &amp; console<span class="tooltip">
-        <strong>Code - Logging &amp; Console</strong></span></a> for when to use a message box versus the Report view.</p>
+        <strong>Code - Logging &amp; Console</strong><span>Send diagnostics and user notifications through the FreeCAD console.</span></span></a> for when to use a message box versus the Report view.</p>
 <h2
   id="task-panels">
   <a class="heading-anchor"
@@ -572,6 +579,8 @@
 </span></span><span class="line"><span class="cl"><span class="n">worker</span><span class="o">.</span><span class="n">moveToThread</span><span class="p">(</span><span class="n">thread</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">worker</span><span class="o">.</span><span class="n">progress</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">progress_bar</span><span class="o">.</span><span class="n">setValue</span><span class="p">)</span>  <span class="c1"># safe: queued across threads</span>
 </span></span><span class="line"><span class="cl"><span class="n">worker</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">on_done</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">worker</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">thread</span><span class="o">.</span><span class="n">quit</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">thread</span><span class="o">.</span><span class="n">finished</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">worker</span><span class="o">.</span><span class="n">deleteLater</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">thread</span><span class="o">.</span><span class="n">started</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">worker</span><span class="o">.</span><span class="n">run</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></span></span></code></pre></div></div><p>Qt queues signals emitted from non-GUI threads onto the GUI thread automatically, so <code>progress_bar.setValue</code> runs on the main thread even though <code>progress.emit</code> was called from the worker thread.</p>
 <p><code>FreeCAD.Console.PrintMessage</code> is also safe to call from worker threads.</p>
@@ -584,7 +593,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>HiDPI and themes</h2><p>FreeCAD 1.x with Qt6 is HiDPI-aware by default. As an addon author you mostly do not need to think about this, provided you:</p>
+  </svg></a>HiDPI and themes</h2><p>Qt6 is HiDPI-aware by default. As an addon author you mostly do not need to think about this, provided you:</p>
 <ul>
 <li>Use SVG for icons (see <a
   href="/Website/de/dev/academy/guides/icons/"
@@ -606,15 +615,15 @@
 <li><a
   href="/Website/de/dev/academy/guides/preference/"
   class="internal-tooltip">Preferences pages<span class="tooltip">
-        <strong>Code - Preferences pages</strong></span></a>: the specific pattern for addon settings, which uses <code>Gui::Pref*</code> widgets in a <code>.ui</code> file.</li>
+        <strong>Code - Preferences pages</strong><span>Register a Qt Designer preferences page and read its saved parameters.</span></span></a>: the specific pattern for addon settings, which uses <code>Gui::Pref*</code> widgets in a <code>.ui</code> file.</li>
 <li><a
   href="/Website/de/dev/academy/guides/icons/"
   class="internal-tooltip">Icons &amp; resources<span class="tooltip">
-        <strong>Code - Icons &amp; Resources</strong></span></a>: why addons should not ship compiled Qt resources.</li>
+        <strong>Code - Icons &amp; Resources</strong></span></a>: how to load addon icons.</li>
 <li><a
   href="/Website/de/dev/academy/guides/log/"
   class="internal-tooltip">Logging &amp; console<span class="tooltip">
-        <strong>Code - Logging &amp; Console</strong></span></a>: when to use <code>QMessageBox</code> versus the Report view.</li>
+        <strong>Code - Logging &amp; Console</strong><span>Send diagnostics and user notifications through the FreeCAD console.</span></span></a>: when to use <code>QMessageBox</code> versus the Report view.</li>
 <li><a
   href="/Website/de/dev/academy/guides/translate/"
   class="internal-tooltip">Translations<span class="tooltip">
@@ -870,9 +879,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

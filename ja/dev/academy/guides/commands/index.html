@@ -47,8 +47,8 @@
     name="description"
     content="あなた自身の自由でオープンソースのパラメトリックモデラー"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/ja/dev/academy/guides/commands/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -507,7 +507,14 @@
       </tr>
   </tbody>
 </table>
-<p>A command missing <code>GetResources</code> will technically still be registered, but it cannot be placed into a menu or toolbar because FreeCAD will have no label to display. In practice, every command class should provide a <code>GetResources</code> method.</p>
+<p>Every command class should provide a <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Command.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>GetResources</code> method<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> that returns a dictionary.</p>
 <h3
   id="cmdtype">
   <a class="heading-anchor"
@@ -518,7 +525,7 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a><code>CmdType</code></h3><p>An optional string in <code>GetResources()</code> declaring what the command changes. FreeCAD uses the declaration to decide whether the command stays available while a <em>task dialog</em> is open.</p>
-<p>Five values are recognized:</p>
+<p>The following values are recognized for a single command:</p>
 <table>
   <thead>
       <tr>
@@ -757,7 +764,7 @@
 <li><a
   href="/Website/ja/dev/academy/guides/log/"
   class="internal-tooltip">Logging &amp; console<span class="tooltip">
-        <strong>Code - Logging &amp; Console</strong></span></a>: how to report progress or errors from <code>Activated</code>.</li>
+        <strong>Code - Logging &amp; Console</strong><span>Send diagnostics and user notifications through the FreeCAD console.</span></span></a>: how to report progress or errors from <code>Activated</code>.</li>
 </ul>
 </div><footer class="single-footer">
     <nav class="pagination"><a
@@ -1009,9 +1016,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

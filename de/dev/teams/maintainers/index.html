@@ -47,8 +47,8 @@
     name="description"
     content="Guidelines for Maintainers regarding code review and merge procedures."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/de/dev/teams/maintainers/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-12-04T12:02:30+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>12 Minuten</span></div></section><nav class="toc">
+  </svg>8 Minuten</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -286,7 +286,7 @@
                 href="/Website/de/dev/teams/code-group/">Code Quality Working Group (CQWG)</a>
             </li><li>
               <a
-                href="/Website/de/dev/teams/addons-group/">Addons Coordinators</a>
+                href="/Website/de/dev/teams/addons-group/">Addon coordination</a>
             </li><li>
               <a
                 href="/Website/de/dev/teams/git/">Git and Github</a>
@@ -306,11 +306,10 @@
         <li><a href="#the-current-team-of-maintainers">The Current Team of Maintainers</a>
           <ul>
             <li><a href="#maintainers">Maintainers</a></li>
-            <li><a href="#admins">Admins</a></li>
+            <li><a href="#admins">Project administrators</a></li>
           </ul>
         </li>
         <li><a href="#the-role-of-a-maintainer">The Role of a Maintainer</a></li>
-        <li><a href="#contributing-document">Contributing document</a></li>
         <li><a href="#maintainer-duties">Maintainer Duties</a>
           <ul>
             <li><a href="#working-with-the-release-manager">Working with the release manager</a></li>
@@ -318,14 +317,12 @@
         </li>
         <li><a href="#code-review-process">Code Review Process</a>
           <ul>
-            <li><a href="#when-is-it-good-enough">When is it &ldquo;good enough&rdquo;?</a></li>
-            <li><a href="#review-of-code-styleformatting">Review of code style/formatting</a></li>
             <li><a href="#when-in-doubt">When in doubt</a></li>
           </ul>
         </li>
         <li><a href="#onboarding-new-contributors">Onboarding new Contributors</a>
           <ul>
-            <li><a href="#first-time-contributors-require-the-ci-workflow-to-be-started-manually">First time contributors require the CI workflow to be started manually</a></li>
+            <li><a href="#first-time-contributors">First time contributors</a></li>
           </ul>
         </li>
         <li><a href="#merge-process">Merge Process</a></li>
@@ -349,8 +346,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><p>The most important Team in FreeCAD development is the <strong>Maintainers Team</strong>.</p>
-<p>Several working groups assist the maintainers by focusing on key areas. While these groups do not have formal oversight of the FreeCAD code base, the maintainers frequently ask them to review Pull Requests and may defer to the working groups for expert opinion. The working groups are self-governing and generally open to contributors. The <a
+  </svg></a></p></blockquote></figure><p>Several <a
+  href="https://github.com/FreeCAD/FreeCAD-Enhancement-Proposals/blob/master/FEPs/FEP-0008-project-group-structure/README.md"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">working groups<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> assist the maintainers by focusing on key areas. While these groups do not have formal oversight of the FreeCAD code base, the maintainers frequently ask them to review Pull Requests and may defer to the working groups for expert opinion. The working groups are self-governing and generally open to contributors. The <a
   href="https://github.com/FreeCAD/Meetings"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Meetings repository<svg
     class="icon external"
@@ -367,8 +370,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>The Current Team of Maintainers</h2><p>This is the list of <strong>current</strong> maintainers &amp; admins.</p>
-<h3
+  </svg></a>The Current Team of Maintainers</h2><h3
   id="maintainers">
   <a class="heading-anchor"
     href="#maintainers"
@@ -377,195 +379,40 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Maintainers</h3><p><code>Adrián Insaurralde Avalos</code> <a
-  href="https://github.com/adrianinsaval"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=19302"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
+  </svg></a>Maintainers</h3><p>Anyone can ask for a maintainer&rsquo;s review on a public issue or pull request. <a
+  href="https://github.com/orgs/FreeCAD/teams/maintainers"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD Maintainers team<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></p>
-<p><code>Benjamin Nauck</code> <a
-  href="https://github.com/hyarion"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=34430"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
-<p><code>Billy Huddleston</code> <a
-  href="https://github.com/Connor9220"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=53853"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
-<p><code>Kacper Donat</code> <a
-  href="https://github.com/kadet1090"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=60296"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
-<p><code>Louis Gombert</code> <a
-  href="https://github.com/Lgt2x"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=85993"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
-<p><code>Pieter Hijma</code> <a
-  href="https://github.com/pieterhijma"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=49078"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
-<p><code>Roy-043</code> <a
-  href="https://github.com/Roy-043"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=22936"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
-<p><code>WandererFan</code> <a
-  href="https://github.com/WandererFan"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=1375"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
+<ul class="team-members"><li><a href="https://github.com/adrianinsaval">@adrianinsaval</a></li><li><a href="https://github.com/chennes">@chennes</a></li><li><a href="https://github.com/Connor9220">@Connor9220</a></li><li><a href="https://github.com/FEA-eng">@FEA-eng</a></li><li><a href="https://github.com/hyarion">@hyarion</a></li><li><a href="https://github.com/jriegel">@jriegel</a></li><li><a href="https://github.com/kadet1090">@kadet1090</a></li><li><a href="https://github.com/Lgt2x">@Lgt2x</a></li><li><a href="https://github.com/luzpaz">@luzpaz</a></li><li><a href="https://github.com/marioalexis84">@marioalexis84</a></li><li><a href="https://github.com/maxwxyz">@maxwxyz</a></li><li><a href="https://github.com/pieterhijma">@pieterhijma</a></li><li><a href="https://github.com/Roy-043">@Roy-043</a></li><li><a href="https://github.com/sliptonic">@sliptonic</a></li><li><a href="https://github.com/WandererFan">@WandererFan</a></li><li><a href="https://github.com/wwmayer">@wwmayer</a></li></ul>
 <h3
   id="admins">
   <a class="heading-anchor"
     href="#admins"
-    title="Admins"><svg
+    title="Project administrators"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Admins</h3><p><code>Brad Collette</code> <a
-  href="https://github.com/sliptonic"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
+  </svg></a>Project administrators</h3><p>Project administrators are the owners of the FreeCAD GitHub organization. <a
+  href="https://github.com/orgs/FreeCAD/people?query=role%3Aowner"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Organization owners on GitHub<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=708"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
-<p><code>Chris Hennes</code> <a
-  href="https://github.com/chennes"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=11959"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
+  </svg></a> · <a
+  href="https://fpa.freecad.org/handbook/process/source_code_access.html"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FPA source code access procedure<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></p>
-<p><code>Werner Mayer</code> <a
-  href="https://github.com/wwmayer"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=69"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
-<p><code>Yorik van Havre</code> <a
-  href="https://github.com/yorikvanhavre"
-  class="external-link" title="GitHub" target="_blank" rel="external noreferrer nofollow">GitHub<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> <a
-  href="https://forum.freecad.org/memberlist.php?mode=viewprofile&amp;u=68"
-  class="external-link" title="Forum" target="_blank" rel="external noreferrer nofollow">Forum<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p>
+<ul class="team-members"><li><a href="https://github.com/chennes">@chennes</a></li><li><a href="https://github.com/jriegel">@jriegel</a></li><li><a href="https://github.com/kkremitzki">@kkremitzki</a></li><li><a href="https://github.com/sliptonic">@sliptonic</a></li><li><a href="https://github.com/wwmayer">@wwmayer</a></li><li><a href="https://github.com/yorikvanhavre">@yorikvanhavre</a></li></ul>
 <h2
   id="the-role-of-a-maintainer">
   <a class="heading-anchor"
@@ -576,23 +423,13 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>The Role of a Maintainer</h2><p>The maintainers group has the ultimate responsibility for determining which contributions are accepted into the FreeCAD source. To perform their duty, maintainers have elevated permission. Maintainers use this authority within the scope and process outlined by the <a
-  href="https://github.com/freecad/freecad/blob/master/CONTRIBUTING.md"
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md"
   class="external-link" target="_blank" rel="external noreferrer nofollow">CONTRIBUTING<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a> document.</p>
-<h2
-  id="contributing-document">
-  <a class="heading-anchor"
-    href="#contributing-document"
-    title="Contributing document"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Contributing document</h2><p>This document describes the expected process to go from an Issue to a merged piece of code. All Maintainers should be familiar with this document, and work to follow the process that it outlines. In particular, once an Issue has an agreed-upon solution path, then a PR that conforms to that path should be merged without further debate about the merits of the solution: code review focuses solely on whether the PR does indeed follow the agreed-upon path, and on identifying major defects in the code. Minor defects may be included in the review process, but should not prevent the PR from being merged in a timely manner.</p>
 <h2
   id="maintainer-duties">
   <a class="heading-anchor"
@@ -608,7 +445,7 @@
 <p>They participate in Issue discussions to help clarify the Issue and guide the discussion towards a viable solution path. This includes refining, splitting, closing duplicates, and ensuring that all discussion participants are professional, inclusive, and working towards a common goal of improving FreeCAD.</p>
 </li>
 <li>
-<p>Once an Issue has been identified and agreed upon and a PR has been submitted to resolve it, Maintainers participate in the PR discussion to move it towards merge as quickly as possible.  This includes reviewing the code to identify major defects and conflicts with FreeCAD&rsquo;s coding guidelines. Maintainers also work to further the conversation around the PR by clarifying open questions, involving others, and drawing attention to critical concerns. If the PR is by a new Contributor, Maintainers work to onboard that Contributor, ensuring they understand the pocess, feel welcome, and recieve the mentorship they need to succeed.</p>
+<p>Once an Issue has been identified and agreed upon and a PR has been submitted to resolve it, Maintainers participate in the PR discussion to move it towards merge as quickly as possible.  This includes reviewing the code to identify major defects and conflicts with FreeCAD&rsquo;s coding guidelines. Maintainers also work to further the conversation around the PR by clarifying open questions, involving others, and drawing attention to critical concerns. If the PR is by a new Contributor, Maintainers work to onboard that Contributor, ensuring they understand the process, feel welcome, and receive the mentorship they need to succeed.</p>
 </li>
 </ul>
 <p>All open PRs should have at least one maintainer identified in the &lsquo;Assignees&rsquo; field.  PRs should not be assigned to a maintainer. Instead, maintainers should self-assign PRs. If a PR does not have an assigned maintainer in a reasonable time, the author may comment and ask for a maintainer.</p>
@@ -637,64 +474,29 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Code Review Process</h2><p>Anyone who wishes to participate in the code review process may do so, but all participants should strive to uphold the tenets of CONTRIBUTING &ndash; Maintainers are responsible for guiding the review process, and should assist in keeping the discussions on-task. Important qualities to evaluate during a code review are:</p>
-<ol>
-<li>
-<p>Does the coded solution conform to the agreed-upon path in the Issue that the PR addresses?</p>
-</li>
-<li>
-<p>Does the code compile on all platforms?</p>
-</li>
-<li>
-<p>Does the code pass the CI test suite?</p>
-</li>
-<li>
-<p>Does the code include new tests to validate its functionality? Note that we do not have a firm requirement that tests be provided, but we should strive to do so when possible.</p>
-</li>
-<li>
-<p>Is the code written in a reasonably easy-to-understand manner, following modern best-practices for the language it is written in? Not all &ldquo;best practices&rdquo; violations represent major defects, but care should be taken to guide Contributors toward submitting the best code they can. Merging code with minor best-practices defects and advising Contributors to address those defects in follow-on PRs is the encouraged workflow.</p>
-</li>
-<li>
-<p>Are the commits well-structured, with clear commit messages following the guidelines outlined in CONTRIBUTING?</p>
-</li>
-<li>
-<p>Are there any copyright issues that must be addressed? (e.g. use of logos or graphics from other organizations, code copied from other projects, etc.) Any copyrighted content (logos, graphics, code, etc.) included in FreeCAD must have a compatible license, and should have clear permission for us to use it. Of course, it must also be used in a way that&rsquo;s beneficial to FreeCAD&rsquo;s users.</p>
-</li>
-</ol>
-<h3
-  id="when-is-it-good-enough">
-  <a class="heading-anchor"
-    href="#when-is-it-good-enough"
-    title="When is it &ldquo;good enough&rdquo;?"><svg
-    class="icon hash"
+  </svg></a>Code Review Process</h2><p>Anyone who wishes to participate in the code review process may do so, but all participants should strive to uphold the tenets of CONTRIBUTING &ndash; Maintainers are responsible for guiding the review process, and should assist in keeping the discussions on-task.</p>
+<p><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/reviewing-changes.md"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Reviewing changes<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>When is it &ldquo;good enough&rdquo;?</h3><p>The most difficult (and divisive) judgement call a Maintainer must make is, when is imperfect code good enough to merge anyway? In any signficant block of code, it&rsquo;s nearly always possible to identify items that could be improved upon. A Maintainer must decide when it is appropriate to merge code, even if they feel that improvements can be made to it. The judgement rests on several criteria:</p>
-<ol>
-<li>
-<p>Does the PR fix an important bug? If it does, then getting the fix into the codebase quickly <em>may</em> take precedence over any other factor.</p>
-</li>
-<li>
-<p>Is the code blatantly bad by modern software development standards? For example, in C++, does the code use C-style loops, raw pointers, unmanaged memory allocations, etc.? In Python does it eschew PEP8 coding conventions, use ranges in for loops for simple array access, or fail to handle UTF-8 string conversions? If so, the &ldquo;code smell&rdquo; may be so bad that it should not be included, even if it does solve some problem. The infinite-horizon maintainability of the codebase is more important that the immediate fix at hand.</p>
-</li>
-<li>
-<p>Is the developer new to FreeCAD? If so, Maintainers should be particularly aware that Open Source development is a new experience for those just joining us, and the encouragement of having a PR merged with suggestions for future improvements may be worth the short-term hassle of managing a multi-PR workflow.</p>
-</li>
-<li>
-<p>Is the developer combative, or resistant to even simple change suggestions? Community-building is a critically important part of Open Source software development, and occasionally that means actively resisting destructive contributors.</p>
-</li>
-</ol>
-<h3
-  id="review-of-code-styleformatting">
-  <a class="heading-anchor"
-    href="#review-of-code-styleformatting"
-    title="Review of code style/formatting"><svg
-    class="icon hash"
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/testing-and-validation.md"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Testing and validation<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Review of code style/formatting</h3><p>FreeCAD is in a transitional period: eventually we expect all code to be formatted by automated code styling tools via a pre-commit hook. However, this transition is not yet complete. Until it is, as a best practice developers should work to eliminate any code formatting changes except in code they are actually changing (that is, they should not apply automatic code formatting across an entire file where they are only changing a few lines). Maintainers should err on the side of forgiveness in the event of inadvertent code format changes: if it&rsquo;s straightforward to remove the superfluous changes then it should be done, but a PR should not be rejected for simple formatting issues.</p>
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md#5-contribution-requirements"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Contribution requirements<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
 <h3
   id="when-in-doubt">
   <a class="heading-anchor"
@@ -716,7 +518,7 @@
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Onboarding new Contributors</h2><p>People choose to contribute their time and talents to the FreeCAD project for a variety of reasons: these reasons may or may not align with the strategic goals of the project. When possible, new Contributors should be steered towards projects that address pre-existing Issues, and/or that make progress towards specific Roadmap items. That said, many times a new Contributor develops code to solve a specific problem that they personally encountered when using FreeCAD, and those contributions can still be valuable, even if the Issue is created <em>after</em> the PR.</p>
 <p>Without mentorship from others in the community, code contributions from new Contributors can fail to meet community guidelines and expectations. &ldquo;Onboarding&rdquo; is the process of guiding new Contributors through the process that we expect all developers to follow. This process is often foreign to those who have not participated in large open-source projects before, and if care isn&rsquo;t taken can seem too onerous or off-putting to be worth their time investment.</p>
-<p>There is no one-size-fits-all solution to Maintainer-Contributor relations: different human beings react to these interactions in different ways. What may be &ldquo;terse and confrontational&rdquo; to one Contributor is &ldquo;consise and focused&rdquo; to another. This difficulty is compounded by language differences in our highly international community of developers. Therefore, this document can only offer the following general guidelines:</p>
+<p>There is no one-size-fits-all solution to Maintainer-Contributor relations: different human beings react to these interactions in different ways. What may be &ldquo;terse and confrontational&rdquo; to one Contributor is &ldquo;concise and focused&rdquo; to another. This difficulty is compounded by language differences in our highly international community of developers. Therefore, this document can only offer the following general guidelines:</p>
 <ol>
 <li>
 <p><strong>Assume good intentions.</strong> The vast majority of code submitted by new developers is intended to solve a specific problem, and represents a time investment into the FreeCAD project that is already above and beyond what most people can contribute. We are right to be grateful for their contribution, even if it needs work before it is ready to merge.</p>
@@ -732,15 +534,22 @@
 </li>
 </ol>
 <h3
-  id="first-time-contributors-require-the-ci-workflow-to-be-started-manually">
+  id="first-time-contributors">
   <a class="heading-anchor"
-    href="#first-time-contributors-require-the-ci-workflow-to-be-started-manually"
-    title="First time contributors require the CI workflow to be started manually"><svg
+    href="#first-time-contributors"
+    title="First time contributors"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>First time contributors require the CI workflow to be started manually</h3><p>The Github CI/CD pipepline will execute for any PR that is created unless the PR comes from a first-time. This is intentional and allow is meant to catch bad actors attempting to slip malicious code into the CI process.  When a PR requires the workflow to be started manually, take extra time to evaluate the PR and ensure that any change to the CI system is expected and desirable.</p>
+  </svg></a>First time contributors</h3><p><a
+  href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Approving workflow runs from forks<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
 <h2
   id="merge-process">
   <a class="heading-anchor"
@@ -750,7 +559,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Merge Process</h2><p>When possible Maintainers should use the web-based PR merge system on GitHub to avoid potential git errors and to maintain process consistency. There are three merge strategies available:</p>
+  </svg></a>Merge Process</h2><p>Maintainers must use <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md#6-process"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">GitHub’s pull request interface<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> to accept or reject a pull request. There are three merge strategies available:</p>
 <ol>
 <li>
 <p>Create a merge commit. This has the advantage of preserving the cryptographic commit signature of the individual commits created by the Contributor, if included. It demonstrates the history of the process clearly, and provides links back to the original Pull Request automatically. However, it creates one extra commit per PR, and for very small single-commit PRs may needlessly pollute the project&rsquo;s commit history. Nevertheless, this should be considered the default merge strategy.</p>
@@ -771,9 +587,10 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Merge Meetings</h2><p>Every Monday, FreeCAD maintainers meet on a Jitsi call for an hour to go through the list of open pull requests and apply the ones that are ready for merging. The recurring event is <a
+  </svg></a>Merge Meetings</h2><p>FreeCAD maintainers meet to go through the list of open pull requests and apply the ones that are ready for merging. The recurring event is <a
   href="/Website/de/community/calendar/"
-  class="internal-tooltip">available in the FreeCAD calendar</a>.</p>
+  class="internal-tooltip">available in the FreeCAD calendar<span class="tooltip">
+        <strong>Calendar</strong><span>Browse all scheduled happenings.</span></span></a>.</p>
 <p>The call moderator opens the list of all open PRs, then the team of moderators goes through them in reverse chronological order: they look at submitted patches, discuss whether further changes need to happen, and collectively reach decision on merging or postponing the merge.</p>
 <p>During release stabilization, use the manually ordered release priority view. Start with blockers and their fixes, then regression fixes, approved PRs and other bug fixes. Coordinate backports and late changes with the release manager. <a
   href="https://github.com/orgs/FreeCAD/projects/40/views/11"
@@ -800,7 +617,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Reverting</h2><p>Under almost no circumstances should a Maintainer revert something that they did not themselves merge. If a serious issue is identified with a commit, the committing Maintainer and original Contributor should be notified by either commenting on the original Pull Request, commenting on the commits themselves, or (preferably) by creating a new GitHub Issue and mentioning them in it. It is expected that despite our best efforts, occasionally the master branch will fail to compile on some platforms, that serious unintended feature regressions will occur, etc. None of these things constitute a reason to revert the commit without discussion.</p>
+  </svg></a>Reverting</h2><p>Under almost no circumstances should a Maintainer revert something that they did not themselves merge. If a serious issue is identified with a commit, the committing Maintainer and original Contributor should be notified by either commenting on the original Pull Request, commenting on the commits themselves, or (preferably) by creating a new GitHub Issue and mentioning them in it. It is expected that despite our best efforts, occasionally the main branch will fail to compile on some platforms, that serious unintended feature regressions will occur, etc. None of these things constitute a reason to revert the commit without discussion.</p>
 <p>In cases where the committing Maintainer and/or original Contributor cannot be reached in a timely manner, and the bug results in the risk of serious data loss, the commit may be reverted if several Maintainers discuss it and determine that is the best course of action. Under no circumstances should a commit or PR be reverted unilaterally.</p>
 </div><footer class="single-footer">
     <nav class="pagination"><a
@@ -1052,9 +869,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-12-04
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/bafc1cb3500e23d9c50ac0582f9377d786f4bb16">bafc1cb350<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
@@ -1065,10 +882,6 @@
     src="/Website/js/chroma.min.842573af8008a7246a70331c3c4b782f52a0cf1996a73da7671c3f342987bb46.js"
     type="text/javascript"
     defer integrity="sha256-hCVzr4AIpyRqcDMcPEt4L1KgzxmWpz2nZxw/NCmHu0Y=" crossorigin="anonymous">
-  </script><script
-    src="/Website/js/de/copy.min.ce482923bd28ee86b91e2de37a7cd711f1df682c7518f02d717f97e8029a1f32.js"
-    type="text/javascript"
-    defer integrity="sha256-zkgpI70o7oa5Hi3jenzXEfHfaCx1GPAtcX&#43;X6AKaHzI=" crossorigin="anonymous">
   </script><script
     src="/Website/js/toc.min.5a299bdad6ec07b3eb9654a70e505a32e3cdba2d571221cb928e1e55cbf22eb0.js"
     type="text/javascript"

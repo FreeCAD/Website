@@ -47,8 +47,8 @@
     name="description"
     content="Twój własny program do parametrycznego modelowania wolne i otwarte"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/pl/dev/academy/demos/workbench-demo/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -408,7 +408,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a><code>freecad/MinimalWorkbench/__init__.py</code></h3><p>Nearly empty. It only has to exist so that <code>freecad/MinimalWorkbench/</code> is treated as a proper Python package (as opposed to the enclosing <code>freecad/</code>, which is intentionally <em>not</em> a package).</p>
+  </svg></a><code>freecad/MinimalWorkbench/__init__.py</code></h3><p>Nearly empty. It only has to exist so that <code>freecad/MinimalWorkbench/</code> is treated as a proper Python package within the shared <code>freecad</code> namespace package.</p>
 <p>Source: <a
   href="/Website/dev/academy/demos/workbench-demo/Source/freecad/MinimalWorkbench/__init__.py"
   class="internal-tooltip"><code>__init__.py</code></a></p>
@@ -427,8 +427,8 @@
 <li>Sets <code>MenuText</code>, <code>ToolTip</code>, and <code>Icon</code> (what the user sees in the Workbench selector). Note that in a &ldquo;real&rdquo; addon we encourage <a
   href="/Website/pl/dev/academy/guides/translate/"
   class="internal-tooltip">translating these strings</a>. The <code>Icon</code> attribute must be an absolute path resolved at class-definition time, so the file computes it from <code>__file__</code> rather than relying on a later <code>addIconPath</code> call.</li>
-<li>Defines <code>Initialize()</code>, which imports the <code>Commands</code> module (whose import side-effect is registering the command) and appends the command to a toolbar and menu.</li>
-<li>Returns <code>&quot;Gui::PythonWorkbench&quot;</code> from <code>GetClassName()</code>, which is required for Python workbenches. Do not modify that return string!</li>
+<li>Defines <code>Initialize()</code>, which imports the <code>commands</code> module (whose import side-effect is registering the command) and appends the command to a toolbar and menu.</li>
+<li>Returns <code>&quot;Gui::PythonWorkbench&quot;</code> from <code>GetClassName()</code>, the default for Python workbenches.</li>
 <li>Registers the workbench instance via <code>FreeCADGui.addWorkbench()</code>.</li>
 </ul>
 <p>Source: <a
@@ -465,9 +465,9 @@
   </svg></a>Trying it out</h2><ol>
 <li>Install the addon by downloading <a
   href="/Website/dev/academy/demos/workbench-demo/MinimalWorkbench.zip"
-  class="internal-tooltip"><code>MinimalWorkbench.zip</code></a> and extracting it into your FreeCAD user <code>Mod/</code> directory. To install from source instead, or to symlink for live edits, follow <a
+  class="internal-tooltip"><code>MinimalWorkbench.zip</code></a> and extracting it into your FreeCAD user <code>Mod/</code> directory. For live edits, extract the ZIP into your working directory and <a
   href="/Website/pl/dev/academy/guides/install/"
-  class="internal-tooltip">Installing your addon locally</a>.</li>
+  class="internal-tooltip">symlink the extracted addon</a> into <code>Mod/</code>.</li>
 <li>Start FreeCAD. &ldquo;Minimal&rdquo; should appear in the Workbench selector.</li>
 <li>Switch to the Minimal workbench. A single-button &ldquo;Minimal&rdquo; toolbar appears. Click it, and &ldquo;Hello from the Minimal workbench!&rdquo; will appear in the Report view.</li>
 </ol>
@@ -741,9 +741,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

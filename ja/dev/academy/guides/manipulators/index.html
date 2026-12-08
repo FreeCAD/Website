@@ -47,8 +47,8 @@
     name="description"
     content="あなた自身の自由でオープンソースのパラメトリックモデラー"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/ja/dev/academy/guides/manipulators/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>11 分</span></div></section><nav class="toc">
+  </svg>10 分</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -371,8 +371,8 @@
         <li><a href="#modifycontextmenurecipient"><code>modifyContextMenu(recipient)</code></a></li>
         <li><a href="#modifydockwindows"><code>modifyDockWindows()</code></a></li>
         <li><a href="#creating-a-new-toolbar">Creating a new toolbar</a></li>
-        <li><a href="#scoping-to-one-workbench">Scoping to one workbench</a></li>
-        <li><a href="#toolbars-that-appear-only-in-edit-mode">Toolbars that appear only in edit mode</a>
+        <li><a href="#scoping">Scoping to one workbench</a></li>
+        <li><a href="#edit-mode">Toolbars that appear only in edit mode</a>
           <ul>
             <li><a href="#driving-visibility-from-a-document-observer">Driving visibility from a document observer</a></li>
           </ul>
@@ -463,11 +463,18 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>When manipulators run</h2><p>Every registered manipulator runs on <strong>every workbench activation</strong> (<em>not</em> e.g. once at startup, or only for your own workbench). For example, switching from Part to Sketcher and back runs your manipulator three times, and the toolbar and menu trees it edits are rebuilt from scratch each time.</p>
+  </svg></a>When manipulators run</h2><p>Toolbar and menu bar manipulators run on <strong>workbench activation</strong>. Context menu manipulators run when FreeCAD prepares a context menu. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Workbench.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">workbench implementation<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <p>This leads to three guidelines about how manipulator methods should be written:</p>
 <ul>
-<li><strong>Keep them cheap.</strong> They are instantiated directly in the path of a user action that should feel instant.</li>
-<li><strong>They must determine for themselves which workbench they are being called for.</strong> Nothing is passed in; see <a
+<li><strong>Keep them cheap.</strong> Their methods run directly in the path of a user action that should feel instant.</li>
+<li><strong>They must determine for themselves which workbench they are being called for.</strong> Toolbar and menu bar callbacks receive no workbench argument. See <a
   href="/Website/ja/dev/academy/guides/manipulators/#scoping"
   class="internal-tooltip hash-link"><svg
     class="icon hash"
@@ -475,7 +482,14 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg>Scoping to one workbench</a> below.</li>
-<li><strong>Failures are not reported.</strong> FreeCAD catches any exception a manipulator method raises, reports it to the Report view, and carries on with the activation. Your toolbar quietly fails to appear rather than breaking FreeCAD, which is good for users, but unhelpful for <em>you</em>. Check the Report view when a manipulator seems to do nothing.</li>
+<li><strong>Check the Report view.</strong> <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/WorkbenchManipulatorPython.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD catches<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> any exception a manipulator method raises, reports it to the Report view, and carries on with the activation. Your toolbar quietly fails to appear rather than breaking FreeCAD, which is good for users, but unhelpful for <em>you</em>. Check the Report view when a manipulator seems to do nothing.</li>
 </ul>
 <h2
   id="return-values">
@@ -650,9 +664,9 @@
 </span></span><span class="line"><span class="cl">    <span class="p">]</span></span></span></code></pre></div></div><p>The first dictionary creates the toolbar. The rest fill it, and <strong>must come afterwards</strong>: the toolbar has to exist as a named child before a lookup can find it. Reversing the order produces no error and no toolbar.</p>
 <p>The new toolbar behaves in every respect like a core one. It is visible by default, it gets an entry in the toolbar visibility menu, and the user can move, hide, or restore it normally.</p>
 <h2
-  id="scoping-to-one-workbench">
+  id="scoping">
   <a class="heading-anchor"
-    href="#scoping-to-one-workbench"
+    href="#scoping"
     title="Scoping to one workbench"><svg
     class="icon hash"
     aria-hidden="true"
@@ -705,9 +719,9 @@
 </span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">[]</span>
 </span></span><span class="line"><span class="cl">    <span class="o">...</span></span></span></code></pre></div></div><p>Returning an empty list for other workbenches gives exactly the behavior core workbenches get: the toolbar object persists but is hidden, and its entry in the visibility menu is hidden with it.</p>
 <h2
-  id="toolbars-that-appear-only-in-edit-mode">
+  id="edit-mode">
   <a class="heading-anchor"
-    href="#toolbars-that-appear-only-in-edit-mode"
+    href="#edit-mode"
     title="Toolbars that appear only in edit mode"><svg
     class="icon hash"
     aria-hidden="true"
@@ -1092,9 +1106,9 @@ A manipulator alone cannot express &ldquo;hidden unless editing&rdquo;. Adding y
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

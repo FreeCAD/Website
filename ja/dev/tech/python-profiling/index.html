@@ -47,8 +47,8 @@
     name="description"
     content="How to profile Python code."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/ja/dev/tech/python-profiling/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -419,10 +419,17 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></li>
-<li>raw: outputs raw function calls in text format</li>
+<li>raw: outputs sampled stacks in text format</li>
 <li>chrometrace: outputs a file that can be opened in Chrome-based browsers by entering <code>chrome://tracing</code> in the address bar.</li>
 </ul>
-<p>On Linux and Mac, if you get a permission error running <code>py-spy</code>, you need to use <code>sudo</code> to run it, e.g. <code>sudo py-spy record ...</code>. This is because it works by reading memory from a different Python process, which might be blocked by the operating system for security reasons.</p>
+<p>On Linux and Mac, if you get a permission error running <code>py-spy</code>, see the upstream platform notes. It works by reading memory from a different process, which might be blocked by the operating system. <a
+  href="https://github.com/benfred/py-spy#when-do-you-need-to-run-as-sudo"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">py-spy installation and permissions<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
 <p>After the profiler starts, run the action that executes the code you want to profile, e.g. confirm the task panel dialog. When done, you may either wait for the configured duration to elapse, or press CTRL+C to quit and write the output file.</p>
 <p>Below are example outputs from the profiler.</p>
 <figure class="image"><button
@@ -752,9 +759,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

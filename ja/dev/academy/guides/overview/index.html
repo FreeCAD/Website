@@ -47,8 +47,8 @@
     name="description"
     content="あなた自身の自由でオープンソースのパラメトリックモデラー"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/ja/dev/academy/guides/overview/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>3 分</span></div></section><nav class="toc">
+  </svg>2 分</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -449,38 +449,21 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Supported Markdown</h2><p>Regardless of whether you use README.md or Overview.md as the Addon Manager&rsquo;s source, note that it does <em>not</em> support the complete set of language features that sites like GitHub do. It uses Qt&rsquo;s Markdown parser, which supports the following Markdown elements:</p>
-<ul>
-<li>Headings: <code>#</code> through <code>######</code>.</li>
-<li>Paragraphs and line breaks (two trailing spaces, or a backslash before the newline, for a hard break).</li>
-<li>Emphasis: <code>*italic*</code>, <code>_italic_</code>, <code>**bold**</code>, <code>__bold__</code>.</li>
-<li>Inline code with backticks.</li>
-<li>Fenced code blocks (triple backticks) and indented code blocks (four leading spaces). Syntax highlighting inside code blocks is not applied.</li>
-<li>Hyperlinks: <code>[text](url)</code> and reference-style <code>[text][ref]</code> plus <code>[ref]: url</code> definitions.</li>
-<li>Images: <code>![alt](path-or-url)</code>.</li>
-<li>Unordered lists (<code>-</code> or <code>*</code>) and ordered lists (<code>1.</code>, <code>2.</code>), with nesting.</li>
-<li>Blockquotes (<code>&gt;</code>).</li>
-<li>Horizontal rules (<code>---</code> or <code>***</code>).</li>
-<li>Basic tables in GitHub-flavored syntax.</li>
-</ul>
-<p>Features the Qt parser does <em>not</em> handle reliably or at all: task lists (<code>- [ ]</code>), strikethrough, footnotes, definition lists, math expressions, and most other extended GitHub-flavored Markdown. If a piece of formatting matters, test it in the Addon Manager before relying on it.</p>
-<p>It also supports a <em>very</em> limited subset of HTML elements: their use is discouraged, prefer Markdown whenever possible to ensure the best rendering (and best readability when viewing the raw text data).</p>
-<ul>
-<li>Block: <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;center&gt;</code></li>
-<li>Headings: <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code></li>
-<li>Inline: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;u&gt;</code>, <code>&lt;s&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;small&gt;</code>, <code>&lt;big&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;tt&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code></li>
-<li>Lists: <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></li>
-<li>Tables: <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></li>
-<li>Media: <code>&lt;img&gt;</code></li>
-</ul>
-<p>Notably absent: <code>&lt;script&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;form&gt;</code> and any of its input controls, <code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code>, modern semantic tags such as <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;nav&gt;</code>, and most CSS beyond inline <code>style=&quot;...&quot;</code> attributes. The full reference is in Qt&rsquo;s <a
+  </svg></a>Supported Markdown</h2><p>Regardless of whether you use README.md or Overview.md as the Addon Manager&rsquo;s source, note that it does <em>not</em> support the complete set of language features that sites like GitHub do. See the <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/Widgets/addonmanager_widget_readme_browser.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager overview browser<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and Qt&rsquo;s <a
   href="https://doc.qt.io/qt-6/richtext-html-subset.html"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Supported HTML Subset<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> documentation.</p>
+  </svg></a>.</p>
 <h2
   id="recommended-structure">
   <a class="heading-anchor"
@@ -741,9 +724,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

@@ -47,8 +47,8 @@
     name="description"
     content="How to handle, retrieve and update user preferences."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/de/dev/tech/preferences/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -344,15 +344,7 @@
     <use href="/Website/svg/file.svg#file"></use>
   </svg>
         <span>Auf dieser Seite</span>
-      </p><nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#see-also">See also</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav></div>
+      </p><nav id="TableOfContents"></nav></div>
 </nav><div class="content"><figure>
   <blockquote class="note"><svg
     class="icon note"
@@ -367,21 +359,35 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><p>The <code>user.cfg</code> XML file contains a hierarchical list of all the preferences used by FreeCAD.</p>
-<p>Each module has its own branch of the hierarchy starting under Preferences/Mod.</p>
+  </svg></a></p></blockquote></figure><p>The <code>user.cfg</code> XML file contains a hierarchical list of the user parameters saved by FreeCAD.</p>
+<p>Workbench preferences commonly have their own branch under <code>BaseApp/Preferences/Mod</code>.</p>
 <p>There are two ways of updating preferences:</p>
 <ul>
 <li>
-<p>the Tools &gt; Edit parameters menu entry</p>
+<p>the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Dialogs/DlgParameterImp.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Tools → Edit Parameters<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> menu entry</p>
 <ul>
 <li>this is a general purpose preference editor that can change any parameter in the hierarchy. This editor does not perform any validation or suggest valid values.</li>
 </ul>
 </li>
 <li>
-<p>custom preference dialogs</p>
+<p><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Dialogs/DlgPreferencesImp.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">custom preference dialogs<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
 <ul>
 <li><a
-  href="https://github.com/freecad/freecad/blob/master/src/Mod/Part/Gui/DlgSettingsGeneral.cpp"
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/Part/Gui/DlgSettingsGeneral.cpp"
   class="external-link" target="_blank" rel="external noreferrer nofollow">a sample dialog<svg
     class="icon external"
     aria-hidden="true"
@@ -389,19 +395,19 @@
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></li>
 <li>these dialogs use <a
-  href="https://wiki.freecad.org/Compile_on_Windows/en#Qt_Designer_plugin/de"
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/PrefWidgets.h"
   class="external-link" target="_blank" rel="external noreferrer nofollow">custom FreeCAD widgets<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> to update preference values.  Each preference widget has two special properties: prefEntry and prefPath.  prefPath is the identifies the branch of the preference hierarchy and prefEntry identifies the leaf node to be updated.</li>
+  </svg></a> to update preference values.  Each preference widget has two special properties: prefEntry and prefPath.  prefPath identifies the branch of the preference hierarchy and prefEntry identifies the leaf node to be updated.</li>
 <li>two entries are needed in the dialog for each preference value - onSave() in saveSettings and onRestore() in loadSettings().</li>
 </ul>
 </li>
 </ul>
 <p>Preference values are retrieved (and sometimes set) using functions from <a
-  href="https://github.com/freecad/freecad/blob/master/src/Base/Parameter.cpp"
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Base/Parameter.cpp"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Base/Parameter.cpp<svg
     class="icon external"
     aria-hidden="true"
@@ -411,40 +417,21 @@
 <p>Good examples of retrieving parameters can be found in:</p>
 <ul>
 <li>Python: <a
-  href="https://github.com/freecad/freecad/blob/master/src/Mod/Draft/draftutils/utils.py"
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/Draft/draftutils/params.py"
   class="external-link" target="_blank" rel="external noreferrer nofollow">get_param()<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> in /Mod/Draft/draftutils/util.py</li>
+  </svg></a> in <code>draftutils/params.py</code></li>
 <li>C++: <a
-  href="https://github.com/freecad/freecad/blob/master/src/Mod/TechDraw/App/Preferences.cpp"
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/TechDraw/App/Preferences.cpp"
   class="external-link" target="_blank" rel="external noreferrer nofollow">various methods<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a> in /Mod/TechDraw/App/Preferences.cpp</li>
-</ul>
-<h2
-  id="see-also">
-  <a class="heading-anchor"
-    href="#see-also"
-    title="See also"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>See also</h2><ul>
-<li><a
-  href="https://wiki.freecad.org/Preferences_Editor/de"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Preference Editor wiki entry<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
 </ul>
 </div><footer class="single-footer">
     <nav class="pagination"><a
@@ -696,9 +683,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

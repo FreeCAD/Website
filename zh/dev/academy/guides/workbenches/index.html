@@ -47,8 +47,8 @@
     name="description"
     content="你自己的自由开源参数化建模器"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/zh/dev/academy/guides/workbenches/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -457,9 +457,9 @@
 </span></span><span class="line"><span class="cl">└─ freecad/
 </span></span><span class="line"><span class="cl">   └─ MyAddon/
 </span></span><span class="line"><span class="cl">      ├─ __init__.py
-</span></span><span class="line"><span class="cl">      └─ init_gui.py</span></span></code></pre></div></div><p>FreeCAD loads every addon&rsquo;s <code>init_gui.py</code> once at startup, before the user has had a chance to activate any particular workbench. Two consequences:</p>
+</span></span><span class="line"><span class="cl">      └─ init_gui.py</span></span></code></pre></div></div><p>For enabled, compatible addons, FreeCAD loads <code>init_gui.py</code> during GUI startup, before the user has had a chance to activate any particular workbench. Two consequences:</p>
 <ul>
-<li>Module-level code in <code>init_gui.py</code> runs for every user at every FreeCAD launch, whether they ever use your workbench or not. As a best practice this should be kept minimal: class definitions and one registration call.</li>
+<li>Module-level code in <code>init_gui.py</code> runs whether the user activates your workbench or not. As a best practice this should be kept minimal: class definitions and one registration call.</li>
 <li>In the Modern layout the <code>__file__</code> module attribute is available and points at the deployed path. That is the normal way to locate your addon&rsquo;s resources (see <a
   href="/Website/zh/dev/academy/guides/icons/"
   class="internal-tooltip">Icons &amp; resources<span class="tooltip">
@@ -485,10 +485,7 @@
 </span></span><span class="line"><span class="cl">    <span class="n">Icon</span> <span class="o">=</span> <span class="n">_ICON</span>  <span class="c1"># see below</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">Initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="o">...</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">GetClassName</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s2">&#34;Gui::PythonWorkbench&#34;</span></span></span></code></pre></div></div><p>In practice you will set at least <code>MenuText</code>, <code>Icon</code>, <code>Initialize</code>, and <code>GetClassName</code>, but there are several other optional entries, plus of course any custom code for your class itself.</p>
+</span></span><span class="line"><span class="cl">        <span class="o">...</span></span></span></code></pre></div></div><p>In practice you will usually set <code>MenuText</code>, <code>Icon</code>, and <code>Initialize</code>, but there are several other optional entries, plus of course any custom code for your class itself.</p>
 <h3
   id="class-attributes">
   <a class="heading-anchor"
@@ -594,9 +591,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a><code>GetClassName()</code></h3><p>Python workbenches must return the literal string <code>&quot;Gui::PythonWorkbench&quot;</code> from <code>GetClassName</code>. This tells FreeCAD&rsquo;s C++ core that the workbench is implemented in Python:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">GetClassName</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s2">&#34;Gui::PythonWorkbench&#34;</span></span></span></code></pre></div></div><p>Do not change this return value. Changing it will break workbench discovery.</p>
+  </svg></a><code>GetClassName()</code></h3><p>Python workbenches inherit <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>GetClassName</code> from <code>FreeCADGui.Workbench</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>, which returns <code>&quot;Gui::PythonWorkbench&quot;</code>.</p>
 <h2
   id="registering-the-workbench">
   <a class="heading-anchor"
@@ -624,7 +626,14 @@
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;workbench&gt;</span>
 </span></span><span class="line"><span class="cl">        <span class="nt">&lt;classname&gt;</span>MyWorkbench<span class="nt">&lt;/classname&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;/workbench&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/content&gt;</span></span></span></code></pre></div></div><p>FreeCAD uses <code>&lt;classname&gt;</code> to dynamically create your workbench&rsquo;s icon from its <code>Icon</code> attribute. If the name in the manifest does not match the class name in <code>init_gui.py</code>, your workbench will still load, but its icon will not.</p>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/content&gt;</span></span></span></code></pre></div></div><p>Use the registered class name for this field. The legacy directory loader uses it to find an existing workbench and apply its metadata icon. Namespaced addons register their workbench in <code>init_gui.py</code> and can provide its <code>Icon</code> there. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">GUI module loader<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <h2
   id="populating-the-workbench">
   <a class="heading-anchor"
@@ -680,7 +689,7 @@
           </div>
         </figcaption></figure><p><strong><code>self.appendMenu(menu_path, command_names)</code></strong> creates a menu entry. <code>menu_path</code> is either a string (for a top-level menu) or a list of strings (for a submenu path):</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="bp">self</span><span class="o">.</span><span class="n">appendMenu</span><span class="p">(</span><span class="s2">&#34;My Addon&#34;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&#34;MyAddon_BreakThings&#34;</span><span class="p">])</span>
-</span></span><span class="line"><span class="cl"><span class="bp">self</span><span class="o">.</span><span class="n">appendMenu</span><span class="p">([</span><span class="s2">&#34;File&#34;</span><span class="p">,</span> <span class="s2">&#34;Export&#34;</span><span class="p">,</span> <span class="s2">&#34;My formats&#34;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&#34;MyAddon_ExportXYZ&#34;</span><span class="p">])</span></span></span></code></pre></div></div><p>Both methods expect the referenced commands to already be registered by the time they run. Importing your <code>Commands</code> module at the top of <code>Initialize()</code> takes care of that.</p>
+</span></span><span class="line"><span class="cl"><span class="bp">self</span><span class="o">.</span><span class="n">appendMenu</span><span class="p">([</span><span class="s2">&#34;File&#34;</span><span class="p">,</span> <span class="s2">&#34;Export&#34;</span><span class="p">,</span> <span class="s2">&#34;My formats&#34;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&#34;MyAddon_ExportXYZ&#34;</span><span class="p">])</span></span></span></code></pre></div></div><p>Both methods expect the referenced commands to already be registered by the time they run. Importing your <code>commands</code> module at the top of <code>Initialize()</code> takes care of that.</p>
 <h2
   id="keeping-startup-fast">
   <a class="heading-anchor"
@@ -693,7 +702,7 @@
   </svg></a>Keeping startup fast</h2><p>FreeCAD users expect the application to launch quickly, and you can help with that goal. Every module imported at the top of every addon&rsquo;s <code>init_gui.py</code> delays that launch. Rules of thumb:</p>
 <ul>
 <li>In <code>init_gui.py</code> itself, <em>only</em> import what you need to define the class and compute paths: <code>FreeCADGui</code> and the <code>os</code>/<code>sys</code> stdlib. Do not import <code>FreeCAD</code>, <code>numpy</code>, or anything heavy unless it is genuinely needed at class-definition time.</li>
-<li>Defer imports of your own <code>Commands</code> module (and anything it pulls in) to inside <code>Initialize()</code>.</li>
+<li>Defer imports of your own <code>commands</code> module (and anything it pulls in) to inside <code>Initialize()</code>.</li>
 <li><code>Initialize()</code> itself should also seek to be reasonably fast. Expensive setup should be guarded by <code>IsActive()</code> checks inside individual commands, or inside <code>Activated()</code> if it only matters when your workbench is the visible one.</li>
 </ul>
 <h2
@@ -995,9 +1004,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

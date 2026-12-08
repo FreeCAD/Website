@@ -47,8 +47,8 @@
     name="description"
     content="Your own free and open-source parametric modeler"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/dev/academy/guides/objects/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -444,7 +444,7 @@
 </span></span><span class="line"><span class="cl"><span class="n">obj</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">addObject</span><span class="p">(</span><span class="s2">&#34;Part::FeaturePython&#34;</span><span class="p">,</span> <span class="s2">&#34;MyBox&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">ParametricBox</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="o">.</span><span class="n">ViewObject</span><span class="o">.</span><span class="n">Proxy</span> <span class="o">=</span> <span class="mi">0</span>   <span class="c1"># use the default ViewProvider</span>
-</span></span><span class="line"><span class="cl"><span class="n">doc</span><span class="o">.</span><span class="n">recompute</span><span class="p">()</span></span></span></code></pre></div></div><p>The proxy class <em>must</em> be in a dedicated module. When a user reopens a saved file, FreeCAD locates the class by its module and class name (see Serialization below), so the class must be in an importable location that does not depend on any command or GUI code having run yet.</p>
+</span></span><span class="line"><span class="cl"><span class="n">doc</span><span class="o">.</span><span class="n">recompute</span><span class="p">()</span></span></span></code></pre></div></div><p>When a user reopens a saved file, FreeCAD locates the class by its module and class name (see Serialization below), so the class must be in an importable location that does not depend on any command or GUI code having run yet.</p>
 <p>Notes on the details:</p>
 <ul>
 <li><strong><code>addObject(&quot;Part::FeaturePython&quot;, ...)</code></strong> asks FreeCAD to create a document object of type <code>Part::FeaturePython</code>. The type string determines which C++ class FreeCAD uses as the backing object. <code>Part::FeaturePython</code> gives you a <code>Shape</code> property (for BRep geometry); <code>App::FeaturePython</code> is the minimal form with no geometry; there are several other variants.</li>
@@ -551,14 +551,14 @@
       </tr>
   </tbody>
 </table>
-<p>The full list is long; see FreeCAD&rsquo;s <a
-  href="https://wiki.freecad.org/Property"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Property wiki page<svg
+<p>The full list is long. To see which types are available in your build, call <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/DocumentObjectPyImp.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>obj.supportedProperties()</code><svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> for the complete catalog.</p>
+  </svg></a> on a document object in the Python console.</p>
 <p>For properties whose description string should be translated, wrap it in <code>QT_TRANSLATE_NOOP</code> using the context <code>&quot;App::Property&quot;</code> (see <a
   href="/Website/dev/academy/guides/translate/"
   class="internal-tooltip">Translations<span class="tooltip">
@@ -638,10 +638,10 @@
 </span></span><span class="line"><span class="cl">        <span class="s2">&#34;&#34;&#34;Called when a property on the ViewObject changes.&#34;&#34;&#34;</span>
 </span></span><span class="line"><span class="cl">        <span class="k">pass</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">dumps</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">None</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">loads</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">None</span></span></span></code></pre></div></div><p>Then, when creating the object, attach an instance of it in place of <code>obj.ViewObject.Proxy = 0</code>:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="c1"># freecad/MyAddon/commands.py</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">FreeCAD</span>
@@ -681,14 +681,21 @@
 <ol>
 <li>Recreates the document objects in their saved types (<code>Part::FeaturePython</code>, etc.) with their saved property values.</li>
 <li>Looks up your Proxy class by the saved module+class name.</li>
-<li>Instantiates the proxy and calls <code>__setstate__(state)</code> on it, where <code>state</code> is whatever you returned from <code>__getstate__</code>.</li>
+<li>Instantiates the proxy and calls <code>loads(state)</code> on it, where <code>state</code> is whatever you returned from <code>dumps</code>.</li>
 </ol>
 <p>If any of those steps fail (e.g. the module cannot be imported because the user does not have your addon installed), FreeCAD retains the property values and last-computed <code>Shape</code> but cannot recompute the object, and the parametric behavior is effectively gone until the addon is installed and the file is reopened.</p>
-<p><code>__getstate__</code> and <code>__setstate__</code> let you control what transient data gets saved. For most parametric features, returning <code>None</code> from both is fine:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<p><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/PropertyPythonObject.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>dumps</code> and <code>loads</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> let you control what JSON-serializable data gets saved. For most parametric features, returning <code>None</code> from both is fine:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">dumps</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">None</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">loads</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">None</span></span></span></code></pre></div></div><p>Return something non-trivial only if your Proxy carries runtime state that is not already captured in document-object properties. The general rule is: <strong>put data in properties, not in the Proxy.</strong> Properties are saved and inspected by FreeCAD&rsquo;s native machinery; Proxy state is a side channel that is easy to get wrong.</p>
 <h3
   id="planning-for-class-renames">
@@ -703,7 +710,7 @@
 <ul>
 <li><strong>Don&rsquo;t rename.</strong> Pick a class name early and stick with it.</li>
 <li><strong>If you have to rename, keep an alias.</strong> Leave a stub in the old module that re-exports the class so old files continue to find it.</li>
-<li><strong>Add a <code>migrationVersion</code> property</strong> to your objects, incremented whenever the schema changes. Check it in <code>__setstate__</code> or <code>onDocumentRestored</code> and run any necessary upgrade logic.</li>
+<li><strong>Add a <code>migrationVersion</code> property</strong> to your objects, incremented whenever the schema changes. Check it in <code>onDocumentRestored</code> and run any necessary upgrade logic.</li>
 </ul>
 <p>See <a
   href="/Website/dev/academy/guides/migrations/"
@@ -735,13 +742,13 @@
   class="internal-tooltip">Data &amp; schema migrations<span class="tooltip">
         <strong>Maintain - Data &amp; schema migrations</strong></span></a>: evolving your document-object schema across addon releases.</li>
 <li><a
-  href="https://wiki.freecad.org/Scripted_objects"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD wiki: Scripted objects<svg
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/ViewProviderFeaturePython.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">View provider implementation<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>: the upstream reference, with deeper coverage of ViewProviders and Coin3D.</li>
+  </svg></a> shows which Python callbacks FreeCAD invokes when displaying scripted objects.</li>
 </ul>
 </div><footer class="single-footer">
     <nav class="pagination"><a
@@ -993,9 +1000,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

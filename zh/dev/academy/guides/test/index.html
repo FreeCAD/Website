@@ -47,8 +47,8 @@
     name="description"
     content="你自己的自由开源参数化建模器"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/zh/dev/academy/guides/test/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -401,20 +401,20 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Testing with the Test Workbench</h2><p>The <a
-  href="https://wiki.freecad.org/Testing/zh"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Test Workbench<svg
-    class="icon external"
+  href="/Website/zh/dev/tech/tests/#python-testing"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> within FreeCAD is a Python <a
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>Test Workbench</a> within FreeCAD is a Python <a
   href="https://docs.python.org/3/library/unittest.html"
   class="external-link" target="_blank" rel="external noreferrer nofollow"><code>unittest</code><svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>-based test runner. If you structure your tests to register themselves with it then a) your tests will appear in the Test Runner GUI in the FreeCAD Test Workbench (for manually-run testing), and b) you can run FreeCADCmd and FreeCAD on the command-line with an argument to run just <em>your</em> tests. Then your CI system can use FreeCAD as its test-runner, and you will have access to the full FreeCAD environment during the test runs. This is the path that most addons take.</p>
+  </svg></a>-based test runner. If you structure your tests to register themselves with it then a) your tests will appear in the Test Runner GUI in the FreeCAD Test Workbench (for manually-run testing), and b) you can run FreeCADCmd and FreeCAD on the command-line with an argument to run just <em>your</em> tests. Then your CI system can use FreeCAD as its test-runner, and you will have access to the full FreeCAD environment during the test runs.</p>
 <h3
   id="creating-a-test-framework">
   <a class="heading-anchor"
@@ -471,22 +471,25 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Writing tests</h3><p>This really represents general test-writing advice, it&rsquo;s not specific to FreeCAD. But in order for your tests to be at their most useful, it&rsquo;s better to have <em>lots</em> of <em>small</em> tests, rather than a few big, complex ones. Think of structuring your tests so that each one verifies one specific behavior, or exercises one specific branch of code that wasn&rsquo;t being tested before. Think adversarially! Don&rsquo;t try to write tests to verify the behavior you know is right: instead, try to think of edge cases. <strong>Try</strong> to break your code in the tests! That&rsquo;s when they are at their most useful.</p>
-<p>Within the context of FreeCAD, there are a few particular things that are useful to test. For example, if your Addon generates geometry, then you probably want to verify that a) it generates the expected geometry <em>today</em>, but also that b) if FreeCAD changes at some point, you catch the change and can update your Addon ASAP. Two good tests of this are to check the bounding box of an expected bit of geometry (because it&rsquo;s cheap to calculate, though of somewhat limited accuracy), and to check the volume of the resulting shape. This is a more expensive, but more accurate, check. Both properties are exposed on every <code>Part.Shape</code>; see the FreeCAD wiki&rsquo;s <a
-  href="https://wiki.freecad.org/Topological_data_scripting/zh"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Topological data scripting<svg
+  </svg></a>Writing tests</h3><p>See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/testing-and-validation.md#make-tests-discriminate-between-correct-and-incorrect-results"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD testing guidelines<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> page for the Part shape API, and the <a
-  href="https://wiki.freecad.org/Scripted_objects/zh"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Scripted objects<svg
+  </svg></a> for general test-writing advice.</p>
+<p>Within the context of FreeCAD, there are a few particular things that are useful to test. For example, if your Addon generates geometry, then you probably want to verify that a) it generates the expected geometry <em>today</em>, but also that b) if FreeCAD changes at some point, you catch the change and can update your Addon ASAP. Two good tests of this are to check the bounding box of an expected bit of geometry and to check the volume of the resulting shape. Both properties are exposed on every <code>Part.Shape</code>; see the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/Part/App/TopoShape.pyi"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Part shape API<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> page for the <code>Part::FeaturePython</code> proxy pattern used in the examples below.</p>
+  </svg></a>, and the <a
+  href="/Website/zh/dev/academy/guides/objects/"
+  class="internal-tooltip">Scripted objects<span class="tooltip">
+        <strong>Code - Custom document objects</strong></span></a> page for the <code>Part::FeaturePython</code> proxy pattern used in the examples below.</p>
 <p>To check the bounding box, use <a
   href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertAlmostEqual"
   class="external-link" target="_blank" rel="external noreferrer nofollow"><code>assertAlmostEqual</code><svg
@@ -535,8 +538,22 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Registering your tests</h3><p>Tests are registered in two different places, depending on whether they need the GUI to be running (really, whether they need a Qt event loop, for example because they use Qt&rsquo;s threading mechanism), or whether they are CLI-only. Generally speaking you should work to divide your Addon into GUI and non-GUI code, in part because testing non-GUI code is typically <em>much</em> easier than testing the GUI.</p>
-<p>So for example, your <strong>init</strong>.py file might contain</p>
+  </svg></a>Registering your tests</h3><p>FreeCAD keeps one list of registered test modules, <code>FreeCAD.__unit_test__</code>. Register headless tests during application initialization and GUI tests during GUI initialization. The Test workbench uses the resulting list for the running process. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/Test/TestApp.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">test runner<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and an example of <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/Sketcher/InitGui.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">GUI test registration<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<p>In a namespaced addon, register headless tests in <code>init.py</code> (or during package initialization in <code>__init__.py</code>).</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">import FreeCAD
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"># All test modules that do not require a running Qt event loop go here.
@@ -547,13 +564,13 @@
 </span></span><span class="line"><span class="cl">    &#34;freecad.Midvale.tests.test_door&#34;,
 </span></span><span class="line"><span class="cl">    &#34;freecad.Midvale.tests.test_school&#34;,
 </span></span><span class="line"><span class="cl">]</span></span></code></pre></div></div><p>Your init_gui.py might contain:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">import FreeCADGui
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">import FreeCAD
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"># Test modules that need a Qt event loop (dialogs, signals, threading) go
 </span></span><span class="line"><span class="cl"># here instead. These will only be discoverable when FreeCAD is run with
-</span></span><span class="line"><span class="cl"># its GUI, and must be invoked via `FreeCAD --run-test`, not `freecadcmd`.
+</span></span><span class="line"><span class="cl"># its GUI, and must be invoked via `FreeCAD --run-test`, not `FreeCADCmd`.
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">FreeCADGui.__unit_test__ += [
+</span></span><span class="line"><span class="cl">FreeCAD.__unit_test__ += [
 </span></span><span class="line"><span class="cl">    &#34;freecad.Midvale.tests.test_door_dialog&#34;,
 </span></span><span class="line"><span class="cl">]</span></span></code></pre></div></div><h3
   id="running-your-tests-on-the-command-line">
@@ -564,12 +581,27 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Running your tests on the command line</h3><p>Once your tests are registered, FreeCAD can run them from the command line and exit with a status code suitable for use in CI. The headless build, <code>freecadcmd</code>, is the appropriate option for tests that do not need the GUI:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">freecadcmd --run-test 0</span></span></code></pre></div></div><p>The numeric <code>0</code> argument runs every module that has been added to <code>FreeCAD.__unit_test__</code>. To run a single module, pass its dotted module name in place of the number:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">freecadcmd --run-test freecad.Midvale.tests.test_door</span></span></code></pre></div></div><p>Tests that require a Qt event loop, those registered via <code>FreeCADGui.__unit_test__</code>, must instead be run through the GUI build. The same flag is accepted, and FreeCAD will exit when the test run completes:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD --run-test freecad.Midvale.tests.test_door_dialog</span></span></code></pre></div></div><p>In both cases the process exits with status 0 if every test passed and a non-zero status otherwise, which is the behaviour CI runners need in order to fail a build on a broken test. A minimal GitHub Actions step looks like this:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">- name : Run Midvale tests
-</span></span><span class="line"><span class="cl">    run  : freecadcmd --run-test 0</span></span></code></pre></div></div><h2
+  </svg></a>Running your tests on the command line</h3><p>Once your tests are registered, FreeCAD can run them from the command line and exit with a status code suitable for use in CI. The headless executable, <code>FreeCADCmd</code>, is the appropriate option for tests that do not need the GUI:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCADCmd --run-test 0</span></span></code></pre></div></div><p>The numeric <code>0</code> argument runs every module that has been added to <code>FreeCAD.__unit_test__</code>. To run a single module, pass its dotted module name in place of the number:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCADCmd --run-test freecad.Midvale.tests.test_door</span></span></code></pre></div></div><p>Run GUI-dependent tests with the GUI executable. Use the executable names supplied by your installation (for example, the build tree provides <code>FreeCADCmd</code> and <code>FreeCAD</code>).</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FreeCAD --run-test freecad.Midvale.tests.test_door_dialog</span></span></code></pre></div></div><p>The headless runner exits with status 0 when the suite passes and 1 when tests fail. Use the process status in CI. GUI runs also depend on a working Qt display backend. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/FreeCADTest.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">application test entry point<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/MainWindow.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">GUI test runner<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<p>For an addon’s headless tests, a GitHub Actions step can invoke the module directly.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">- name: Run Midvale tests
+</span></span><span class="line"><span class="cl">  run: FreeCADCmd --run-test freecad.Midvale.tests.test_door</span></span></code></pre></div></div><h2
   id="testing-outside-freecad">
   <a class="heading-anchor"
     href="#testing-outside-freecad"
@@ -836,9 +868,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

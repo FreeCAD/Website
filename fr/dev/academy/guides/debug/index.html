@@ -47,8 +47,8 @@
     name="description"
     content="Votre modeleur paramétrique libre et open-source"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/fr/dev/academy/guides/debug/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>6 min</span></div></section><nav class="toc">
+  </svg>4 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -375,7 +375,7 @@
           </ul>
         </li>
         <li><a href="#pycharm">PyCharm</a></li>
-        <li><a href="#legacy-approaches">Legacy approaches</a></li>
+        <li><a href="#debugging-native-code">Debugging native code</a></li>
         <li><a href="#see-also">See also</a></li>
       </ul>
     </li>
@@ -409,7 +409,7 @@
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">FreeCAD</span><span class="o">.</span><span class="n">Console</span><span class="o">.</span><span class="n">PrintMessage</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;selection has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">FreeCADGui</span><span class="o">.</span><span class="n">Selection</span><span class="o">.</span><span class="n">getSelection</span><span class="p">())</span><span class="si">}</span><span class="s2"> objects</span><span class="se">\n</span><span class="s2">&#34;</span><span class="p">)</span></span></span></code></pre></div></div><p>See <a
   href="/Website/fr/dev/academy/guides/log/"
   class="internal-tooltip">Logging &amp; console<span class="tooltip">
-        <strong>Code - Logging &amp; Console</strong></span></a> for the full set of console functions and when each is appropriate. Quick instrumentation is appropriate when:</p>
+        <strong>Code - Logging &amp; Console</strong><span>Send diagnostics and user notifications through the FreeCAD console.</span></span></a> for the full set of console functions and when each is appropriate. Quick instrumentation is appropriate when:</p>
 <ul>
 <li>The question is small and self-contained.</li>
 <li>You can edit, save, and reload the affected file without restarting FreeCAD.</li>
@@ -426,35 +426,7 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a><code>breakpoint()</code> and <code>pdb</code></h2><p>Python&rsquo;s standard library provides <code>pdb</code>, an interactive command-line debugger, and a built-in <code>breakpoint()</code> that drops into it by default. In a regular Python script, calling <code>breakpoint()</code> halts execution at that line and presents a <code>(Pdb)</code> prompt for stepping, inspecting variables, and continuing.</p>
-<p>Inside FreeCAD, the practical experience is uneven and depends on how the process was launched:</p>
-<ul>
-<li><strong>Launched from a terminal on Linux or macOS:</strong> <code>pdb</code> may attach its I/O to that terminal. The GUI freezes and debugger commands are typed into the launching shell. This is platform-dependent and has not been recently confirmed in print.</li>
-<li><strong>Launched from a GUI shortcut on Windows:</strong> the FreeCAD process typically has no console attached. <code>sys.stdin</code> is unusable and a <code>breakpoint()</code> call hangs.</li>
-<li><strong>From the embedded Python console panel:</strong> historically not a working <code>pdb</code> terminal. An <a
-  href="https://forum.freecad.org/viewtopic.php?t=231"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">early forum thread<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> (2008) describes <code>pdb.set_trace()</code> triggering the debugger but with input arriving via a modal dialog box, and breakpoints not surviving across event dispatches. <a
-  href="https://tracker.freecad.org/view.php?id=826"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Bug 826<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> (closed/fixed in FreeCAD 0.14, May 2013) removed the dialog-box requirement, but the current upstream <a
-  href="https://wiki.freecad.org/Debugging/fr"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Debugging wiki page<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> does not mention <code>breakpoint()</code> or <code>pdb.set_trace()</code> at all and jumps straight to remote debuggers. The wiki also documents a user-defined helper that prints a message and then triggers a divide-by-zero exception as a halt-and-inspect substitute, which is a strong hint that stock <code>pdb</code> is not currently a smooth path from the console panel.</li>
-</ul>
-<p>For anything beyond a single inspection, and any time you are working on Windows or relying on the embedded Python console, attach <code>debugpy</code> (below).</p>
-<p>If you find a current, reliable way to drive <code>pdb</code> from FreeCAD&rsquo;s Python console, both this page and the upstream wiki would benefit from a writeup of the steps.</p>
+<p>A <code>pdb</code> session needs an interactive input stream. How you launch FreeCAD determines whether you have an attached terminal. If your build has no interactive terminal, use the IDE attachment workflow below.</p>
 <h2
   id="reading-the-report-view">
   <a class="heading-anchor"
@@ -490,9 +462,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>One-time setup</h3><p><code>debugpy</code> is the Microsoft-maintained successor to the older <code>ptvsd</code> package. Install it into the Python environment FreeCAD imports from. The most reliable approach is to run pip from inside FreeCAD&rsquo;s own Python console, so that the install lands wherever FreeCAD&rsquo;s interpreter looks:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">subprocess</span><span class="o">,</span> <span class="nn">sys</span>
-</span></span><span class="line"><span class="cl"><span class="n">subprocess</span><span class="o">.</span><span class="n">check_call</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">&#34;-m&#34;</span><span class="p">,</span> <span class="s2">&#34;pip&#34;</span><span class="p">,</span> <span class="s2">&#34;install&#34;</span><span class="p">,</span> <span class="s2">&#34;debugpy&#34;</span><span class="p">])</span></span></span></code></pre></div></div><p>If your FreeCAD&rsquo;s bundled Python lacks <code>pip</code>, install <code>debugpy</code> into your system Python and add that location to FreeCAD&rsquo;s import path with <code>sys.path.append</code>.</p>
+  </svg></a>One-time setup</h3><p>Install <a
+  href="https://github.com/microsoft/debugpy"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>debugpy</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> into the Python environment FreeCAD imports from. Check with <code>import debugpy</code> in FreeCAD’s Python console.</p>
 <h3
   id="code-side-setup">
   <a class="heading-anchor"
@@ -571,23 +548,29 @@
 </ul>
 <p>The general &ldquo;freeze FreeCAD with <code>wait_for_client()</code>, attach the IDE, hit breakpoints&rdquo; pattern is identical.</p>
 <h2
-  id="legacy-approaches">
+  id="debugging-native-code">
   <a class="heading-anchor"
-    href="#legacy-approaches"
-    title="Legacy approaches"><svg
+    href="#debugging-native-code"
+    title="Debugging native code"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Legacy approaches</h2><p>The FreeCAD wiki&rsquo;s <a
-  href="https://wiki.freecad.org/Debugging/fr"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Debugging page<svg
-    class="icon external"
+  </svg></a>Debugging native code</h2><p>For C++ crashes inside FreeCAD itself, see the native debugging instructions for <a
+  href="/Website/fr/dev/setup/vscode/#launching-the-built-executable-and-debugging"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> documents older tooling: <code>ptvsd</code> (the predecessor to <code>debugpy</code>, no longer maintained), <code>winpdb</code> (a standalone Python GUI debugger, also unmaintained), and LiClipse with PyDev. All three still work in principle. <code>debugpy</code> with VS Code or PyCharm covers the same use cases with current, actively-supported tooling.</p>
-<p>For C++ crashes inside FreeCAD itself rather than Python errors in your addon, the same wiki page&rsquo;s <code>gdb</code> instructions remain useful. That is out of scope for addon-level debugging.</p>
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>VS Code</a> or <a
+  href="/Website/fr/dev/setup/clion/#debugging"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>CLion</a>.</p>
 <h2
   id="see-also">
   <a class="heading-anchor"
@@ -601,7 +584,7 @@
 <li><a
   href="/Website/fr/dev/academy/guides/log/"
   class="internal-tooltip">Logging &amp; console<span class="tooltip">
-        <strong>Code - Logging &amp; Console</strong></span></a>: the cheap-instrumentation cousin to interactive debugging.</li>
+        <strong>Code - Logging &amp; Console</strong><span>Send diagnostics and user notifications through the FreeCAD console.</span></span></a>: the cheap-instrumentation cousin to interactive debugging.</li>
 <li><a
   href="/Website/fr/dev/academy/guides/install/"
   class="internal-tooltip">Installing your addon locally<span class="tooltip">
@@ -861,9 +844,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

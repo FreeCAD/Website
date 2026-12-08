@@ -47,8 +47,8 @@
     name="description"
     content="Tu propio modelador paramétrico libre y de código abierto"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/es/dev/academy/guides/security/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>15 min</span></div></section><nav class="toc">
+  </svg>12 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -412,16 +412,28 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a> is a static analyzer that reads Python source and reports code patterns that are commonly involved in security problems: shelling out with user-controlled strings, parsing untrusted XML with the standard library, <code>exec</code> and <code>eval</code>, unsafe deserialization, and so on. It does not run your code, and it does not know what your addon <em>means</em> to do, so its output is a list of places to look rather than a list of bugs. That still makes it valuable: most of the findings are quick to fix, and the remainder become documented, deliberate decisions instead of accidents.</p>
-<p>Bandit is also the security check used by the FreeCAD <a
+<p>Bandit is also <a
+  href="https://github.com/FreeCAD/Addon-Reports/blob/Latest/src/freecad/addons/static_analyzer/check_bandit.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">the security check<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> used by the FreeCAD <a
   href="https://freecad.github.io/Addon-Reports/"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Report<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>, a monthly quality report generated for every addon in the <a
-  href="/Website/es/dev/academy/topics/addons-index/"
-  class="internal-tooltip">Addon Index</a>. Running the same scan yourself, with the same settings, means nothing in that report will surprise you.</p>
+  </svg></a>. See the <a
+  href="https://github.com/FreeCAD/Addon-Reports/blob/Latest/.github/workflows/analyze.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">analysis workflow<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> for its schedule.</p>
 <h2
   id="running-bandit-locally">
   <a class="heading-anchor"
@@ -454,30 +466,6 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Severity and confidence</h3><p>Every finding has two independent ratings. <strong>Severity</strong> (Low, Medium, High) is how bad the problem would be if it is real. <strong>Confidence</strong> (Low, Medium, High) is how sure Bandit is that the pattern it matched is actually the problematic one. A <code>shell=True</code> call is High/High: it is certainly a shell invocation and shell injection is serious. A bare <code>import subprocess</code> is Low/High: Bandit is certain you imported it, and importing it is not itself a problem.</p>
-<p>The Addon Report converts severity into a score penalty, so High findings cost far more than Low ones:</p>
-<table>
-  <thead>
-      <tr>
-          <th>Severity</th>
-          <th>Penalty per finding</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>High</td>
-          <td>3 points</td>
-      </tr>
-      <tr>
-          <td>Medium</td>
-          <td>1 point</td>
-      </tr>
-      <tr>
-          <td>Low</td>
-          <td>0.1 point</td>
-      </tr>
-  </tbody>
-</table>
-<p>You can filter the local output with <code>-l</code> (Low and up, the default), <code>-ll</code> (Medium and up), or <code>-lll</code> (High only), and similarly <code>-i</code>, <code>-ii</code>, <code>-iii</code> for confidence. Filtering is useful for triage, but the goal should be a clean run at the default level. See the section below on how to address findings, including false-positives and &ldquo;that&rsquo;s a dumb thing to flag&rdquo;-type issues.</p>
 <h3
   id="configuration-file">
   <a class="heading-anchor"
@@ -488,17 +476,14 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Configuration file</h3><p>Rather than remembering command-line flags, put the settings in a <code>bandit.yaml</code> at the root of your repository and pass it with <code>-c</code>:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">bandit -c bandit.yaml -r .</span></span></code></pre></div></div><p>The Addon Report uses this configuration, so matching it exactly gives you the same results the report will see:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="c"># Configuration for Bandit static security analysis. Run locally with:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="c">#   bandit -c bandit.yaml -r .</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">exclude_dirs</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="s2">&#34;*/.venv/*&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">skips</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">B101  </span><span class="w"> </span><span class="c"># assert_used</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">B110  </span><span class="w"> </span><span class="c"># try_except_pass</span></span></span></code></pre></div></div><p><code>exclude_dirs</code> keeps Bandit out of directories that are not your code (though note that the Addons Report doesn&rsquo;t know anything about these, so if you&rsquo;ve chosen to vendor some library with a zillion warnings, those are going to show up in your score. Pro Tip: don&rsquo;t vendor.). Each entry is matched as a glob against the <em>full</em> path of every file, so anchor the pattern with path separators: a bare <code>CatalogCache</code> would also match a file named <code>CatalogCacheCreator.py</code>. Add entries for any vendored dependencies or generated output in your tree.</p>
-<p><code>skips</code> disables a test everywhere in the project. B101 (<code>assert</code> statements) and B110 (<code>try</code>/<code>except</code>/<code>pass</code>) are stylistic checks rather than security defects, and the report skips them too. Resist the temptation to add anything else here: a skipped test cannot catch a real problem introduced later, and just because <em>you</em> skip it doesn&rsquo;t mean the Addons Report does. If you want to match the report, leave just the two shown here. Per-line suppression, described below, is almost always the right tool instead.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">bandit -c bandit.yaml -r .</span></span></code></pre></div></div><p>The Addon Report uses <a
+  href="https://github.com/FreeCAD/Addon-Reports/blob/Latest/src/freecad/addons/static_analyzer/bandit.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">this Bandit configuration<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. Save it as <code>bandit.yaml</code> to run the same checks locally.</p>
 <p>Bandit also accepts a <code>[tool.bandit]</code> table in <code>pyproject.toml</code> (install <code>bandit[toml]</code>) or a <code>.bandit</code> INI file, but a YAML file is the simplest option and is what the rest of this page assumes.</p>
 <h2
   id="running-bandit-as-a-pre-commit-hook">
@@ -518,11 +503,11 @@
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a> runs checks against the files in each commit before the commit is created. Bandit ships a hook definition, so adding it to your <code>.pre-commit-config.yaml</code> is a few lines:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">repos</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">repo </span><span class="p">:</span><span class="w"> </span><span class="l">https://github.com/PyCQA/bandit</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">rev </span><span class="p">:</span><span class="w"> </span><span class="m">1.9.4</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">hooks</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span>- <span class="nt">id </span><span class="p">:</span><span class="w"> </span><span class="l">bandit</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">args </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s1">&#39;-c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;bandit.yaml&#39;</span><span class="w"> </span><span class="p">]</span></span></span></code></pre></div></div><p>Pin <code>rev</code> to a release tag, and let <code>pre-commit autoupdate</code> bump it. Pre-commit passes the staged Python files to Bandit as explicit targets, so <code>-r</code> is not needed and <code>exclude_dirs</code> in the config file has no effect here; use pre-commit&rsquo;s own <code>exclude:</code> pattern on the hook if you need to keep files out.</p>
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l">https://github.com/PyCQA/bandit</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">rev</span><span class="p">:</span><span class="w"> </span><span class="m">1.9.4</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">hooks</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l">bandit</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;-c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;bandit.yaml&#39;</span><span class="p">]</span></span></span></code></pre></div></div><p>Pin <code>rev</code> to a release tag, and let <code>pre-commit autoupdate</code> bump it. Pre-commit passes the staged Python files to Bandit as explicit targets, so <code>-r</code> is not needed and <code>exclude_dirs</code> in the config file has no effect here; use pre-commit&rsquo;s own <code>exclude:</code> pattern on the hook if you need to keep files out.</p>
 <p>After adding the hook, your addon&rsquo;s contributors run <code>pre-commit install</code> once per clone, and the scan runs on every commit from then on. You can also run it against the whole repository on demand:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">pre-commit run bandit --all-files</span></span></code></pre></div></div><p>Note that <code>pre-commit run --all-files</code> is what pre-commit.ci and most CI configurations execute, so the Bandit hook covers the whole tree there even though it only checks changed files locally.</p>
 <h2
@@ -600,7 +585,7 @@
 <p><strong>Suppress narrowly, fix exapansively.</strong> If a finding is a real problem, fix the code. Reserve <code>nosec</code> for patterns that are safe <em>because of the surrounding code</em>, and describe that surrounding code in the audit comment so that a later change to it prompts a re-check.</p>
 </li>
 </ul>
-<p>Note that Bandit&rsquo;s summary reports how many lines were skipped and how many findings were suppressed by specific IDs, so suppressions never disappear entirely from view. Running with <code>--ignore-nosec</code> lists every suppressed finding, which is a useful periodic audit of the audits. While right now the Addons Report does not employ this, it may do so in the future to help catch developers trying to &ldquo;game the system.&rdquo; Please, take care of your users: fix the problems, don&rsquo;t just hide them.</p>
+<p>Note that Bandit&rsquo;s summary reports how many lines were skipped and how many findings were suppressed by specific IDs, so suppressions never disappear entirely from view. Running with <code>--ignore-nosec</code> lists every suppressed finding, which is a useful periodic audit of the audits.</p>
 <h2
   id="resolving-common-findings">
   <a class="heading-anchor"
@@ -719,9 +704,7 @@
 <li>Reading a config or data file: use <code>json</code>, or <code>configparser</code>, or <code>tomllib</code>.</li>
 <li>Building a name dynamically: use <code>getattr</code>, a dictionary of callables, or <code>importlib.import_module</code>.</li>
 </ul>
-<p>The one legitimate FreeCAD case is deliberately running a macro or script <em>at the user&rsquo;s explicit request</em>, for example an uninstall script an addon provides. Even then, put the action behind a confirmation dialog and document that in the audit comment:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="c1"># This use of exec() is behind an explicit user opt-in dialog (added nosec B102)</span>
-</span></span><span class="line"><span class="cl"><span class="n">exec</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>  <span class="c1"># nosec B102</span></span></span></code></pre></div></div><p>Never, ever, <strong>ever</strong> run <code>eval()</code> on something you read in from a user-controlled file, including (especially!!) an <code>FCStd</code> file. An attacker could provide an innocent-looking FreeCAD file that your addon then executes arbitrary code when loading. This can do literally anything that user&rsquo;s permission level allows. Never, ever do this.</p>
+<p>Never, ever, <strong>ever</strong> run <code>eval()</code> on something you read in from a user-controlled file, including (especially!!) an <code>FCStd</code> file.</p>
 <h3
   id="deserialization-b301-b403-b506">
   <a class="heading-anchor"
@@ -773,10 +756,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Style checks: B101, B110, B112</h3><p><code>assert</code> (B101), <code>try</code>/<code>except</code>/<code>pass</code> (B110), and <code>try</code>/<code>except</code>/<code>continue</code> (B112) are not security defects, and the Addon Report skips B101 and B110 entirely. If you enable them anyway, the usual fixes are to replace <code>assert</code> with an explicit <code>if</code>/<code>raise</code> in non-test code (asserts are stripped under <code>python -O</code>), and to at least log something in an <code>except</code> block rather than discarding the exception silently. See <a
-  href="/Website/es/dev/academy/guides/log/"
-  class="internal-tooltip">Logging &amp; console<span class="tooltip">
-        <strong>Code - Logging &amp; Console</strong></span></a> for how to do that in FreeCAD.</p>
+  </svg></a>Style checks: B101, B110, B112</h3><p>An assertion used for input validation can disappear when Python runs with optimization. Use an explicit check for conditions that must always hold. When handling exceptions, catch the specific failures you expect. The <a
+  href="https://github.com/FreeCAD/Addon-Reports/blob/Latest/src/freecad/addons/static_analyzer/bandit.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">report’s Bandit configuration<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> lists the checks enabled for the public report.</p>
 <h2
   id="putting-it-together">
   <a class="heading-anchor"
@@ -1044,9 +1031,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

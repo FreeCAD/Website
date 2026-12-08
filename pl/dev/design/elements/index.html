@@ -47,8 +47,8 @@
     name="description"
     content="Interface Primary Elements."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/pl/dev/design/elements/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:10:54+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>3 min</span></div></section><nav class="toc">
+  </svg>2 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -312,7 +312,7 @@
         <li><a href="#toolbars">Toolbars</a></li>
         <li><a href="#dock-windows">Dock Windows</a>
           <ul>
-            <li></li>
+            <li><a href="#task-panels">Task panels</a></li>
           </ul>
         </li>
       </ul>
@@ -349,12 +349,9 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg>Pareto-Principle</a> (80/20 rule) should be the basis for how toolbars are populated. The 80/20 rule states that 20% of the input results in 80% of the output. This would imply that 20% of a set of tools get 80% of the use. While this may not be a perfect correlating principle, it should help guide a critical thought process about which tools go onto a toolbar and also how they are organized.</p>
+  </svg>Pareto-Principle</a> (80/20 rule) should be the basis for how toolbars are populated.</p>
 <p><strong>Toolbar Organization Guidelines:</strong></p>
 <ul>
-<li>
-<p>Inverse functions (example: functionally similar additive and subtractive operations) should be combined into single tools wherever practicable. Switching between inverse modes should be done with a boolean control such as a toggle/checkbox within the related TaskPanel rather than resulting in separate tools. It minimizes space on toolbars and simplifies icon development.</p>
-</li>
 <li>
 <p>In accordance with the <a
   href="/Website/pl/dev/design/principles/#pareto-principle"
@@ -363,22 +360,50 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg>Pareto Principle</a>, where a group of related functions consist of one which covers a majority of cases, a Menu Button should be formed to group those related functions into a single toolbar slot. The most common or likely to be used function should be presented as the default from that group on the toolbar.</p>
+  </svg>Pareto Principle</a>, where a group of related functions consist of one which covers a majority of cases, a <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Action.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">menu button<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> should be formed to group those related functions into a single toolbar slot. The most common or likely to be used function should be presented as the default from that group on the toolbar.</p>
 </li>
 <li>
-<p>Toolbars should be broken into logical groupings, both visually(iconography), and functionally. Avoid use of many specialized toolbars in favor of more moderate sized toolbars. ie. one for basic functionality, and one for advanced. (80/20 rule helps here as well. Ideally there would be no more than 3 QToolBars in horizontal orientation or 2 toolbars in a vertical. Those are not hard requirements however.</p>
+<p>Toolbars should be broken into logical groupings, both visually (iconography), and functionally. Avoid use of many specialized toolbars in favor of more moderate sized toolbars. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/ToolBarManager.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">toolbar manager<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Dialogs/DlgToolbarsImp.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">toolbar customization dialog<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 </li>
 </ul>
 <p><strong>Toolbar Buttons:</strong></p>
 <ul>
 <li>
-<p>Should consist of only QToolButton or QMenuButton widgets. Other widgets may be used in special circumstances. The developer must ensure that the introduced widget is visually consistent and does not stand out above other tools. Features adding custom widget to toolbars shall be reviewed by the design working group.</p>
+<p>Use the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#reuse-quantity-preference-and-command-widgets"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">existing command and menu widgets<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. Other widgets may be used in special circumstances. The developer must ensure that the introduced widget is visually consistent and does not stand out above other tools. Review custom toolbar widgets with the <a
+  href="/Website/pl/dev/teams/design-group/"
+  class="internal-tooltip">Design Working Group<span class="tooltip">
+        <strong>Design Working Group (DWG)</strong><span>Design Working Group (DWG)</span></span></a>.</p>
 </li>
 <li>
-<p>Toolbars which toggle/indicate a funtional state can do so via change in icon (color or inclusion of an indicator)</p>
-</li>
-<li>
-<p>Deviations in prescribed widget types allocated to a tool bar must only be accepted after consensus is reached between applicable developers and a thorough review by the design team.</p>
+<p>Toolbars which toggle/indicate a functional state can do so via change in icon (color or inclusion of an indicator)</p>
 </li>
 </ul>
 <h2
@@ -391,25 +416,32 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Dock Windows</h2><p>These are the dockable panels that typically reside docked to the left, right or bottom edges of the FreeCAD UI.</p>
-<h4
+<h3
   id="task-panels">
   <a class="heading-anchor"
     href="#task-panels"
-    title="Task Panels:"><svg
+    title="Task panels"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Task Panels:</h4><p>These panels are a quintessential component of FreeCAD&rsquo;s interface. A task panel is the means by which a user interacts with the current task being performed. Ranging from controlling sketch elements, defining parameters for a feature such as a Chamfer or set up parameters for CNC machining. These critical components <strong>must</strong> be uniform in both layout and sizing. A default width, in accordance with the UI <a
-  href="/Website/pl/dev/design/zones/"
-  class="internal-tooltip">zones and layout<span class="tooltip">
-        <strong>Zones</strong><span>Zones.</span></span></a> definitions is established at 360 pixels.</p>
-<p>Here are general guidelines to be followed for a task panel:</p>
+  </svg></a>Task panels</h3><p>These panels are a quintessential component of FreeCAD&rsquo;s interface. A task panel is the means by which a user interacts with the current task being performed. Tasks range from controlling sketch elements to defining parameters for a feature such as a Chamfer or setting up CNC machining.</p>
+<p>The <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/TaskView/TaskDialog.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">task dialog<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> provides OK and Cancel by default. Its <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/TaskView/TaskDialog.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">default button position<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> is at the top of the panel.</p>
 <ul>
-<li>
-<p>&ldquo;Ok&rdquo; and &ldquo;Cancel&rdquo; buttons <em>shall</em> be located at the top of each panel with a centered alignment.<br>
-Alternative button configurations are inconsistent and not acceptable.</p>
-</li>
 <li>
 <p>Minimize the width of the panel as much as possible through good use of space, arrangement of widgets, and <a
   href="/Website/pl/dev/design/naming/"
@@ -417,17 +449,7 @@ Alternative button configurations are inconsistent and not acceptable.</p>
         <strong>Naming Convention</strong><span>Naming Convention and Writing Style.</span></span></a>.</p>
 </li>
 <li>
-<p>Developers should use the approriate interactive control widgets to ensure a consistent experience throughout</p>
-</li>
-<li>
-<p>Task Panels can potentially include enormous amounts of information and advanced settings/controls. Utilizing FreeCAD&rsquo;s custom <a
-  href="https://freecad.github.io/SourceDoc/d9/d11/namespaceQSint.html"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">QSInt<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> widget class, which provides a &lsquo;rolling up&rsquo; of portions of the panel, is encouraged. Follow the <a
+<p>Follow the <a
   href="/Website/pl/dev/design/principles/#pareto-principle"
   class="internal-tooltip hash-link"><svg
     class="icon hash"
@@ -687,9 +709,9 @@ Alternative button configurations are inconsistent and not acceptable.</p>
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/4f7fb35468e3459bb8ba69f240bf3686cb0279f2">4f7fb35468<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

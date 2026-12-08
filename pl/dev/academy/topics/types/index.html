@@ -47,8 +47,8 @@
     name="description"
     content="All the different types of FreeCAD Addons."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/pl/dev/academy/topics/types/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -329,6 +329,7 @@
         <li><a href="#preference-pack">Preference pack</a></li>
         <li><a href="#bundle">Bundle</a></li>
         <li><a href="#machine">Machine</a></li>
+        <li><a href="#cam-postprocessor">CAM postprocessor</a></li>
         <li><a href="#other">Other</a></li>
       </ul>
     </li>
@@ -348,7 +349,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><p>FreeCAD supports many different types of Addon, with more types added with each subsequent version. The following sections cover each type supported by FreeCAD v1.1, plus the new Machine type forthcoming in v26.3. Where a type has substantive details of its own, this page links to a dedicated detail page. Note that on this page the &ldquo;type&rdquo; corresponds to the various XML tags available in the Manifest file: where appropriate, the more &ldquo;conceptual&rdquo; types are discussed separately (e.g. there is no &ldquo;theme&rdquo; XML tag, but a theme is indeed a conceptually-specific type of Preference Pack).</p>
+  </svg></a></p></blockquote></figure><p>FreeCAD supports many different types of Addon. Where a type has substantive details of its own, this page links to a dedicated detail page. On this page the &ldquo;type&rdquo; corresponds to the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Metadata.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">XML tags available in the Manifest file<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. For example, there is no &ldquo;theme&rdquo; XML tag, but a theme is a specific type of Preference Pack.</p>
 <h2
   id="workbench-addon">
   <a class="heading-anchor"
@@ -358,7 +366,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Workbench addon</h2><p>Adds a set of related tools centered on a particular topic (architecture, sheet metal, boat design, etc.). A Workbench generally has its own toolbars and menus when activated, and is added to the Workbenches menu in FreeCAD. This is the most complex and sophisticated Addon type, and one of the original addon types. In many cases older addons are labeled &ldquo;workbenches&rdquo; even if they do no actually implement a FreeCAD Workbench in the technical sense of a class that derives from <code>Workbench</code>.</p>
+  </svg></a>Workbench addon</h2><p>Adds a set of related tools centered on a particular topic (architecture, sheet metal, boat design, etc.). A Workbench generally has its own toolbars and menus when activated, and is added to the Workbenches menu in FreeCAD. This is the most complex and sophisticated Addon type, and one of the original addon types. In many cases older addons are labeled &ldquo;workbenches&rdquo; even if they do not actually implement a FreeCAD Workbench in the technical sense of a class that derives from <code>Workbench</code>.</p>
 <h2
   id="macro">
   <a class="heading-anchor"
@@ -369,7 +377,14 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Macro</h2><p>Conceptually, a macro is a short Python snippet in a <code>.FCMacro</code> file that adds a one-off tool or automates a specific task. Nothing in FreeCAD or the Addon Manager enforces this definition, and in reality the line between a &ldquo;macro&rdquo; and a &ldquo;workbench&rdquo; is blurry, with some macros consisting of multiple files and complex UI elements.</p>
-<p>The Addon Manager copies and FCStd files it finds into your User Macros directory so they appear in the Macros dialog when it is launched. Optionally, the Addon Manager can automatically add a toolbar icon for one-click access to the macro. Note that there are multiple ways of distributing a Macro: as a standalone Addon is one option (the one that give the author the most control over it), but macros can also be submitted to the <a
+<p>The Addon Manager <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_installer.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">copies the <code>.FCMacro</code> files it finds<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> into your User Macros directory so they appear in the Macros dialog when it is launched. Packages containing preference packs are exempt so their setup macros stay private. Note that there are multiple ways of distributing a Macro: as a standalone Addon is one option (the one that gives the author the most control over it), but macros can also be submitted to the <a
   href="https://github.com/FreeCAD/FreeCAD-Macros"
   class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD Macros<svg
     class="icon external"
@@ -409,7 +424,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Machine</h2><p><strong>Forthcoming in FreeCAD v26.3.</strong> A definition of a physical CNC machine, used by the CAM workbench for multi-axis operations and machine-based postprocessing. A Machine addon ships one or more <code>.fcm</code> files: JSON documents describing the machine&rsquo;s kinematics and axis configuration, its working envelope, the recommended postprocessor, and any G-code customization options. The <code>&lt;machine&gt;</code> content item in <code>package.xml</code> points at a subdirectory where the <code>.fcm</code> files live, and the CAM workbench discovers them at startup. The canonical example is the community-curated <a
+  </svg></a>Machine</h2><p>A definition of a physical CNC machine, used by the CAM workbench for multi-axis operations and machine-based postprocessing. A Machine addon ships one or more <code>.fcm</code> files: JSON documents describing the machine&rsquo;s kinematics and axis configuration, its working envelope, the recommended postprocessor, and any G-code customization options. The <code>&lt;machine&gt;</code> content item in <code>package.xml</code> points at a subdirectory where the <code>.fcm</code> files live, and CAM discovers them when it loads available machine definitions. The canonical example is the community-curated <a
   href="https://github.com/FreeCAD/Machines"
   class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD/Machines<svg
     class="icon external"
@@ -420,6 +435,23 @@
   href="/Website/pl/dev/academy/topics/machines/"
   class="internal-tooltip">Machines<span class="tooltip">
         <strong>Machines</strong><span>CAM Machine definitions as Addons.</span></span></a> for the full pattern.</p>
+<h2
+  id="cam-postprocessor">
+  <a class="heading-anchor"
+    href="#cam-postprocessor"
+    title="CAM postprocessor"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>CAM postprocessor</h2><p>A CAM postprocessor converts toolpaths into output for a particular controller. In a build that supports addon postprocessor discovery, declare <code>&lt;Postprocessor&gt;</code> under <code>&lt;content&gt;</code> with a <code>&lt;subdirectory&gt;</code> pointing to the folder containing the postprocessor scripts. Use the capital P shown here. CAM checks this exact name when constructing its search path. See <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/CAM/Path/Preferences.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">CAM’s postprocessor path discovery<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <h2
   id="other">
   <a class="heading-anchor"
@@ -680,9 +712,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

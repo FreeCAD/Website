@@ -47,8 +47,8 @@
     name="description"
     content="Enhance the website project structure, configuration, and the Trigo Theme."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/dev/web/theme/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>5 min</span></div></section><nav class="toc">
+  </svg>3 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -319,9 +319,7 @@
         <li><a href="#configuration">Configuration</a></li>
         <li><a href="#trigo-theme-for-hugo">Trigo Theme for Hugo</a>
           <ul>
-            <li><a href="#theme-overview">Theme Overview</a></li>
             <li><a href="#style">Style</a></li>
-            <li><a href="#custom-classes">Custom classes</a></li>
             <li><a href="#layouts">Layouts</a></li>
             <li><a href="#code-formatting-and-syntax">Code formatting and syntax</a></li>
           </ul>
@@ -330,15 +328,7 @@
     </li>
   </ul>
 </nav></div>
-</nav><div class="content"><figure>
-  <blockquote class="note"><svg
-    class="icon note"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/note.svg#note"></use>
-  </svg>Note<p>The following reflects the state of the FreeCAD website as of July 2026.</p>
-<p>If major changes are made to the structure, this documentation must be updated accordingly.</p></blockquote></figure>
-<h2
+</nav><div class="content"><h2
   id="website-setup">
   <a class="heading-anchor"
     href="#website-setup"
@@ -348,7 +338,14 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Website setup</h2><p>The FreeCAD website is organized in a single git repository. External Hugo or git modules are not used yet.</p>
-<p>The Trigo theme lives in the <code>themes</code> directory and, apart from a few needed configuration parameters, works as a standalone system.</p>
+<p>The Trigo theme lives in the <a
+  href="https://github.com/FreeCAD/Website/tree/main/themes/trigo"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>themes</code> directory<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and, apart from a few needed configuration parameters, works as a standalone system.</p>
 <p>The FreeCAD website content is developed specifically along the Trigo theme.
 That means that features only provided by the Trigo theme will not be available if using another theme.
 This includes custom front matter fields, metadata, shortcodes, layouts, languages fallbacks, assets, styling, etc.</p>
@@ -357,9 +354,30 @@ This includes custom front matter fields, metadata, shortcodes, layouts, languag
   class="internal-tooltip">structure page<span class="tooltip">
         <strong>Structure</strong><span>How to organize the website files.</span></span></a>, the <code>/content</code> directory uses a multilingual structure with the language key as top-level folder (e.g. <code>en</code>, <code>zh</code>).
 The homepage resides at the root of each localized trees, next to the nested directories for each collection sections.</p>
-<p>Automatic Continuous Integration (CI) and Continuous Deployment (CD) workflows are set in the <code>/.github</code> directory, with a few respository templates.
-Some of these workflow use Python scripts located in the `/tools/workflows/ directory.</p>
-<p>Finally, development notes are stored in the <code>/notes</code> directory to keep track of past decisions and discussions.</p>
+<p>Automatic Continuous Integration (CI) and Continuous Deployment (CD) workflows are set in the <a
+  href="https://github.com/FreeCAD/Website/tree/main/.github/workflows"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>.github/workflows</code> directory<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.
+Some of these workflows use Python scripts located in the <a
+  href="https://github.com/FreeCAD/Website/tree/main/tools/workflows"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>tools/workflows</code> directory<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<p>Finally, development notes are stored in the <a
+  href="https://github.com/FreeCAD/Website/tree/main/notes"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>notes</code> directory<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> to keep track of past decisions and discussions.</p>
 <h2
   id="configuration">
   <a class="heading-anchor"
@@ -371,8 +389,22 @@ Some of these workflow use Python scripts located in the `/tools/workflows/ dire
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Configuration</h2><p>The FreeCAD website has two main environments:</p>
 <ul>
-<li>The default development environment whose configuration is defined in <code>/config/_default</code></li>
-<li>The production environment whose configuration is defined in <code>/config/production</code> and overrides the default one</li>
+<li>The default configuration in <a
+  href="https://github.com/FreeCAD/Website/tree/main/config/_default"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>config/_default</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></li>
+<li>The production environment whose configuration is defined in <a
+  href="https://github.com/FreeCAD/Website/tree/main/config/production"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>config/production</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and overrides the default one</li>
 </ul>
 <p>The project configuration is split into several files, so it is easier to manage:</p>
 <ul>
@@ -392,44 +424,19 @@ Some of these workflow use Python scripts located in the `/tools/workflows/ dire
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Trigo Theme for Hugo</h2><p>Trigo is a custom made theme for the <a
   href="https://gohugo.io/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Hugo Static Side Generator<svg
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Hugo Static Site Generator<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>.
-It is developed specifically for the <a
-  href="https://www.freecad.org/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD website<svg
+  </svg></a>. See the <a
+  href="https://github.com/FreeCAD/Website/blob/main/themes/trigo/README.md"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Trigo README<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>.</p>
-<p>Trigo aims for simplicity, ease of use and flexibility.
-Contributions of new features, tweaks and improvements are very much welcome!
-Anyone with basic knowledge of Hugo, web standards, HTML, CSS and a bit of JavaScript will hopefully feel at ease.
-Its architecture, methods and documentation are made simple yet efficient in a <em>FOSS</em> spirit.</p>
-<p>Trigo is inspired by numerous existing Hugo themes, such as PaperMod, Hextra, the official Hugo docs theme and many more.</p>
-<figure>
-  <blockquote class="note"><svg
-    class="icon note"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/note.svg#note"></use>
-  </svg>Note<p>Capitalized words refer to specific web concepts, or relevant to the Trigo theme used in a FreeCAD website context.</p></blockquote></figure>
-<h3
-  id="theme-overview">
-  <a class="heading-anchor"
-    href="#theme-overview"
-    title="Theme Overview"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Theme Overview</h3><p>The Trigo theme is based on a standard Hugo theme structure: it uses a set of HTML wrapping template actions to transform Content, Data and Resources (in <code>layouts</code> directory), some CSS stylesheets and JavaScript (the last two in <code>assets</code>).
-Translations tables for theme <code>i18n</code> strings are used as well.
-Bundled icons are available in <code>assets/svg</code>.</p>
+  </svg></a> for an overview.</p>
 <h3
   id="style">
   <a class="heading-anchor"
@@ -439,27 +446,38 @@ Bundled icons are available in <code>assets/svg</code>.</p>
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Style</h3><p>The style of the theme is defined in CSS stylesheets in <code>assets/css</code>.
-The <code>main.css</code> file defines the stylesheet files to import.
-Reusable variables (e.g. <code>var(--accent)</code>) are found in <code>vars.css</code> in both <strong>Light</strong> and <strong>Dark</strong> chroma variants.
-Some additional project-specific variables are defined the project configuration parameters (<code>/config/_default/params.yaml</code>) under the <code>style</code> key, such as <code>accent-color</code>, <code>font-sans</code>, <code>font-mono</code>, etc.</p>
-<p>General selectors and properties are in <code>body.css</code>.
-The site Header, Footer, Hero and Content sections are defined in <code>header.css</code>, <code>footer.css</code>, <code>hero.css</code>, and <code>content.css</code> respectively.
-The <code>404.css</code>, <code>archive.css</code>, and <code>share.css</code> define the style for these special pages respectively.
-The <code>highlight.css</code> defines the style for code highlighting.
-The <code>media.css</code> defines the style for different devices and screen sizes via media queries (flex and responsive changes).
-The <code>shortcodes.css</code> defines the style for bundled shortcodes.
-Finally, the <code>custom.css</code> defines the style of project-specific custom partials and reusable classes.</p>
-<h3
-  id="custom-classes">
-  <a class="heading-anchor"
-    href="#custom-classes"
-    title="Custom classes"><svg
-    class="icon hash"
+  </svg></a>Style</h3><p>The style of the theme is defined in CSS stylesheets in <a
+  href="https://github.com/FreeCAD/Website/tree/main/themes/trigo/assets/css"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>assets/css</code><svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Custom classes</h3><p>TODO</p>
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.
+The <a
+  href="https://github.com/FreeCAD/Website/blob/main/themes/trigo/assets/css/main.css"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>main.css</code> file<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> defines the stylesheet files to import.
+Reusable variables (e.g. <code>var(--accent)</code>) are found in <a
+  href="https://github.com/FreeCAD/Website/blob/main/themes/trigo/assets/css/vars.css"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>vars.css</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> in both <strong>Light</strong> and <strong>Dark</strong> chroma variants.
+Some additional project-specific variables are defined in the <a
+  href="https://github.com/FreeCAD/Website/blob/main/config/_default/params.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">project configuration<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> under the <code>style</code> key, such as <code>accent-color</code>, <code>font-sans</code>, <code>font-mono</code>, etc.</p>
 <h3
   id="layouts">
   <a class="heading-anchor"
@@ -469,29 +487,22 @@ Finally, the <code>custom.css</code> defines the style of project-specific custo
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Layouts</h3><p>Each Layout inherits from <code>layouts/_default/baseof.html</code> which contains the Main structure of the Page, including the Head.</p>
-<p>Default Layouts use either:</p>
-<ul>
-<li>
-<p><code>home.html</code> for the Homepage at the Content Root (i.e. <code>/content/&lt;locale&gt;/_index.md</code>).</p>
-</li>
-<li>
-<p><code>list.html</code> for <strong>List</strong> Pages in each Sections (e.g. Releases list, News list, Documentation lists).</p>
-</li>
-<li>
-<p><code>single.html</code> for <strong>Single</strong> RegularPages (e.g. Release notes, News articles, Manual pages).</p>
-</li>
-<li>
-<p><code>archives.html</code> for listing all relevant RegularPages in a Section with an <code>archives.md</code> file.</p>
-</li>
-<li>
-<p><code>taxonomy.html</code> for listing all relevant Terms of a Taxonomy (e.g. Event, Announcement for the Categories Taxonomy).</p>
-</li>
-<li>
-<p><code>term.html</code> for listing all relevant Pages associated with a specific Term.</p>
-</li>
-</ul>
-<p>To organize the code and avoid duplications, the default Layouts may include <strong>Partials</strong> depending on the context. A Partial is just another piece of code that also performs template actions, to keep the code <em>DRY</em>.</p>
+  </svg></a>Layouts</h3><p>The page layouts inherit from <a
+  href="https://github.com/FreeCAD/Website/blob/main/themes/trigo/layouts/baseof.html"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>layouts/baseof.html</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> which contains the main structure of the page, including the head.</p>
+<p>To organize the code and avoid duplications, the default Layouts may include <a
+  href="https://github.com/FreeCAD/Website/tree/main/themes/trigo/layouts/_partials"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><strong>Partials</strong><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> depending on the context.</p>
 <h3
   id="code-formatting-and-syntax">
   <a class="heading-anchor"
@@ -501,10 +512,8 @@ Finally, the <code>custom.css</code> defines the style of project-specific custo
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Code formatting and syntax</h3><p>Hugo SSG templates, methods and functions generally use <code>PascalCase</code> formatting (e.g. <code>{{- with .RegularPages -}}</code>) and <code>camelCase</code> for default fields and method aliases (e.g. <code>{{- hasPrefix $foo $bar -}}</code>).</p>
-<p>Trigo custom naming uses <code>snake_case</code> for <code>custom_param</code>, <code>custom_partial.html</code>, and <code>$local_variables</code>, to help distinguish from official Hugo syntax.</p>
+  </svg></a>Code formatting and syntax</h3><p>Trigo custom naming uses <code>snake_case</code> for <code>custom_param</code>, <code>custom_partial.html</code>, and <code>$local_variables</code>, to help distinguish from official Hugo syntax.</p>
 <p>CSS classes and IDs use hyphens like <code>custom-class</code>.</p>
-<p>Naming should be as short and explicit as possible. A variable assigned from the result of a boolean test should be named <code>$is_test</code>, while numbers, strings, dates, arrays (slice), map (dict), and other types should be named appropriately (e.g. singular vs plural, limits, enable vs disable).</p>
 <p>Beware of Hugo <strong>Context</strong> and <strong>whitespace trimming</strong> concepts, as they are tricky to get at first. See <a
   href="https://gohugo.io/templates/introduction"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Hugo official docs<svg
@@ -763,9 +772,9 @@ Finally, the <code>custom.css</code> defines the style of project-specific custo
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

@@ -47,8 +47,8 @@
     name="description"
     content="Design Principles and UI/UX conventions."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/ja/dev/design/principles/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>8 分</span></div></section><nav class="toc">
+  </svg>7 分</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -311,7 +311,7 @@
       <ul>
         <li><a href="#aesthetic-usability-effect">Aesthetic-Usability Effect</a></li>
         <li><a href="#doherty-threshold">Doherty Threshold</a></li>
-        <li><a href="#fitts-law">Fitt&rsquo;s Law</a></li>
+        <li><a href="#fitts-law">Fitts’ law</a></li>
         <li><a href="#goal-gradient-effect">Goal-Gradient Effect</a></li>
         <li><a href="#hick-hyman-law">Hick-Hyman Law</a></li>
         <li><a href="#jakobs-law">Jakob&rsquo;s Law</a></li>
@@ -344,7 +344,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><p>The following guiding principles are based on various established UI/UX conventions or <em>laws</em>.</p>
+  </svg></a></p></blockquote></figure><p>The following guiding principles are based on various established UI/UX conventions or <em>laws</em>. See also the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#preserve-selection-focus-and-user-choices"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD command and selection guidelines<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <ul>
 <li>
 <p>Aesthetics - Not a replacement for good design, but helps compensate for minor flaws. Poor aesthetics can ruin an otherwise well designed functional flow.<br>
@@ -358,22 +365,10 @@
   </svg><em>Aesthetic-Usability Effect</em></a>)</p>
 </li>
 <li>
-<p>Avoid providing multiple ways to achieve the same goal within a singular workbench. Providing alternative methods seems like a benefit to the user but requires the user to process/understand why two methods exist and how they may differ.<br>
-&ldquo;There should be one&ndash; and preferably only one &ndash;obvious way to do it.&rdquo;<br>
-(<a
-  href="https://peps.python.org/pep-0020/#the-zen-of-python"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">The Zen of Python<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>)</p>
-</li>
-<li>
 <p>When implementing functionality which is common within other workbenches, a developer should make every effort to ensure behavior of those functions remains consistent with pre-existing implementations.</p>
 </li>
 <li>
-<p>Attempt to make user interactions and software responses as fluid and quick as possible. Ideally below 400ms.<br>
+<p>Attempt to make user interactions and software responses as fluid and quick as possible.<br>
 (<a
   href="/Website/ja/dev/design/principles/#doherty-threshold"
   class="internal-tooltip hash-link"><svg
@@ -417,7 +412,7 @@
   </svg><em>Hick-Hyman Law</em></a>)</p>
 </li>
 <li>
-<p>Minimize superfluous options in exchange for broadly effective defaults. Advanced preferences shall be accessible via the parameter editor instead of the preferences dialog.<br>
+<p>Minimize superfluous options in exchange for broadly effective defaults.<br>
 (<a
   href="/Website/ja/dev/design/principles/#hick-hyman-law"
   class="internal-tooltip hash-link"><svg
@@ -511,21 +506,15 @@ Related elements/functions should share similar visual symbology<br>
 <li>
 <p>People are more tolerant of usability issues when the design aesthetic is appealing</p>
 </li>
-<li>
-<p>&ldquo;During usability testing, one user encountered many issues while shopping on the FitBit site, ranging from minor annoyances in the interaction design to serious flaws in the navigation. She was able to complete her task, but with difficulty. However, in a post-task questionnaire, she rated the site very highly in ease of use. <em>&ldquo;It&rsquo;s the colors they used,&rdquo;</em> she said. <em>&ldquo;Looks like the ocean, it&rsquo;s calm. Very good photographs.&rdquo;</em> The positive emotional response caused by the aesthetic appeal of the site helped mask its usability issues.&rdquo;<br>
-(<a
+</ul>
+<p><a
   href="https://www.nngroup.com/articles/aesthetic-usability-effect/"
   class="external-link" target="_blank" rel="external noreferrer nofollow">The Aesthetic-Usability Effect<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>)</p>
-</li>
-<li>
-<p><strong>Takeaway:</strong> Aesthetically pleasing interfaces are worth the investment. Visual designs that appeal to your users have the side effects of making your site appear orderly, well designed, and professional. Users are more likely to want to try a visually appealing site, and they&rsquo;re more patient with minor issues.</p>
-</li>
-</ul>
+  </svg></a></p>
 <h2
   id="doherty-threshold">
   <a class="heading-anchor"
@@ -535,24 +524,17 @@ Related elements/functions should share similar visual symbology<br>
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Doherty Threshold</h2><ul>
-<li>
-<p>Summarized as user interactions and software response time hits a psychological &lsquo;addictive&rsquo; state when response is roughly 400ms or slightly less.</p>
-</li>
-<li>
-<p>In the case of FreeCAD, appears to be less relevant, and is incredibly difficult to quantify.</p>
-</li>
-</ul>
+  </svg></a>Doherty Threshold</h2><p>Prompt feedback helps people stay focused. Distinguish the time to acknowledge input from the time to recompute a large model. For example, show that a command is running while the geometry is calculated.</p>
 <h2
   id="fitts-law">
   <a class="heading-anchor"
     href="#fitts-law"
-    title="Fitt&rsquo;s Law"><svg
+    title="Fitts’ law"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Fitt&rsquo;s Law</h2><ul>
+  </svg></a>Fitts’ law</h2><ul>
 <li>
 <p>The time to acquire a target is a function of the distance to and size of the target.</p>
 <ul>
@@ -806,7 +788,7 @@ Related elements/functions should share similar visual symbology<br>
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Miller&rsquo;s Law</h2><ul>
 <li>
-<p>The average person can only keep 7 (+/- 2) items in their working memory</p>
+<p>Familiar groups of items are easier to hold in working memory. Capacity varies with the task and the person.</p>
 </li>
 <li>
 <p>Takeaways</p>
@@ -1218,9 +1200,9 @@ Related elements/functions should share similar visual symbology<br>
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

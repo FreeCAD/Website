@@ -45,10 +45,10 @@
 </noscript><title>FreeCAD | Code - Logging &amp; Console</title>
   <meta
     name="description"
-    content="Your own free and open-source parametric modeler"><link
+    content="Send diagnostics and user notifications through the FreeCAD console."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/dev/academy/guides/log/"><link
@@ -93,11 +93,11 @@
     title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/dev/academy/guides/log/">
   <meta property="og:site_name" content="FreeCAD">
   <meta property="og:title" content="Code - Logging & Console">
-  <meta property="og:description" content="FreeCAD provides its own console logging facility via FreeCAD.Console (also accessible as App.Console). These functions write to the Report view and, when FreeCAD is launched from a terminal, to stdout / stderr.">
+  <meta property="og:description" content="Send diagnostics and user notifications through the FreeCAD console.">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -222,7 +222,7 @@
 </div></div>
 </header><main><section class="hero">
 
-    <h2 class="title">Code - Logging &amp; Console</h1><div class="metadata"><span class="meta"><svg
+    <h2 class="title">Code - Logging &amp; Console</h1><h3 class="description">Send diagnostics and user notifications through the FreeCAD console.</h3><div class="metadata"><span class="meta"><svg
     class="icon time"
     aria-hidden="true"
     focusable="false">
@@ -371,12 +371,19 @@
             <li><a href="#printerror"><code>PrintError</code></a></li>
           </ul>
         </li>
-        <li><a href="#logging-is-not-user-facing-communication">Logging is not user-facing communication</a></li>
+        <li><a href="#logging-is-not-user-facing-communication">User-facing messages</a></li>
       </ul>
     </li>
   </ul>
 </nav></div>
-</nav><div class="content"><p>FreeCAD provides its own console logging facility via <code>FreeCAD.Console</code> (also accessible as <code>App.Console</code>). These functions write to the Report view and, when FreeCAD is launched from a terminal, to stdout / stderr.</p>
+</nav><div class="content"><p>FreeCAD provides its own console logging facility via <code>FreeCAD.Console</code> (also accessible as <code>App.Console</code>). Output in the Report view, terminal and log file depends on the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Base/Console.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">console observer settings<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <h2
   id="logging-levels">
   <a class="heading-anchor"
@@ -386,7 +393,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Logging levels</h2><p>FreeCAD exposes four logging levels. Each takes a string and requires an explicit trailing newline.</p>
+  </svg></a>Logging levels</h2><p>FreeCAD exposes the following <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Base/FreeCAD.Console.module.pyi"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">logging methods<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. Include a trailing newline to put each message on its own line.</p>
 <h3
   id="printmessage">
   <a class="heading-anchor"
@@ -417,7 +431,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a><code>PrintWarning</code></h3><p>Warnings that do not prevent the operation from completing. Shown in the Report view in yellow. Use when something unexpected happened but the addon continued anyway.</p>
+  </svg></a><code>PrintWarning</code></h3><p>Warnings that do not prevent the operation from completing. Use when something unexpected happened but the addon continued anyway.</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">FreeCAD</span><span class="o">.</span><span class="n">Console</span><span class="o">.</span><span class="n">PrintWarning</span><span class="p">(</span><span class="s2">&#34;No active document; using default</span><span class="se">\n</span><span class="s2">&#34;</span><span class="p">)</span></span></span></code></pre></div></div><h3
   id="printerror">
   <a class="heading-anchor"
@@ -427,26 +441,32 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a><code>PrintError</code></h3><p>Errors. Shown in the Report view in red. Use for conditions that prevented the requested operation from completing successfully. Note that <code>PrintError</code> only prints, it does not raise an exception or halt execution.</p>
+  </svg></a><code>PrintError</code></h3><p>Errors. Use for conditions that prevented the requested operation from completing successfully. Note that <code>PrintError</code> only prints, it does not raise an exception or halt execution.</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">FreeCAD</span><span class="o">.</span><span class="n">Console</span><span class="o">.</span><span class="n">PrintError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;Failed to parse file </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="se">\n</span><span class="s2">&#34;</span><span class="p">)</span></span></span></code></pre></div></div><h2
   id="logging-is-not-user-facing-communication">
   <a class="heading-anchor"
     href="#logging-is-not-user-facing-communication"
-    title="Logging is not user-facing communication"><svg
+    title="User-facing messages"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Logging is not user-facing communication</h2><p>Console output is for <em>developers</em> &mdash; you, and users who are actively troubleshooting a problem &mdash; not for the general user. In particular:</p>
-<ul>
-<li><strong>Do not use <code>PrintMessage</code> or <code>PrintError</code> to communicate important decisions or results to the user.</strong> Many users never open the Report view, and even those who do may have it disabled or hidden during normal work. And it&rsquo;s noisy. FreeCAD&rsquo;s developers have not always been as judicious in their use of these warnings as users might prefer. If a serious error has occurred, that should be communicated via a dedicate GUI element, not buried in the incomprehensible text stream of the Report View.</li>
-<li><strong>Logging strings are typically not translated.</strong> Writing log output in English is the norm in FreeCAD. As a general rule the Console is not translated, whereas strings displayed in dialogs <em>are</em>.</li>
-</ul>
-<p>For user-visible feedback, e.g. &ldquo;Are you sure?&rdquo;, &ldquo;File saved&rdquo;, &ldquo;This operation requires a selected face&rdquo;, etc., your addon should use Qt&rsquo;s dialog classes. <code>QMessageBox</code> provides ready-made information / warning / critical / question dialogs, and these <em>should</em> be translated.</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">PySide</span> <span class="kn">import</span> <span class="n">QtWidgets</span>
+  </svg></a>User-facing messages</h2><p><strong>Do not use <code>PrintMessage</code> or <code>PrintError</code> to communicate important decisions or results to the user.</strong> Many users never open the Report view, and even those who do may have it disabled or hidden during normal work. For notifications, see <code>PrintUserWarning</code> and <code>PrintNotification</code> in the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Base/FreeCAD.Console.module.pyi"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">console API<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<p>For user-visible feedback, e.g. &ldquo;Are you sure?&rdquo;, &ldquo;File saved&rdquo;, &ldquo;This operation requires a selected face&rdquo;, etc., your addon can use Qt&rsquo;s dialog classes. <code>QMessageBox</code> provides ready-made information / warning / critical / question dialogs, and these <em>should</em> be translated.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">FreeCAD</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">FreeCADGui</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">PySide</span> <span class="kn">import</span> <span class="n">QtWidgets</span>
 </span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">translate</span> <span class="o">=</span> <span class="n">FreeCAD</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">translate</span>
 </span></span><span class="line"><span class="cl"><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QMessageBox</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-</span></span><span class="line"><span class="cl">    <span class="kc">None</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">FreeCADGui</span><span class="o">.</span><span class="n">getMainWindow</span><span class="p">(),</span>
 </span></span><span class="line"><span class="cl">    <span class="n">translate</span><span class="p">(</span><span class="s2">&#34;MyAddon&#34;</span><span class="p">,</span> <span class="s2">&#34;Selection required&#34;</span><span class="p">),</span>
 </span></span><span class="line"><span class="cl">    <span class="n">translate</span><span class="p">(</span><span class="s2">&#34;MyAddon&#34;</span><span class="p">,</span> <span class="s2">&#34;Please select a face before running this command.&#34;</span><span class="p">),</span>
 </span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></div></div><p>(where <code>translate()</code> is the translation helper &ndash; see <a
@@ -665,7 +685,7 @@
     focusable="false">
     <use href="/Website/svg/rss.svg#rss"></use>
   </svg></a><a
-  href="/Website/fedishare.html#title=Code&#43;-&#43;Logging&#43;%26&#43;Console&amp;description=FreeCAD%20provides%20its%20own%20console%20logging%20facility%20via%20FreeCAD.Console%20%28also%20accessible%20as%20App.Console%29.%20These%20functions%20write%20to%20the%20Report%20view%20and,%20when%20FreeCAD%20is%20launched%20from%20a%20terminal,%20to%20%e2%80%a6&amp;url=https://FreeCAD.github.io/Website/dev/academy/guides/log/"
+  href="/Website/fedishare.html#title=Code&#43;-&#43;Logging&#43;%26&#43;Console&amp;description=Send%20diagnostics%20and%20user%20notifications%20through%20the%20FreeCAD%20console.&amp;url=https://FreeCAD.github.io/Website/dev/academy/guides/log/"
   title="Share on the Fediverse"
   target="_blank" rel="external noreferrer nofollow"><svg
     class="icon fediverse"
@@ -707,9 +727,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

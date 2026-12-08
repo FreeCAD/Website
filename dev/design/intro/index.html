@@ -47,8 +47,8 @@
     name="description"
     content="Introduction to Design in FreeCAD."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/dev/design/intro/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>3 min</span></div></section><nav class="toc">
+  </svg>2 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -309,27 +309,27 @@
   <ul>
     <li>
       <ul>
-        <li>
-          <ul>
-            <li><a href="#how-to-use-this-guide">How to use this guide:</a></li>
-            <li><a href="#assumptions">Assumptions:</a></li>
-            <li><a href="#todo">TODO</a></li>
-          </ul>
-        </li>
+        <li><a href="#how-to-use-this-guide">How to use this guide</a></li>
       </ul>
     </li>
   </ul>
 </nav></div>
-</nav><div class="content"><p>FreeCAD is a highly modular, complex piece of design software which has been developed for over <a
-  href="https://wiki.freecad.org/History"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">20 years<svg
+</nav><div class="content"><p>This <em>Design Guide</em> is intended to present developers/designers a series of <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#design-the-interaction-before-its-controls"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">concepts and guidelines<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> by volunteer contributors from across the globe. Due to the nature of this organic growth, individuals have injected their own ideas and implementations without following a uniform design language for how the application should present itself to users as well as flow through its many features. As a result user feedback regarding aesthetic and usability were generally poor, despite a robust set of features.</p>
-<p>This <em>Design Guide</em> is intended to present developers/designers a series of concepts and guidelines through which they may expand, extend and improve FreeCAD through improved user interactions and general consistency of appearance, structure, and behavior. As such, this should be considered a living document which may change to meet the needs of developers, designers, and users. It can potentially also help those who write documentation use consistent terminology.</p>
-<p>This guide is the product of a Design Working Group consisting of community members; ensuring decisions made regarding the User Interface and User Experience are consistent with the needs of people who actually use FreeCAD in both professional and hobbyist environments. This working group will also be involved with review of interface/experience related changes to FreeCAD to provide input to developers and maintainers regarding the merits and consistency of features which may impact interaction and/or workflows.</p>
+  </svg></a> through which they may expand, extend and improve FreeCAD through improved user interactions and general consistency of appearance, structure, and behavior. As such, this should be considered a living document which may change to meet the needs of developers, designers, and users. It can potentially also help those who write documentation use consistent terminology.</p>
+<p>This guide is the product of a Design Working Group consisting of community members; ensuring decisions made regarding the User Interface and User Experience are consistent with the needs of people who actually use FreeCAD in both professional and hobbyist environments. This working group is also involved with <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/design-proposals.md#involve-the-responsible-working-groups"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">review of interface/experience related changes<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> to FreeCAD to provide input to developers and maintainers regarding the merits and consistency of features which may impact interaction and/or workflows.</p>
 <p><em>The key words &ldquo;MUST&rdquo;, &ldquo;MUST NOT&rdquo;, &ldquo;REQUIRED&rdquo;, &ldquo;SHALL&rdquo;, &ldquo;SHALL NOT&rdquo;, &ldquo;SHOULD&rdquo;, &ldquo;SHOULD NOT&rdquo;, &ldquo;RECOMMENDED&rdquo;, &ldquo;MAY&rdquo;, and &ldquo;OPTIONAL&rdquo; in this document are to be interpreted as described in <a
   href="https://www.rfc-editor.org/rfc/rfc2119.txt"
   class="external-link" target="_blank" rel="external noreferrer nofollow">RFC 2119<svg
@@ -338,59 +338,29 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a>.</em></p>
-<h3
+<h2
   id="how-to-use-this-guide">
   <a class="heading-anchor"
     href="#how-to-use-this-guide"
-    title="How to use this guide:"><svg
+    title="How to use this guide"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>How to use this guide:</h3><p>This guide is organized into multiple documents as outlined above, for the purpose of aiding developers in finding relevant content without excess information. Newcomers to FreeCAD, and this Design Guide, should familiarize themselves with the principles and assumptions which were used as the foundation on which these guidelines were built before progressing to more targeted content. The rest of the sections are organized in a manner of logical hierarchy of concepts and guidelines starting with more conceptual matter and moving on towards greater levels of detail.</p>
-<h3
-  id="assumptions">
-  <a class="heading-anchor"
-    href="#assumptions"
-    title="Assumptions:"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Assumptions:</h3><p>The interface is tailored around a 1920 x 1080 standard resolution.</p>
-<p>According to the <a
-  href="https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam"
-  class="external-link" target="_blank" rel="external noreferrer nofollow"><em>Steam monthly hardware survey</em><svg
+  </svg></a>How to use this guide</h2><p>Newcomers to FreeCAD, and this Design Guide, should familiarize themselves with the <a
+  href="/Website/dev/design/principles/"
+  class="internal-tooltip">design principles<span class="tooltip">
+        <strong>Design Principles</strong><span>Design Principles and UI/UX conventions.</span></span></a> and <a
+  href="/Website/dev/design/zones/"
+  class="internal-tooltip">layout zones<span class="tooltip">
+        <strong>Zones</strong><span>Zones.</span></span></a> which were used as the foundation on which these guidelines were built before progressing to more targeted content. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#check-accessibility-layout-and-rendering"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">accessibility and layout checks<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>, over 90% of all computer displays utilize 1920x1080 or higher resolution. The user interface for FreeCAD shall be optimized for this recommended resolution at 100% scaling. This shall be the &ldquo;reference resolution&rdquo; for the remainder of this design guide.</p>
-<p><strong>Note:</strong> For operating system specific elements Windows is considered the standard due to market share (70% in 2023). Every effort should be made to maintain a uniform appearance across platforms.</p>
-<p><strong>Note:</strong> Deviations from the prescriptive guidelines in this design document require justification utilizing sound reasoning and require a design review that such deviation(s) are both warranted and fit within the needs of the user without degrading the overall consistency of the user experience.</p>
-<h3
-  id="todo">
-  <a class="heading-anchor"
-    href="#todo"
-    title="TODO"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>TODO</h3><ul>
-<li>
-<p>Interactive Controls (Still under development)</p>
-</li>
-<li>
-<p>Colors and Accessibility (Still under development)</p>
-</li>
-<li>
-<p>Theme/Styling (Still under development)</p>
-</li>
-<li>
-<p>Icons/Art (Still under development)</p>
-</li>
-</ul>
+  </svg></a> when testing an interface change.</p>
 </div><footer class="single-footer">
     <nav class="pagination"><a
             class="button next"
@@ -641,9 +611,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

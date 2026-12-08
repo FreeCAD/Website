@@ -47,8 +47,8 @@
     name="description"
     content="Your own free and open-source parametric modeler"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/dev/academy/guides/metadata/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>7 min</span></div></section><nav class="toc">
+  </svg>6 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -577,15 +577,15 @@
   href="/Website/dev/academy/guides/overview/"
   class="internal-tooltip">Overview<span class="tooltip">
         <strong>Polish - Addon Manager overview page</strong></span></a> page uses. The wider ecosystem is not strict about this path; consistency within a single repository matters more than alignment with any one location.</p>
-<p><strong>Reference style.</strong> Images displayed in the Addon Manager must be referenced by absolute URL. The Addon Manager fetches the markdown over HTTP and resolves relative paths against the URL it fetched, which generally does not produce a working link to the image. The canonical form for GitHub-hosted images is:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">![Toolbar layout](https://raw.githubusercontent.com/&lt;account&gt;/&lt;repo&gt;/&lt;branch&gt;/Resources/Media/toolbar.png)</span></span></code></pre></div></div><p>Avoid two patterns that appear in some existing addons:</p>
-<ul>
-<li><strong>Blob URLs with a <code>?raw=true</code> query parameter.</strong> They render unreliably across markdown engines.</li>
-<li><strong><code>user-images.githubusercontent.com</code> URLs from GitHub&rsquo;s drag-and-drop uploader.</strong> These are tied to an upload session rather than to your repository, and a future GitHub policy change could orphan them.</li>
-</ul>
-<p>For images displayed only in the repository&rsquo;s <code>README.md</code> rather than in the Addon Manager, both relative and absolute URLs work. Using the same absolute-URL convention throughout is the simplest way to keep the Overview and the README consistent.</p>
-<p><strong>Sizing.</strong> The Addon Manager panel is typically 400 to 600 pixels wide on default layouts. Source images at approximately 1024 pixels wide downscale cleanly and remain legible. Significantly wider images scroll horizontally rather than fitting the panel.</p>
-<p>For animated demonstrations, the same width applies. Reduce frame rate or duration before reducing dimensions; a smaller image that conveys the workflow is more useful than a large image that is too heavy to render smoothly.</p>
+<p><strong>Reference style.</strong> The <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/Widgets/addonmanager_widget_readme_browser.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> fetches the Markdown over HTTP and resolves relative paths against the URL it fetched. For example, <code>Resources/Documents/Overview.md</code> can refer to <code>../Media/toolbar.png</code>. You can also use an absolute URL.</p>
+<p><strong>Sizing.</strong> Large images are scaled to fit the available panel width. For animated demonstrations, reduce frame rate or duration before reducing dimensions; a smaller image that conveys the workflow is more useful than a large image that is too heavy to render smoothly.</p>
 <p><strong>Naming.</strong> Descriptive, lowercase, hyphenated filenames produce readable file trees and useful <code>&lt;img alt&gt;</code> fallback text:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">command-toolbar.png
 </span></span><span class="line"><span class="cl">parametric-feature-demo.gif
@@ -864,9 +864,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

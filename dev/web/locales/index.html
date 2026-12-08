@@ -47,8 +47,8 @@
     name="description"
     content="Translate content and configure locales for the website."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/dev/web/locales/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>2 min</span></div></section><nav class="toc">
+  </svg>1 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -319,11 +319,9 @@
         <li><a href="#manage-content-translations">Manage content translations</a>
           <ul>
             <li><a href="#translation-by-content-directory">Translation by content directory</a></li>
-            <li><a href="#translation-by-filename">Translation by filename</a></li>
           </ul>
         </li>
         <li><a href="#theme-strings-translations">Theme strings translations</a></li>
-        <li><a href="#reference">Reference</a></li>
       </ul>
     </li>
   </ul>
@@ -345,23 +343,22 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Enable multi-language</h2><p>To make the Hugo project multi-language, configure the supported languages:</p>
-<div class="codeblock"><div class="codeblock-file"><svg
-    class="icon words"
+  </svg></a>Enable multi-language</h2><p>To enable a language, check the <a
+  href="https://github.com/FreeCAD/Website/blob/main/config/_default/languages.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">default language configuration<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/words.svg#words"></use>
-  </svg>hugo.yaml</div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">defaultContentLanguage</span><span class="p">:</span><span class="w"> </span><span class="l">en</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">languages</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">en</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l">English</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">fr</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l">Français</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="m">2</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">ja</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l">日本語</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="m">3</span></span></span></code></pre></div></div><figure>
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and <a
+  href="https://github.com/FreeCAD/Website/blob/main/config/production/languages.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">production overrides<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<figure>
   <blockquote class="note"><svg
     class="icon note"
     aria-hidden="true"
@@ -369,7 +366,7 @@
     <use href="/Website/svg/note.svg#note"></use>
   </svg>Note<p>Before a new language is enabled, the main sections and navigation pages (Homepage, Features, Download, News, Community, Documentation and Donate) and the Theme strings must be translated.</p>
 <p>Want to add a new language? Please use the provided <a
-  href="https://github.com/FreeCAD/Website/issues"
+  href="https://github.com/FreeCAD/Website/issues/new/choose"
   class="external-link" target="_blank" rel="external noreferrer nofollow">feature issue<svg
     class="icon external"
     aria-hidden="true"
@@ -402,335 +399,22 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Translation by content directory</h3><p>Each locale has its own content directory as configured by their <code>contentDir</code> parameter.</p>
-<p>The current FreeCAD website configuration defined separate root content directories for each locale:</p>
-<ul class="tree">
-  <li>
-  <input
-    type="checkbox"
-    id="tree-000-branch-000-content"
-    hidden checked >
-
-  <label
-    for="tree-000-branch-000-content"
-    class="branch">
-
-    <span class="open"><svg
-    class="icon folder_open"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/folder_open.svg#folder_open"></use>
-  </svg></span>
-
-    <span class="closed"><svg
-    class="icon folder_closed"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-  </svg></span>/content</label><ul>
-  <li>
-<input
-  type="checkbox"
-  id="branch-000-branch-000-en"
-  hidden checked >
-
-<label
-  for="branch-000-branch-000-en"
-  class="branch">
-
-  <span class="open"><svg
-  class="icon folder_open"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-  <span class="closed"><svg
-  class="icon folder_closed"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>en</label><ul>
-<li>
-  <span class="leaf"><svg
-    class="icon file"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/file.svg#file"></use>
-  </svg>_index.md  ← / (English homepage)</span>
-</li>
-<li>
-<input
-type="checkbox"
-id="branch-000-branch-001-docs"
-hidden checked >
-
-<label
-for="branch-000-branch-001-docs"
-class="branch">
-
-<span class="open"><svg
-class="icon folder_open"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-<span class="closed"><svg
-class="icon folder_closed"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>docs</label><ul>
-<li>
-<span class="leaf"><svg
-class="icon file"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/file.svg#file"></use>
-</svg>_index.md  ← /docs/ (English docs section)</span>
-</li>
-</ul></li>
-</ul></li>
-  <li>
-<input
-  type="checkbox"
-  id="branch-000-branch-001-fr"
-  hidden checked >
-
-<label
-  for="branch-000-branch-001-fr"
-  class="branch">
-
-  <span class="open"><svg
-  class="icon folder_open"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-  <span class="closed"><svg
-  class="icon folder_closed"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>fr</label><ul>
-<li>
-  <span class="leaf"><svg
-    class="icon file"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/file.svg#file"></use>
-  </svg>_index.md  ← / (French homepage)</span>
-</li>
-<li>
-<input
-type="checkbox"
-id="branch-001-branch-001-docs"
-hidden checked >
-
-<label
-for="branch-001-branch-001-docs"
-class="branch">
-
-<span class="open"><svg
-class="icon folder_open"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-<span class="closed"><svg
-class="icon folder_closed"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>docs</label><ul>
-<li>
-<span class="leaf"><svg
-class="icon file"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/file.svg#file"></use>
-</svg>_index.md  ← /docs/ (French docs section)</span>
-</li>
-</ul></li>
-</ul></li>
-  <li>
-<input
-  type="checkbox"
-  id="branch-000-branch-002-ja"
-  hidden checked >
-
-<label
-  for="branch-000-branch-002-ja"
-  class="branch">
-
-  <span class="open"><svg
-  class="icon folder_open"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-  <span class="closed"><svg
-  class="icon folder_closed"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>ja</label><ul>
-<li>
-  <span class="leaf"><svg
-    class="icon file"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/file.svg#file"></use>
-  </svg>_index.md  ← / (Japanese homepage)</span>
-</li>
-<li>
-<input
-type="checkbox"
-id="branch-002-branch-001-docs"
-hidden checked >
-
-<label
-for="branch-002-branch-001-docs"
-class="branch">
-
-<span class="open"><svg
-class="icon folder_open"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-<span class="closed"><svg
-class="icon folder_closed"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>docs</label><ul>
-<li>
-<span class="leaf"><svg
-class="icon file"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/file.svg#file"></use>
-</svg>_index.md  ← /docs/ (Japanese docs section)</span>
-</li>
-</ul></li>
-</ul></li>
-</ul></li>
-</ul>
-<p>This allows to use content mounts in the project configuration, where missing translated content uses the default language site as fallback (i.e. <code>en</code> for English).</p>
-<h3
-  id="translation-by-filename">
-  <a class="heading-anchor"
-    href="#translation-by-filename"
-    title="Translation by filename"><svg
+  </svg></a>Translation by content directory</h3><p>Each locale has its own content directory, e.g. <code>content/en/</code> and <code>content/fr/</code>. Translate a page at the same path under its language directory. The <a
+  href="/Website/dev/web/cms/#manage-translations"
+  class="internal-tooltip hash-link"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Translation by filename</h3><p>Hugo also supports managing translations by filename. With a file <code>content/docs/_index.en.md</code> in English, the file <code>content/docs/_index.fr.md</code> contains the French translation. This approach is currently not used for the FreeCAD website.</p>
-<ul class="tree">
-  <li>
-  <input
-    type="checkbox"
-    id="tree-001-branch-000-content"
-    hidden checked >
-
-  <label
-    for="tree-001-branch-000-content"
-    class="branch">
-
-    <span class="open"><svg
-    class="icon folder_open"
+  </svg>CMS</a> also supports editing translations.</p>
+<p>This allows to use <a
+  href="https://github.com/FreeCAD/Website/blob/main/config/_default/module.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">content mounts<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/folder_open.svg#folder_open"></use>
-  </svg></span>
-
-    <span class="closed"><svg
-    class="icon folder_closed"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-  </svg></span>/content</label><ul>
-  <li>
-    <span class="leaf"><svg
-      class="icon file"
-      aria-hidden="true"
-      focusable="false">
-      <use href="/Website/svg/file.svg#file"></use>
-    </svg>_index.en.md  ← / (English homepage)</span>
-  </li>
-  <li>
-    <span class="leaf"><svg
-      class="icon file"
-      aria-hidden="true"
-      focusable="false">
-      <use href="/Website/svg/file.svg#file"></use>
-    </svg>_index.fr.md  ← / (French homepage)</span>
-  </li>
-  <li>
-    <span class="leaf"><svg
-      class="icon file"
-      aria-hidden="true"
-      focusable="false">
-      <use href="/Website/svg/file.svg#file"></use>
-    </svg>_index.ja.md  ← / (Japanese homepage)</span>
-  </li>
-  <li>
-<input
-  type="checkbox"
-  id="branch-000-branch-003-docs"
-  hidden checked >
-
-<label
-  for="branch-000-branch-003-docs"
-  class="branch">
-
-  <span class="open"><svg
-  class="icon folder_open"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-  <span class="closed"><svg
-  class="icon folder_closed"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>docs</label><ul>
-<li>
-  <span class="leaf"><svg
-    class="icon file"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/file.svg#file"></use>
-  </svg>_index.en.md  ← /docs/ (English docs section)</span>
-</li>
-<li>
-  <span class="leaf"><svg
-    class="icon file"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/file.svg#file"></use>
-  </svg>_index.fr.md  ← /docs/ (French docs section)</span>
-</li>
-<li>
-  <span class="leaf"><svg
-    class="icon file"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/file.svg#file"></use>
-  </svg>_index.ja.md  ← /docs/ (Japanese docs section)</span>
-</li>
-</ul></li>
-</ul></li>
-</ul>
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> in the project configuration, where missing translated content uses the default language site as fallback (i.e. <code>en</code> for English).</p>
 <h2
   id="theme-strings-translations">
   <a class="heading-anchor"
@@ -740,48 +424,42 @@ focusable="false">
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Theme strings translations</h2><p>To translate theme strings, i18n translation tables are used. YAML data files for each locale are stored in the <code>i18n</code> directory and define the string identifier and the translated value.</p>
+  </svg></a>Theme strings translations</h2><p>To translate theme strings, i18n translation tables are used. YAML data files for each locale are stored in the <a
+  href="https://github.com/FreeCAD/Website/tree/main/themes/trigo/i18n"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">theme’s <code>i18n</code> directory<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and define the string identifier and the translated value.</p>
 <div class="codeblock"><div class="codeblock-file"><svg
     class="icon words"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/words.svg#words"></use>
-  </svg>i18n/fr.yaml</div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl">- <span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l">title</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;Titre&#34;</span></span></span></code></pre></div></div><h2
-  id="reference">
-  <a class="heading-anchor"
-    href="#reference"
-    title="Reference"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Reference</h2><ul>
-<li><a
-  href="https://gohugo.io/content-management/multilingual/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Hugo Multilingual Mode<svg
+  </svg>themes/trigo/i18n/fr.yaml</div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl">- <span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l">title</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;Titre&#34;</span></span></span></code></pre></div></div><p>The <a
+  href="https://github.com/FreeCAD/Website/blob/main/crowdin.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Crowdin configuration<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-<li><a
-  href="https://www.regisphilibert.com/blog/2018/08/hugo-multilingual-part-1-managing-content-translation/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Hugo Multilingual Part 1: Content translation<svg
+  </svg></a> lists the files synchronized by the <a
+  href="https://github.com/FreeCAD/Website/blob/main/.github/workflows/crowdin.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">translation workflow<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-<li><a
-  href="https://www.regisphilibert.com/blog/2018/08/hugo-multilingual-part-2-i18n-string-localization/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Hugo Multilingual Part 2: Strings localization<svg
+  </svg></a>. When translating Markdown, preserve the shortcode syntax. <a
+  href="https://github.com/FreeCAD/Meetings/blob/main/meetings/fpa/2026-11-05/minutes.md#new-website-translation"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FPA discussion of website translations<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></li>
-</ul>
+  </svg></a></p>
 </div><footer class="single-footer">
     <nav class="pagination"><a
             class="button next"
@@ -1032,9 +710,9 @@ focusable="false">
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

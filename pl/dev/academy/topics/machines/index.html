@@ -47,8 +47,8 @@
     name="description"
     content="CAM Machine definitions as Addons."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/pl/dev/academy/topics/machines/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>4 min</span></div></section><nav class="toc">
+  </svg>2 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -328,9 +328,6 @@
         <li><a href="#directory-layout">Directory layout</a></li>
         <li><a href="#the-packagexml-declaration">The <code>package.xml</code> declaration</a></li>
         <li><a href="#the-fcm-file">The <code>.fcm</code> file</a></li>
-        <li><a href="#axes">Axes</a></li>
-        <li><a href="#toolheads">Toolheads</a></li>
-        <li><a href="#authoritative-schema">Authoritative schema</a></li>
         <li><a href="#related">Related</a></li>
       </ul>
     </li>
@@ -350,7 +347,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><p>A Machine addon is a collection of CNC machine definitions used by FreeCAD&rsquo;s CAM workbench, introduced in FreeCAD 26.3 alongside the workbench&rsquo;s multi-axis operations and machine-based postprocessing features. Mechanically, a Machine addon ships a <code>&lt;machine&gt;</code> content item in <code>package.xml</code> that points at a subdirectory of <code>.fcm</code> JSON files; FreeCAD&rsquo;s CAM workbench discovers them at startup and offers them in the CAM Job setup.</p>
+  </svg></a></p></blockquote></figure><p>A Machine addon is a collection of CNC machine definitions used by FreeCAD&rsquo;s CAM workbench, introduced in FreeCAD 26.3 alongside the workbench&rsquo;s multi-axis operations and machine-based postprocessing features. Mechanically, a Machine addon ships a <code>&lt;machine&gt;</code> content item in <code>package.xml</code> that points at a subdirectory of <code>.fcm</code> JSON files; FreeCAD&rsquo;s CAM workbench discovers them when building the list of available machine definitions.</p>
 <p>The canonical example is the community-maintained <a
   href="https://github.com/FreeCAD/Machines"
   class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD/Machines<svg
@@ -385,7 +382,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Directory layout</h2><p>A Machine addon is otherwise a Modern namespaced addon. The <code>.fcm</code> files live under a subdirectory declared in <code>package.xml</code>:</p>
+  </svg></a>Directory layout</h2><p>A machine addon can consist of data and a manifest. Put its <code>.fcm</code> files in the directory identified in <code>package.xml</code>.</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">MyMachines/
 </span></span><span class="line"><span class="cl">├─ package.xml
 </span></span><span class="line"><span class="cl">├─ README.md
@@ -420,133 +417,29 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>The <code>.fcm</code> file</h2><p>A <code>.fcm</code> file is a JSON document with five top-level keys: <code>freecad_version</code>, <code>machine</code>, <code>output</code>, <code>postprocessor</code>, and <code>processing</code>, plus a top-level <code>version</code> integer for the schema itself. Stripped down, the basic structure looks like this (non-working example: to see a real, complete, machine file, see <a
-  href="https://raw.githubusercontent.com/FreeCAD/Machines/refs/heads/Latest/Resources/Machines/Community/Generic/Generic_LinuxCNC.fcm"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Generic_LinuxCNC.fcm<svg
+  </svg></a>The <code>.fcm</code> file</h2><p>Start with a machine definition from the <a
+  href="https://github.com/FreeCAD/Machines"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">community machine library<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>):</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&#34;freecad_version&#34;</span><span class="p">:</span> <span class="s2">&#34;26.3.0&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&#34;machine&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;axes&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="nt">&#34;X&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;linear&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;role&#34;</span><span class="p">:</span> <span class="s2">&#34;head_linear&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;parent&#34;</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;sequence&#34;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;joint&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">                    <span class="nt">&#34;origin&#34;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
-</span></span><span class="line"><span class="cl">                    <span class="nt">&#34;axis&#34;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-</span></span><span class="line"><span class="cl">                <span class="p">},</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;limits&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">                    <span class="nt">&#34;min&#34;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                    <span class="nt">&#34;max&#34;</span><span class="p">:</span> <span class="mi">100</span>
-</span></span><span class="line"><span class="cl">                <span class="p">},</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;max_velocity&#34;</span><span class="p">:</span> <span class="mi">1000000</span>
-</span></span><span class="line"><span class="cl">            <span class="p">}</span>
-</span></span><span class="line"><span class="cl">        <span class="p">},</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;description&#34;</span><span class="p">:</span> <span class="s2">&#34;Basic Thagomizer configuration&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;manufacturer&#34;</span><span class="p">:</span> <span class="s2">&#34;Thag Simmons&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;Thagomizer&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;toolheads&#34;</span><span class="p">:</span> <span class="p">[</span>
-</span></span><span class="line"><span class="cl">            <span class="p">{</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="s2">&#34;toolhead1&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;Spike&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;toolhead_type&#34;</span><span class="p">:</span> <span class="s2">&#34;rotary&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;tool_change&#34;</span><span class="p">:</span> <span class="s2">&#34;none&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;max_power_kw&#34;</span><span class="p">:</span> <span class="mf">500.0</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;min_rpm&#34;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;max_rpm&#34;</span><span class="p">:</span> <span class="mi">500000</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;coolant_flood&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;coolant_mist&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;coolant_delay&#34;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">                <span class="nt">&#34;toolhead_wait&#34;</span><span class="p">:</span> <span class="mf">0.0</span>
-</span></span><span class="line"><span class="cl">            <span class="p">}</span>
-</span></span><span class="line"><span class="cl">        <span class="p">],</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;units&#34;</span><span class="p">:</span> <span class="s2">&#34;metric&#34;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">},</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&#34;output&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;units&#34;</span><span class="p">:</span> <span class="s2">&#34;metric&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;output_tool_length_offset&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;output_header&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;header&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="nt">&#34;include_date&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">            <span class="nt">&#34;and more!&#34;</span><span class="p">:</span> <span class="kc">true</span>
-</span></span><span class="line"><span class="cl">        <span class="p">}</span>
-</span></span><span class="line"><span class="cl">    <span class="p">},</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&#34;postprocessor&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;file_name&#34;</span><span class="p">:</span> <span class="s2">&#34;thagomizer&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;properties&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="nt">&#34;supports_tool_radius_compensation&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">            <span class="nt">&#34;etc.&#34;</span><span class="p">:</span> <span class="kc">true</span>
-</span></span><span class="line"><span class="cl">        <span class="p">}</span>
-</span></span><span class="line"><span class="cl">    <span class="p">},</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&#34;processing&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;early_tool_prep&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;filter_inefficient_moves&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;split_arcs&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;tool_change&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;translate_rapid_moves&#34;</span><span class="p">:</span> <span class="kc">false</span>
-</span></span><span class="line"><span class="cl">    <span class="p">},</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&#34;version&#34;</span><span class="p">:</span> <span class="mi">1</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div><h2
-  id="axes">
-  <a class="heading-anchor"
-    href="#axes"
-    title="Axes"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Axes</h2><p>Each entry in the <code>axes</code> map is keyed by axis name (<code>X</code>, <code>Y</code>, <code>Z</code>, <code>A</code>, <code>B</code>, <code>C</code>, etc.). The fields:</p>
-<ul>
-<li><code>type</code>: <code>linear</code> or <code>rotary</code>.</li>
-<li><code>role</code>: where the axis sits in the kinematic chain. One of <code>table_linear</code>, <code>table_rotary</code>, <code>head_linear</code>, <code>head_rotary</code>. The &ldquo;table&rdquo; variants move the workpiece; the &ldquo;head&rdquo; variants move the cutting head. The chain is what lets a multi-axis postprocessor convert a 3D toolpath into joint motions.</li>
-<li><code>parent</code>: the name of the axis that physically carries this one, or <code>null</code> if the axis is mounted directly to the machine frame.</li>
-<li><code>sequence</code>: an ordering hint used when more than one axis shares a parent.</li>
-<li><code>joint</code>: reference frame for the axis (origin and direction vector).</li>
-<li><code>limits</code>: <code>min</code> and <code>max</code> travel. For linear axes the units match <code>machine.units</code> (millimeters or inches); for rotary axes the values are in degrees.</li>
-<li><code>max_velocity</code>: maximum traverse rate, per minute, in the same units as <code>limits</code>.</li>
-</ul>
-<p>FreeCAD recognizes a small set of named configurations based on which axes are present: <code>xyz</code> (3-axis), <code>xyza</code> and <code>xyzb</code> (4-axis with one rotary), <code>xyzac</code> and <code>xyzbc</code> (5-axis with two rotaries). Anything else falls under <code>custom</code>. Several CAM features (alignment strategies, multi-axis ops) are gated on these recognized configurations.</p>
-<h2
-  id="toolheads">
-  <a class="heading-anchor"
-    href="#toolheads"
-    title="Toolheads"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Toolheads</h2><p>The <code>toolheads</code> array can list one or more toolheads, each declared with a <code>toolhead_type</code>. The supported types and their type-specific fields:</p>
-<ul>
-<li><strong><code>rotary</code></strong> (default; routers, mills, drills): <code>min_rpm</code>, <code>max_rpm</code>, <code>max_power_kw</code>.</li>
-<li><strong><code>laser</code></strong>: <code>max_power_kw</code>, <code>laser_wavelength</code> (nanometers), <code>laser_focus_range</code> (a <code>[min, max]</code> pair).</li>
-<li><strong><code>waterjet</code></strong>: <code>max_power_kw</code>, <code>waterjet_pressure</code> (bar).</li>
-<li><strong><code>plasma</code></strong>: <code>max_power_kw</code>, <code>plasma_amperage</code> (amps).</li>
-</ul>
-<p>Fields common to all toolhead types: <code>id</code>, <code>name</code>, <code>tool_change</code> (<code>&quot;manual&quot;</code> or a postprocessor-specific identifier), <code>coolant_flood</code>, <code>coolant_mist</code>, <code>coolant_delay</code> (seconds), <code>toolhead_wait</code> (seconds to wait after the toolhead is started).</p>
-<p>The example above shows a single rotary toolhead (sort of&hellip; technically the Thagomizer doesn&rsquo;t rotate at all, but &ldquo;just a giant spike&rdquo; isn&rsquo;t yet an available <code>toolhead</code> option). Other types substitute the corresponding type-specific fields.</p>
-<h2
-  id="authoritative-schema">
-  <a class="heading-anchor"
-    href="#authoritative-schema"
-    title="Authoritative schema"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Authoritative schema</h2><p>The complete on-disk schema is defined by the <code>Machine</code> dataclass and its supporting types in <a
+  </svg></a> that uses the same axis arrangement as yours.</p>
+<p>See the <a
   href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/CAM/Machine/models/machine.py"
-  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>Mod/CAM/Machine/models/machine.py</code><svg
+  class="external-link" target="_blank" rel="external noreferrer nofollow">CAM machine model<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> in the FreeCAD source tree. That file is the source of truth for field names, defaults, and validation rules; refer to it when an <code>.fcm</code> field is unclear or when the example here lags behind the format.</p>
+  </svg></a> and <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/CAM/Machine/models/validate.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">validator<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> for the fields your FreeCAD version supports.</p>
 <h2
   id="related">
   <a class="heading-anchor"
@@ -820,9 +713,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

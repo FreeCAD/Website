@@ -47,8 +47,8 @@
     name="description"
     content="How to organize the website files."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/de/dev/web/structure/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:10:54+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -315,11 +315,7 @@
   <ul>
     <li>
       <ul>
-        <li><a href="#directory-structure">Directory Structure</a>
-          <ul>
-            <li><a href="#configure-content-directory">Configure Content Directory</a></li>
-          </ul>
-        </li>
+        <li><a href="#directory-structure">Directory Structure</a></li>
         <li><a href="#resources">Resources</a>
           <ul>
             <li><a href="#page-bundles">Page bundles</a></li>
@@ -345,13 +341,13 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></p></blockquote></figure><p>The website is structured and managed in a <a
-  href="https://git-scm.com/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">git<svg
+  href="https://github.com/FreeCAD/Website"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">git version-controlled repository<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> version-controlled repository. The files are organized in main root directories, such as <code>/content</code> for the website content (list and single pages, translations, resources such as illustrations), <code>/config</code>, <code>/data</code>, <code>/themes</code>, etc.</p>
+  </svg></a>. The files are organized in main root directories, such as <code>/content</code> for the website content (list and single pages, translations, resources such as illustrations), <code>/config</code>, <code>/data</code>, <code>/themes</code>, etc.</p>
 <h2
   id="directory-structure">
   <a class="heading-anchor"
@@ -363,243 +359,31 @@
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Directory Structure</h2><p>By default, Hugo looks for Markdown files in the <code>/content</code> directory, and the structure of the directory determines the final output structure of your website.</p>
 <p>Take this site as an example:</p>
-<ul class="tree">
-  <li>
-  <input
-    type="checkbox"
-    id="tree-000-branch-000-content"
-    hidden checked >
-
-  <label
-    for="tree-000-branch-000-content"
-    class="branch">
-
-    <span class="open"><svg
-    class="icon folder_open"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/folder_open.svg#folder_open"></use>
-  </svg></span>
-
-    <span class="closed"><svg
-    class="icon folder_closed"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-  </svg></span>/content</label><ul>
-  <li>
-    <span class="leaf"><svg
-      class="icon file"
-      aria-hidden="true"
-      focusable="false">
-      <use href="/Website/svg/file.svg#file"></use>
-    </svg>_index.md  ← / (homepage)</span>
-  </li>
-  <li>
-<input
-  type="checkbox"
-  id="branch-000-branch-001-docs"
-  hidden checked >
-
-<label
-  for="branch-000-branch-001-docs"
-  class="branch">
-
-  <span class="open"><svg
-  class="icon folder_open"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-  <span class="closed"><svg
-  class="icon folder_closed"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>docs</label><ul>
-<li>
-  <span class="leaf"><svg
-    class="icon file"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/file.svg#file"></use>
-  </svg>_index.md  ← /docs/</span>
-</li>
-<li>
-<input
-type="checkbox"
-id="branch-001-branch-001-getting-started"
-hidden checked >
-
-<label
-for="branch-001-branch-001-getting-started"
-class="branch">
-
-<span class="open"><svg
-class="icon folder_open"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-<span class="closed"><svg
-class="icon folder_closed"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>getting-started</label><ul>
-<li>
-<span class="leaf"><svg
-class="icon file"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/file.svg#file"></use>
-</svg>index.md  ← /docs/getting-started/</span>
-</li>
-</ul></li>
-<li>
-<input
-type="checkbox"
-id="branch-001-branch-002-guide"
-hidden checked >
-
-<label
-for="branch-001-branch-002-guide"
-class="branch">
-
-<span class="open"><svg
-class="icon folder_open"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-<span class="closed"><svg
-class="icon folder_closed"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>guide</label><ul>
-<li>
-<span class="leaf"><svg
-class="icon file"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/file.svg#file"></use>
-</svg>_index.md  ← /docs/guide/</span>
-</li>
-<li>
-<span class="leaf"><svg
-class="icon file"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/file.svg#file"></use>
-</svg>organize-files.md  ← /docs/guide/organize-files/</span>
-</li>
-</ul></li>
-</ul></li>
-  <li>
-<input
-  type="checkbox"
-  id="branch-000-branch-002-blog"
-  hidden checked >
-
-<label
-  for="branch-000-branch-002-blog"
-  class="branch">
-
-  <span class="open"><svg
-  class="icon folder_open"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-  <span class="closed"><svg
-  class="icon folder_closed"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>blog</label><ul>
-<li>
-  <span class="leaf"><svg
-    class="icon file"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/file.svg#file"></use>
-  </svg>_index.md  ← /blog/</span>
-</li>
-<li>
-  <span class="leaf"><svg
-    class="icon file"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/file.svg#file"></use>
-  </svg>post.md  ← /blog/post/</span>
-</li>
-<li>
-<input
-type="checkbox"
-id="branch-002-branch-002-article"
-hidden checked >
-
-<label
-for="branch-002-branch-002-article"
-class="branch">
-
-<span class="open"><svg
-class="icon folder_open"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-<span class="closed"><svg
-class="icon folder_closed"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>article</label><ul>
-<li>
-<span class="leaf"><svg
-class="icon file"
-aria-hidden="true"
-focusable="false">
-<use href="/Website/svg/file.svg#file"></use>
-</svg>index.md  ← /docs/article/</span>
-</li>
-</ul></li>
-</ul></li>
-</ul></li>
-</ul>
-<p>Each <code>_index.md</code> file is the <strong>List</strong> page for the corresponding Section. The other Markdown <code>index.md</code> or <code>my-page.md</code> files are regular <strong>Single</strong> pages, placed directly in the section directory, or nested in their own sub-directory.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">content/en/dev/
+</span></span><span class="line"><span class="cl">├── _index.md                → /dev/
+</span></span><span class="line"><span class="cl">└── web/
+</span></span><span class="line"><span class="cl">    ├── _index.md            → /dev/web/
+</span></span><span class="line"><span class="cl">    └── start/
+</span></span><span class="line"><span class="cl">        └── index.md         → /dev/web/start/</span></span></code></pre></div></div><p>Each <code>_index.md</code> file is the <strong>List</strong> page for the corresponding Section. The other Markdown <code>index.md</code> or <code>my-page.md</code> files are regular <strong>Single</strong> pages, placed directly in the section directory, or nested in their own sub-directory.</p>
 <ul>
 <li><strong>Single</strong> (<code>index.md</code>) pages are in general where most changes are made.</li>
 <li><strong>List</strong> (<code>_index.md</code>) pages in general gather content from related <strong>Single</strong> pages and need little changes.</li>
 </ul>
-<p>Content files are mostly written with Markdown and contain a metadata header called the <code>Front Matter</code> at the top of the file in-between the YAML <code>---</code> characters. The content of <strong>Single</strong> and <strong>List</strong> pages is then generated into HTML by Hugo templates in the <a
+<p>Content files are mostly written with Markdown and contain a metadata header called the <a
+  href="/Website/de/dev/web/front-matter/"
+  class="internal-tooltip">Front Matter<span class="tooltip">
+        <strong>Front matter</strong><span>Define content metadata and parameters.</span></span></a> at the top of the file in-between the YAML <code>---</code> characters. The content of <strong>Single</strong> and <strong>List</strong> pages is then generated into HTML by Hugo templates in the <a
   href="/Website/de/dev/web/theme/"
   class="internal-tooltip">Theme<span class="tooltip">
         <strong>Setup and Theme</strong><span>Enhance the website project structure, configuration, and the Trigo Theme.</span></span></a>.</p>
-<h3
-  id="configure-content-directory">
-  <a class="heading-anchor"
-    href="#configure-content-directory"
-    title="Configure Content Directory"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Configure Content Directory</h3><p>By default, the root <code>/content</code> directory is used by Hugo to build the site.
-If you need to use a different directory for content, for example <code>/docs</code>, this can be done by setting the <a
-  href="https://gohugo.io/getting-started/configuration/#contentdir"
-  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>contentDir</code><svg
+<p>The <a
+  href="https://github.com/FreeCAD/Website/blob/main/config/_default/hugo.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">site configuration<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> parameter in the site configuration <code>hugo.yaml</code>.</p>
+  </svg></a> sets the permalink rules for news articles.</p>
 <h2
   id="resources">
   <a class="heading-anchor"
@@ -628,81 +412,16 @@ If you need to use a different directory for content, for example <code>/docs</c
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Page bundles</h3><p>To add linked resources for a specific page, the easiest way is to place these files together in the same folder as the page Markdown file.</p>
-<p>The method called [page bundles][https://gohugo.io/content-management/page-bundles/#leaf-bundles] is a Hugo feature that allows to organize content and resource files neatly and makes relative links easy. To achieve that, turn the <code>my-page.md</code> file into a directory <code>my-page</code>, put the content into a Markdown file named <code>index.md</code>, and put the resource files inside the <code>my-page</code> directory.</p>
-<p>For example, add an image file <code>image.webp</code> alongside the <code>my-page.md</code> file:</p>
-<ul class="tree">
-  <li>
-  <input
-    type="checkbox"
-    id="tree-001-branch-000-content"
-    hidden checked >
-
-  <label
-    for="tree-001-branch-000-content"
-    class="branch">
-
-    <span class="open"><svg
-    class="icon folder_open"
+<p>The method called <a
+  href="https://gohugo.io/content-management/page-bundles/#leaf-bundles"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">page bundles<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/folder_open.svg#folder_open"></use>
-  </svg></span>
-
-    <span class="closed"><svg
-    class="icon folder_closed"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-  </svg></span>content</label><ul>
-  <li>
-<input
-  type="checkbox"
-  id="branch-000-branch-000-section"
-  hidden checked >
-
-<label
-  for="branch-000-branch-000-section"
-  class="branch">
-
-  <span class="open"><svg
-  class="icon folder_open"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-  <span class="closed"><svg
-  class="icon folder_closed"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>section</label><ul>
-  <li>
-    <span class="leaf"><svg
-      class="icon file"
-      aria-hidden="true"
-      focusable="false">
-      <use href="/Website/svg/file.svg#file"></use>
-    </svg>my-page.md</span>
-  </li>
-  <li>
-    <span class="leaf"><svg
-      class="icon file"
-      aria-hidden="true"
-      focusable="false">
-      <use href="/Website/svg/file.svg#file"></use>
-    </svg>image.webp</span>
-  </li>
-</ul></li>
-</ul></li>
-</ul>
-<p>Then, can use the following Markdown syntax to add the image to the content:</p>
-<div class="codeblock"><div class="codeblock-file"><svg
-    class="icon words"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/words.svg#words"></use>
-  </svg>content/en/section/my-page/index.md</div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">![<span class="nt">alt</span>](<span class="na">image.webp &#34;title&#34;</span>)</span></span></code></pre></div></div><h3
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> is a Hugo feature that allows to organize content and resource files neatly and makes relative links easy. To achieve that, turn the <code>my-page.md</code> file into a directory <code>my-page</code>, put the content into a Markdown file named <code>index.md</code>, and put the resource files inside the <code>my-page</code> directory.</p>
+<p>For example, add an image file <code>image.webp</code> alongside <code>index.md</code>, then use the following Markdown syntax:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">![<span class="nt">alt</span>](<span class="na">image.webp &#34;title&#34;</span>)</span></span></code></pre></div></div><h3
   id="static-and-assets">
   <a class="heading-anchor"
     href="#static-and-assets"
@@ -711,134 +430,29 @@ If you need to use a different directory for content, for example <code>/docs</c
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Static and Assets</h3><p>Alternatively, it is possible to place resources in the <code>static</code> and <code>assets</code> root directories, which will make the resources available for all pages:</p>
-<ul class="tree">
-  <li>
-  <input
-    type="checkbox"
-    id="tree-002-branch-000-static"
-    hidden checked >
-
-  <label
-    for="tree-002-branch-000-static"
-    class="branch">
-
-    <span class="open"><svg
-    class="icon folder_open"
+  </svg></a>Static and Assets</h3><p>Place site-wide files that need a fixed public URL in <a
+  href="https://github.com/FreeCAD/Website/tree/main/static"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>static/</code><svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/folder_open.svg#folder_open"></use>
-  </svg></span>
-
-    <span class="closed"><svg
-    class="icon folder_closed"
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and files used by Hugo&rsquo;s asset pipeline in <a
+  href="https://github.com/FreeCAD/Website/tree/main/assets"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>assets/</code><svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-  </svg></span>static</label><ul>
-  <li>
-<input
-  type="checkbox"
-  id="branch-000-branch-000-images"
-  hidden checked >
-
-<label
-  for="branch-000-branch-000-images"
-  class="branch">
-
-  <span class="open"><svg
-  class="icon folder_open"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-  <span class="closed"><svg
-  class="icon folder_closed"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>images</label><ul>
-  <li>
-    <span class="leaf"><svg
-      class="icon file"
-      aria-hidden="true"
-      focusable="false">
-      <use href="/Website/svg/file.svg#file"></use>
-    </svg>image.webp</span>
-  </li>
-</ul></li>
-</ul></li>
-  <li>
-  <input
-    type="checkbox"
-    id="tree-002-branch-001-content"
-    hidden checked >
-
-  <label
-    for="tree-002-branch-001-content"
-    class="branch">
-
-    <span class="open"><svg
-    class="icon folder_open"
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. This site&rsquo;s <a
+  href="https://github.com/FreeCAD/Website/blob/main/config/_default/module.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">mount configuration<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/folder_open.svg#folder_open"></use>
-  </svg></span>
-
-    <span class="closed"><svg
-    class="icon folder_closed"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-  </svg></span>content</label><ul>
-  <li>
-<input
-  type="checkbox"
-  id="branch-001-branch-000-section"
-  hidden checked >
-
-<label
-  for="branch-001-branch-000-section"
-  class="branch">
-
-  <span class="open"><svg
-  class="icon folder_open"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_open.svg#folder_open"></use>
-</svg></span>
-
-  <span class="closed"><svg
-  class="icon folder_closed"
-  aria-hidden="true"
-  focusable="false">
-  <use href="/Website/svg/folder_closed.svg#folder_closed"></use>
-</svg></span>section</label><ul>
-  <li>
-    <span class="leaf"><svg
-      class="icon file"
-      aria-hidden="true"
-      focusable="false">
-      <use href="/Website/svg/file.svg#file"></use>
-    </svg>my-page.md</span>
-  </li>
-</ul></li>
-</ul></li>
-</ul>
-<figure>
-  <blockquote class="note"><svg
-    class="icon note"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/note.svg#note"></use>
-  </svg>Hinweis<p>The path for a resource in the static directory begins with a slash <code>/</code>.</p></blockquote></figure>
-<div class="codeblock"><div class="codeblock-file"><svg
-    class="icon words"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/words.svg#words"></use>
-  </svg>content/section/my-page.md</div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">![<span class="nt">alt</span>](<span class="na">/images/image.webp &#34;title&#34;</span>)</span></span></code></pre></div></div></div><footer class="single-footer">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> also makes static files available to the asset pipeline.</p>
+</div><footer class="single-footer">
     <nav class="pagination"><a
             class="button next"
             href="/Website/de/dev/web/guidelines/"
@@ -1088,9 +702,9 @@ If you need to use a different directory for content, for example <code>/docs</c
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/4f7fb35468e3459bb8ba69f240bf3686cb0279f2">4f7fb35468<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

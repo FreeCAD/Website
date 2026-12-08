@@ -47,8 +47,8 @@
     name="description"
     content="Manifest file to describe Addons metadata."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/de/dev/academy/topics/manifest/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>16 Minuten</span></div></section><nav class="toc">
+  </svg>14 Minuten</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -325,7 +325,7 @@
     <li>
       <ul>
         <li><a href="#overall-file-format">Overall file format</a></li>
-        <li><a href="#feature-availability-by-freecad-version">Feature availability by FreeCAD version</a></li>
+        <li><a href="#availability">Feature availability by FreeCAD version</a></li>
         <li><a href="#tags">Tags</a>
           <ul>
             <li><a href="#package"><code>&lt;package&gt;</code></a></li>
@@ -375,7 +375,7 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></p></blockquote></figure><p>Addons should be distributed with a manifest file describing their contents. FreeCAD uses this metadata to determine what resources to load and what dependencies to install (among other things). The file also provides information used to display the addon in the <a
-  href="https://wiki.freecad.org/Std_AddonMgr/de"
+  href="https://github.com/FreeCAD/AddonManager"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager<svg
     class="icon external"
     aria-hidden="true"
@@ -391,7 +391,21 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Overall file format</h2><p>This document currently describes file format version 1. This is the only file format at the time of this writing.</p>
+  </svg></a>Overall file format</h2><p>This document currently describes file format version 1. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Metadata.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD metadata parser<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_metadata.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager metadata reader<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <p><em>NOTE: The original XML format and contents of this page were based on <a
   href="https://ros.org/reps/rep-0149.html"
   class="external-link" target="_blank" rel="external noreferrer nofollow">REP 149<svg
@@ -400,25 +414,25 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a>.</em></p>
-<p>The metadata file must be a valid, well-formed XML 1.0 document. It must be called <code>package.xml</code>, and must exist in the base directory of each of the software package&rsquo;s displayed branches (as specified by the <a
-  href="https://github.com/FreeCAD/FreeCAD-addons/blob/master/AddonCatalog.json"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD-addons AddonCatalog.json file<svg
+<p>The metadata file must be a valid, well-formed XML 1.0 document. It must be called <code>package.xml</code>, and must exist in the base directory of each of the software package&rsquo;s published revisions (as specified by the <a
+  href="https://github.com/FreeCAD/Addons/blob/main/Data/Index.json"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Index<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>) in its git repository. Each branch is expected to contain an independent <code>package.xml</code> file that pertains specifically to that branch (e.g. a &ldquo;development&rdquo; branch should specify a version number that makes it clear it is a development branch, etc.). All understood XML tags are in lowercase, but unrecognized tags are <strong>not</strong> an error. Most tags are optional, and some only apply to certain types of package contents (for example, only Workbenches currently provide a <code>classname</code> element). Unneeded or unrecognized elements are ignored.</p>
+  </svg></a>) in its git repository. Each branch is expected to contain an independent <code>package.xml</code> file that pertains specifically to that branch (e.g. a &ldquo;development&rdquo; branch should specify a version number that makes it clear it is a development branch, etc.). Content types are case-sensitive. Most tags are optional, and some only apply to certain types of package contents (for example, only Workbenches currently provide a <code>classname</code> element). Unneeded or unrecognized elements are ignored.</p>
 <p>Any file path specified in <code>package.xml</code> must use the slash (<code>/</code>) as the directory separator: on systems that expect a different separator during execution (e.g. Windows) FreeCAD will automatically convert to the correct separator.</p>
 <h2
-  id="feature-availability-by-freecad-version">
+  id="availability">
   <a class="heading-anchor"
-    href="#feature-availability-by-freecad-version"
+    href="#availability"
     title="Feature availability by FreeCAD version"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Feature availability by FreeCAD version</h2><p>The manifest format has been stable since its introduction in FreeCAD 0.20, and most of the tags described on this page are understood by every FreeCAD version that reads <code>package.xml</code> at all. A small number of features arrived later. Those are listed below; anything not in this table has been available since 0.20.</p>
+  </svg></a>Feature availability by FreeCAD version</h2><p>The following examples describe additions to format 1. A content type can be parsed before the relevant workbench knows how to use it. For a release-specific answer, select that release tag in the metadata parser and in the workbench that consumes the content.</p>
 <table>
   <thead>
       <tr>
@@ -510,7 +524,7 @@
       </tr>
   </tbody>
 </table>
-<p>Using a newer feature does not prevent an addon from working on an older FreeCAD. As noted above, unrecognized tags and attributes are ignored rather than treated as errors, so a manifest that declares <code>machine</code> content parses correctly on FreeCAD 1.0: the content item simply has no effect there. Version gating therefore applies to the individual feature, not to the addon as a whole, and there is rarely any reason to avoid a newer tag purely on compatibility grounds.</p>
+<p>The format preserves the names of content types. Their behavior depends on the consumer. For example, CAM reads machine definitions on builds that implement machine addon discovery.</p>
 <p>When an addon genuinely cannot function on an older FreeCAD release, exclude those versions explicitly with <a
   href="/Website/de/dev/academy/topics/manifest/#freecadmin"
   class="internal-tooltip hash-link"><svg
@@ -565,7 +579,10 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Required tags</h4><p>The following tags must be present in the <code>&lt;package&gt;</code> element:</p>
+  </svg></a>Required tags</h4><p>For an addon you intend to publish, provide the following package metadata. The core XML parser also accepts partial manifests, so successful parsing alone does not validate a catalog submission. See <a
+  href="/Website/de/dev/academy/topics/addons-index/"
+  class="internal-tooltip">index requirements<span class="tooltip">
+        <strong>Addons Index</strong><span>The FreeCAD Addons Index list of officially registered Addons.</span></span></a>.</p>
 <ul>
 <li><a
   href="/Website/de/dev/academy/topics/manifest/#name"
@@ -616,14 +633,6 @@
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg><code>&lt;license&gt;</code></a></li>
 <li><a
-  href="/Website/de/dev/academy/topics/manifest/#icon"
-  class="internal-tooltip hash-link"><svg
-    class="icon hash"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg><code>&lt;icon&gt;</code></a></li>
-<li><a
   href="/Website/de/dev/academy/topics/manifest/#content"
   class="internal-tooltip hash-link"><svg
     class="icon hash"
@@ -642,6 +651,14 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Optional tags</h4><ul>
+<li><a
+  href="/Website/de/dev/academy/topics/manifest/#icon"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg><code>&lt;icon&gt;</code></a> (recommended for display)</li>
 <li><a
   href="/Website/de/dev/academy/topics/manifest/#url"
   class="internal-tooltip hash-link"><svg
@@ -835,7 +852,14 @@
 <li><code>CC-BY-SA-4.0</code></li>
 <li><code>CC0-1.0</code></li>
 </ul>
-<p><strong>Backwards-compatibility note:</strong> The Addon Manager will attempt to normalize license identifiers that do not exactly match an SPDX license string. This will sometimes result in a license ID that yields a non-FSF-Libre or non-OSI-approved license: for example <code>LGPL2</code> will be normalized to <code>LGPL-2.0</code>, which is a non-FSF-Libre license: what was probably intended was <code>LGPL-2.1-or-later</code>.</p>
+<p>Use the exact SPDX identifier from the license that covers the file. The <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_licenses.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager license reader<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> recognizes some historical spellings. That normalization affects display only.</p>
 <h4
   id="attributes-2">
   <a class="heading-anchor"
@@ -858,7 +882,10 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a><code>&lt;content&gt;</code></h3><p><strong>REQUIRED</strong></p>
-<p>The <code>&lt;content&gt;</code> tag describes the actual contents of the package. It has no attributes, and contains any number of children. Those children can have arbitrary tag names, only some of which may be recognized by FreeCAD. FreeCAD currently supports <code>workbench</code>, <code>macro</code>, <code>preferencepack</code>, <code>bundle</code>, <code>machine</code>, and <code>other</code> elements. The first three have been recognized since FreeCAD 0.20; <code>bundle</code> and <code>other</code> were added in 1.1, and <code>machine</code> in 26.3. Each child is then defined recursively by this standard, containing any or all of the elements allowed for the root <code>&lt;package&gt;</code> node. For example, a theme:</p>
+<p>The <code>&lt;content&gt;</code> element contains one child per item. Each item can carry its own metadata. The item names are case-sensitive. Workbenches and the Addon Manager consume different types. See <a
+  href="/Website/de/dev/academy/topics/types/"
+  class="internal-tooltip">Types of addon<span class="tooltip">
+        <strong>Types of Addon</strong><span>All the different types of FreeCAD Addons.</span></span></a> for the recognized spellings, including CAM’s <code>&lt;Postprocessor&gt;</code>. A theme, for example, is a preference pack:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;content&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;preferencepack&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;name&gt;</span>Unicorn Sparkles Theme<span class="nt">&lt;/name&gt;</span>
@@ -933,14 +960,14 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a><code>&lt;file&gt;</code></h4><p><strong>Optional</strong></p>
-<p>Provided for convenience to other tools, any number of other files may be listed here. Their use depends on the type of content. In a macro content item, each file entry is a single macro, and will be copied into the user&rsquo;s Macros installation directory by the <a
-  href="https://wiki.freecad.org/Std_AddonMgr/de"
+<p>Provided for convenience to other tools, any number of other files may be listed here. Their use depends on the type of content. The <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_installer.py"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>.</p>
+  </svg></a> copies <code>.FCMacro</code> files in the installed tree into the user macro directory, except for packages containing preference packs.</p>
 <h4
   id="type">
   <a class="heading-anchor"
@@ -967,7 +994,7 @@
   </svg></a><code>&lt;url&gt;</code></h3><p><strong>Multiple allowed.</strong> <code>repository</code> is required, and <code>readme</code>-type is highly recommended.</p>
 <p>A Uniform Resource Locator for the package&rsquo;s website, bug tracker, source repository, zip download link, readme file, or documentation (as specified by the <code>type</code> attribute, see below).</p>
 <p>When specifying the <code>readme</code> type, a raw link to a plain Markdown version of the README should be provided. For example, on GitHub, this is a <code>raw</code>-type link such as <code>https://github.com/FreeCAD/Addons/raw/main/README.md</code>, or on a GitLab instance, <code>https://gitlab.com/opensimproject/cfdof/-/raw/master/README.md</code> (note the slightly different URL format between the two).</p>
-<p>It is a good idea to include <code>&lt;url&gt;</code> tags pointing users to your package&rsquo;s online resources. The website is commonly a wiki page on <code>wiki.freecad.org</code> where users can find and update information about the package, for example. The Addon Manager lists these URLs and provides clickable links to them in the package description.</p>
+<p>It is a good idea to include <code>&lt;url&gt;</code> tags pointing users to your package&rsquo;s online resources. The Addon Manager lists these URLs and provides clickable links to them in the package description.</p>
 <h4
   id="attributes-3">
   <a class="heading-anchor"
@@ -1014,8 +1041,18 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a><code>&lt;depend&gt;</code></h3><p><strong>Multiple allowed</strong>, at least one required for bundles.</p>
-<p>Declares a dependency on another FreeCAD Addon or internal workbench, or Python package. The named dependency is first checked against the list of known Addons (e.g. those available either from the official FreeCAD Addons git repository, or those in a custom user-specified repository). The check is against the canonical name of the Addon. If a <code>package.xml</code> file is present for that Addon, the name is that package&rsquo;s <code>&lt;name&gt;</code> element. An exact match is required. If no match is found it is checked against the list of known internal workbenches (both installed and uninstalled). Finally, if the named dependency has not been located in the previous two steps it is assumed to be a Python package dependency. Note that not all dependency-related features are fully implemented yet.</p>
-<p>A <code>bundle</code> content item is expected to contain multiple <code>depends</code> lines, one for each external addon being &ldquo;bundled&rdquo;. Note that the bundling is not literal, in the sense that the bundle is not expected to actually contain the source code of the dependency, but only to declare that it must be installed by the Addon Manager as part of installing the bundle.</p>
+<p>Use the <code>type</code> attribute to specify whether the dependency is an external addon, an internal FreeCAD module, or a Python package. An untyped dependency uses automatic resolution. See the <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/Addon.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager dependency resolver<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and <a
+  href="/Website/de/dev/academy/topics/dependency/"
+  class="internal-tooltip">Python dependencies<span class="tooltip">
+        <strong>Dependencies</strong><span>How addons declare, install, and ship third-party code.</span></span></a>.</p>
+<p>A <code>bundle</code> content item is expected to contain multiple <code>&lt;depend&gt;</code> elements, one for each external addon being &ldquo;bundled&rdquo;. Note that the bundling is not literal, in the sense that the bundle is not expected to actually contain the source code of the dependency, but only to declare that it must be installed by the Addon Manager as part of installing the bundle.</p>
 <h4
   id="attributes-5">
   <a class="heading-anchor"
@@ -1025,7 +1062,17 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Attributes</h4><p>All dependencies and relationships may restrict their applicability to particular versions. For each comparison operator an attribute can be used. Two of these attributes can be used together to describe a version range.</p>
+  </svg></a>Attributes</h4><p>The manifest format accepts the following version comparison attributes. Installation support depends on the dependency type and Addon Manager version. Python package versions come from the <a
+  href="/Website/de/dev/academy/topics/dependency/"
+  class="internal-tooltip">per-interpreter constraints<span class="tooltip">
+        <strong>Dependencies</strong><span>How addons declare, install, and ship third-party code.</span></span></a>. See the <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/Addon.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">dependency resolver<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <ul>
 <li><code>version_lt=&quot;VERSION&quot;</code> (optional): The dependency to the package is restricted to versions less than the stated version number.</li>
 <li><code>version_lte=&quot;VERSION&quot;</code> (optional): The dependency to the package is restricted to versions less or equal than the stated version number.</li>
@@ -1044,29 +1091,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Type: internal</h5><p>The following internal workbenches are available as dependencies (that is, if a user has a version of FreeCAD without one of these workbenches, typically because they self-compiled, you can prevent installation of your addon by declaring a dependency on it):</p>
-<ul>
-<li><code>assembly</code></li>
-<li><code>bim</code></li>
-<li><code>cam</code></li>
-<li><code>draft</code></li>
-<li><code>fem</code></li>
-<li><code>import</code></li>
-<li><code>material</code></li>
-<li><code>mesh</code></li>
-<li><code>openscad</code></li>
-<li><code>part</code></li>
-<li><code>partdesign</code></li>
-<li><code>plot</code></li>
-<li><code>points</code></li>
-<li><code>reverseengineering</code></li>
-<li><code>robot</code></li>
-<li><code>sketcher</code></li>
-<li><code>spreadsheet</code></li>
-<li><code>techdraw</code></li>
-<li><code>tux</code></li>
-<li><code>web</code></li>
-</ul>
+  </svg></a>Type: internal</h5><p>Declare an internal module when your addon needs functionality supplied by the FreeCAD installation. For example, use <code>&lt;depend type=&quot;internal&quot;&gt;cam&lt;/depend&gt;</code> for CAM. Look up the exact identifiers in the <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/Addon.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager’s internal workbench mapping<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <h3
   id="conflict">
   <a class="heading-anchor"
@@ -1142,7 +1174,12 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a><code>&lt;freecadmin&gt;</code></h3><p>The minimum version of FreeCAD required to use this package/element, as a semantic version 2.0 string in the format <code>MAJOR.MINOR.BUILD</code>. This tag may be used to specify that a particular branch of this addon should only be shown to users of a specific FreeCAD version (or later). It may be combined with <code>&lt;freecadmax&gt;</code> to set a specific valid range.</p>
+  </svg></a><code>&lt;freecadmin&gt;</code></h3><p>An inclusive lower bound on the FreeCAD version supported by the package or workbench item. Coordinate published branch bounds with the <a
+  href="/Website/de/dev/academy/topics/addons-index/"
+  class="internal-tooltip">Addon Index<span class="tooltip">
+        <strong>Addons Index</strong><span>The FreeCAD Addons Index list of officially registered Addons.</span></span></a>. See <a
+  href="/Website/de/dev/academy/guides/compatibility/"
+  class="internal-tooltip">Version compatibility</a>.</p>
 <h3
   id="freecadmax">
   <a class="heading-anchor"
@@ -1152,7 +1189,9 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a><code>&lt;freecadmax&gt;</code></h3><p>The maximum version of FreeCAD required to use package/element, as a semantic version 2.0 string in the format <code>MAJOR.MINOR.BUILD</code>. This tag may be used to specify that a particular branch of this addon should only be shown to users of a specific FreeCAD version (or earlier). It may be combined with <code>&lt;freecadmin&gt;</code> to set a specific valid range. Note that it is an exact version string, so to indicate that the addon supports an entire minor release, the &ldquo;patch&rdquo; component should be chosen to be a suitably large number (e.g. <code>1.0.99</code> to support the entire 1.0.x release series).</p>
+  </svg></a><code>&lt;freecadmax&gt;</code></h3><p>An inclusive upper bound. Omit it if you have no known upper limit. The <a
+  href="/Website/de/dev/academy/guides/compatibility/"
+  class="internal-tooltip">compatibility guide</a> explains how this bound affects installation and startup.</p>
 <h3
   id="pythonmin">
   <a class="heading-anchor"
@@ -1163,7 +1202,14 @@
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a><code>&lt;pythonmin&gt;</code></h3><p><strong>Available from FreeCAD 0.21</strong></p>
-<p>The minimum version of Python required to use package/element, as a semantic version 2.0 string in the format <code>MAJOR.MINOR</code>. The Addon Manager will not permit an Addon to be installed on a system running a version of Python before this one. Only Python 3.x versions are supported. Although you may specify a three-component version, only the minor number is considered during the compatibility check.</p>
+<p>Set the minimum Python version your addon needs, for example <code>&lt;pythonmin&gt;3.11&lt;/pythonmin&gt;</code>. The <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_installer_gui.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Addon Manager installer<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> compares it with the Python interpreter running FreeCAD.</p>
 <h2
   id="examples">
   <a class="heading-anchor"
@@ -1295,7 +1341,7 @@
 </span></span><span class="line"><span class="cl">      <span class="nt">&lt;conflict</span> <span class="na">condition=</span><span class="s">&#34;$BuildRevision==24267&#34;</span><span class="nt">&gt;</span>Do not use with build 24267<span class="nt">&lt;/conflict&gt;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">      <span class="c">&lt;!-- Python package dependencies (no support for version information) --&gt;</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&lt;depend&gt;</span>matplotlib<span class="nt">&lt;/depend&gt;</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&lt;depend</span> <span class="na">type=</span><span class="s">&#34;python&#34;</span><span class="nt">&gt;</span>matplotlib<span class="nt">&lt;/depend&gt;</span>
 </span></span><span class="line"><span class="cl">      <span class="nt">&lt;depend&gt;</span>some_other_package<span class="nt">&lt;/depend&gt;</span> <span class="c">&lt;!-- Assumed to be a Python dependency because it&#39;s unrecognized --&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;/workbench&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;/content&gt;</span>
@@ -1574,9 +1620,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

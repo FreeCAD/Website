@@ -47,8 +47,8 @@
     name="description"
     content="All about licensing Addons."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/fr/dev/academy/topics/license/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +227,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>4 min</span></div></section><nav class="toc">
+  </svg>2 min</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -359,7 +359,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Basic recommendation</h2><p>If you have no other preferences, the majority of code in the FreeCAD project is licensed <code>LGPL-2.1-or-later</code>. At its most basic, this allows anyone to re-use the licensed code as long as they license their changes to that code under the same license. Unlike the GPL, the LGPL permits proprietary code to link against LGPL-licensed libraries without being forced to adopt the LGPL itself, so it does not exert control over other code added to a project, or require that <em>all</em> other involved code be licensed under the same terms. It does <em>not</em> prohibit commercial use, as long as any changes the commercial entity makes to the LGPL-licensed code are <em>also</em> licensed under the LGPL. Using the <code>LGPL-2.1-or-later</code> license would make it easy to incorporate your code into FreeCAD&rsquo;s core if that was a desirable outcome at some future time.</p>
+  </svg></a>Basic recommendation</h2><p>If you have no other preferences, the majority of code in the FreeCAD project is licensed <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/LICENSE"
+  class="external-link" target="_blank" rel="external noreferrer nofollow"><code>LGPL-2.1-or-later</code><svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>. Using the <code>LGPL-2.1-or-later</code> license would make it easy to incorporate your code into FreeCAD&rsquo;s core if that was a desirable outcome at some future time.</p>
 <h2
   id="non-code-contributions">
   <a class="heading-anchor"
@@ -369,7 +376,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Non-code contributions</h2><p>While the LGPL is a reasonable license for source code (its designed use-case), it is somewhat awkward for non-code resources. For many non-code resources, the Creative Commons family of licenses provides a clearer explanation of the rights and responsibilities of licensees. The most common in the FreeCAD ecosystem is <code>CC-BY-SA-4.0</code>, the &ldquo;Creative Commons Attribution-ShareAlike&rdquo; license. It requires attribution to the original creator <em>and</em> requires that any derivative works be licensed under the same terms. The <code>-SA</code> (&ldquo;Share-Alike&rdquo;) clause is important: without it (i.e., using plain <code>CC-BY-4.0</code>), someone could take your assets, modify them, and re-license the derivatives under more restrictive terms, which typically defeats the intent of pairing a copyleft code license with an open asset license.</p>
+  </svg></a>Non-code contributions</h2><p>Assets can have their own license. For example, CC BY-SA 4.0 covers attribution and sharing adaptations under the same terms. See the <a
+  href="https://creativecommons.org/licenses/by-sa/4.0/"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Creative Commons license<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <h2
   id="separate-licenses-for-code-and-assets">
   <a class="heading-anchor"
@@ -441,10 +455,10 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Including the license file</h2><p>Most open-source licenses require that the full license text be distributed alongside the code. This applies to MIT, BSD, Apache, the GPL/LGPL family, and the Creative Commons family (CC0 is the main exception, as it waives its requirements altogether). In practice, you should almost always include a <code>LICENSE</code> file (or <code>LICENSE-Code</code> and <code>LICENSE-Assets</code> per the section above) in your repository and reference it from your <a
+  </svg></a>Including the license file</h2><p>You should almost always include a <code>LICENSE</code> file (or <code>LICENSE-Code</code> and <code>LICENSE-Assets</code> per the section above) in your repository and reference it from your <a
   href="/Website/fr/dev/academy/topics/manifest/"
   class="internal-tooltip">Manifest<span class="tooltip">
-        <strong>Addon Manifest</strong><span>Manifest file to describe Addons metadata.</span></span></a>&rsquo;s <code>&lt;license&gt;</code> entry via the <code>file</code> attribute.</p>
+        <strong>Addon Manifest</strong><span>Manifest file to describe Addons metadata.</span></span></a>&rsquo;s <code>&lt;license&gt;</code> entry via the <code>file</code> attribute. Check the distribution requirements of the license you choose.</p>
 <h2
   id="common-license-pitfalls-in-the-freecad-addon-manager">
   <a class="heading-anchor"
@@ -454,7 +468,21 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Common license pitfalls in the FreeCAD Addon Manager</h2><p>The Addon Manager formally only recognizes official SPDX license tags. However, due to the long history of FreeCAD addons, many of which pre-date the SPDX standard, the Addon Manager attempts to &ldquo;normalize&rdquo; license strings that don&rsquo;t follow that standard. This normalization process is specifically designed to be conservative, delivering the license descriptor that is the <em>most restrictive</em> available given a particular unrecognized string. For example, <code>LGPL2</code> is normalized to <code>LGPL-2.0</code>, a non-FSF-Libre license. What the author probably intended was <code>LGPL-2.1-or-later</code>. As a general rule, Addon authors should work to ensure that their Addon&rsquo;s license ID is an officially-recognized SPDX identifier, or they risk inadvertently selecting a more restrictive license than they intended.</p>
+  </svg></a>Common license pitfalls in the FreeCAD Addon Manager</h2><p>Due to the long history of FreeCAD addons, many of which pre-date the SPDX standard, the Addon Manager attempts to <a
+  href="https://github.com/FreeCAD/AddonManager/blob/main/addonmanager_licenses.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">normalize<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> license strings that don&rsquo;t follow that standard. Use the identifier from the <a
+  href="https://spdx.org/licenses/"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">SPDX license list<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> that matches the license on the file.</p>
 </div><footer class="single-footer">
     <nav class="pagination"><a
             class="button next"
@@ -705,9 +733,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

@@ -47,8 +47,8 @@
     name="description"
     content="你自己的自由开源参数化建模器"><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/zh/dev/academy/guides/translate/"><link
@@ -93,11 +93,12 @@
     title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/zh/dev/academy/guides/translate/">
   <meta property="og:site_name" content="FreeCAD">
   <meta property="og:title" content="Code - Translations (i18n)">
-  <meta property="og:description" content="Originally based on the FreeCAD wiki’s Translating an external workbench page, updated for the current FreeCAD and Modern addon layout.">
+  <meta property="og:description" content="Adapted from the FreeCAD wiki contributors’ Translating an external workbench for the modern addon layout.
+Use a consistent, case-sensitive translation context for your addon. The command and property examples below show where FreeCAD expects particular contexts.">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-28T13:11:28+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -227,7 +228,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>10 分钟</span></div></section><nav class="toc">
+  </svg>7 分钟</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -379,7 +380,6 @@
           <ul>
             <li><a href="#recommended-tooling">Recommended tooling</a></li>
             <li><a href="#manual-qt6-invocation">Manual Qt6 invocation</a></li>
-            <li><a href="#qt5-and-earlier-legacy">Qt5 and earlier (legacy)</a></li>
           </ul>
         </li>
         <li><a href="#translation-workflow">Translation workflow</a>
@@ -390,7 +390,7 @@
         </li>
         <li><a href="#merging-and-compiling-translations">Merging and compiling translations</a></li>
         <li><a href="#testing-translations">Testing translations</a></li>
-        <li><a href="#technical-details">Technical details</a></li>
+        <li><a href="#technical-details">Checking extracted strings</a></li>
         <li><a href="#further-reading">Further reading</a></li>
       </ul>
     </li>
@@ -410,15 +410,15 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a></p></blockquote></figure><p><em>Originally based on the FreeCAD wiki&rsquo;s <a
-  href="https://wiki.freecad.org/Translating_an_external_workbench/zh"
+  </svg></a></p></blockquote></figure><p><em>Adapted from the FreeCAD wiki contributors&rsquo; <a
+  href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Translating_an_external_workbench.md"
   class="external-link" target="_blank" rel="external noreferrer nofollow">Translating an external workbench<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> page, updated for the current FreeCAD and Modern addon layout.</em></p>
-<p>In the following notes, <code>&quot;context&quot;</code> should be your addon&rsquo;s or workbench&rsquo;s name, for example, <code>&quot;MySuperAddon&quot;</code> or <code>&quot;DraftPlus&quot;</code>, or whatever. Capitalization matters here: <code>&quot;Context&quot;</code> is not the same as <code>&quot;context&quot;</code> for example. The context makes it so that all translation of your code will be gathered under the same name, to be more easily identified by translators. That is, they will know exactly to which addon or workbench a particular string belongs.</p>
+  </svg></a> for the modern addon layout.</em></p>
+<p>Use a consistent, case-sensitive translation context for your addon. The command and property examples below show where FreeCAD expects particular contexts.</p>
 <h2
   id="what-to-translate-and-what-not-to">
   <a class="heading-anchor"
@@ -428,17 +428,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>What to translate, and what not to</h2><p>Translate text that is visible to the user in the FreeCAD UI: menu items, dialog labels, status-bar messages, tooltips, property descriptions, object labels, and so on.</p>
-<p><strong>Do not translate</strong> text that is primarily developer-facing:</p>
-<ul>
-<li>Output sent to <code>FreeCAD.Console.PrintMessage/PrintLog/PrintWarning/PrintError</code>. These messages land in the Report view, which is a developer-facing log panel; use <code>QMessageBox</code> for anything the user needs to see. See <a
-  href="/Website/zh/dev/academy/guides/log/"
-  class="internal-tooltip">Logging &amp; console<span class="tooltip">
-        <strong>Code - Logging &amp; Console</strong></span></a> for the reasoning.</li>
-<li><code>print()</code> output (which goes to the Python console).</li>
-<li>Technical identifiers: property names, class names, internal command IDs.</li>
-<li>File-format keywords (XML tags, JSON keys, etc.).</li>
-</ul>
+  </svg></a>What to translate, and what not to</h2><p>Translate text that is visible to the user in the FreeCAD UI: menu items, dialog labels, status-bar messages, tooltips, property descriptions, object labels, and so on. Keep internal command IDs and property names stable.</p>
 <h2
   id="marking-strings-in-code">
   <a class="heading-anchor"
@@ -457,10 +447,14 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a><code>translate()</code> vs <code>QT_TRANSLATE_NOOP</code></h3><p>Two functions cover almost every case, and the distinction matters:</p>
-<p><strong><code>translate()</code></strong> performs the actual lookup at runtime. When your code calls <code>translate(&quot;MyAddon&quot;, &quot;Hello&quot;)</code>, Qt looks <code>&quot;Hello&quot;</code> up in the loaded translation file and returns the localized string. It also serves as a marker for the <code>lupdate</code> utility: <em>if and only if</em> the string argument is a string literal, <code>lupdate</code> will extract it into the <code>.ts</code> file. Variables passed to <code>translate()</code> are ignored by <code>lupdate</code> but still translated at runtime IF the translation has been available. See below&hellip;</p>
-<p><strong><code>QT_TRANSLATE_NOOP</code></strong> does nothing at runtime. It returns the input string unchanged. Its sole purpose is to mark a string literal for extraction by <code>lupdate</code>. Use it when the string needs to be extracted <em>now</em> but translated <em>later</em>, typically for class-level attributes, module-level constants, and command-resource dictionaries that are evaluated before the translator is installed.</p>
-<p>You may also see <code>tr()</code> and <code>QT_TR_NOOP</code>, which automatically provide the context based on the calling class. These are less common in FreeCAD addons; prefer the explicit-context forms above.</p>
+  </svg></a><code>translate()</code> vs <code>QT_TRANSLATE_NOOP</code></h3><p>Use <code>translate()</code> for text displayed immediately. Use <code>QT_TRANSLATE_NOOP</code> when FreeCAD will translate a string later, as it does for a command’s menu text and tooltip. The context at lookup must match the context used for extraction. See the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#marking-text-is-not-translating-it"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD translation guidelines<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 <h3
   id="in-every-python-file">
   <a class="heading-anchor"
@@ -470,20 +464,10 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>In every Python file</h3><p>You need a <code>translate()</code> function available in every file that translates text. It must be named exactly <code>translate</code>: the string extractor relies on that exact name. The cleanest way is:</p>
+  </svg></a>In every Python file</h3><p>Use the standard Python alias so Qt’s extraction tool recognizes the call:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">FreeCAD</span>
-</span></span><span class="line"><span class="cl"><span class="n">translate</span> <span class="o">=</span> <span class="n">FreeCAD</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">translate</span></span></span></code></pre></div></div><p>All user-facing text passes through <code>translate()</code>:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">dialog</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">translate</span><span class="p">(</span><span class="s2">&#34;MyAddon&#34;</span><span class="p">,</span> <span class="s2">&#34;My text&#34;</span><span class="p">))</span></span></span></code></pre></div></div><p>You must pass string <em>literals</em>. <code>lupdate</code> is a text processor, it does not execute your code. Variables passed to <code>translate()</code> are translated at runtime but not extracted into the <code>.ts</code> file. For example:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="c1"># This works. &#34;My text&#34; is a literal, lupdate extracts it:</span>
-</span></span><span class="line"><span class="cl"><span class="n">dialog</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">translate</span><span class="p">(</span><span class="s2">&#34;MyAddon&#34;</span><span class="p">,</span> <span class="s2">&#34;My text&#34;</span><span class="p">))</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># This does NOT get extracted. lupdate only sees the variable name `a_variable`:</span>
-</span></span><span class="line"><span class="cl"><span class="n">a_variable</span> <span class="o">=</span> <span class="s2">&#34;My text&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">dialog</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">translate</span><span class="p">(</span><span class="s2">&#34;MyAddon&#34;</span><span class="p">,</span> <span class="n">a_variable</span><span class="p">))</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># This works. `a_variable` already contains the translated string:</span>
-</span></span><span class="line"><span class="cl"><span class="n">a_variable</span> <span class="o">=</span> <span class="n">translate</span><span class="p">(</span><span class="s2">&#34;MyAddon&#34;</span><span class="p">,</span> <span class="s2">&#34;My text&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">dialog</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">a_variable</span><span class="p">)</span></span></span></code></pre></div></div><p>If you use <code>.ui</code> files from Qt Designer, nothing special needs to be done. Qt&rsquo;s tooling extracts strings from <code>.ui</code> files automatically.</p>
+</span></span><span class="line"><span class="cl"><span class="n">translate</span> <span class="o">=</span> <span class="n">FreeCAD</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">translate</span></span></span></code></pre></div></div><p>Pass literal context and source text when marking new strings for extraction:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">dialog</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">translate</span><span class="p">(</span><span class="s2">&#34;MyAddon&#34;</span><span class="p">,</span> <span class="s2">&#34;My text&#34;</span><span class="p">))</span></span></span></code></pre></div></div><p>If you use <code>.ui</code> files from Qt Designer, nothing special needs to be done. Qt&rsquo;s tooling extracts strings from <code>.ui</code> files automatically.</p>
 <h3
   id="in-init_guipy">
   <a class="heading-anchor"
@@ -522,14 +506,14 @@
 </span></span><span class="line"><span class="cl">            <span class="s1">&#39;ToolTip&#39;</span><span class="p">:</span>  <span class="n">QT_TRANSLATE_NOOP</span><span class="p">(</span><span class="s2">&#34;CommandName&#34;</span><span class="p">,</span> <span class="s2">&#34;Describes what the command does&#34;</span><span class="p">),</span>
 </span></span><span class="line"><span class="cl">            <span class="s1">&#39;Accel&#39;</span><span class="p">:</span>    <span class="s2">&#34;Shift+A&#34;</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span></span></span></code></pre></div></div><p>where <code>&quot;CommandName&quot;</code> is the name of the command, defined by:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">FreeCADGui</span><span class="o">.</span><span class="n">addCommand</span><span class="p">(</span><span class="s1">&#39;CommandName&#39;</span><span class="p">,</span> <span class="n">My_Command_Class</span><span class="p">())</span></span></span></code></pre></div></div><p>When FreeCAD displays the command, it internally calls <code>translate()</code> on each of these strings, relying on <code>lupdate</code> having already extracted the literals from the <code>QT_TRANSLATE_NOOP</code> markers. See the <a
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">FreeCADGui</span><span class="o">.</span><span class="n">addCommand</span><span class="p">(</span><span class="s1">&#39;CommandName&#39;</span><span class="p">,</span> <span class="n">My_Command_Class</span><span class="p">())</span></span></span></code></pre></div></div><p>When FreeCAD displays the command, it internally calls <code>translate()</code> on each of these strings, relying on <code>lupdate</code> having already extracted the literals from the <code>QT_TRANSLATE_NOOP</code> markers. See <a
   href="/Website/zh/dev/academy/guides/translate/#technical-details"
   class="internal-tooltip hash-link"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg>Technical details</a> section below for a full explanation.</p>
+  </svg>Checking extracted strings</a>.</p>
 <h3
   id="object-property-descriptions">
   <a class="heading-anchor"
@@ -675,28 +659,24 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Manual Qt6 invocation</h3><p>Under Qt6, <code>lupdate</code> handles both <code>.ui</code> and <code>.py</code> sources in a single pass; the separate <code>pylupdate</code> / <code>lconvert</code> steps that Qt5 required are no longer needed:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">lupdate *.ui *.py -ts translations/MyModule.ts</span></span></code></pre></div></div><p>Qt6 <code>lupdate</code> recursively descends into subdirectories.</p>
-<p>On common Linux distributions:</p>
-<ul>
-<li><strong>Debian / Ubuntu</strong>: <code>sudo apt-get install qttools5-dev-tools pyqt6-dev-tools</code></li>
-<li><strong>Fedora</strong>: <code>sudo dnf install qt6-linguist qt6-devel</code></li>
-<li><strong>Arch</strong>: <code>sudo pacman -S qt6-tools python-pyqt6</code></li>
-</ul>
-<h3
-  id="qt5-and-earlier-legacy">
-  <a class="heading-anchor"
-    href="#qt5-and-earlier-legacy"
-    title="Qt5 and earlier (legacy)"><svg
-    class="icon hash"
+  </svg></a>Manual Qt6 invocation</h3><p>Use Qt Linguist’s extraction and compilation tools from the Qt installation you build against. From the addon root, pass the source directory so the extractor visits nested Python modules and Designer forms. Create the output directory first.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">lupdate -extensions py,ui freecad -ts translations/MyModule.ts
+</span></span><span class="line"><span class="cl">lrelease translations/MyModule.ts -qm translations/MyModule.qm</span></span></code></pre></div></div><p>Qt for Python also supplies <code>pyside6-lupdate</code> and <code>pyside6-lrelease</code>. Executable names and installation paths vary by distribution. See <a
+  href="https://doc.qt.io/qtforpython-6/tools/pyside-lupdate.html"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Qt for Python’s extraction tool<svg
+    class="icon external"
     aria-hidden="true"
     focusable="false">
-    <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Qt5 and earlier (legacy)</h3><p>The Qt5 Python toolchain is known to be buggy and should be avoided for new work. If you must use it, extract <code>.ui</code> and <code>.py</code> separately and merge:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">lupdate *.ui -ts translations/uifiles.ts
-</span></span><span class="line"><span class="cl">pylupdate *.py -ts translations/pyfiles.ts
-</span></span><span class="line"><span class="cl">lconvert -i translations/uifiles.ts translations/pyfiles.ts -o translations/MyModule.ts
-</span></span><span class="line"><span class="cl">rm translations/pyfiles.ts translations/uifiles.ts</span></span></code></pre></div></div><h2
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> and the <a
+  href="https://doc.qt.io/qt-6/linguist-manager.html"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Qt Linguist manual<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<h2
   id="translation-workflow">
   <a class="heading-anchor"
     href="#translation-workflow"
@@ -805,31 +785,12 @@
   id="technical-details">
   <a class="heading-anchor"
     href="#technical-details"
-    title="Technical details"><svg
+    title="Checking extracted strings"><svg
     class="icon hash"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/hash.svg#hash"></use>
-  </svg></a>Technical details</h2><p>This section goes into more detail on the <code>translate()</code> / <code>QT_TRANSLATE_NOOP</code> distinction, for readers who want the full picture.</p>
-<p><code>translate()</code> (and its siblings <code>tr()</code> and <code>self.tr()</code>) do two separate things. At runtime, they perform the actual translation lookup; this works whether you pass a literal string, a variable, or a constant, because the lookup is dynamic. Separately, they are also recognized by the <code>lupdate</code> utility: if (and only if) they contain a string literal, that literal is extracted into the <code>.ts</code> file. Variables passed to <code>translate()</code> are ignored by <code>lupdate</code> but still translated at runtime, as long as <em>some</em> piece of code, somewhere, called one of the translation functions with the matching literal so the extractor could pick it up. The code containing that literal does not need to ever execute; <code>lupdate</code> performs no code analysis, only a string search.</p>
-<p>In contrast, <code>QT_TRANSLATE_NOOP</code> and <code>QT_TR_NOOP</code> do nothing at all at runtime; they are literal no-ops. Their sole purpose is to mark a literal string for extraction. This is exactly what you want when a string needs to be <em>extracted</em> at one point in the code but <em>translated</em> at a different point. The canonical case is a command&rsquo;s <code>GetResources()</code> dictionary:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">GetResources</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="s1">&#39;Pixmap&#39;</span><span class="p">:</span>   <span class="s2">&#34;path/to/icon.svg&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="s1">&#39;MenuText&#39;</span><span class="p">:</span> <span class="n">QT_TRANSLATE_NOOP</span><span class="p">(</span><span class="s2">&#34;CommandName&#34;</span><span class="p">,</span> <span class="s2">&#34;My Command&#34;</span><span class="p">),</span>
-</span></span><span class="line"><span class="cl">        <span class="s1">&#39;ToolTip&#39;</span><span class="p">:</span>  <span class="n">QT_TRANSLATE_NOOP</span><span class="p">(</span><span class="s2">&#34;CommandName&#34;</span><span class="p">,</span> <span class="s2">&#34;Describes what the command does&#34;</span><span class="p">),</span>
-</span></span><span class="line"><span class="cl">        <span class="s1">&#39;Accel&#39;</span><span class="p">:</span>    <span class="s2">&#34;Shift+A&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span></span></span></code></pre></div></div><p>At runtime, the returned dictionary literally contains:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="s1">&#39;Pixmap&#39;</span><span class="p">:</span>   <span class="s2">&#34;path/to/icon.svg&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="s1">&#39;MenuText&#39;</span><span class="p">:</span> <span class="s2">&#34;My Command&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="s1">&#39;ToolTip&#39;</span><span class="p">:</span>  <span class="s2">&#34;Describes what the command does&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="s1">&#39;Accel&#39;</span><span class="p">:</span>    <span class="s2">&#34;Shift+A&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div><p>There is no translation information in this dictionary. When FreeCAD later displays the command, the pseudo-code is:</p>
-<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="k">for</span> <span class="n">command</span> <span class="ow">in</span> <span class="n">commands</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">resources</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">GetResources</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">    <span class="n">menu_text</span> <span class="o">=</span> <span class="n">translate</span><span class="p">(</span><span class="n">resources</span><span class="p">[</span><span class="s1">&#39;MenuText&#39;</span><span class="p">])</span></span></span></code></pre></div></div><p><code>lupdate</code> cannot extract any string from this <code>translate()</code> call because the argument is a variable. So <code>lupdate</code> ignores it, but at runtime Qt still looks up the passed string, which succeeds because the literal <code>&quot;My Command&quot;</code> was extracted earlier from the <code>QT_TRANSLATE_NOOP</code> call in <code>GetResources()</code>.</p>
-<p>To verify that the expected strings are being extracted, inspect the <code>.ts</code> file directly or run <code>lupdate</code> manually:</p>
+  </svg></a>Checking extracted strings</h2><p>To check one addon file, extract its strings into a temporary catalog and inspect the contexts and source text:</p>
 <div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">lupdate myfile.py -ts outfile.ts</span></span></code></pre></div></div><p>The file <code>outfile.ts</code> will contain the set of strings that would be uploaded for translation.</p>
 <h2
   id="further-reading">
@@ -842,14 +803,6 @@
     <use href="/Website/svg/hash.svg#hash"></use>
   </svg></a>Further reading</h2><ul>
 <li><a
-  href="https://wiki.freecad.org/Translating_an_external_workbench/zh"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Translating an external workbench<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>: the FreeCAD wiki page this one is based on.</li>
-<li><a
   href="https://github.com/shaise/FreeCAD_SheetMetal/blob/master/Resources/translations/README.md"
   class="external-link" target="_blank" rel="external noreferrer nofollow">SheetMetal translation README<svg
     class="icon external"
@@ -858,13 +811,9 @@
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a>: the reference implementation for the script-based workflow.</li>
 <li><a
-  href="https://wiki.freecad.org/Localisation/zh"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">Localisation<svg
-    class="icon external"
-    aria-hidden="true"
-    focusable="false">
-    <use href="/Website/svg/external.svg#external"></use>
-  </svg></a>: core FreeCAD translation.</li>
+  href="/Website/zh/dev/localization/"
+  class="internal-tooltip">Localization and translations<span class="tooltip">
+        <strong>Localization and translations</strong><span>Localize and translate FreeCAD for everyone.</span></span></a> explains how to contribute translations to FreeCAD itself.</li>
 <li>Why and how to translate <code>openCommand()</code> functions: <a
   href="https://forum.freecad.org/viewtopic.php?f=10&amp;t=55869"
   class="external-link" target="_blank" rel="external noreferrer nofollow">forum thread<svg
@@ -1090,7 +1039,7 @@
     focusable="false">
     <use href="/Website/svg/rss.svg#rss"></use>
   </svg></a><a
-  href="/Website/zh/fedishare.html#title=Code&#43;-&#43;Translations&#43;%28i18n%29&amp;description=Originally%20based%20on%20the%20FreeCAD%20wiki%e2%80%99s%20Translating%20an%20external%20workbench%20page,%20updated%20for%20the%20current%20FreeCAD%20and%20Modern%20addon%20layout.%0aIn%20the%20following%20notes,%20%22context%22%20should%20be%20your%20addon%e2%80%99s%20or%20%e2%80%a6&amp;url=https://FreeCAD.github.io/Website/zh/dev/academy/guides/translate/"
+  href="/Website/zh/fedishare.html#title=Code&#43;-&#43;Translations&#43;%28i18n%29&amp;description=Adapted%20from%20the%20FreeCAD%20wiki%20contributors%e2%80%99%20Translating%20an%20external%20workbench%20for%20the%20modern%20addon%20layout.%0aUse%20a%20consistent,%20case-sensitive%20translation%20context%20for%20your%20addon.%20The%20command%20and%20property%20%e2%80%a6&amp;url=https://FreeCAD.github.io/Website/zh/dev/academy/guides/translate/"
   title="发布到 Fediverse"
   target="_blank" rel="external noreferrer nofollow"><svg
     class="icon fediverse"
@@ -1132,9 +1081,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-28
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/0528b105ed94d8f93122f2f07733c5e05aa9c29e">0528b105ed<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">

@@ -47,8 +47,8 @@
     name="description"
     content="Glossary of Terms."><link
           rel="stylesheet"
-          href="/Website/css/styles.ee9cf01456f1a7d201780fa982433254713ca5445e38bdc3afcfc6e77b2c9bf9.css"
-          integrity="sha256-7pzwFFbxp9IBeA&#43;pgkMyVHE8pUReOL3Dr8/G53ssm/k="
+          href="/Website/css/styles.39e5fefa4c003f46026db6eaa5293f7eac13655bd774e39bc22fe718d7be2c2b.css"
+          integrity="sha256-OeX&#43;&#43;kwAP0YCbbbqpSk/fqwTZVvXdOObwi/nGNe&#43;LCs="
           crossorigin="anonymous"><link
     rel="canonical"
     href="https://FreeCAD.github.io/Website/zh/dev/design/ui-glossary/"><link
@@ -97,7 +97,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="dev">
-    <meta property="article:modified_time" content="2026-11-13T12:16:55+01:00">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
 </head><body
     class="single type-dev kind-page "
     id="top">
@@ -322,26 +322,50 @@
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a></p></blockquote></figure><ul>
 <li>
-<p><strong>Widget:</strong> Widgets are the individual components for creating user interfaces in FreeCAD. Widgets can display data and status information, receive user input, and provide a container for other widgets that should be grouped together. FreeCAD uses the QtWidget toolkit.</p>
+<p><strong>Widget:</strong> Widgets are the individual components for creating user interfaces in FreeCAD. Widgets can display data and status information, receive user input, and provide a container for other widgets that should be grouped together. FreeCAD uses the <a
+  href="https://doc.qt.io/qt-6/qtwidgets-index.html"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Qt Widgets toolkit<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
 </li>
 <li>
 <p><strong>Element:</strong> A primary component of the FreeCAD User Interface consisting of a combination of widgets to support navigation and feature execution providing a means for user interaction.</p>
 </li>
 <li>
-<p><strong>Panel:</strong> A window element which can be docked to the edge of the screen in a static position.</p>
+<p><strong>Panel:</strong> A <a
+  href="/Website/zh/dev/design/elements/#dock-windows"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg>window element</a> which can be docked to the edge of the main window or floated.</p>
 </li>
 <li>
-<p><strong>Main View / 3D View:</strong> This is the main view area of the users screen where work is displayed and these two terms are largely interchangeable within FreeCAD.</p>
+<p><strong>Main View:</strong> This is the <a
+  href="/Website/zh/dev/design/zones/"
+  class="internal-tooltip">main view area<span class="tooltip">
+        <strong>Zones</strong><span>Zones.</span></span></a> where work is displayed. It can contain a 3D view, a spreadsheet or another document view.</p>
 </li>
 <li>
-<p><strong>Contrast:</strong> Difference between colors. For accessibility, contrast refers strictly to the difference in tone. A difference of 40 in tone guarantees a <a
-  href="https://www.w3.org/WAI/standards-guidelines/wcag/"
-  class="external-link" target="_blank" rel="external noreferrer nofollow">WCAG<svg
+<p><strong>Contrast:</strong> For accessibility, use the WCAG contrast ratio based on the relative luminance of the foreground and background. <a
+  href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Text contrast<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
-  </svg></a> contrast ratio ≥ 3.0; a difference of 50 in tone guarantees a contrast ratio ≥ 4.5. FreeCAD makes extensive use of colors and high contrast ratios should be a developers goal.</p>
+  </svg></a> · <a
+  href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Non-text contrast<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a></p>
 </li>
 <li>
 <p><strong>Design guidelines:</strong> Guidelines are descriptive written and illustrated docs that demonstrate usage and behavior mainly through examples. They&rsquo;re the long-form discussion of specs that help designers and developers with problem-solving and decision-making.</p>
@@ -597,9 +621,9 @@
   </svg></a>
 </span>
 <span>
-    Modified: 2026-11-13
+    Modified: 2026-12-08
   </span><span>
-      Commit: <a href="https://github.com/freecad/website/commit/b095e31107d31e1cba72e64722df5f462efb916c">b095e31107<svg
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
     class="icon external"
     aria-hidden="true"
     focusable="false">
