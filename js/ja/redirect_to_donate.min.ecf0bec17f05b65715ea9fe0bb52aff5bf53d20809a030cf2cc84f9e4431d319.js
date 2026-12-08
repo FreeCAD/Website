@@ -1,0 +1,5 @@
+/*!
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/const donate="/Website/ja/donate/";let downloadClicked=!1,redirectTimer=null;function cancelRedirect(){clearTimeout(redirectTimer),redirectTimer=null}function checkRedirect(){if(!downloadClicked||document.visibilityState!=="visible"||!document.hasFocus()){cancelRedirect();return}if(redirectTimer!==null)return;redirectTimer=setTimeout(()=>{redirectTimer=null,downloadClicked&&document.visibilityState==="visible"&&document.hasFocus()&&(downloadClicked=!1,window.location.assign(donate))},2e3)}document.querySelectorAll(".link-donate").forEach(e=>{e.addEventListener("click",()=>{downloadClicked=!0,checkRedirect()})}),document.addEventListener("visibilitychange",checkRedirect),window.addEventListener("focus",checkRedirect),window.addEventListener("blur",cancelRedirect),window.addEventListener("pageshow",e=>{if(!e.persisted)return;downloadClicked=!1,cancelRedirect()})
