@@ -34,12 +34,12 @@ Have the maintainer merge the version PR **last before the tag** and record the 
 
 1. In [Build Release runs](https://github.com/FreeCAD/FreeCAD/actions/workflows/build_release.yml?query=event%3Arelease), open the release event for the tag. Match the run’s commit SHA with the tagged commit. For example, the [26.3.0 build run](https://github.com/FreeCAD/FreeCAD/actions/runs/47134836267) built `bdfd04f`.
 2. Check the `upload_src` job and the release’s **Assets** list. The `freecad_source_<tag>.tar.gz` asset includes the pinned submodules. Give downstream packagers this archive.
-3. <span id="conda-builds-for-linux-mac-and-windows"></span>Compare the platform matrix in the workflow at the tag with the files on the release page. Each primary job compiles in a locked Pixi environment and uploads its own packages. The experimental Windows job runs separately and can fail while the overall workflow still passes. [Build and bundling scripts](https://github.com/FreeCAD/FreeCAD/tree/main/package/bundle)
+3. Compare the platform matrix in the workflow at the tag with the files on the release page. Each primary job compiles in a locked Pixi environment and uploads its own packages. The experimental Windows job runs separately and can fail while the overall workflow still passes. [Build and bundling scripts](https://github.com/FreeCAD/FreeCAD/tree/main/package/bundle)
 
 | Platform | Downloads produced for 26.3.0 |
 | --- | --- |
-| <span id="linux"></span><span id="conda-1"></span>Linux | x86-64 and ARM64 AppImages, each with a `.zsync` file for updates |
-| <span id="macos"></span><span id="conda"></span>macOS | Intel disk image and two Apple Silicon disk images targeting different macOS versions |
+| Linux | x86-64 and ARM64 AppImages, each with a `.zsync` file for updates |
+| macOS | Intel disk image and two Apple Silicon disk images targeting different macOS versions |
 | Windows | x86-64 NSIS installer and portable `.7z` archive, plus an experimental ARM64 LibPack archive |
 
 Download the files you are verifying and compare their SHA-256 digests with the values in the release asset list. Inspect the bundling logs to confirm Windows signing and macOS Developer ID signing and notarization. The workflow can skip project signing when credentials are unavailable. [Example release assets and digests](https://github.com/FreeCAD/FreeCAD/releases/expanded_assets/1.1.4) · [Code signing](signing)
@@ -52,8 +52,8 @@ Snap, Flatpak, conda-forge and distribution packages are built and published sep
 
 ## Build a Windows installer locally
 
-<span id="windows-installer"></span><span id="creating-a-windows-installer-for-freecad"></span>To package a local Windows build, start with an installed FreeCAD tree and the installer sources from the same checkout.
+To package a local Windows build, start with an installed FreeCAD tree and the installer sources from the same checkout.
 
-1. <span id="install-nsis"></span>Install NSIS 3 with large-string and logging support as described in the [Windows installer instructions](https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/README.md).
-2. <span id="build-the-installer"></span>From `package/WindowsInstaller`, set `FILES_FREECAD` to the directory containing the staged `bin/freecadcmd.exe`. For a LibPack build, also set `FILES_DEPS` to the directory with the MSVC redistributables. You can supply both settings to `makensis` with `/D`. [Installer settings](https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/Settings.nsh)
+1. Install NSIS 3 with large-string and logging support as described in the [Windows installer instructions](https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/README.md).
+2. From `package/WindowsInstaller`, set `FILES_FREECAD` to the directory containing the staged `bin/freecadcmd.exe`. For a LibPack build, also set `FILES_DEPS` to the directory with the MSVC redistributables. You can supply both settings to `makensis` with `/D`. [Installer settings](https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/Settings.nsh)
 3. Compile `FreeCAD-installer.nsi` with `makensis`. The script reads the version from the staged FreeCAD executable. For a faster test build, pass `/DFC_TEST_BUILD` to skip solid LZMA compression.

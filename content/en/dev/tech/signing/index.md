@@ -8,7 +8,7 @@ The **Build Release** workflow signs Windows builds and signs and notarizes macO
 
 ## macOS
 
-<span id="mac-os"></span>You must be a member of Apple's Developer program to generate and use signing keys. See [Developer ID certificates](https://developer.apple.com/help/account/certificates/create-developer-id-certificates).
+You must be a member of Apple's Developer program to generate and use signing keys. See [Developer ID certificates](https://developer.apple.com/help/account/certificates/create-developer-id-certificates).
 
 To sign an app you must have a "Developer ID Application" certificate. These can be created on the
 Certificates, Identifiers & Profiles page of your Apple Developer account. Once it is created, download the certificate onto your computer
