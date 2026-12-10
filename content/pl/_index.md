@@ -3,19 +3,20 @@ title: FreeCAD
 description: Twoje własne, darmowe oprogramowanie o otwartym kodzie źródłowym do parametrycznego modelowania 3D, służące do projektowania i tworzenia rzeczywistych obiektów.
 buttons:
   - link: download
-    label: Pobierz Teraz
+    label: Pobierz FreeCAD
   - link: 26-3
-    label: Sprawdź nowości
+    label: Zobacz co nowego w wersji 26.3
 cover:
   image: fc.webp
   caption: Logo FreeCAD z zazębiającymi się kołami zębatymi – Chris Rogers
 ---
 
-{{< block title="Twoje pomysły stają się rzeczywistością." css_class="accent" >}}
+{{< block title="Twoje pomysły stają się rzeczywistością" css_class="accent" >}}
 
 {{< group css_class="group-card" >}}
 
-![Download FreeCAD - Chris Rogers](arrow.svg)
+![Pobierz FreeCAD - Chris Rogers](arrow.svg)
+{popover=false}
 
 ### Pobierz i od razu rozpocznij pracę
 
@@ -28,6 +29,7 @@ Zainstaluj najnowszą stabilną wersję dla systemów Windows, macOS lub GNU/Lin
 {{< group css_class="group-card" >}}
 
 ![Poznaj FreeCAD – Chris Rogers](lens.svg)
+{popover=false}
 
 ### Odkrywaj i czerp inspirację
 
@@ -40,6 +42,7 @@ Od inżynierii, projektowania produktów i BIM, po produkcję, symulacje i wiele
 {{< group css_class="group-card" >}}
 
 ![Nauka obsługi programu FreeCAD – Chris Rogers](book.svg)
+{popover=false}
 
 ### Poznawaj, doskonal umiejętności i dziel się wiedzą
 
