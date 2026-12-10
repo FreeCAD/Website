@@ -78,3 +78,5 @@ hugo server
 
 > [!IMPORTANT]
 > [不支持 Internet Explorer。](https://github.com/FreeCAD/Website/blob/main/themes/trigo/layouts/_partials/utils/unsupported_browser.html)
+
+进行改动时，请在当前的 Firefox、基于 Chromium 的浏览器以及 Safari 中测试网站。
