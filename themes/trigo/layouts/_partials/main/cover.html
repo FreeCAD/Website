@@ -6,7 +6,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 {{- /* Hero cover image:
 
-  - Support local and remote cover resources with section and category fallbacks.
+  - Support local and remote cover resources with series, section and category fallbacks.
   - Get responsive images set if processable.
   - Add optional cover caption.
 
@@ -17,6 +17,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 {{- $page := .Page -}}
 {{- $cover := "" -}}
 {{- $caption := "" -}}
+{{- $alt := "" -}}
 
 {{- with $page.Params.cover -}}
   {{- with .image -}}
@@ -52,6 +53,13 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 {{- end -}}
 
 {{- /* Cover fallbacks. */ -}}
+{{- if and $page.IsPage (not $cover) -}}
+  {{- with partial "utils/series_cover.html" $page -}}
+    {{- $cover = .image -}}
+    {{- $alt = .alt -}}
+  {{- end -}}
+{{- end -}}
+
 {{- if and (eq .BundleType "single") (not $cover) -}}
   {{- $first_section := .FirstSection -}}
   {{- $categories := .Params.category -}}
@@ -83,7 +91,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
       {{- partialCached "utils/process_image.html" (dict
         "image" .
-        "desc" $caption
+        "desc" ($caption | default $alt)
         "title" $caption
         "attributes" dict
         ) $key -}}

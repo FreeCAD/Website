@@ -1,0 +1,35 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+{{- /* Series cover:
+
+  - Match the page title against the series names in `series_covers` site params.
+  - Get the series image from assets, with an alt text made of the series name and
+    the rest of the title (e.g. "WIP Wednesday, 9 December 2026").
+
+  @returns {map} With `image` and `alt` keys, or empty if no series matches.
+*/ -}}
+
+
+{{- $page := . -}}
+{{- $result := dict -}}
+
+{{- range site.Params.series_covers -}}
+  {{- if and (not $result) .title .image (hasPrefix $page.Title .title) -}}
+    {{- $series := .title -}}
+
+    {{- with resources.Get .image -}}
+      {{- $rest := strings.TrimLeft " -–—:,|" (strings.TrimPrefix $series $page.Title) -}}
+      {{- $alt := cond (ne $rest "") (printf "%s, %s" $series $rest) $series -}}
+      {{- $result = dict "image" . "alt" $alt -}}
+
+    {{- else -}}
+      {{- warnf "Series cover %q not found in assets for series %q" .image $series -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $result -}}
