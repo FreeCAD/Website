@@ -1,0 +1,72 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+{{- $pairs := slice -}}
+{{- $widths := newScratch -}}
+{{- $widths.Set "totals" dict -}}
+{{- $total := 0 -}}
+{{- range $dimensions, $count := . -}}
+  {{- if not (findRE "^([0-9]+)x([0-9]+)$" $dimensions) }}{{ continue }}{{ end -}}
+  {{- $size := split $dimensions "x" -}}
+  {{- $width := index $size 0 -}}
+  {{- $widths.SetInMap "totals" $width (add $count (index ($widths.Get "totals") $width | default 0)) -}}
+  {{- $pairs = $pairs | append (dict "width" (int $width) "height" (int (index $size 1)) "count" $count) -}}
+  {{- $total = add $total $count -}}
+{{- end -}}
+{{- with $pairs -}}
+  {{- $thresholdWidths := site.Params.telemetry.screen_widths -}}
+  {{- $thresholdHeights := site.Params.telemetry.screen_heights -}}
+  {{- $ranked := partial "telemetry/entries.html" ($widths.Get "totals") -}}
+  <section id="screens" class="telemetry-comparison" data-limit="{{ site.Params.telemetry.chart_entries | default 5 }}">
+    <h2>{{ i18n "telemetry_available_screen" }}</h2>
+    <p>{{ i18n "telemetry_available_screen_description" }}</p>
+    {{- if and $thresholdWidths $thresholdHeights }}
+    <h3>{{ i18n "telemetry_screen_fit" }}</h3>
+    <table class="telemetry-fit-table">
+      <caption>{{ i18n "telemetry_min_width" }}</caption>
+      <thead><tr><th scope="col">{{ i18n "telemetry_min_height" }}</th>{{ range $thresholdWidths }}<th scope="col">{{ lang.FormatNumber 0 . }}</th>{{ end }}</tr></thead>
+      <tbody>
+        {{- range $height := $thresholdHeights }}
+          <tr><th scope="row">{{ lang.FormatNumber 0 $height }}</th>
+            {{- range $width := $thresholdWidths }}
+              {{- $count := 0 }}
+              {{- range where (where $pairs "width" "ge" $width) "height" "ge" $height }}{{ $count = add $count .count }}{{ end }}
+              {{- $share := partial "telemetry/percent.html" (slice $count $total) }}
+              {{- $intensity := mul 55 (div (float $count) (math.Max $total 1)) }}
+              {{- $detail := i18n "telemetry_fit_coverage" (dict "Width" (lang.FormatNumber 0 $width) "Height" (lang.FormatNumber 0 $height) "Count" (lang.FormatNumber 0 $count) "Total" (lang.FormatNumber 0 $total) "Share" $share) }}
+              <td style="--intensity: {{ printf "%.2f%%" $intensity | safeCSS }}"><span data-fit="{{ $detail }}">{{ $share }}</span><small>{{ lang.FormatNumber 0 $count }} / {{ lang.FormatNumber 0 $total }}</small></td>
+            {{- end }}
+          </tr>
+        {{- end }}
+      </tbody>
+    </table>
+    <output data-fit-result></output>
+    {{- end }}
+    <h3>{{ i18n "telemetry_screen_widths" }}</h3>
+    <label class="telemetry-width-picker" hidden>{{ i18n "telemetry_width_choose" }}
+      <select data-width>
+        <option value="">{{ i18n "telemetry_all_widths" }}</option>
+        {{- range $ranked }}<option value="{{ .name }}">{{ lang.FormatNumber 0 (int .name) }} px</option>{{ end }}
+      </select>
+    </label>
+    <div class="telemetry-width-list">
+      {{- range $ranked }}
+        {{- $width := int .name }}
+        <details data-width="{{ .name }}">
+          <summary>{{ i18n "telemetry_width_coverage" (dict "Width" (lang.FormatNumber 0 $width) "Count" (lang.FormatNumber 0 .value) "Total" (lang.FormatNumber 0 $total) "Share" (partial "telemetry/percent.html" (slice .value $total))) }}</summary>
+          <table>
+            <thead><tr><th scope="col">{{ i18n "telemetry_screen_size" }}</th><th scope="col">{{ i18n "telemetry_screen_reports" }}</th><th scope="col">{{ i18n "telemetry_screen_share" }}</th></tr></thead>
+            <tbody>
+              {{- range sort (where $pairs "width" $width) "count" "desc" }}
+                <tr><th scope="row">{{ lang.FormatNumber 0 .width }} × {{ lang.FormatNumber 0 .height }}</th><td>{{ lang.FormatNumber 0 .count }}</td><td>{{ partial "telemetry/percent.html" (slice .count $total) }}</td></tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </details>
+      {{- end }}
+    </div>
+    <button type="button" data-width-expand data-more="{{ i18n "telemetry_width_all" }}" data-less="{{ i18n "telemetry_width_fewer" }}" aria-expanded="false" hidden>{{ i18n "telemetry_width_all" }}</button>
+  </section>
+{{- end -}}

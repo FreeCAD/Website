@@ -1,0 +1,10 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+{{- $share := 0.0 -}}
+{{- if gt (index . 1) 0 -}}
+  {{- $share = div (mul 100.0 (index . 0)) (index . 1) -}}
+{{- end -}}
+{{- return (lang.FormatPercent 1 $share) -}}

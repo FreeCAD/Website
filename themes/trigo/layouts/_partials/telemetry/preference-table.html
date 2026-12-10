@@ -1,0 +1,29 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+<table class="pref-table{{ if .bars }} pref-ranked{{ end }}" aria-label="{{ .label }}">
+  <thead><tr>
+    <th scope="col">{{ i18n "telemetry_pref_choice" }}</th>
+    <th scope="col">{{ i18n "telemetry_pref_share" }}</th>
+    <th scope="col">{{ i18n "telemetry_pref_reports" }}</th>
+  </tr></thead>
+  <tbody>
+    {{- range .rows }}
+      <tr>
+        <th scope="row">{{ .label }}</th>
+        <td>
+          {{- if $.bars -}}
+            <span class="pref-measure">
+              <span class="pref-track" aria-hidden="true"><span style="{{ printf "width: %.6f%%" .width | safeCSS }}"></span></span>
+              <span>{{ .percent }}</span>
+            </span>
+          {{- else -}}{{ .percent }}{{- end -}}
+        </td>
+        <td>{{ lang.FormatNumber 0 .value }}</td>
+      </tr>
+    {{- end }}
+  </tbody>
+</table>

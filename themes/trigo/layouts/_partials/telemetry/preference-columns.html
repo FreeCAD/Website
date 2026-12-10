@@ -1,0 +1,25 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+<figure class="pref-columns" aria-label="{{ .question }}">
+  <div class="pref-axis-title">{{ i18n "telemetry_pref_share_of_reports" }}</div>
+  <div class="pref-column-plot">
+    <div class="pref-axis" aria-hidden="true">
+      {{- range slice 100 75 50 25 0 }}<span>{{ lang.FormatPercent 0 . }}</span>{{ end -}}
+    </div>
+    <ol class="pref-column-list">
+      {{- range .rows }}
+        <li aria-label="{{ .label }} — {{ .percent }}">
+          <span class="pref-column-fill" aria-hidden="true" style="{{ printf "height: %.6f%%" .width | safeCSS }}">
+            <span class="pref-column-value">{{ .percent }}</span>
+          </span>
+          <span class="pref-column-name" aria-hidden="true">{{ lang.FormatNumber 0 .size }}</span>
+        </li>
+      {{- end }}
+    </ol>
+  </div>
+  <figcaption>{{ i18n "telemetry_pref_icon_size" }}</figcaption>
+</figure>
