@@ -52,16 +52,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
     {{- /* Get open graph protocol. */ -}}
     {{- if or .IsHome .IsSection .IsPage -}}
-      {{- $opengraph := partial "opengraph.html" . -}}
-
-      {{- /* Without a description, Hugo uses the summary: rebuild it without link tooltips. */ -}}
-      {{- if and (not .Description) .Summary -}}
-        {{- $summary := partial "utils/strip_tooltips.html" .Summary | plainify | htmlUnescape | strings.TrimSpace | htmlEscape -}}
-        {{- $meta := printf `<meta property="og:description" content="%s">` (replace $summary "$" "$$") -}}
-        {{- $opengraph = replaceRE `<meta property="og:description" content="[^"]*">` $meta $opengraph 1 -}}
-      {{- end -}}
-
-      {{- $opengraph | safeHTML -}}
+      {{- partial "head/opengraph.html" . -}}
     {{- end -}}
   {{- end -}}
 </head>
