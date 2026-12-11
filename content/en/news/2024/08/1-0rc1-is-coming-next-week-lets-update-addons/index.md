@@ -3,7 +3,7 @@ title: 1.0RC1 is coming next week, let’s update Addons
 date: 2024-08-30
 author: prokoudine
 draft: false
-category: update
+category: announcement
 tags: []
 cover:
   image:

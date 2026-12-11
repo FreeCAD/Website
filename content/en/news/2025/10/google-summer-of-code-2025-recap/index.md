@@ -3,7 +3,7 @@ title: Google Summer of Code 2025 recap
 date: 2025-10-17
 author: prokoudine
 draft: false
-category: update
+category: announcement
 tags:
   - WIP
 cover:

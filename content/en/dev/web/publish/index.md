@@ -39,7 +39,9 @@ In the **News** collection, click **New**. The fields:
 - **Cover**: an image and a caption, used in post lists and at the top of the post.
 - **Body**: the post itself, in the rich text editor or in [Markdown](markdown).
 
-Images and videos are uploaded from the Body and Cover fields and stored next to the post.
+Images and videos are uploaded from the Body and Cover fields and stored next to the post. For a news overview card, choose a cover under **Cover → Image**. A 2000 × 1000 pixel WebP fits the card's 2:1 crop. Keep the subject near the center.
+
+Use **Update** for WIP Wednesday posts. When you leave the post cover empty, the card uses the category image, such as `update.webp` for WIP Wednesday. If the category has no image, the card uses the News section’s cover or, by default, `news.webp`. Both WebP files live beside `content/en/news/_index.md`. These fallbacks appear only on cards.
 
 Leave the **Link Title** field empty.
 
