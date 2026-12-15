@@ -1,0 +1,14 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+{{- $label := . -}}
+{{- if eq . "$LastModule" -}}
+  {{- $label = i18n "telemetry_last_workbench" -}}
+{{- else if eq . "PartDesign" -}}
+  {{- $label = "Part Design" -}}
+{{- else -}}
+  {{- $label = replace $label "_" " " -}}
+{{- end -}}
+{{- return $label -}}

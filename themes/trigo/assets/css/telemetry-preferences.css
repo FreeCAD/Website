@@ -1,0 +1,183 @@
+/*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/
+
+.telemetry {
+  --telemetry-series-0: var(--accent);
+  --telemetry-series-1: oklch(from var(--accent) l c calc(h - 80));
+  --telemetry-series-2: oklch(from var(--accent) l c calc(h + 65));
+  --telemetry-series-3: oklch(from var(--accent) l c calc(h + 155));
+  --telemetry-series-4: var(--tertiary);
+}
+
+.pref-question {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: calc(2 * var(--gap));
+  align-items: start;
+  padding-block: calc(1.5 * var(--gap));
+  border-top: var(--border);
+}
+
+.pref-question h3,
+.pref-question p { margin: 0; }
+.pref-intro,
+.pref-plot { min-width: 0; }
+.pref-intro h3 { text-wrap: balance; }
+.pref-intro .pref-sample {
+  margin-block: calc(var(--gap) * 0.35) calc(var(--gap) * 0.65);
+  font-size: var(--s);
+  color: var(--tertiary);
+}
+
+.pref-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pref-table th { text-align: start; overflow-wrap: anywhere; }
+.pref-table tbody th { font-weight: 500; }
+.pref-table td,
+.pref-table thead th:not(:first-child) { text-align: end; white-space: nowrap; }
+.pref-table thead { color: var(--tertiary); font-size: var(--s); }
+.pref-ranked { table-layout: fixed; }
+.pref-ranked th:first-child { width: 38%; }
+.pref-ranked th:last-child { width: 5rem; }
+.pref-measure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.8rem;
+  gap: calc(var(--gap) * 0.4);
+  align-items: center;
+}
+.pref-track {
+  display: block;
+  height: 0.45rem;
+  overflow: hidden;
+  background: var(--tone);
+  border-radius: var(--radius);
+}
+.pref-track > span { display: block; height: 100%; background: var(--accent); }
+.pref-question details { margin: var(--gap) 0 0; }
+.pref-question details > summary { padding: calc(var(--gap) * 0.6) var(--gap); }
+
+.telemetry-strip {
+  display: flex;
+  height: 1.65rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.telemetry-composition .telemetry-legend {
+  display: grid;
+  gap: calc(var(--gap) * 0.4);
+  margin: var(--gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.telemetry-legend li {
+  display: grid;
+  grid-template-columns: 0.7rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--gap) * 0.5);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.telemetry-legend strong { font-variant-numeric: tabular-nums; }
+.telemetry-swatch { width: 0.65rem; height: 0.65rem; border-radius: 50%; }
+.telemetry-orbit {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.75fr) minmax(9rem, 1.25fr);
+  align-items: center;
+  gap: var(--gap);
+}
+.telemetry-orbit .telemetry-legend { margin: 0; }
+.telemetry-ring {
+  display: grid;
+  place-items: center;
+  width: min(100%, 10rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+}
+.telemetry-ring > span {
+  display: grid;
+  place-content: center;
+  width: 70%;
+  height: 70%;
+  background: var(--theme);
+  border-radius: 50%;
+  text-align: center;
+  font-size: var(--s);
+}
+.telemetry-ring strong { font-size: var(--l); }
+
+.pref-columns { margin: 0; }
+.pref-axis-title,
+.pref-columns figcaption,
+.pref-axis { color: var(--tertiary); font-size: var(--s); }
+.pref-column-plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  height: 9rem;
+  gap: calc(var(--gap) * 0.4);
+  margin-top: var(--gap);
+}
+.pref-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  margin-block: -0.4rem;
+  line-height: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.pref-columns .pref-column-list {
+  display: flex;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background: repeating-linear-gradient(to top, var(--tone) 0 1px, transparent 1px 25%);
+  border-top: 1px solid var(--tone);
+}
+.pref-column-list li {
+  display: flex;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  align-items: end;
+  justify-content: center;
+}
+.pref-column-fill {
+  display: block;
+  position: relative;
+  width: min(54%, 2.3rem);
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+.pref-column-value,
+.pref-column-name {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--s);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pref-column-value { bottom: calc(100% + 0.15rem); }
+.pref-column-name { top: calc(100% + 0.25rem); }
+.telemetry-preferences .pref-columns figcaption { margin: 1.8rem 0 0; text-align: center; }
+
+@media (max-width: 760px) {
+  .pref-question { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+}
+
+@media (max-width: 400px) {
+  .pref-ranked th:last-child { width: 4rem; }
+  .pref-measure { grid-template-columns: minmax(0, 1fr) 3.15rem; gap: 0.2rem; }
+  .pref-column-value { font-size: 0.6875rem; }
+}

@@ -21,16 +21,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Restore Telemetry cache
-        id: cache-restore
-        uses: actions/cache/restore@v6
-        with:
-          path: .cache/telemetry
-          key: telemetry-${{ github.ref_name }}
-          restore-keys: |
-            telemetry-${{ github.ref_name }}-
-            telemetry-
-
       - name: Setup Python
         uses: actions/setup-python@v7
 
@@ -54,16 +44,10 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           add-paths: |
             data/telemetry.json
+            data/telemetry_history.json
           commit-message: "Action: Update Telemetry data - ${{ steps.date.outputs.date }}"
           title: "Action: Update Telemetry data - ${{ steps.date.outputs.date }}"
           body: |
             Automated update of Telemetry data.
           branch: automation/update-telemetry-${{ steps.date.outputs.date }}
           delete-branch: true
-
-
-      - name: Save Telemetry cache
-        uses: actions/cache/save@v6
-        with:
-          path: .cache/telemetry
-          key: telemetry-${{ github.ref_name }}

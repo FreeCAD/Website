@@ -1,0 +1,184 @@
+/*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/
+
+.telemetry-list {
+  container-type: inline-size;
+}
+
+.telemetry-list [hidden] {
+  display: none !important;
+}
+
+.telemetry-list .tl-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) max-content;
+  gap: .35rem .5rem;
+  align-items: center;
+}
+
+.tl-tools label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+.tl-tools input {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .4rem .6rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+  color: var(--primary);
+}
+
+.telemetry-list .button {
+  justify-self: start;
+  font-size: .9rem;
+}
+
+.telemetry-list table {
+  display: table;
+  table-layout: fixed;
+  text-align: start;
+}
+
+.telemetry-list :is(td, th) {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.telemetry-list tr > th:first-child {
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.telemetry-list tbody th {
+  font-weight: 500;
+}
+
+.telemetry-list .tl-addons thead th:first-child {
+  width: 55%;
+}
+
+.telemetry-list .tl-pairs thead th:first-child {
+  width: 25%;
+}
+
+.telemetry-list .tl-pairs thead .tl-chart-cell {
+  width: 45%;
+}
+
+.tl-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: .3rem;
+  color: var(--tertiary);
+  font-weight: 400;
+}
+
+.tl-axis,
+.tl-track {
+  margin-inline: .4rem;
+}
+
+.tl-track {
+  position: relative;
+  height: 1rem;
+  background: linear-gradient(var(--tone), var(--tone)) center / 100% 1px no-repeat;
+}
+
+.tl-track i {
+  position: absolute;
+  top: 50%;
+}
+
+.tl-connector {
+  inset-inline-start: min(var(--enabled), var(--disabled));
+  inset-inline-end: calc(100% - max(var(--enabled), var(--disabled)));
+  height: 2px;
+  transform: translateY(-50%);
+  background: var(--tertiary);
+}
+
+.tl-dot {
+  display: inline-block;
+  width: .55rem;
+  height: .55rem;
+  vertical-align: .05rem;
+}
+
+.tl-enabled {
+  inset-inline-start: var(--enabled);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tl-disabled {
+  inset-inline-start: var(--disabled);
+  transform: rotate(45deg);
+  background: var(--secondary);
+}
+
+.tl-track .tl-dot {
+  margin-inline-start: -.275rem;
+  margin-block-start: -.275rem;
+}
+
+.tl-tied .tl-enabled { top: 25%; }
+.tl-tied .tl-disabled { top: 75%; }
+
+.telemetry-list .tl-note,
+.telemetry-list .tl-status {
+  color: var(--tertiary);
+  font-size: .9rem;
+}
+
+.tl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container (max-width: 36rem) {
+  .telemetry-list .tl-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .telemetry-list .tl-pairs,
+  .tl-pairs thead,
+  .tl-pairs tbody {
+    display: block;
+  }
+
+  .tl-pairs tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20%) minmax(0, 20%);
+    gap: .25rem;
+    padding-block: .5rem;
+  }
+
+  .telemetry-list .tl-pairs tr > :is(th, td) {
+    min-width: 0;
+    width: auto;
+    padding: 0;
+  }
+
+  .tl-pairs tr > :nth-child(3),
+  .tl-pairs tr > :nth-child(4) {
+    grid-row: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .tl-pairs tr > :nth-child(3) { grid-column: 2; }
+  .tl-pairs tr > :nth-child(4) { grid-column: 3; }
+  .tl-pairs .tl-chart-cell {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

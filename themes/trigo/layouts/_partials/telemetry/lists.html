@@ -1,0 +1,93 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+{{- $data := .data -}}
+{{- $enabled := $data.workbench_enabled_list | default dict -}}
+{{- $disabled := $data.workbench_disabled_list | default dict -}}
+{{- $rank := newScratch -}}
+{{- range $counts := slice $enabled $disabled -}}
+  {{- range $name, $count := $counts -}}
+    {{- if ne $name "None" -}}
+      {{- $rank.Set $name (math.Max $count ($rank.Get $name | default 0)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $workbenches := partial "telemetry/entries.html" $rank.Values -}}
+{{- $addons := partial "telemetry/entries.html" ($data.mods | default dict) -}}
+{{- $total := $data.total_users | default 0 -}}
+{{- $scale := math.Max 1 $total -}}
+{{- with $workbenches -}}
+  {{- $scale = math.Max $scale (index . 0).value -}}
+{{- end -}}
+{{- $limit := math.Max 1 (site.Params.telemetry.entries_max | default 12) -}}
+
+{{- range $list := slice (dict "id" "workbenches" "rows" $workbenches) (dict "id" "addons" "rows" $addons) -}}
+  {{- $id := $list.id -}}
+  {{- $paired := eq $id "workbenches" -}}
+  <section id="{{ $id }}" class="telemetry-list" data-limit="{{ $limit }}"
+    data-status="{{ i18n "telemetry_list_showing" (dict "Visible" "{visible}" "Total" "{total}") }}"
+    data-empty="{{ i18n "telemetry_list_no_matches" }}">
+    <h2>{{ i18n (printf "telemetry_%s" $id) }}</h2>
+    <p>{{ i18n (printf "telemetry_%s_intro" $id) (dict "Total" (lang.FormatNumber 0 $total)) }}</p>
+    {{- if $list.rows }}
+      <div class="tl-tools" hidden>
+        <label for="telemetry-{{ $id }}-search">{{ i18n (printf "telemetry_%s_search" $id) }}</label>
+        <input type="search" id="telemetry-{{ $id }}-search" autocomplete="off" aria-controls="telemetry-{{ $id }}-rows">
+        <button class="button tl-clear" type="button" hidden>{{ i18n "telemetry_list_clear" }}</button>
+      </div>
+      <p class="tl-status" role="status" aria-atomic="true" hidden></p>
+      <table class="{{ if $paired }}tl-pairs{{ else }}tl-addons{{ end }}" aria-label="{{ i18n (printf "telemetry_%s" $id) }}">
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n (cond $paired "telemetry_list_workbench" "telemetry_list_addon") }}</th>
+            {{- if $paired }}
+              <th scope="col" class="tl-chart-cell">
+                <span class="tl-axis"><span>{{ lang.FormatNumber 0 0 }}</span><span>{{ i18n "telemetry_list_scale" (dict "Max" (lang.FormatNumber 0 $scale)) }}</span></span>
+              </th>
+              <th scope="col"><i class="tl-dot tl-enabled" aria-hidden="true"></i> {{ i18n "telemetry_list_enabled" }}</th>
+              <th scope="col"><i class="tl-dot tl-disabled" aria-hidden="true"></i> {{ i18n "telemetry_list_disabled" }}</th>
+            {{- else }}
+              <th scope="col">{{ i18n "telemetry_list_participants" }}</th>
+              <th scope="col">{{ i18n "telemetry_list_share" }}</th>
+            {{- end }}
+          </tr>
+        </thead>
+        <tbody id="telemetry-{{ $id }}-rows">
+          {{- range $list.rows -}}
+            {{- $name := .name -}}
+            <tr data-name="{{ $name }}">
+              <th scope="row">{{ partial "telemetry/label.html" $name }}</th>
+              {{- if $paired -}}
+                {{- $has_enabled := isset $enabled $name -}}
+                {{- $has_disabled := isset $disabled $name -}}
+                {{- $e := index $enabled $name | default 0 -}}
+                {{- $d := index $disabled $name | default 0 -}}
+                <td class="tl-chart-cell">
+                  <div aria-hidden="true" class="tl-track{{ if and $has_enabled $has_disabled (eq $e $d) }} tl-tied{{ end }}"
+                    style="{{ printf "--enabled: %.4f%%; --disabled: %.4f%%" (div (mul 100.0 $e) $scale) (div (mul 100.0 $d) $scale) | safeCSS }}">
+                    {{- if and $has_enabled $has_disabled }}<i class="tl-connector"></i>{{ end -}}
+                    {{- if $has_enabled }}<i class="tl-dot tl-enabled"></i>{{ end -}}
+                    {{- if $has_disabled }}<i class="tl-dot tl-disabled"></i>{{ end -}}
+                  </div>
+                </td>
+                {{- range $counts := slice $enabled $disabled }}
+                  <td>{{ if isset $counts $name }}{{ lang.FormatNumber 0 (index $counts $name) }}{{ else }}<span class="tl-missing" aria-hidden="true">—</span><span class="tl-sr">{{ i18n "telemetry_list_no_entry" }}</span>{{ end }}</td>
+                {{- end }}
+              {{- else }}
+                <td>{{ lang.FormatNumber 0 .value }}</td>
+                <td>{{ partial "telemetry/percent.html" (slice .value $total) }}</td>
+              {{- end }}
+            </tr>
+          {{- end }}
+        </tbody>
+      </table>
+      {{- if $paired }}<p class="tl-note">{{ i18n "telemetry_list_missing_note" }}</p>{{ end }}
+      <button class="button tl-more" type="button" aria-controls="telemetry-{{ $id }}-rows" hidden>{{ i18n (printf "telemetry_%s_more" $id) }}</button>
+    {{- else }}
+      <p>{{ i18n "telemetry_list_empty" }}</p>
+    {{- end }}
+  </section>
+{{- end -}}
