@@ -53,10 +53,19 @@ document.addEventListener('DOMContentLoaded', () => {
         tier.closest('label')?.classList.remove('selected');
       });
 
-      custom.value = '';
       updateTiers();
     });
   });
+
+  const currencyButtons = form.querySelectorAll('button[data-currency-links]');
+  const getCurrencyLink = button => JSON.parse(button.dataset.currencyLinks)
+    .find(entry => entry.code === currency?.value)?.url;
+
+  const updatePaymentMethods = () => {
+    currencyButtons.forEach(button => {
+      button.disabled = !getCurrencyLink(button);
+    });
+  };
 
   form.addEventListener('submit', event => {
     const button = event.submitter;
@@ -66,22 +75,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     event.preventDefault();
 
-    const links = button.dataset.currencyLinks ? JSON.parse(button.dataset.currencyLinks) : null;
-    const link = links?.find(entry => entry.code === currency?.value);
-    const url = new URL(link?.url ?? button.formAction, location.href);
     const amount = getAmount();
+    const target = button.dataset.currencyLinks ? getCurrencyLink(button) : button.formAction;
+
+    // Never fall back to a payment link for a different currency.
+    if (!target || !amount) return;
+
+    const url = new URL(target, location.href);
     const multiplier = Number(button.dataset.amountMultiplier) || 1;
     const currencyParameter = button.dataset.currencyParam;
 
     if (button.name) url.searchParams.set(button.name, button.value);
-    // With a link per currency, a currency without its own link gets the default link and no amount.
-    if (amount && (!links || link)) url.searchParams.set(parameter, amount * multiplier);
+    url.searchParams.set(parameter, amount * multiplier);
     if (currencyParameter && currency) url.searchParams.set(currencyParameter, currency.value);
 
     window.open(url, '_blank', 'noopener');
   });
 
   currency?.addEventListener('change', () => {
+    updatePaymentMethods();
     const symbol = currency.selectedOptions[0]?.dataset.symbol;
 
     if (!symbol) return;
@@ -91,5 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  updatePaymentMethods();
   updateTiers();
 });
