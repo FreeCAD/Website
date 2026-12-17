@@ -13,6 +13,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 {{- if and $payment $currencies (or $once $monthly) -}}
 
+  {{- $defaultAmount := 25 -}}
   {{- $selected_currency := "€" -}}
   {{- with index (where $currencies "selected" true) 0 -}}
     {{- $selected_currency = .symbol | default $selected_currency -}}
@@ -67,6 +68,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
             <input
               type="radio"
               id="once-{{ $min }}"
+              {{ if eq $min $defaultAmount }}checked{{ end }}
               name="amount"
               value="{{ $min }}"
               data-min="{{ $min }}"
@@ -116,6 +118,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
             <input
               type="number"
               id="custom-input"
+              value="{{ $defaultAmount }}"
               min="5"
               max="1000000000"
               step="1"
