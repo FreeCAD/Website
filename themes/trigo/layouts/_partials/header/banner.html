@@ -1,0 +1,43 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+
+{{- /* Message banner.
+
+  Used for donation campaigns and other important announcements.
+
+  - Parameters from homepage front matter and site config.
+*/ -}}
+
+
+{{- $params := merge .Params.banner site.Params.banner -}}
+
+{{- with $params -}}
+
+  {{- $now := now -}}
+  {{- if and (ge $now (time.AsTime $params.start)) (le $now (time.AsTime $params.end)) -}}
+
+    <div class="banner">
+
+      {{- with site.GetPage .url -}}
+        <a class="link" href="{{ .RelPermalink }}{{ with $params.amount }}?amount={{ . }}{{ end }}">
+
+          {{- with $params.message -}}
+            <span class="message">{{ . }}</span>
+          {{- end -}}
+
+          <span class="button">
+            {{- with $params.icon -}}
+              {{- partialCached "utils/icon.html" . . -}}
+            {{- end -}}
+            {{- .LinkTitle -}}
+          </span>
+        </a>
+      {{- end -}}
+
+    </div>
+  {{- end -}}
+{{- end -}}

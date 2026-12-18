@@ -53,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
         tier.closest('label')?.classList.remove('selected');
       });
 
-      custom.value = '';
       updateTiers();
     });
   });
@@ -90,6 +89,18 @@ document.addEventListener('DOMContentLoaded', () => {
       element.textContent = symbol;
     });
   });
+
+  // Prefill custom amount from URL parameter.
+  const params = new URLSearchParams(window.location.search);
+  const presetAmount = Number(params.get('amount'));
+
+  if (
+    Number.isSafeInteger(presetAmount) &&
+    presetAmount >= Number(custom.min) &&
+    presetAmount <= Number(custom.max)
+  ) {
+    custom.value = presetAmount;
+  }
 
   updateTiers();
 });
