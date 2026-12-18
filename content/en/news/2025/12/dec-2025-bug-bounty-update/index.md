@@ -3,7 +3,7 @@ title: Dec 2025 bug bounty update
 date: 2025-12-19
 author: prokoudine
 draft: false
-category: update
+category: announcement
 tags:
   - FPA
   - bounty
