@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html
+  lang="pt-BR"
+  dir="ltr"><head><meta charset="utf-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1">
+<meta
+  name="referrer"
+  content="strict-origin-when-cross-origin">
+<meta
+  name="robots"
+  content="index, follow"><script>
+  try {
+    const pref = localStorage.getItem("pref-theme");
+    const dark =
+      pref === "dark" ||
+      (pref !== "light" &&
+        
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        );
+    if (dark) document.documentElement.classList.add("dark");
+  } catch {}
+  document.documentElement.classList.add("js");
+</script><noscript>
+  <style>
+    #chroma-toggle {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --header: rgb(8, 8, 8);
+        --theme: rgb(16, 16, 16);
+        --entry: rgb(32, 32, 32);
+        --tone: rgb(64, 64, 64);
+        --backdrop: rgba(64, 64, 64, 0.8);
+        --primary: rgb(240, 240, 240);
+        --secondary: rgb(224, 224, 224);
+        --tertiary: rgb(208, 208, 208);
+        --accent: color-mix(in srgb, var(--accent-color) 50%, white 15%);
+        --accent-hover: color-mix(in srgb, var(--accent-color) 75%, white 30%);
+        --angle: 315deg;
+      }
+    }</style>
+</noscript><title>FreeCAD | Release builds and packages</title>
+  <meta
+    name="description"
+    content="Prepare the version commit and tag, follow the build, and verify the packages published for each platform."><link
+          rel="stylesheet"
+          href="/Website/pr-201/css/styles.ad78bd6e832d53deefb6d89302e5c2cae60e0d8f56aee2602c5c5604587af6cc.css"
+          integrity="sha256-rXi9boMtU97vttiTAuXCyuYODY9WruJgLFxWBFh69sw="
+          crossorigin="anonymous"><link
+    rel="canonical"
+    href="https://FreeCAD.github.io/Website/pr-201/pt/dev/tech/packages/"><link
+      rel="alternate"
+      hreflang="en-US"
+      href="https://FreeCAD.github.io/Website/pr-201/dev/tech/packages/"><link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://FreeCAD.github.io/Website/pr-201/zh/dev/tech/packages/"><link
+      rel="alternate"
+      hreflang="es-ES"
+      href="https://FreeCAD.github.io/Website/pr-201/es/dev/tech/packages/"><link
+      rel="alternate"
+      hreflang="fr-FR"
+      href="https://FreeCAD.github.io/Website/pr-201/fr/dev/tech/packages/"><link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://FreeCAD.github.io/Website/pr-201/pt/dev/tech/packages/"><link
+      rel="alternate"
+      hreflang="de-DE"
+      href="https://FreeCAD.github.io/Website/pr-201/de/dev/tech/packages/"><link
+      rel="alternate"
+      hreflang="ja-JP"
+      href="https://FreeCAD.github.io/Website/pr-201/ja/dev/tech/packages/"><link
+      rel="alternate"
+      hreflang="pl-PL"
+      href="https://FreeCAD.github.io/Website/pr-201/pl/dev/tech/packages/"><link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://FreeCAD.github.io/Website/pr-201/pt/"><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/Website/pr-201/favicon.svg"><link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="/Website/pr-201/favicon.ico"><link
+      rel="apple-touch-icon"
+      href="/Website/pr-201/apple-touch-icon.png"><link
+    rel="alternate"
+    type="application/rss&#43;xml"
+    href="https://FreeCAD.github.io/Website/pr-201/pt/index.xml"
+    title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/pr-201/pt/dev/tech/packages/">
+  <meta property="og:site_name" content="FreeCAD">
+  <meta property="og:title" content="Release builds and packages">
+  <meta property="og:description" content="Prepare the version commit and tag, follow the build, and verify the packages published for each platform.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="dev">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
+</head><body
+    class="single type-dev kind-page "
+    id="top">
+
+<div class="unsupported-browser">
+  <h3>Hi there! Internet Explorer is no longer supported.</h3>
+  <p>Please use a modern web browser such as Firefox, Chromium or Edge. Thank you!</p>
+</div>
+<header class="site-header">
+
+  <a
+    class="logo"
+    href="/Website/pr-201/pt/"
+    accesskey="h"
+    title="Início (Alt + H)"
+    aria-label="Início">
+    <svg
+      class="logo-svg"
+      aria-hidden="true"
+      focusable="false">
+
+      <use href="/Website/pr-201/wordmark.svg#wordmark"></use>
+    </svg></a>
+
+  <div class="site-nav"><nav class="menu">
+  <button
+    popovertarget="menu-list"
+    popovertargetaction="toggle"
+    class="menu-toggle"
+    aria-controls="menu-list"
+    aria-haspopup="menu"
+    title="Menu"
+    aria-label="Menu"><svg
+    class="icon hamburger"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hamburger.svg#hamburger"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/cross.svg#cross"></use>
+  </svg></button>
+
+  <ul
+    popover
+    id="menu-list"
+    class="menu-list"><li>
+          <a
+            href="/Website/pr-201/pt/features/">Funcionalidades</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pt/download/">Baixar</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pt/news/">Atualidades</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pt/community/">Comunidade</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pt/docs/" aria-current="page" class="active">Documentação</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pt/donate/" class="button accent"><svg
+    class="icon heart"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/heart.svg#heart"></use>
+  </svg>Doar</a>
+        </li></ul>
+</nav>
+<div class="language-dropdown">
+        <button
+          popovertarget="lang-list"
+          popovertargetaction="toggle"
+          class="lang-toggle"
+          accesskey="l"
+          title="Escolha o idioma (Alt + L)"
+          aria-label="Escolha o idioma"><svg
+    class="icon language"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/language.svg#language"></use>
+  </svg></button>
+
+        <ul
+          popover
+          id="lang-list"
+          class="language-list"><li>
+              <a href="/Website/pr-201/dev/tech/packages/" title="Release builds and packages">English 🇬🇧</a>
+            </li><li>
+              <a href="/Website/pr-201/zh/dev/tech/packages/" title="Release builds and packages">中文 🇨🇳</a>
+            </li><li>
+              <a href="/Website/pr-201/es/dev/tech/packages/" title="Release builds and packages">Español 🇪🇸</a>
+            </li><li>
+              <a href="/Website/pr-201/fr/dev/tech/packages/" title="Release builds and packages">Français 🇫🇷</a>
+            </li><li>
+              <a aria-current="page" class="active" href="/Website/pr-201/pt/dev/tech/packages/" title="Release builds and packages">Português brasileiro 🇧🇷</a>
+            </li><li>
+              <a href="/Website/pr-201/de/dev/tech/packages/" title="Release builds and packages">Deutsch 🇩🇪</a>
+            </li><li>
+              <a href="/Website/pr-201/ja/dev/tech/packages/" title="Release builds and packages">日本語 🇯🇵</a>
+            </li><li>
+              <a href="/Website/pr-201/pl/dev/tech/packages/" title="Release builds and packages">Polski 🇵🇱</a>
+            </li></ul>
+      </div><div class="chroma-toggle">
+  <button id="chroma-toggle"
+    accesskey="t"
+    title="Alterar tema (Alt + T)"
+    aria-label="Alterar tema"><svg
+    class="icon dark"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/dark.svg#dark"></use>
+  </svg><svg
+    class="icon light"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/light.svg#light"></use>
+  </svg></button>
+</div></div>
+</header><main><section class="hero">
+
+    <h2 class="title">Release builds and packages</h1><h3 class="description">Prepare the version commit and tag, follow the build, and verify the packages published for each platform.</h3><div class="metadata"><span class="meta"><svg
+    class="icon time"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/time.svg#time"></use>
+  </svg>4 minutos</span></div></section><nav class="toc">
+  <input
+    type="checkbox"
+    id="toc-checkbox"
+    class="toc-checkbox screenreader-only"
+    aria-label="Conteúdo"
+    aria-controls="toc-content" checked>
+  <label
+    for="toc-checkbox"
+    class="toc-toggle button"
+    title="Conteúdo"><svg
+    class="icon expand"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/expand.svg#expand"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/cross.svg#cross"></use>
+  </svg><span>Conteúdo</span>
+  </label>
+
+  <div
+    id="toc-content"
+    class="toc-content">
+    <ul class="section-nav"><li>
+          <a
+            href="/Website/pr-201/pt/dev/"
+            class="current-section"><svg
+    class="icon tri_tri_left"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_tri_left.svg#tri_tri_left"></use>
+  </svg> Development Handbook</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pt/dev/tech/"
+            class="current-section"><svg
+    class="icon folder_closed"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/folder_closed.svg#folder_closed"></use>
+  </svg> Technical guide</a>
+        </li><li>
+        <ul><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/toolset/">FreeCAD development tool set</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/code-glossary/">Developer&#39;s Glossary</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/src/">Source Tree</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/app/">Application Module</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/checklist/">Feature checklist</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/tests/">Automated Testing</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/translations/">Code for Translation</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/properties/">Property Changes</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/deletion/">Object deletion</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/preferences/">Preferences</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/python-binding/">Python Binding</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/python-stubs/">Python stubs</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/python-profiling/">Python Profiling</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/release/">Release process</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/release-manager/">Release manager duties and checklist</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/release-messages/">Release communication templates</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/packages/" id="current-page" class="active" aria-current="page">Release builds and packages</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/signing/">Code signing</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/libpack/">Windows LibPack</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/snap/">Snap package</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pt/dev/tech/references/">Reference Library</a>
+            </li></ul>
+      </li>
+    </ul><p class="toc-label"><svg
+    class="icon file"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/file.svg#file"></use>
+  </svg>
+        <span>Nesta página</span>
+      </p><nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#official-release-packages">Official release packages</a></li>
+        <li><a href="#prepare-the-version-commit-and-tag">Prepare the version commit and tag</a></li>
+        <li><a href="#verify-the-build-and-downloads">Verify the build and downloads</a></li>
+        <li><a href="#downstream-packages">Downstream packages</a></li>
+        <li><a href="#build-a-windows-installer-locally">Build a Windows installer locally</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+</nav><div class="content"><figure>
+  <blockquote class="note"><svg
+    class="icon note"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/note.svg#note"></use>
+  </svg>Nota<p>Esta página ainda não foi traduzida, portanto, a versão em inglês é usada. Interessado em ajudar?
+<a
+  href="https://github.com/freecad/website"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Contribuir<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p></blockquote></figure><h2
+  id="official-release-packages">
+  <a class="heading-anchor"
+    href="#official-release-packages"
+    title="Official release packages"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Official release packages</h2><p>Publishing a GitHub Release in <code>FreeCAD/FreeCAD</code> starts <strong>Build Release</strong> through the <code>release: published</code> event. Publish an RC as a pre-release or a stable version as <strong>Latest</strong>. Both attach their downloads to the published release under its exact tag. Pushing a tag or saving a draft alone does not start the build. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/.github/workflows/build_release.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Current Build Release workflow<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/bdfd04f951df2520c80ef7229a83e37b1d89d4a2/.github/workflows/build_release.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build Release workflow for 26.3.0<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="/Website/pr-201/pt/dev/tech/release-manager/"
+  class="internal-tooltip">Release manager checklist<span class="tooltip">
+        <strong>Release manager duties and checklist</strong><span>Plan a FreeCAD release, coordinate the people doing the work, and follow it through publication and patch maintenance.</span></span></a></p>
+<p>The weekly schedule and <strong>Run workflow</strong> use the development-build path. On the default branch this produces a dated <code>weekly-YYYY.MM.DD</code> pre-release. On another branch, a manual run uses the branch name with unsupported characters replaced by hyphens, followed by the date. To retry an RC or stable job, use its original release run. <a
+  href="https://github.com/FreeCAD/FreeCAD/actions/workflows/build_release.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build Release runs<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<h2
+  id="prepare-the-version-commit-and-tag">
+  <a class="heading-anchor"
+    href="#prepare-the-version-commit-and-tag"
+    title="Prepare the version commit and tag"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Prepare the version commit and tag</h2><p>Use the FreeCAD <strong>source repository</strong>, on the branch whose version is changing. Edit the root <code>version.json</code>, which CMake reads. Run these commands from that repository’s root. The sync tool writes the workspace version in <code>pixi.toml</code> and the RPM version in <code>package/fedora/freecad.spec</code>. Review and include any generated changes in the version PR. Update <code>version_patch</code> for a patch release. The separate <code>build_version</code> field is for rebuilding the same version, for example with an updated LibPack. The lint workflow checks consistency. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Tools/sync_version.py"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Version sync tool<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/.github/workflows/sub_lint.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">CI version check<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">python3 src/Tools/sync_version.py --update
+</span></span><span class="line"><span class="cl">python3 src/Tools/sync_version.py --check</span></span></code></pre></div></div><table>
+  <thead>
+      <tr>
+          <th>Operation</th>
+          <th>Version fields</th>
+          <th>Tag or build example</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Advance main</td>
+          <td>Set next year/sequence, patch 0, suffix <code>dev</code></td>
+          <td>Weeklies follow <code>main</code> automatically</td>
+      </tr>
+      <tr>
+          <td>Release candidate</td>
+          <td>Keep release numbers and set suffix <code>RC1</code>, <code>RC2</code>, etc.</td>
+          <td>Published RC example: <code>26.3rc1</code></td>
+      </tr>
+      <tr>
+          <td>Initial stable</td>
+          <td>Keep patch 0 and clear the suffix</td>
+          <td><code>27.1.0</code></td>
+      </tr>
+      <tr>
+          <td>Patch</td>
+          <td>Increment the patch number and keep the suffix empty</td>
+          <td><code>26.3.1</code> or <code>27.1.1</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>Use the full stable version for the Git tag and in the GitHub Release title, including patch zero. For example, publish tag <code>27.1.0</code> with the title <strong>FreeCAD 27.1.0</strong>.</p>
+<p>Have the maintainer merge the version PR <strong>last before the tag</strong> and record the merged commit SHA. In GitHub Releases, choose <strong>Draft a new release</strong>. Select the existing tag on that commit, or enter a new tag and select the release branch as its target. For a new tag, check that the branch tip still matches the recorded SHA immediately before publishing. GitHub creates that tag when the release is published. Follow the published tag back to the commit to verify it. <a
+  href="https://github.com/FreeCAD/FreeCAD/pull/33194/files"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">RC1 version diff<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34651/files"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Stable version diff<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<h2
+  id="verify-the-build-and-downloads">
+  <a class="heading-anchor"
+    href="#verify-the-build-and-downloads"
+    title="Verify the build and downloads"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Verify the build and downloads</h2><ol>
+<li>In <a
+  href="https://github.com/FreeCAD/FreeCAD/actions/workflows/build_release.yml?query=event%3Arelease"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build Release runs<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>, open the release event for the tag. Match the run’s commit SHA with the tagged commit. For example, the <a
+  href="https://github.com/FreeCAD/FreeCAD/actions/runs/47134836267"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">26.3.0 build run<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> built <code>bdfd04f</code>.</li>
+<li>Check the <code>upload_src</code> job and the release’s <strong>Assets</strong> list. The <code>freecad_source_&lt;tag&gt;.tar.gz</code> asset includes the pinned submodules. Give downstream packagers this archive.</li>
+<li>Compare the platform matrix in the workflow at the tag with the files on the release page. Each primary job compiles in a locked Pixi environment and uploads its own packages. The experimental Windows job runs separately and can fail while the overall workflow still passes. <a
+  href="https://github.com/FreeCAD/FreeCAD/tree/main/package/bundle"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build and bundling scripts<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></li>
+</ol>
+<table>
+  <thead>
+      <tr>
+          <th>Platform</th>
+          <th>Downloads produced for 26.3.0</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Linux</td>
+          <td>x86-64 and ARM64 AppImages, each with a <code>.zsync</code> file for updates</td>
+      </tr>
+      <tr>
+          <td>macOS</td>
+          <td>Intel disk image and two Apple Silicon disk images targeting different macOS versions</td>
+      </tr>
+      <tr>
+          <td>Windows</td>
+          <td>x86-64 NSIS installer and portable <code>.7z</code> archive, plus an experimental ARM64 LibPack archive</td>
+      </tr>
+  </tbody>
+</table>
+<p>Download the files you are verifying and compare their SHA-256 digests with the values in the release asset list. Inspect the bundling logs to confirm Windows signing and macOS Developer ID signing and notarization. The workflow can skip project signing when credentials are unavailable. <a
+  href="https://github.com/FreeCAD/FreeCAD/releases/expanded_assets/1.1.4"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Example release assets and digests<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="/Website/pr-201/pt/dev/tech/signing/"
+  class="internal-tooltip">Code signing<span class="tooltip">
+        <strong>Code signing</strong><span>Signing the FreeCAD executables and installers.</span></span></a></p>
+<p>If a file is missing, check its platform job and upload step. For a failed job, resolve the cause with its maintainer and rerun the job from the original run. GitHub reuses its original commit and ref. Recheck the published assets and tell the release manager which downloads are available before the announcement. <a
+  href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Rerun a workflow or job<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="/Website/pr-201/pt/dev/tech/release-manager/#stable-release-and-build-verification"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg>Release manager’s publication checks</a></p>
+<h2
+  id="downstream-packages">
+  <a class="heading-anchor"
+    href="#downstream-packages"
+    title="Downstream packages"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Downstream packages</h2><p>Snap, Flatpak, conda-forge and distribution packages are built and published separately by their respective maintainers. Give them the upstream tag and source archive so they can build and test on their own schedules. <a
+  href="/Website/pr-201/pt/dev/tech/snap/"
+  class="internal-tooltip">Snap package<span class="tooltip">
+        <strong>Snap package</strong><span>Maintaining the Snap package.</span></span></a> · <a
+  href="https://github.com/flathub/org.freecad.FreeCAD/blob/master/org.freecad.FreeCAD.yaml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Flathub manifest<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/conda-forge/freecad-feedstock"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">conda-forge feedstock<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<h2
+  id="build-a-windows-installer-locally">
+  <a class="heading-anchor"
+    href="#build-a-windows-installer-locally"
+    title="Build a Windows installer locally"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Build a Windows installer locally</h2><p>To package a local Windows build, start with an installed FreeCAD tree and the installer sources from the same checkout.</p>
+<ol>
+<li>Install NSIS 3 with large-string and logging support as described in the <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/README.md"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Windows installer instructions<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>.</li>
+<li>From <code>package/WindowsInstaller</code>, set <code>FILES_FREECAD</code> to the directory containing the staged <code>bin/freecadcmd.exe</code>. For a LibPack build, also set <code>FILES_DEPS</code> to the directory with the MSVC redistributables. You can supply both settings to <code>makensis</code> with <code>/D</code>. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/WindowsInstaller/Settings.nsh"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Installer settings<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></li>
+<li>Compile <code>FreeCAD-installer.nsi</code> with <code>makensis</code>. The script reads the version from the staged FreeCAD executable. For a faster test build, pass <code>/DFC_TEST_BUILD</code> to skip solid LZMA compression.</li>
+</ol>
+</div><footer class="single-footer">
+    <nav class="pagination"><a
+            class="button next"
+            href="/Website/pr-201/pt/dev/tech/release-messages/"
+            title="Artigo seguinte"><svg
+    class="icon tri_left"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_left.svg#tri_left"></use>
+  </svg>Release communication templates</a><a
+            class="button prev"
+            href="/Website/pr-201/pt/dev/tech/signing/"
+            title="Artigo anterior">Code signing<svg
+    class="icon tri_right"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_right.svg#tri_right"></use>
+  </svg></a></nav>
+  </footer></main><footer class="site-footer"><a id="top-link"
+  href="#top"
+  accesskey="g"
+  aria-label="Ir para o topo"
+  title="Ir para o topo (Alt + G)" ><svg
+    class="icon tri_up"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_up.svg#tri_up"></use>
+  </svg></a><nav class="footer-menu">
+  <ul><li>
+          <a
+            href="/Website/pr-201/pt/">Início</a><ul></ul></li><li>
+          <a
+            href="/Website/pr-201/pt/features/">Funcionalidades</a><ul></ul></li><li>
+          <a
+            href="/Website/pr-201/pt/download/">Baixar</a><ul><li>
+                  <a
+                    href="/Website/pr-201/pt/releases/">Releases</a>
+                </li><li>
+                      <a
+                        href="/Website/pr-201/pt/download/addons/">Addons</a>
+                    </li><li>
+                      <a
+                        href="/Website/pr-201/pt/download/unstable/">Unstable</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/pr-201/pt/news/">Atualidades</a><ul><li>
+                  <a
+                    href="/Website/pr-201/pt/news/archives/">Archives</a>
+                </li><li>
+                        <a href="/Website/pr-201/pt/author/">Autor</a>
+                      </li><li>
+                        <a href="/Website/pr-201/pt/category/">Categoria</a>
+                      </li><li>
+                        <a href="/Website/pr-201/pt/tags/">Tags</a>
+                      </li></ul></li><li>
+          <a
+            href="/Website/pr-201/pt/community/">Comunidade</a><ul><li>
+                      <a
+                        href="/Website/pr-201/pt/community/calendar/">Calendar</a>
+                    </li><li>
+                      <a
+                        href="https://events.freecad.org/" target="_blank" rel="external noreferrer nofollow">Events<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://fpa.freecad.org" target="_blank" rel="external noreferrer nofollow">Association<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://shop.freecad.org/" target="_blank" rel="external noreferrer nofollow">Swag shop<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://lens.freecad.org/" target="_blank" rel="external noreferrer nofollow">Lens<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="/Website/pr-201/pt/community/telemetry/">Telemetry</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/pr-201/pt/docs/" aria-current="page" class="active">Documentação</a><ul><li>
+                  <a
+                    href="https://wiki.freecad.org/User_hub/pt" target="_blank" rel="external noreferrer nofollow">User manual<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                </li><li>
+                  <a
+                    href="/Website/pr-201/pt/dev/">Development Handbook</a>
+                </li><li>
+                  <a
+                    href="https://freecad.github.io/SourceDoc/" target="_blank" rel="external noreferrer nofollow">FreeCAD API<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                </li></ul></li><li>
+          <a
+            href="/Website/pr-201/pt/donate/">Doar</a><ul></ul></li></ul>
+</nav>
+<div class="share-links"><a
+    href="https://forum.freecad.org"
+    title="Forum"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon forum"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/forum.svg#forum"></use>
+  </svg></a><a
+    href="https://devtalk.freecad.org/"
+    title="DevTalk"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon devtalk"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/devtalk.svg#devtalk"></use>
+  </svg></a><a
+    href="https://github.com/freecad"
+    title="GitHub"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon github"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/github.svg#github"></use>
+  </svg></a><a
+    href="https://codeberg.org/freecad"
+    title="Codeberg"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon codeberg"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/codeberg.svg#codeberg"></use>
+  </svg></a><a
+    href="https://social.freecad.org/@freecad"
+    title="Mastodon"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon mastodon"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/mastodon.svg#mastodon"></use>
+  </svg></a><a
+    href="https://bsky.app/profile/freecad.org"
+    title="Bluesky"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon bluesky"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/bluesky.svg#bluesky"></use>
+  </svg></a><a
+    href="https://www.reddit.com/r/freecad"
+    title="Reddit"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon reddit"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/reddit.svg#reddit"></use>
+  </svg></a><a
+    href="https://matrix.to/#/#FreeCAD_FreeCAD:gitter.im"
+    title="Matrix"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon matrix"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/matrix.svg#matrix"></use>
+  </svg></a><a
+    href="https://discord.gg/w2cTKGzccC"
+    title="Discord"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon discord"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/discord.svg#discord"></use>
+  </svg></a><a
+    href="https://www.linkedin.com/groups/4295230"
+    title="LinkedIn"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon linkedin"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/linkedin.svg#linkedin"></use>
+  </svg></a><a
+    href="https://FreeCAD.github.io/Website/pr-201/pt/index.xml"
+    type="application/rss&#43;xml"
+    title="Feed RSS"><svg
+    class="icon rss"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/rss.svg#rss"></use>
+  </svg></a><a
+  href="/Website/pr-201/pt/fedishare.html#title=Release&#43;builds&#43;and&#43;packages&amp;description=Prepare%20the%20version%20commit%20and%20tag,%20follow%20the%20build,%20and%20verify%20the%20packages%20published%20for%20each%20platform.&amp;url=https://FreeCAD.github.io/Website/pr-201/pt/dev/tech/packages/"
+  title="Publicar no Fediverse"
+  target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon fediverse"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/fediverse.svg#fediverse"></use>
+  </svg></a>
+</div><div class="copyright"><span>
+    &copy; 2026
+    <a
+      href="/Website/pr-201/pt/"
+      title="FreeCAD">FreeCAD</a>
+  </span><span>
+  <a
+    href="https://creativecommons.org/licenses/by-sa/4.0/"
+    title="Creative Commons"
+    target="_blank" rel="license external noreferrer nofollow">
+
+    CC BY-SA<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+
+<span>
+  Made with ♥︎ thanks to
+  <a
+    href="https://gohugo.io/"
+    title="Hugo SSG"
+    target="_blank" rel="external noreferrer nofollow">
+
+    Hugo<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+<span>
+    Modified: 2026-12-08
+  </span><span>
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+    </span></div>
+</footer><script
+    src="/Website/pr-201/js/chroma.min.842573af8008a7246a70331c3c4b782f52a0cf1996a73da7671c3f342987bb46.js"
+    type="text/javascript"
+    defer integrity="sha256-hCVzr4AIpyRqcDMcPEt4L1KgzxmWpz2nZxw/NCmHu0Y=" crossorigin="anonymous">
+  </script><script
+    src="/Website/pr-201/js/pt/copy.min.fa9c15ae6e82298224298de0ce8307c2aae258a593214e52169480eca2ff5dd8.js"
+    type="text/javascript"
+    defer integrity="sha256-&#43;pwVrm6CKYIkKY3gzoMHwqriWKWTIU5SFpSA7KL/Xdg=" crossorigin="anonymous">
+  </script><script
+    src="/Website/pr-201/js/toc.min.5a299bdad6ec07b3eb9654a70e505a32e3cdba2d571221cb928e1e55cbf22eb0.js"
+    type="text/javascript"
+    defer integrity="sha256-Wimb2tbsB7PrllSnDlBaMuPNui1XEiHLko4eVcvyLrA=" crossorigin="anonymous">
+  </script></body>
+
+</html>

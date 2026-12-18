@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html
+  lang="es-ES"
+  dir="ltr"><head><meta charset="utf-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1">
+<meta
+  name="referrer"
+  content="strict-origin-when-cross-origin">
+<meta
+  name="robots"
+  content="index, follow"><script>
+  try {
+    const pref = localStorage.getItem("pref-theme");
+    const dark =
+      pref === "dark" ||
+      (pref !== "light" &&
+        
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        );
+    if (dark) document.documentElement.classList.add("dark");
+  } catch {}
+  document.documentElement.classList.add("js");
+</script><noscript>
+  <style>
+    #chroma-toggle {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --header: rgb(8, 8, 8);
+        --theme: rgb(16, 16, 16);
+        --entry: rgb(32, 32, 32);
+        --tone: rgb(64, 64, 64);
+        --backdrop: rgba(64, 64, 64, 0.8);
+        --primary: rgb(240, 240, 240);
+        --secondary: rgb(224, 224, 224);
+        --tertiary: rgb(208, 208, 208);
+        --accent: color-mix(in srgb, var(--accent-color) 50%, white 15%);
+        --accent-hover: color-mix(in srgb, var(--accent-color) 75%, white 30%);
+        --angle: 315deg;
+      }
+    }</style>
+</noscript><title>FreeCAD | C&#43;&#43; practices</title>
+  <meta
+    name="description"
+    content="C&#43;&#43; practices."><link
+          rel="stylesheet"
+          href="/Website/pr-201/css/styles.ad78bd6e832d53deefb6d89302e5c2cae60e0d8f56aee2602c5c5604587af6cc.css"
+          integrity="sha256-rXi9boMtU97vttiTAuXCyuYODY9WruJgLFxWBFh69sw="
+          crossorigin="anonymous"><link
+    rel="canonical"
+    href="https://FreeCAD.github.io/Website/pr-201/es/dev/code/cpp/"><link
+      rel="alternate"
+      hreflang="en-US"
+      href="https://FreeCAD.github.io/Website/pr-201/dev/code/cpp/"><link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://FreeCAD.github.io/Website/pr-201/zh/dev/code/cpp/"><link
+      rel="alternate"
+      hreflang="es-ES"
+      href="https://FreeCAD.github.io/Website/pr-201/es/dev/code/cpp/"><link
+      rel="alternate"
+      hreflang="fr-FR"
+      href="https://FreeCAD.github.io/Website/pr-201/fr/dev/code/cpp/"><link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://FreeCAD.github.io/Website/pr-201/pt/dev/code/cpp/"><link
+      rel="alternate"
+      hreflang="de-DE"
+      href="https://FreeCAD.github.io/Website/pr-201/de/dev/code/cpp/"><link
+      rel="alternate"
+      hreflang="ja-JP"
+      href="https://FreeCAD.github.io/Website/pr-201/ja/dev/code/cpp/"><link
+      rel="alternate"
+      hreflang="pl-PL"
+      href="https://FreeCAD.github.io/Website/pr-201/pl/dev/code/cpp/"><link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://FreeCAD.github.io/Website/pr-201/es/"><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/Website/pr-201/favicon.svg"><link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="/Website/pr-201/favicon.ico"><link
+      rel="apple-touch-icon"
+      href="/Website/pr-201/apple-touch-icon.png"><link
+    rel="alternate"
+    type="application/rss&#43;xml"
+    href="https://FreeCAD.github.io/Website/pr-201/es/index.xml"
+    title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/pr-201/es/dev/code/cpp/">
+  <meta property="og:site_name" content="FreeCAD">
+  <meta property="og:title" content="C&#43;&#43; practices">
+  <meta property="og:description" content="C&#43;&#43; practices.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="dev">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
+</head><body
+    class="single type-dev kind-page "
+    id="top">
+
+<div class="unsupported-browser">
+  <h3>Hi there! Internet Explorer is no longer supported.</h3>
+  <p>Please use a modern web browser such as Firefox, Chromium or Edge. Thank you!</p>
+</div>
+<header class="site-header">
+
+  <a
+    class="logo"
+    href="/Website/pr-201/es/"
+    accesskey="h"
+    title="Inicio (Alt + H)"
+    aria-label="Inicio">
+    <svg
+      class="logo-svg"
+      aria-hidden="true"
+      focusable="false">
+
+      <use href="/Website/pr-201/wordmark.svg#wordmark"></use>
+    </svg></a>
+
+  <div class="site-nav"><nav class="menu">
+  <button
+    popovertarget="menu-list"
+    popovertargetaction="toggle"
+    class="menu-toggle"
+    aria-controls="menu-list"
+    aria-haspopup="menu"
+    title="Menú"
+    aria-label="Menú"><svg
+    class="icon hamburger"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hamburger.svg#hamburger"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/cross.svg#cross"></use>
+  </svg></button>
+
+  <ul
+    popover
+    id="menu-list"
+    class="menu-list"><li>
+          <a
+            href="/Website/pr-201/es/features/">Características</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/es/download/">Descarga</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/es/news/">Actualidad</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/es/community/">Comunidad</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/es/docs/" aria-current="page" class="active">Documentación</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/es/donate/" class="button accent"><svg
+    class="icon heart"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/heart.svg#heart"></use>
+  </svg>Donar</a>
+        </li></ul>
+</nav>
+<div class="language-dropdown">
+        <button
+          popovertarget="lang-list"
+          popovertargetaction="toggle"
+          class="lang-toggle"
+          accesskey="l"
+          title="Elegir idioma (Alt + L)"
+          aria-label="Elegir idioma"><svg
+    class="icon language"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/language.svg#language"></use>
+  </svg></button>
+
+        <ul
+          popover
+          id="lang-list"
+          class="language-list"><li>
+              <a href="/Website/pr-201/dev/code/cpp/" title="C++ practices">English 🇬🇧</a>
+            </li><li>
+              <a href="/Website/pr-201/zh/dev/code/cpp/" title="C++ practices">中文 🇨🇳</a>
+            </li><li>
+              <a aria-current="page" class="active" href="/Website/pr-201/es/dev/code/cpp/" title="C++ practices">Español 🇪🇸</a>
+            </li><li>
+              <a href="/Website/pr-201/fr/dev/code/cpp/" title="C++ practices">Français 🇫🇷</a>
+            </li><li>
+              <a href="/Website/pr-201/pt/dev/code/cpp/" title="C++ practices">Português brasileiro 🇧🇷</a>
+            </li><li>
+              <a href="/Website/pr-201/de/dev/code/cpp/" title="C++ practices">Deutsch 🇩🇪</a>
+            </li><li>
+              <a href="/Website/pr-201/ja/dev/code/cpp/" title="C++ practices">日本語 🇯🇵</a>
+            </li><li>
+              <a href="/Website/pr-201/pl/dev/code/cpp/" title="C++ practices">Polski 🇵🇱</a>
+            </li></ul>
+      </div><div class="chroma-toggle">
+  <button id="chroma-toggle"
+    accesskey="t"
+    title="Cambiar tema chroma (Alt + T)"
+    aria-label="Cambiar tema chroma"><svg
+    class="icon dark"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/dark.svg#dark"></use>
+  </svg><svg
+    class="icon light"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/light.svg#light"></use>
+  </svg></button>
+</div></div>
+</header><main><section class="hero">
+
+    <h2 class="title">C&#43;&#43; practices</h1><h3 class="description">C&#43;&#43; practices.</h3><div class="metadata"><span class="meta"><svg
+    class="icon time"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/time.svg#time"></use>
+  </svg>6 min</span></div></section><nav class="toc">
+  <input
+    type="checkbox"
+    id="toc-checkbox"
+    class="toc-checkbox screenreader-only"
+    aria-label="Tabla de Contenidos"
+    aria-controls="toc-content" checked>
+  <label
+    for="toc-checkbox"
+    class="toc-toggle button"
+    title="Tabla de Contenidos"><svg
+    class="icon expand"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/expand.svg#expand"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/cross.svg#cross"></use>
+  </svg><span>Tabla de Contenidos</span>
+  </label>
+
+  <div
+    id="toc-content"
+    class="toc-content">
+    <ul class="section-nav"><li>
+          <a
+            href="/Website/pr-201/es/dev/"
+            class="current-section"><svg
+    class="icon tri_tri_left"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_tri_left.svg#tri_tri_left"></use>
+  </svg> Development Handbook</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/es/dev/code/"
+            class="current-section"><svg
+    class="icon folder_closed"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/folder_closed.svg#folder_closed"></use>
+  </svg> Code</a>
+        </li><li>
+        <ul><li>
+              <a
+                href="/Website/pr-201/es/dev/code/practices/">Code Best Practices</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/es/dev/code/review/">Code Review Guide</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/es/dev/code/formatting/">Code Formatting Guidelines</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/es/dev/code/cpp/" id="current-page" class="active" aria-current="page">C&#43;&#43; practices</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/es/dev/code/python/">Python Practices</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/es/dev/code/copyright/">Copyright</a>
+            </li></ul>
+      </li>
+    </ul><p class="toc-label"><svg
+    class="icon file"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/file.svg#file"></use>
+  </svg>
+        <span>En esta página</span>
+      </p><nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#conditionals">Conditionals</a>
+          <ul>
+            <li><a href="#ternary-operator">Ternary operator</a></li>
+          </ul>
+        </li>
+        <li><a href="#avoid-magic-literals">Avoid magic literals</a></li>
+        <li><a href="#api-documentation">API Documentation</a>
+          <ul>
+            <li><a href="#general-guidelines">General guidelines</a></li>
+            <li><a href="#syntax">Syntax</a></li>
+            <li><a href="#placing-api-documentation">Placing API documentation</a></li>
+            <li><a href="#specific-guidelines">Specific guidelines</a></li>
+          </ul>
+        </li>
+        <li><a href="#recommendations-for-concurrency">Recommendations for concurrency</a>
+          <ul>
+            <li><a href="#mark-logically-grouped-variables">Mark logically grouped variables</a></li>
+            <li><a href="#name-condition-variables-according-to-what-they-wait-for">Name condition variables according to what they wait for</a></li>
+            <li><a href="#document-new-concepts-introduced-for-concurrency">Document new concepts introduced for concurrency</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+</nav><div class="content"><figure>
+  <blockquote class="note"><svg
+    class="icon note"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/note.svg#note"></use>
+  </svg>Nota<p>Esta página aún no se ha traducido en español, por lo que se utiliza la versión inglesa. Interesado en ayudar?
+<a
+  href="https://github.com/freecad/website"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Contribuir<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p></blockquote></figure><p>Most rules presented here cover the same things as the very good <a
+  href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">C++ Core Guidelines<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>.
+Whenever something is not covered or you are in doubt - don&rsquo;t hesitate to consult it - it is a very good source of information.</p>
+<p><a
+  href="https://github.com/FreeCAD/FreeCAD/tree/main/contrib/guidelines"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">FreeCAD contributor guidelines<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/CompilerChecksAndSetups.cmake"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">C++ compiler settings<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<h2
+  id="conditionals">
+  <a class="heading-anchor"
+    href="#conditionals"
+    title="Conditionals"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Conditionals</h2><h3
+  id="ternary-operator">
+  <a class="heading-anchor"
+    href="#ternary-operator"
+    title="Ternary operator"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Ternary operator</h3><p>You can reduce six lines:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">r</span><span class="p">;</span> <span class="c1">// can’t be const
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">r</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">r</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div><p>to one, with a single assignment, no curly braces, no repetition, and
+const option:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="k">const</span> <span class="kt">int</span> <span class="n">r</span> <span class="o">=</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">2</span> <span class="o">?</span> <span class="mi">2</span> <span class="o">:</span> <span class="mi">3</span><span class="p">;</span></span></span></code></pre></div></div><p>This works especially great for simplifying return statements.</p>
+<h2
+  id="avoid-magic-literals">
+  <a class="heading-anchor"
+    href="#avoid-magic-literals"
+    title="Avoid magic literals"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Avoid magic literals</h2><p>“Magic” literals placed directly in code offer no clue as to what exactly
+is being specified or its origin, and no clue if the same data is used
+elsewhere. Comprehension and maintenance burden.</p>
+<p>To document what the magic literal is, use a suitable named constant.</p>
+<p>Instead of this:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">displayLines</span><span class="p">(</span><span class="mi">80</span><span class="p">);</span></span></span></code></pre></div></div><p>Do the following instead:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="k">constexpr</span> <span class="kt">unsigned</span> <span class="n">standardScreenLength</span> <span class="p">{</span><span class="mi">80</span><span class="p">};</span>
+</span></span><span class="line"><span class="cl"><span class="n">displayLines</span><span class="p">(</span><span class="n">standardScreenLength</span><span class="p">);</span></span></span></code></pre></div></div><h2
+  id="api-documentation">
+  <a class="heading-anchor"
+    href="#api-documentation"
+    title="API Documentation"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>API Documentation</h2><p>API Documentation in FreeCAD consists of two main types of documentation.  <strong>Topics</strong> explain the concepts behind the code and <strong>API documentation strings</strong> explain the code itself.  Both are important but topics are especially valued.</p>
+<p>Although it is not strictly required, developers are highly encouraged to write API documentation when applicable.  Note that it <strong>is required</strong> to make current API documentation up-to-date with changes that are made to the code.  This section presents a set of guidelines for that documentation.</p>
+<h3
+  id="general-guidelines">
+  <a class="heading-anchor"
+    href="#general-guidelines"
+    title="General guidelines"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>General guidelines</h3><ul>
+<li>Be as complete as possible with each item (classes, enums, public and protected members) in a file having a documentation string.</li>
+<li>Minimize the vertical space.  So, when possible, use a single line with <code>///</code> or <code>///&lt;</code> for enum items (see below).</li>
+<li>In general, do not document C++ concepts such as destructors, friends, or constructors, except when there are arguments or if something special happens.</li>
+</ul>
+<h3
+  id="syntax">
+  <a class="heading-anchor"
+    href="#syntax"
+    title="Syntax"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Syntax</h3><p>Doxygen supports two different types of syntax for commands, those with a backslash (e.g. <code>\brief</code>) and those with an <code>@</code> symbol (<code>@brief</code>).  The <code>@</code>-prefixed version is more prevalent in the FreeCAD source code and is the preferred style for new documentation.</p>
+<p>For a single line API documentation comment, for example commenting a function, use <code>/// Your comment.</code> without using <code>@brief</code> and ending with a full stop.  Example:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">/// Get the transaction ID of this transaction.
+</span></span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="nf">getID</span><span class="p">()</span> <span class="k">const</span><span class="p">;</span></span></span></code></pre></div></div><p>For multiple lines, use <code>/**</code> to start the docstring.  The documentation starts on the next line with a <code>@brief</code> command that ends with a full stop and then a line break.  In the case below, there are details after which the <code>@param[in]</code> and <code>@return</code> commands document the parameters and return statement, respectively.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cm">/**
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * @brief Check whether the passed name is valid.
+</span></span></span><span class="line"><span class="cl"><span class="cm">     *
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * If a name is null or an empty string it is considered invalid, and valid
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * otherwise.
+</span></span></span><span class="line"><span class="cl"><span class="cm">     *
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * @param[in] name The name to check.
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * @return True if the name is valid, false otherwise.
+</span></span></span><span class="line"><span class="cl"><span class="cm">     */</span>
+</span></span><span class="line"><span class="cl">    <span class="k">static</span> <span class="kt">bool</span> <span class="nf">isValidName</span><span class="p">(</span><span class="k">const</span> <span class="kt">char</span><span class="o">*</span> <span class="n">name</span><span class="p">);</span></span></span></code></pre></div></div><p>Keep the number of added lines to a minimum.  For example, use <code>///&lt;</code> to keep the comments on the same line:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">/// The status of the transaction object.
+</span></span></span><span class="line"><span class="cl">    <span class="k">enum</span> <span class="nc">Status</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">New</span><span class="p">,</span> <span class="c1">///&lt; A new object is added to the document.
+</span></span></span><span class="line"><span class="cl">        <span class="n">Del</span><span class="p">,</span> <span class="c1">///&lt; An object is deleted from the document.
+</span></span></span><span class="line"><span class="cl">        <span class="n">Chn</span> <span class="c1">///&lt; An object is changed in the document.
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="n">status</span> <span class="p">{</span><span class="n">New</span><span class="p">};</span></span></span></code></pre></div></div><p>Use a single line to separate the documentation of different functions to make clearer to which function the documentation string belongs:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">/// Generate a new unique transaction ID.
+</span></span></span><span class="line"><span class="cl">    <span class="k">static</span> <span class="kt">int</span> <span class="nf">getNewID</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">/// Get the last transaction ID.
+</span></span></span><span class="line"><span class="cl">    <span class="k">static</span> <span class="kt">int</span> <span class="nf">getLastID</span><span class="p">();</span></span></span></code></pre></div></div><p>To prevent Doxygen from automatically creating an irrelevant or undesired link use a <code>%</code> prefix.  For example, since there is a namespace <code>Base</code> in FreeCAD, use <code>%Base</code> as shown in the example below to prevent Doxygen to create a link here to the <code>Base</code> package:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cm">/**
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * @brief %Base class of all properties.
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * @ingroup PropertyFramework
+</span></span></span><span class="line"><span class="cl"><span class="cm"> *
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * This is the base class of all properties.  Properties are objects that are
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * ...
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span></span></span></code></pre></div></div><p>It is possible to use Markdown syntax in doc comments.  For example, a Markdown list:</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cm">/**
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * @brief A multi index container for holding the property spec.
+</span></span></span><span class="line"><span class="cl"><span class="cm">     *
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * The multi index has the following index:
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * - a sequence, to preserve creation order
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * - hash index on property name
+</span></span></span><span class="line"><span class="cl"><span class="cm">     * - hash index on property pointer offset
+</span></span></span><span class="line"><span class="cl"><span class="cm">     */</span>
+</span></span><span class="line"><span class="cl">    <span class="k">mutable</span> <span class="n">bmi</span><span class="o">::</span><span class="n">multi_index_container</span><span class="o">&lt;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">PropertySpec</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">bmi</span><span class="o">::</span><span class="n">indexed_by</span><span class="o">&lt;</span>
+</span></span><span class="line"><span class="cl">		<span class="p">...</span>
+</span></span><span class="line"><span class="cl">    <span class="o">&gt;</span> <span class="n">propertyData</span><span class="p">;</span></span></span></code></pre></div></div><h3
+  id="placing-api-documentation">
+  <a class="heading-anchor"
+    href="#placing-api-documentation"
+    title="Placing API documentation"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Placing API documentation</h3><p>The <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Doc/mainpage.dox.in"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Doxygen main page<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> introduces the <a
+  href="/Website/pr-201/es/api/"
+  class="internal-tooltip">published API reference<span class="tooltip">
+        <strong>Source Docs and API</strong><span>Automate workflows with Python macros, and delve into the code architecture.</span></span></a> and its topic groups.</p>
+<p>FreeCAD groups related classes in <code>.dox</code> files. For example, <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/core-app.dox"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">the App topics<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> describe the document, property and expression frameworks. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Document.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Document.h<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> uses <code>@ingroup DocumentGroup</code> to connect a class to that explanation.</p>
+<h3
+  id="specific-guidelines">
+  <a class="heading-anchor"
+    href="#specific-guidelines"
+    title="Specific guidelines"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Specific guidelines</h3><table>
+  <thead>
+      <tr>
+          <th>What to document</th>
+          <th>Convention and example</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Namespace or framework</td>
+          <td>Use <code>@namespace</code>, <code>@defgroup</code> and <code>@ingroup</code> in the module’s topic file. See <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/core-app.dox"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">the App overview<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>.</td>
+      </tr>
+      <tr>
+          <td>Public class or method</td>
+          <td>Put the contract beside the declaration in the header. Explain inputs, outputs and exceptions when callers need them. See <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Property.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Property.h<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>.</td>
+      </tr>
+      <tr>
+          <td>Enum value</td>
+          <td>Use a trailing <code>///&lt;</code> comment to document an individual enumerator. See <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Transactions.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Transactions.h<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>.</td>
+      </tr>
+      <tr>
+          <td>Template parameter</td>
+          <td>Explain its role with <code>@tparam</code>. See <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Document.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Document.h<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>.</td>
+      </tr>
+      <tr>
+          <td>Overloads with the same contract</td>
+          <td>Use <code>@copydoc</code> to share documentation, or <code>@copydetails</code> to reuse its detailed portion. See <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/MappedName.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">MappedName.h<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> and <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Application.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Application.h<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>.</td>
+      </tr>
+  </tbody>
+</table>
+<p>Use documentation comments (<code>///</code> or <code>/** … */</code>) for grouping commands such as <code>@{</code> and <code>@}</code>. The <a
+  href="https://www.doxygen.nl/manual/docblocks.html"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Doxygen manual<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> explains how it recognizes these blocks.</p>
+<h2
+  id="recommendations-for-concurrency">
+  <a class="heading-anchor"
+    href="#recommendations-for-concurrency"
+    title="Recommendations for concurrency"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Recommendations for concurrency</h2><h3
+  id="mark-logically-grouped-variables">
+  <a class="heading-anchor"
+    href="#mark-logically-grouped-variables"
+    title="Mark logically grouped variables"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Mark logically grouped variables</h3><p>Often locks or mutexes protect variables that logically belong together (if one changes, another variable is very likely to change as well).  An example is some data structure that has a buffer and it needs to maintain the number of items in the buffer.  If adding to the datastructure can happen concurrently, then both the buffer variable and the number of items variable need to be protected at the same time.  In such cases, it is very helpful to explicitly mark what the lock or mutex is protecting.</p>
+<div class="codeblock"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">std</span><span class="o">::</span><span class="n">mutex</span> <span class="n">taskMutex</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// This mutex protects the queue and the active worker count:
+</span></span></span><span class="line"><span class="cl"><span class="n">std</span><span class="o">::</span><span class="n">queue</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;&gt;</span> <span class="n">tasks</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">active_worker_count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span></span></span></code></pre></div></div><p>If you operate on one of these variables that is governed by the lock, you need to make sure that you hold the lock.  See also <a
+  href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rconc-mutex"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">CP.50<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<h3
+  id="name-condition-variables-according-to-what-they-wait-for">
+  <a class="heading-anchor"
+    href="#name-condition-variables-according-to-what-they-wait-for"
+    title="Name condition variables according to what they wait for"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Name condition variables according to what they wait for</h3><p>Naming condition variables well can make the code more readable. See <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Application.h"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Application.h<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> and <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/App/Application.cpp"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Application.cpp<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> for the recompute condition variables and their predicates.</p>
+<h3
+  id="document-new-concepts-introduced-for-concurrency">
+  <a class="heading-anchor"
+    href="#document-new-concepts-introduced-for-concurrency"
+    title="Document new concepts introduced for concurrency"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Document new concepts introduced for concurrency</h3><p>If new concepts are introduced for concurrency, document the logic well and try to explain the state that needs to be maintained. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Doc/AsyncRecompute.dox"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Asynchronous document recompute<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+</div><footer class="single-footer">
+    <nav class="pagination"><a
+            class="button next"
+            href="/Website/pr-201/es/dev/code/formatting/"
+            title="Artículo siguiente"><svg
+    class="icon tri_left"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_left.svg#tri_left"></use>
+  </svg>Code Formatting Guidelines</a><a
+            class="button prev"
+            href="/Website/pr-201/es/dev/code/python/"
+            title="Artículo anterior">Python Practices<svg
+    class="icon tri_right"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_right.svg#tri_right"></use>
+  </svg></a></nav>
+  </footer></main><footer class="site-footer"><a id="top-link"
+  href="#top"
+  accesskey="g"
+  aria-label="Ir al inicio"
+  title="Ir al inicio (Alt + G)" ><svg
+    class="icon tri_up"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_up.svg#tri_up"></use>
+  </svg></a><nav class="footer-menu">
+  <ul><li>
+          <a
+            href="/Website/pr-201/es/">Inicio</a><ul></ul></li><li>
+          <a
+            href="/Website/pr-201/es/features/">Características</a><ul></ul></li><li>
+          <a
+            href="/Website/pr-201/es/download/">Descarga</a><ul><li>
+                  <a
+                    href="/Website/pr-201/es/releases/">Releases</a>
+                </li><li>
+                      <a
+                        href="/Website/pr-201/es/download/addons/">Addons</a>
+                    </li><li>
+                      <a
+                        href="/Website/pr-201/es/download/unstable/">Unstable</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/pr-201/es/news/">Actualidad</a><ul><li>
+                  <a
+                    href="/Website/pr-201/es/news/archives/">Archives</a>
+                </li><li>
+                        <a href="/Website/pr-201/es/author/">Autor</a>
+                      </li><li>
+                        <a href="/Website/pr-201/es/category/">Categoría</a>
+                      </li><li>
+                        <a href="/Website/pr-201/es/tags/">Etiquetas</a>
+                      </li></ul></li><li>
+          <a
+            href="/Website/pr-201/es/community/">Comunidad</a><ul><li>
+                      <a
+                        href="/Website/pr-201/es/community/calendar/">Calendar</a>
+                    </li><li>
+                      <a
+                        href="https://events.freecad.org/" target="_blank" rel="external noreferrer nofollow">Events<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://fpa.freecad.org" target="_blank" rel="external noreferrer nofollow">Association<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://shop.freecad.org/" target="_blank" rel="external noreferrer nofollow">Swag shop<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://lens.freecad.org/" target="_blank" rel="external noreferrer nofollow">Lens<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="/Website/pr-201/es/community/telemetry/">Telemetry</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/pr-201/es/docs/" aria-current="page" class="active">Documentación</a><ul><li>
+                  <a
+                    href="https://wiki.freecad.org/User_hub/es" target="_blank" rel="external noreferrer nofollow">User manual<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                </li><li>
+                  <a
+                    href="/Website/pr-201/es/dev/">Development Handbook</a>
+                </li><li>
+                  <a
+                    href="https://freecad.github.io/SourceDoc/" target="_blank" rel="external noreferrer nofollow">FreeCAD API<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                </li></ul></li><li>
+          <a
+            href="/Website/pr-201/es/donate/">Donar</a><ul></ul></li></ul>
+</nav>
+<div class="share-links"><a
+    href="https://forum.freecad.org"
+    title="Forum"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon forum"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/forum.svg#forum"></use>
+  </svg></a><a
+    href="https://devtalk.freecad.org/"
+    title="DevTalk"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon devtalk"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/devtalk.svg#devtalk"></use>
+  </svg></a><a
+    href="https://github.com/freecad"
+    title="GitHub"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon github"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/github.svg#github"></use>
+  </svg></a><a
+    href="https://codeberg.org/freecad"
+    title="Codeberg"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon codeberg"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/codeberg.svg#codeberg"></use>
+  </svg></a><a
+    href="https://social.freecad.org/@freecad"
+    title="Mastodon"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon mastodon"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/mastodon.svg#mastodon"></use>
+  </svg></a><a
+    href="https://bsky.app/profile/freecad.org"
+    title="Bluesky"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon bluesky"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/bluesky.svg#bluesky"></use>
+  </svg></a><a
+    href="https://www.reddit.com/r/freecad"
+    title="Reddit"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon reddit"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/reddit.svg#reddit"></use>
+  </svg></a><a
+    href="https://matrix.to/#/#FreeCAD_FreeCAD:gitter.im"
+    title="Matrix"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon matrix"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/matrix.svg#matrix"></use>
+  </svg></a><a
+    href="https://discord.gg/w2cTKGzccC"
+    title="Discord"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon discord"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/discord.svg#discord"></use>
+  </svg></a><a
+    href="https://www.linkedin.com/groups/4295230"
+    title="LinkedIn"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon linkedin"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/linkedin.svg#linkedin"></use>
+  </svg></a><a
+    href="https://FreeCAD.github.io/Website/pr-201/es/index.xml"
+    type="application/rss&#43;xml"
+    title="Canal RSS"><svg
+    class="icon rss"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/rss.svg#rss"></use>
+  </svg></a><a
+  href="/Website/pr-201/es/fedishare.html#title=C%2B%2B&#43;practices&amp;description=C&#43;&#43;%20practices.&amp;url=https://FreeCAD.github.io/Website/pr-201/es/dev/code/cpp/"
+  title="Publicar en el Fediverso"
+  target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon fediverse"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/fediverse.svg#fediverse"></use>
+  </svg></a>
+</div><div class="copyright"><span>
+    &copy; 2026
+    <a
+      href="/Website/pr-201/es/"
+      title="FreeCAD">FreeCAD</a>
+  </span><span>
+  <a
+    href="https://creativecommons.org/licenses/by-sa/4.0/"
+    title="Creative Commons"
+    target="_blank" rel="license external noreferrer nofollow">
+
+    CC BY-SA<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+
+<span>
+  Made with ♥︎ thanks to
+  <a
+    href="https://gohugo.io/"
+    title="Hugo SSG"
+    target="_blank" rel="external noreferrer nofollow">
+
+    Hugo<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+<span>
+    Modified: 2026-12-08
+  </span><span>
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+    </span></div>
+</footer><script
+    src="/Website/pr-201/js/chroma.min.842573af8008a7246a70331c3c4b782f52a0cf1996a73da7671c3f342987bb46.js"
+    type="text/javascript"
+    defer integrity="sha256-hCVzr4AIpyRqcDMcPEt4L1KgzxmWpz2nZxw/NCmHu0Y=" crossorigin="anonymous">
+  </script><script
+    src="/Website/pr-201/js/es/copy.min.4352077bd376c0fa652c23733a44a84d7b971232620cabd39f339a5f1b2bb913.js"
+    type="text/javascript"
+    defer integrity="sha256-Q1IHe9N2wPplLCNzOkSoTXuXEjJiDKvTnzOaXxsruRM=" crossorigin="anonymous">
+  </script><script
+    src="/Website/pr-201/js/toc.min.5a299bdad6ec07b3eb9654a70e505a32e3cdba2d571221cb928e1e55cbf22eb0.js"
+    type="text/javascript"
+    defer integrity="sha256-Wimb2tbsB7PrllSnDlBaMuPNui1XEiHLko4eVcvyLrA=" crossorigin="anonymous">
+  </script></body>
+
+</html>

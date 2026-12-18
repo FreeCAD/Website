@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html
+  lang="pl-PL"
+  dir="ltr"><head><meta charset="utf-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1">
+<meta
+  name="referrer"
+  content="strict-origin-when-cross-origin">
+<meta
+  name="robots"
+  content="index, follow"><script>
+  try {
+    const pref = localStorage.getItem("pref-theme");
+    const dark =
+      pref === "dark" ||
+      (pref !== "light" &&
+        
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        );
+    if (dark) document.documentElement.classList.add("dark");
+  } catch {}
+  document.documentElement.classList.add("js");
+</script><noscript>
+  <style>
+    #chroma-toggle {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --header: rgb(8, 8, 8);
+        --theme: rgb(16, 16, 16);
+        --entry: rgb(32, 32, 32);
+        --tone: rgb(64, 64, 64);
+        --backdrop: rgba(64, 64, 64, 0.8);
+        --primary: rgb(240, 240, 240);
+        --secondary: rgb(224, 224, 224);
+        --tertiary: rgb(208, 208, 208);
+        --accent: color-mix(in srgb, var(--accent-color) 50%, white 15%);
+        --accent-hover: color-mix(in srgb, var(--accent-color) 75%, white 30%);
+        --angle: 315deg;
+      }
+    }</style>
+</noscript><title>FreeCAD | Dependencies</title>
+  <meta
+    name="description"
+    content="Information about the dependencies in FreeCAD."><link
+          rel="stylesheet"
+          href="/Website/pr-201/css/styles.ad78bd6e832d53deefb6d89302e5c2cae60e0d8f56aee2602c5c5604587af6cc.css"
+          integrity="sha256-rXi9boMtU97vttiTAuXCyuYODY9WruJgLFxWBFh69sw="
+          crossorigin="anonymous"><link
+    rel="canonical"
+    href="https://FreeCAD.github.io/Website/pr-201/pl/dev/setup/dependencies/"><link
+      rel="alternate"
+      hreflang="en-US"
+      href="https://FreeCAD.github.io/Website/pr-201/dev/setup/dependencies/"><link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://FreeCAD.github.io/Website/pr-201/zh/dev/setup/dependencies/"><link
+      rel="alternate"
+      hreflang="es-ES"
+      href="https://FreeCAD.github.io/Website/pr-201/es/dev/setup/dependencies/"><link
+      rel="alternate"
+      hreflang="fr-FR"
+      href="https://FreeCAD.github.io/Website/pr-201/fr/dev/setup/dependencies/"><link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://FreeCAD.github.io/Website/pr-201/pt/dev/setup/dependencies/"><link
+      rel="alternate"
+      hreflang="de-DE"
+      href="https://FreeCAD.github.io/Website/pr-201/de/dev/setup/dependencies/"><link
+      rel="alternate"
+      hreflang="ja-JP"
+      href="https://FreeCAD.github.io/Website/pr-201/ja/dev/setup/dependencies/"><link
+      rel="alternate"
+      hreflang="pl-PL"
+      href="https://FreeCAD.github.io/Website/pr-201/pl/dev/setup/dependencies/"><link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://FreeCAD.github.io/Website/pr-201/pl/"><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/Website/pr-201/favicon.svg"><link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="/Website/pr-201/favicon.ico"><link
+      rel="apple-touch-icon"
+      href="/Website/pr-201/apple-touch-icon.png"><link
+    rel="alternate"
+    type="application/rss&#43;xml"
+    href="https://FreeCAD.github.io/Website/pr-201/pl/index.xml"
+    title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/pr-201/pl/dev/setup/dependencies/">
+  <meta property="og:site_name" content="FreeCAD">
+  <meta property="og:title" content="Dependencies">
+  <meta property="og:description" content="Information about the dependencies in FreeCAD.">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="dev">
+    <meta property="article:modified_time" content="2026-12-08T19:34:28+01:00">
+</head><body
+    class="single type-dev kind-page "
+    id="top">
+
+<div class="unsupported-browser">
+  <h3>Hi there! Internet Explorer is no longer supported.</h3>
+  <p>Please use a modern web browser such as Firefox, Chromium or Edge. Thank you!</p>
+</div>
+<header class="site-header">
+
+  <a
+    class="logo"
+    href="/Website/pr-201/pl/"
+    accesskey="h"
+    title="Strona Główna (Alt + H)"
+    aria-label="Strona Główna">
+    <svg
+      class="logo-svg"
+      aria-hidden="true"
+      focusable="false">
+
+      <use href="/Website/pr-201/wordmark.svg#wordmark"></use>
+    </svg></a>
+
+  <div class="site-nav"><nav class="menu">
+  <button
+    popovertarget="menu-list"
+    popovertargetaction="toggle"
+    class="menu-toggle"
+    aria-controls="menu-list"
+    aria-haspopup="menu"
+    title="Menu"
+    aria-label="Menu"><svg
+    class="icon hamburger"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hamburger.svg#hamburger"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/cross.svg#cross"></use>
+  </svg></button>
+
+  <ul
+    popover
+    id="menu-list"
+    class="menu-list"><li>
+          <a
+            href="/Website/pr-201/pl/features/">Funkcje</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pl/download/">Pobierz</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pl/news/">Aktualności</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pl/community/">Społeczność</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pl/docs/" aria-current="page" class="active">Dokumentacja</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pl/donate/" class="button accent"><svg
+    class="icon heart"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/heart.svg#heart"></use>
+  </svg>Przekaż darowiznę</a>
+        </li></ul>
+</nav>
+<div class="language-dropdown">
+        <button
+          popovertarget="lang-list"
+          popovertargetaction="toggle"
+          class="lang-toggle"
+          accesskey="l"
+          title="Wybierz język (Alt + L)"
+          aria-label="Wybierz język"><svg
+    class="icon language"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/language.svg#language"></use>
+  </svg></button>
+
+        <ul
+          popover
+          id="lang-list"
+          class="language-list"><li>
+              <a href="/Website/pr-201/dev/setup/dependencies/" title="Dependencies">English 🇬🇧</a>
+            </li><li>
+              <a href="/Website/pr-201/zh/dev/setup/dependencies/" title="Dependencies">中文 🇨🇳</a>
+            </li><li>
+              <a href="/Website/pr-201/es/dev/setup/dependencies/" title="Dependencies">Español 🇪🇸</a>
+            </li><li>
+              <a href="/Website/pr-201/fr/dev/setup/dependencies/" title="Dependencies">Français 🇫🇷</a>
+            </li><li>
+              <a href="/Website/pr-201/pt/dev/setup/dependencies/" title="Dependencies">Português brasileiro 🇧🇷</a>
+            </li><li>
+              <a href="/Website/pr-201/de/dev/setup/dependencies/" title="Dependencies">Deutsch 🇩🇪</a>
+            </li><li>
+              <a href="/Website/pr-201/ja/dev/setup/dependencies/" title="Dependencies">日本語 🇯🇵</a>
+            </li><li>
+              <a aria-current="page" class="active" href="/Website/pr-201/pl/dev/setup/dependencies/" title="Dependencies">Polski 🇵🇱</a>
+            </li></ul>
+      </div><div class="chroma-toggle">
+  <button id="chroma-toggle"
+    accesskey="t"
+    title="Zmień motyw chroma (Alt + T)"
+    aria-label="Zmień motyw chroma"><svg
+    class="icon dark"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/dark.svg#dark"></use>
+  </svg><svg
+    class="icon light"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/light.svg#light"></use>
+  </svg></button>
+</div></div>
+</header><main><section class="hero">
+
+    <h2 class="title">Dependencies</h1><h3 class="description">Information about the dependencies in FreeCAD.</h3><div class="metadata"><span class="meta"><svg
+    class="icon time"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/time.svg#time"></use>
+  </svg>2 min</span></div></section><nav class="toc">
+  <input
+    type="checkbox"
+    id="toc-checkbox"
+    class="toc-checkbox screenreader-only"
+    aria-label="Spis treści"
+    aria-controls="toc-content" checked>
+  <label
+    for="toc-checkbox"
+    class="toc-toggle button"
+    title="Spis treści"><svg
+    class="icon expand"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/expand.svg#expand"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/cross.svg#cross"></use>
+  </svg><span>Spis treści</span>
+  </label>
+
+  <div
+    id="toc-content"
+    class="toc-content">
+    <ul class="section-nav"><li>
+          <a
+            href="/Website/pr-201/pl/dev/"
+            class="current-section"><svg
+    class="icon tri_tri_left"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_tri_left.svg#tri_tri_left"></use>
+  </svg> Development Handbook</a>
+        </li><li>
+          <a
+            href="/Website/pr-201/pl/dev/setup/"
+            class="current-section"><svg
+    class="icon folder_closed"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/folder_closed.svg#folder_closed"></use>
+  </svg> Development Setup</a>
+        </li><li>
+        <ul><li>
+              <a
+                href="/Website/pr-201/pl/dev/setup/build/">Build environment</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pl/dev/setup/workflow/">Contribution workflow and process</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pl/dev/setup/dependencies/" id="current-page" class="active" aria-current="page">Dependencies</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pl/dev/setup/vscode/">VSCode guide</a>
+            </li><li>
+              <a
+                href="/Website/pr-201/pl/dev/setup/clion/">CLion guide</a>
+            </li></ul>
+      </li>
+    </ul><p class="toc-label"><svg
+    class="icon file"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/file.svg#file"></use>
+  </svg>
+        <span>Na tej stronie</span>
+      </p><nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#supported-versions">Supported versions</a></li>
+        <li><a href="#major-dependencies">Major dependencies</a>
+          <ul>
+            <li><a href="#opencascade">OpenCASCADE</a></li>
+            <li><a href="#python">Python</a></li>
+            <li><a href="#qt">Qt</a></li>
+            <li><a href="#pyside-and-shiboken">PySide and Shiboken</a></li>
+            <li><a href="#coin3d">Coin3D</a></li>
+          </ul>
+        </li>
+        <li><a href="#installing-dependencies">Installing dependencies</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+</nav><div class="content"><figure>
+  <blockquote class="note"><svg
+    class="icon note"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/note.svg#note"></use>
+  </svg>Uwaga<p>Ta strona nie została jeszcze przetłumaczona, więc wyświetlana jest wersja angielska. Chcesz pomóc?
+<a
+  href="https://github.com/freecad/website"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Współtworzenie<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p></blockquote></figure><h2
+  id="overview">
+  <a class="heading-anchor"
+    href="#overview"
+    title="Overview"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Overview</h2><p>Like most software projects, FreeCAD depends on many other packages. Most critical among these is <a
+  href="https://occt3d.com/open-cascade-technology/"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Open CASCADE Technology<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>,
+the actual CAD kernel that FreeCAD is built upon.</p>
+<h2
+  id="supported-versions">
+  <a class="heading-anchor"
+    href="#supported-versions"
+    title="Supported versions"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Supported versions</h2><p>Use the files from the branch or release tag you intend to build:</p>
+<ul>
+<li><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/CMakeLists.txt"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">CMake minimum and Qt major<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/CompilerChecksAndSetups.cmake"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">C++ compiler settings<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/InitializeFreeCADBuildOptions.cmake"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Build options<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></li>
+<li><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/pixi.toml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Pixi environment<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/pixi.lock"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Resolved package versions<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></li>
+</ul>
+<h2
+  id="major-dependencies">
+  <a class="heading-anchor"
+    href="#major-dependencies"
+    title="Major dependencies"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Major dependencies</h2><h3
+  id="opencascade">
+  <a class="heading-anchor"
+    href="#opencascade"
+    title="OpenCASCADE"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>OpenCASCADE</h3><p>OCCT is a set of C++ libraries that provide functionality required by a CAD application:</p>
+<ul>
+<li>A geometry kernel.</li>
+<li>A topological data model and needed functions to work with shapes (cut, fuse, extrude, and many others).</li>
+<li>Standard import and export processors for files like STEP, IGES, VRML.</li>
+</ul>
+<p><a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/SetupOpenCasCade.cmake"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">OCCT version check<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<h3
+  id="python">
+  <a class="heading-anchor"
+    href="#python"
+    title="Python"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Python</h3><p>In FreeCAD, Python is used during compilation and also at runtime in different ways. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/SetupPython.cmake"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Python version check<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<h3
+  id="qt">
+  <a class="heading-anchor"
+    href="#qt"
+    title="Qt"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Qt</h3><p>FreeCAD uses this toolkit to draw the interface of the program, as well as to provide some advanced networking functionality
+and translation facilities. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/SetupQt.cmake"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Qt components<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<h3
+  id="pyside-and-shiboken">
+  <a class="heading-anchor"
+    href="#pyside-and-shiboken"
+    title="PySide and Shiboken"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>PySide and Shiboken</h3><p>Shiboken is the Python binding generator that Qt for Python uses to create the PySide module, in other words, it is the system that
+is used to expose the Qt C++ API to the Python language. FreeCAD&rsquo;s Python code uses the PySide library to draw its user interface elements. <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/SetupShibokenAndPyside.cmake"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PySide and Shiboken setup<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<h3
+  id="coin3d">
+  <a class="heading-anchor"
+    href="#coin3d"
+    title="Coin3D"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Coin3D</h3><p>The dependencies Coin, Quarter, and Pivy are collectively part of the Coin3D library system. Coin3D is a high-level 3D graphics library
+with a C++ application programming interface. It uses scenegraph data structures to render real-time graphics suitable for all kinds
+of scientific and engineering visualization applications. <a
+  href="https://github.com/FreeCAD/FreeCAD/tree/main/src/Gui/Quarter"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Quarter sources<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></p>
+<h2
+  id="installing-dependencies">
+  <a class="heading-anchor"
+    href="#installing-dependencies"
+    title="Installing dependencies"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg></a>Installing dependencies</h2><p>Each OS uses different mechanisms to supply dependencies. These mechanisms are typically designed such that installing a single dependency
+also automatically installs all of <em>its</em> dependencies, eliminating the need for you to manually install every single dependency by hand.</p>
+<ul>
+<li><a
+  href="/Website/pr-201/pl/dev/setup/build/#pixi"
+  class="internal-tooltip hash-link"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/hash.svg#hash"></use>
+  </svg>Building with Pixi on Linux, Windows and macOS</a></li>
+<li>Linux packages: <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/ubuntu/install-apt-packages.sh"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Ubuntu install script<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/.github/workflows/sub_buildUbuntu.yml"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Ubuntu CI job<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a> · <a
+  href="https://github.com/FreeCAD/FreeCAD/blob/main/package/fedora/freecad.spec"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Fedora spec<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a></li>
+<li><a
+  href="/Website/pr-201/pl/dev/tech/libpack/"
+  class="internal-tooltip">Windows LibPack<span class="tooltip">
+        <strong>Windows LibPack</strong><span>Maintaining the FreeCAD LibPack for Windows.</span></span></a></li>
+</ul>
+</div><footer class="single-footer">
+    <nav class="pagination"><a
+            class="button next"
+            href="/Website/pr-201/pl/dev/setup/workflow/"
+            title="Następny artykuł"><svg
+    class="icon tri_left"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_left.svg#tri_left"></use>
+  </svg>Contribution workflow and process</a><a
+            class="button prev"
+            href="/Website/pr-201/pl/dev/setup/vscode/"
+            title="Poprzedni artykuł">VSCode guide<svg
+    class="icon tri_right"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_right.svg#tri_right"></use>
+  </svg></a></nav>
+  </footer></main><footer class="site-footer"><a id="top-link"
+  href="#top"
+  accesskey="g"
+  aria-label="Przejdź do góry"
+  title="Przejdź do góry (Alt + G)" ><svg
+    class="icon tri_up"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/tri_up.svg#tri_up"></use>
+  </svg></a><nav class="footer-menu">
+  <ul><li>
+          <a
+            href="/Website/pr-201/pl/">Strona Główna</a><ul></ul></li><li>
+          <a
+            href="/Website/pr-201/pl/features/">Funkcje</a><ul></ul></li><li>
+          <a
+            href="/Website/pr-201/pl/download/">Pobierz</a><ul><li>
+                  <a
+                    href="/Website/pr-201/pl/releases/">Releases</a>
+                </li><li>
+                      <a
+                        href="/Website/pr-201/pl/download/addons/">Addons</a>
+                    </li><li>
+                      <a
+                        href="/Website/pr-201/pl/download/unstable/">Unstable</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/pr-201/pl/news/">Aktualności</a><ul><li>
+                  <a
+                    href="/Website/pr-201/pl/news/archives/">Archives</a>
+                </li><li>
+                        <a href="/Website/pr-201/pl/author/">Autor</a>
+                      </li><li>
+                        <a href="/Website/pr-201/pl/category/">Kategoria</a>
+                      </li><li>
+                        <a href="/Website/pr-201/pl/tags/">Tagi</a>
+                      </li></ul></li><li>
+          <a
+            href="/Website/pr-201/pl/community/">Społeczność</a><ul><li>
+                      <a
+                        href="/Website/pr-201/pl/community/calendar/">Calendar</a>
+                    </li><li>
+                      <a
+                        href="https://events.freecad.org/" target="_blank" rel="external noreferrer nofollow">Events<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://fpa.freecad.org" target="_blank" rel="external noreferrer nofollow">Association<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://shop.freecad.org/" target="_blank" rel="external noreferrer nofollow">Swag shop<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://lens.freecad.org/" target="_blank" rel="external noreferrer nofollow">Lens<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="/Website/pr-201/pl/community/telemetry/">Telemetry</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/pr-201/pl/docs/" aria-current="page" class="active">Dokumentacja</a><ul><li>
+                  <a
+                    href="https://wiki.freecad.org/User_hub/pl" target="_blank" rel="external noreferrer nofollow">User manual<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                </li><li>
+                  <a
+                    href="/Website/pr-201/pl/dev/">Development Handbook</a>
+                </li><li>
+                  <a
+                    href="https://freecad.github.io/SourceDoc/" target="_blank" rel="external noreferrer nofollow">FreeCAD API<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+                </li></ul></li><li>
+          <a
+            href="/Website/pr-201/pl/donate/">Przekaż darowiznę</a><ul></ul></li></ul>
+</nav>
+<div class="share-links"><a
+    href="https://forum.freecad.org"
+    title="Forum"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon forum"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/forum.svg#forum"></use>
+  </svg></a><a
+    href="https://devtalk.freecad.org/"
+    title="DevTalk"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon devtalk"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/devtalk.svg#devtalk"></use>
+  </svg></a><a
+    href="https://github.com/freecad"
+    title="GitHub"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon github"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/github.svg#github"></use>
+  </svg></a><a
+    href="https://codeberg.org/freecad"
+    title="Codeberg"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon codeberg"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/codeberg.svg#codeberg"></use>
+  </svg></a><a
+    href="https://social.freecad.org/@freecad"
+    title="Mastodon"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon mastodon"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/mastodon.svg#mastodon"></use>
+  </svg></a><a
+    href="https://bsky.app/profile/freecad.org"
+    title="Bluesky"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon bluesky"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/bluesky.svg#bluesky"></use>
+  </svg></a><a
+    href="https://www.reddit.com/r/freecad"
+    title="Reddit"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon reddit"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/reddit.svg#reddit"></use>
+  </svg></a><a
+    href="https://matrix.to/#/#FreeCAD_FreeCAD:gitter.im"
+    title="Matrix"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon matrix"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/matrix.svg#matrix"></use>
+  </svg></a><a
+    href="https://discord.gg/w2cTKGzccC"
+    title="Discord"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon discord"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/discord.svg#discord"></use>
+  </svg></a><a
+    href="https://www.linkedin.com/groups/4295230"
+    title="LinkedIn"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon linkedin"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/linkedin.svg#linkedin"></use>
+  </svg></a><a
+    href="https://FreeCAD.github.io/Website/pr-201/pl/index.xml"
+    type="application/rss&#43;xml"
+    title="Kanał RSS"><svg
+    class="icon rss"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/rss.svg#rss"></use>
+  </svg></a><a
+  href="/Website/pr-201/pl/fedishare.html#title=Dependencies&amp;description=Information%20about%20the%20dependencies%20in%20FreeCAD.&amp;url=https://FreeCAD.github.io/Website/pr-201/pl/dev/setup/dependencies/"
+  title="Opublikuj w Fediverse"
+  target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon fediverse"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/fediverse.svg#fediverse"></use>
+  </svg></a>
+</div><div class="copyright"><span>
+    &copy; 2026
+    <a
+      href="/Website/pr-201/pl/"
+      title="FreeCAD">FreeCAD</a>
+  </span><span>
+  <a
+    href="https://creativecommons.org/licenses/by-sa/4.0/"
+    title="Creative Commons"
+    target="_blank" rel="license external noreferrer nofollow">
+
+    CC BY-SA<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+
+<span>
+  Made with ♥︎ thanks to
+  <a
+    href="https://gohugo.io/"
+    title="Hugo SSG"
+    target="_blank" rel="external noreferrer nofollow">
+
+    Hugo<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+<span>
+    Modified: 2026-12-08
+  </span><span>
+      Commit: <a href="https://github.com/freecad/website/commit/b0357139cf3f623596ee24765b0f7d63148a8230">b0357139cf<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/pr-201/svg/external.svg#external"></use>
+  </svg></a>
+    </span></div>
+</footer><script
+    src="/Website/pr-201/js/chroma.min.842573af8008a7246a70331c3c4b782f52a0cf1996a73da7671c3f342987bb46.js"
+    type="text/javascript"
+    defer integrity="sha256-hCVzr4AIpyRqcDMcPEt4L1KgzxmWpz2nZxw/NCmHu0Y=" crossorigin="anonymous">
+  </script><script
+    src="/Website/pr-201/js/toc.min.5a299bdad6ec07b3eb9654a70e505a32e3cdba2d571221cb928e1e55cbf22eb0.js"
+    type="text/javascript"
+    defer integrity="sha256-Wimb2tbsB7PrllSnDlBaMuPNui1XEiHLko4eVcvyLrA=" crossorigin="anonymous">
+  </script></body>
+
+</html>
