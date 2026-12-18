@@ -33,7 +33,12 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
     {{- /* Notice for old browser, e.g. IE. */ -}}
     {{- partialCached "utils/unsupported_browser.html" . -}}
 
-    {{- /* Get site top banner header. */ -}}
+    {{- /* Homepage banner. */ -}}
+    {{- if .IsHome -}}
+      {{- partialCached "header/banner.html" . -}}
+    {{- end -}}
+
+    {{- /* Site top header. */ -}}
     {{- partial "header/header.html" . -}}
 
     {{- /* Debug info for current Page. */ -}}
