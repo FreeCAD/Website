@@ -67,6 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  // Enter in an input would submit the form with the first payment button, even a hidden one.
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.matches('input')) event.preventDefault();
+  });
+
   form.addEventListener('submit', event => {
     const button = event.submitter;
     const parameter = button?.dataset.amountParam;
