@@ -11,6 +11,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!custom) return;
 
+  // Example: /donate/?ref=freecad_app
+  const ref = new URLSearchParams(location.search).get('ref');
+
+  const addAttribution = url => {
+    if (!ref || !/^[a-zA-Z0-9_-]{1,100}$/.test(ref)) return;
+
+    if (url.hostname === 'donate.stripe.com') {
+      url.searchParams.set('client_reference_id', ref);
+    } else if (url.hostname === 'github.com' && url.pathname.startsWith('/sponsors/')) {
+      url.searchParams.set('metadata_ref', ref);
+    }
+  };
+
   const getAmount = () => {
     if (!custom.value || !custom.checkValidity()) return null;
 
@@ -94,6 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     url.searchParams.set(parameter, amount * multiplier);
     if (currencyParameter && currency) url.searchParams.set(currencyParameter, currency.value);
 
+    addAttribution(url);
     window.open(url, '_blank', 'noopener');
   });
 
