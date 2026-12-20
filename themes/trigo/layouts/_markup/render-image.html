@@ -23,6 +23,8 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 */ -}}
 
 
+{{- if ne hugo.Context.MarkupScope "plain" -}}
+
 {{- $page := .Page -}}
 {{- $destination := .Destination -}}
 {{- $desc := .PlainText -}}
@@ -154,4 +156,6 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 {{- else -}}
   {{- warnf "No resource found for %q in page %q" $destination $page.LinkTitle -}}
+{{- end -}}
+
 {{- end -}}
