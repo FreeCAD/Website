@@ -1,0 +1,12 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+
+Sort by count. Iterating the map by key breaks ties by name.
+*/ -}}
+{{- $entries := slice -}}
+{{- range $name, $count := . -}}
+  {{- $entries = $entries | append (dict "name" $name "value" $count) -}}
+{{- end -}}
+{{- return (sort $entries ".value" "desc") -}}

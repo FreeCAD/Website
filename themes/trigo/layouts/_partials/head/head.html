@@ -24,7 +24,10 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
     name="description"
     content="{{ $description }}">
 
-  {{- partialCached "head/stylesheet.html" "stylesheet" "stylesheet" -}}
+  {{- partialCached "head/stylesheet.html" "main" "main" -}}
+  {{- with .Params.stylesheet -}}
+    {{- partialCached "head/stylesheet.html" . . -}}
+  {{- end -}}
 
   <link
     rel="canonical"

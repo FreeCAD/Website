@@ -1,0 +1,36 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+{{- $stops := slice -}}
+{{- $start := 0.0 -}}
+{{- range $index, $row := .rows -}}
+  {{- $end := add $start $row.width -}}
+  {{- $stops = $stops | append (printf "var(--telemetry-series-%d) %.6f%% %.6f%%" (mod $index 5) $start $end) -}}
+  {{- $start = $end -}}
+{{- end -}}
+{{- $ring := eq .chart "ring" -}}
+<div class="telemetry-composition{{ if $ring }} telemetry-orbit{{ end }}">
+  {{- if $ring -}}
+    <div class="telemetry-ring" aria-hidden="true" style="{{ printf "background-image: conic-gradient(%s)" (delimit $stops ", ") | safeCSS }}">
+      <span><strong>{{ lang.FormatNumber 0 .total }}</strong>{{ i18n "telemetry_pref_reports" }}</span>
+    </div>
+  {{- else -}}
+    <div class="telemetry-strip" aria-hidden="true">
+      {{- range $index, $row := .rows -}}
+        <span style="{{ printf "width: %.6f%%; background-color: var(--telemetry-series-%d)" $row.width (mod $index 5) | safeCSS }}"></span>
+      {{- end -}}
+    </div>
+  {{- end -}}
+  <ul class="telemetry-legend">
+    {{- range $index, $row := .rows -}}
+      <li>
+        <span class="telemetry-swatch" aria-hidden="true" style="{{ printf "background-color: var(--telemetry-series-%d)" (mod $index 5) | safeCSS }}"></span>
+        <span>{{ $row.label }}</span>
+        <strong>{{ $row.percent }}</strong>
+      </li>
+    {{- end -}}
+  </ul>
+</div>

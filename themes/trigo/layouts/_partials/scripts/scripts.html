@@ -70,6 +70,11 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
     "basename" true
   )
   (dict
+    "name" "telemetry"
+    "basename" true
+    "assets" (slice "telemetry-comparisons" "telemetry-lists")
+  )
+  (dict
     "name" "donate"
     "basename" true
   )
@@ -94,7 +99,9 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
       (cond (.shortcode) ($page.HasShortcode .name) true)
       (cond (.basename) (eq $page_basename .name) true)
     -}}
-      {{- partialCached "scripts/load_script.html" .name .name }}
+      {{- range .assets | default (slice .name) -}}
+        {{- partialCached "scripts/load_script.html" . . -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

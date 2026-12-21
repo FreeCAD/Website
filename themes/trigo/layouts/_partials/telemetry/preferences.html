@@ -1,0 +1,86 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+<section id="preferences" class="telemetry-preferences" aria-labelledby="preferences-title">
+  <h2 id="preferences-title">{{ i18n "telemetry_pref_title" }}</h2>
+  {{- $data := .data -}}
+  {{- range site.Params.telemetry.preferences -}}
+    {{- $field := .field -}}
+    {{- $chart := .chart -}}
+    {{- $question := i18n (printf "telemetry_pref_%s" $field) -}}
+    {{- $entries := partial "telemetry/entries.html" (index $data $field | default dict) -}}
+    {{- $total := 0 -}}
+    {{- range $entries -}}{{- $total = add $total .value -}}{{- end -}}
+    {{- $rows := slice -}}
+    {{- if gt $total 0 -}}
+      {{- range $entries -}}
+        {{- $label := partial "telemetry/label.html" .name -}}
+        {{- $size := 0 -}}
+        {{- if eq $chart "columns" -}}
+          {{- $size = int .name -}}
+          {{- $label = i18n "telemetry_pref_pixels" (dict "Size" (lang.FormatNumber 0 $size)) -}}
+        {{- end -}}
+        {{- $rows = $rows | append (dict
+          "label" $label "value" .value "size" $size
+          "percent" (partial "telemetry/percent.html" (slice .value $total))
+          "width" (mul 100.0 (div (float .value) $total))
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+    <section class="pref-question" aria-labelledby="pref-{{ $field }}">
+      <header class="pref-intro">
+        <h3 id="pref-{{ $field }}">{{ $question }}</h3>
+        <p class="pref-sample">{{ i18n "telemetry_pref_sample" (dict
+          "Reports" (lang.FormatNumber 0 $total) "Choices" (lang.FormatNumber 0 (len $entries))) }}</p>
+        {{- with $rows -}}
+          {{- $first := index . 0 -}}
+          {{- $args := dict "Name" $first.label "Share" $first.percent -}}
+          {{- $summary := "telemetry_pref_single" -}}
+          {{- if gt (len .) 1 -}}
+            {{- $second := index . 1 -}}
+            {{- $args = merge $args (dict "Second" $second.label "SecondShare" $second.percent) -}}
+            {{- $summary = "telemetry_pref_leaders" -}}
+            {{- if eq $chart "ring" -}}
+              {{- $args = merge $args (dict "Together" (partial "telemetry/percent.html" (slice (add $first.value $second.value) $total))) -}}
+              {{- $summary = "telemetry_pref_pair" -}}
+            {{- end -}}
+          {{- end -}}
+          <p class="pref-takeaway">{{ i18n $summary $args }}</p>
+        {{- end -}}
+      </header>
+      <div class="pref-plot">
+        {{- if not $rows -}}
+          <p>{{ i18n "telemetry_pref_no_reports" }}</p>
+        {{- else if eq $chart "ranking" -}}
+          {{- $visible := site.Params.telemetry.chart_entries | default 5 -}}
+          {{- partial "telemetry/preference-table.html" (dict "rows" (first $visible $rows) "label" $question "bars" true) -}}
+          {{- with after $visible $rows -}}
+            <details><summary>{{ i18n "telemetry_pref_more" (dict "Count" (len .)) }}</summary>
+              {{- partial "telemetry/preference-table.html" (dict "rows" . "label" $question "bars" true) -}}
+            </details>
+          {{- end -}}
+        {{- else -}}
+          {{- if eq $chart "columns" -}}
+            {{- $rows = sort $rows "size" "asc" -}}
+            {{- partial "telemetry/preference-columns.html" (dict "rows" $rows "question" $question) -}}
+          {{- else -}}
+            {{- $groups := $rows -}}
+            {{- if and (eq $chart "composition") (gt (len $rows) 1) -}}
+              {{- $first := index $rows 0 -}}
+              {{- $rest := sub $total $first.value -}}
+              {{- $groups = slice $first (dict "label" (i18n "telemetry_pref_other") "value" $rest
+                "width" (sub 100.0 $first.width) "percent" (partial "telemetry/percent.html" (slice $rest $total))) -}}
+            {{- end -}}
+            {{- partial "telemetry/composition.html" (dict "rows" $groups "chart" $chart "total" $total) -}}
+          {{- end -}}
+          <details><summary>{{ i18n "telemetry_pref_all" (dict "Count" (len $rows)) }}</summary>
+            {{- partial "telemetry/preference-table.html" (dict "rows" $rows "label" $question) -}}
+          </details>
+        {{- end -}}
+      </div>
+    </section>
+  {{- end -}}
+</section>
