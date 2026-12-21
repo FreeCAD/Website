@@ -12,7 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!custom) return;
 
   // Example: /donate/?ref=freecad_app
-  const ref = new URLSearchParams(location.search).get('ref');
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
 
   const addAttribution = url => {
     if (!ref || !/^[a-zA-Z0-9_-]{1,100}$/.test(ref)) return;
@@ -125,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Prefill custom amount from URL parameter.
-  const params = new URLSearchParams(window.location.search);
   const presetAmount = Number(params.get('amount'));
 
   if (
