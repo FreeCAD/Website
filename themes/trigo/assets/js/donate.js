@@ -21,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
       url.searchParams.set('client_reference_id', ref);
     } else if (url.hostname === 'github.com' && url.pathname.startsWith('/sponsors/')) {
       url.searchParams.set('metadata_ref', ref);
+    } else if (url.hostname === 'opencollective.com') {
+      url.searchParams.set('tags', ref);
     }
   };
 
