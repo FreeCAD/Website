@@ -25,6 +25,10 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
   gap: calc(var(--gap) * 0.5);
 }
 
+.site-nav {
+  anchor-name: --site-nav;
+}
+
 .logo,
 .menu-list,
 .language-dropdown,
@@ -136,15 +140,17 @@ li .active:not(.button):hover {
 
 :is(#menu-list, #lang-list):popover-open {
   position: fixed;
+  position-anchor: --site-nav;
   display: flex;
   inset: auto;
+  top: anchor(bottom);
+  right: anchor(right);
+  margin-top: var(--gap);
   flex-direction: column;
   max-height: calc(100vh - (var(--header-height) + (var(--gap) * 4)));
   min-width: calc(var(--width) * 0.25);
-  top: calc(var(--header-height) + var(--gap));
-  right: calc((100vw - var(--width)) * 0.5);
   text-align: center;
-  background: var(--entry);
+  background: var(--header);
   border: none;
   border-radius: var(--radius);
   padding: var(--gap);
@@ -152,7 +158,12 @@ li .active:not(.button):hover {
 }
 
 :is(#menu-list:popover-open, #lang-list:popover-open)::backdrop {
-  background: linear-gradient(transparent, transparent var(--header-height), var(--backdrop) var(--header-height), var(--backdrop));
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 25%,
+    var(--backdrop) 75%
+  );
 }
 
 .language-list {
