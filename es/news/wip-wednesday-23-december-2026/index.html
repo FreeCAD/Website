@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html
+  lang="es-ES"
+  dir="ltr"><head><meta charset="utf-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1">
+<meta
+  name="referrer"
+  content="strict-origin-when-cross-origin">
+<meta
+  name="robots"
+  content="index, follow"><script>
+  try {
+    const pref = localStorage.getItem("pref-theme");
+    const dark =
+      pref === "dark" ||
+      (pref !== "light" &&
+        
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        );
+    if (dark) document.documentElement.classList.add("dark");
+  } catch {}
+  document.documentElement.classList.add("js");
+</script><noscript>
+  <style>
+    #chroma-toggle {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --header: rgb(8, 8, 8);
+        --theme: rgb(16, 16, 16);
+        --entry: rgb(32, 32, 32);
+        --tone: rgb(64, 64, 64);
+        --backdrop: rgba(64, 64, 64, 0.8);
+        --primary: rgb(240, 240, 240);
+        --secondary: rgb(224, 224, 224);
+        --tertiary: rgb(208, 208, 208);
+        --accent: color-mix(in srgb, var(--accent-color) 50%, white 15%);
+        --accent-hover: color-mix(in srgb, var(--accent-color) 75%, white 30%);
+        --angle: 315deg;
+      }
+    }</style>
+</noscript><title>FreeCAD | WIP Wednesday, 23 December 2026</title>
+  <meta
+    name="description"
+    content="Tu propio modelador paramétrico libre y de código abierto"><link
+          rel="stylesheet"
+          href="/Website/css/styles.657f24a3dd4765baa7f1af112b3ec66f1b7223390a417f9d336f09d5dd99c901.css"
+          integrity="sha256-ZX8ko91HZbqn8a8RKz7GbxtyIzkKQX&#43;dM28J1d2ZyQE="
+          crossorigin="anonymous"><link
+    rel="canonical"
+    href="https://FreeCAD.github.io/Website/es/news/wip-wednesday-23-december-2026/"><link
+      rel="alternate"
+      hreflang="en-US"
+      href="https://FreeCAD.github.io/Website/news/wip-wednesday-23-december-2026/"><link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://FreeCAD.github.io/Website/zh/news/wip-wednesday-23-december-2026/"><link
+      rel="alternate"
+      hreflang="es-ES"
+      href="https://FreeCAD.github.io/Website/es/news/wip-wednesday-23-december-2026/"><link
+      rel="alternate"
+      hreflang="fr-FR"
+      href="https://FreeCAD.github.io/Website/fr/news/wip-wednesday-23-december-2026/"><link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://FreeCAD.github.io/Website/pt/news/wip-wednesday-23-december-2026/"><link
+      rel="alternate"
+      hreflang="de-DE"
+      href="https://FreeCAD.github.io/Website/de/news/wip-wednesday-23-december-2026/"><link
+      rel="alternate"
+      hreflang="ja-JP"
+      href="https://FreeCAD.github.io/Website/ja/news/wip-wednesday-23-december-2026/"><link
+      rel="alternate"
+      hreflang="pl-PL"
+      href="https://FreeCAD.github.io/Website/pl/news/wip-wednesday-23-december-2026/"><link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://FreeCAD.github.io/Website/es/"><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/Website/favicon.svg"><link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="/Website/favicon.ico"><link
+      rel="apple-touch-icon"
+      href="/Website/apple-touch-icon.png"><link
+    rel="alternate"
+    type="application/rss&#43;xml"
+    href="https://FreeCAD.github.io/Website/es/index.xml"
+    title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/es/news/wip-wednesday-23-december-2026/">
+  <meta property="og:site_name" content="FreeCAD">
+  <meta property="og:title" content="WIP Wednesday, 23 December 2026">
+  <meta property="og:description" content="This week in FreeCAD development:
+Sketcher UnKabaraQuiDev patched the workbench to consider coincident and tangent constraints when creating fillets (PR#34581 ). B0cho fixed a bug where a newly created sketch attached to the plane face of a linked Part would attach to the original Part instead of the link (PR#27988 ). PartDesignPaddleStroke added a two-sided mode for Helix (PR#31065 ):">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="news">
+    <meta property="article:published_time" content="2026-12-23T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-24T11:35:42+01:00">
+</head><body
+    class="single type-news kind-page "
+    id="top">
+
+<div class="unsupported-browser">
+  <h3>Hi there! Internet Explorer is no longer supported.</h3>
+  <p>Please use a modern web browser such as Firefox, Chromium or Edge. Thank you!</p>
+</div>
+<header class="site-header">
+
+  <a
+    class="logo"
+    href="/Website/es/"
+    accesskey="h"
+    title="Inicio (Alt + H)"
+    aria-label="Inicio">
+    <svg
+      class="logo-svg"
+      aria-hidden="true"
+      focusable="false">
+
+      <use href="/Website/wordmark.svg#wordmark"></use>
+    </svg></a>
+
+  <div class="site-nav"><nav class="menu">
+  <button
+    popovertarget="menu-list"
+    popovertargetaction="toggle"
+    class="menu-toggle"
+    aria-controls="menu-list"
+    aria-haspopup="menu"
+    title="Menú"
+    aria-label="Menú"><svg
+    class="icon hamburger"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hamburger.svg#hamburger"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/cross.svg#cross"></use>
+  </svg></button>
+
+  <ul
+    popover
+    id="menu-list"
+    class="menu-list"><li>
+          <a
+            href="/Website/es/features/">Características</a>
+        </li><li>
+          <a
+            href="/Website/es/download/">Descarga</a>
+        </li><li>
+          <a
+            href="/Website/es/news/" aria-current="page" class="active">Actualidad</a>
+        </li><li>
+          <a
+            href="/Website/es/community/">Comunidad</a>
+        </li><li>
+          <a
+            href="/Website/es/docs/">Documentación</a>
+        </li><li>
+          <a
+            href="/Website/es/donate/" class="button accent"><svg
+    class="icon heart"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/heart.svg#heart"></use>
+  </svg>Donar</a>
+        </li></ul>
+</nav>
+<div class="language-dropdown">
+        <button
+          popovertarget="lang-list"
+          popovertargetaction="toggle"
+          class="lang-toggle"
+          accesskey="l"
+          title="Elegir idioma (Alt + L)"
+          aria-label="Elegir idioma"><svg
+    class="icon language"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/language.svg#language"></use>
+  </svg></button>
+
+        <ul
+          popover
+          id="lang-list"
+          class="language-list"><li>
+              <a href="/Website/news/wip-wednesday-23-december-2026/" title="WIP Wednesday, 23 December 2026">English 🇬🇧</a>
+            </li><li>
+              <a href="/Website/zh/news/wip-wednesday-23-december-2026/" title="WIP Wednesday, 23 December 2026">中文 🇨🇳</a>
+            </li><li>
+              <a aria-current="page" class="active" href="/Website/es/news/wip-wednesday-23-december-2026/" title="WIP Wednesday, 23 December 2026">Español 🇪🇸</a>
+            </li><li>
+              <a href="/Website/fr/news/wip-wednesday-23-december-2026/" title="WIP Wednesday, 23 December 2026">Français 🇫🇷</a>
+            </li><li>
+              <a href="/Website/pt/news/wip-wednesday-23-december-2026/" title="WIP Wednesday, 23 December 2026">Português brasileiro 🇧🇷</a>
+            </li><li>
+              <a href="/Website/de/news/wip-wednesday-23-december-2026/" title="WIP Wednesday, 23 December 2026">Deutsch 🇩🇪</a>
+            </li><li>
+              <a href="/Website/ja/news/wip-wednesday-23-december-2026/" title="WIP Wednesday, 23 December 2026">日本語 🇯🇵</a>
+            </li><li>
+              <a href="/Website/pl/news/wip-wednesday-23-december-2026/" title="WIP Wednesday, 23 December 2026">Polski 🇵🇱</a>
+            </li></ul>
+      </div><div class="chroma-toggle">
+  <button id="chroma-toggle"
+    accesskey="t"
+    title="Cambiar tema chroma (Alt + T)"
+    aria-label="Cambiar tema chroma"><svg
+    class="icon dark"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/dark.svg#dark"></use>
+  </svg><svg
+    class="icon light"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/light.svg#light"></use>
+  </svg></button>
+</div></div>
+</header><main><section class="hero">
+
+    <h2 class="title">WIP Wednesday, 23 December 2026</h1><div class="metadata"><span class="meta"><svg
+    class="icon date"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/date.svg#date"></use>
+  </svg><time datetime="2026-12-23T00:00:00Z">23 de diciembre de 2026</time>
+  </span><span class="meta author"><svg
+    class="icon author"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/author.svg#author"></use>
+  </svg><a href="/Website/es/author/prokoudine/">Aleksandr Prokudin (225)</a></span><span class="meta category"><svg
+    class="icon category"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/category.svg#category"></use>
+  </svg><a href="/Website/es/category/update/">Update (191)</a></span><span class="meta"><svg
+    class="icon time"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/time.svg#time"></use>
+  </svg>3 min</span></div></section><div class="content"><p>This week in FreeCAD development:</p>
+<h2
+  id="sketcher">
+  <a class="heading-anchor"
+    href="#sketcher"
+    title="Sketcher"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Sketcher</h2><ul>
+<li>UnKabaraQuiDev patched the workbench to consider coincident and tangent constraints when creating fillets (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34581"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34581<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>B0cho fixed a bug where a newly created sketch attached to the plane face of a linked Part would attach to the original Part instead of the link (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/27988"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#27988<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<h2
+  id="partdesign">
+  <a class="heading-anchor"
+    href="#partdesign"
+    title="PartDesign"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>PartDesign</h2><p>PaddleStroke added a two-sided mode for Helix (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/31065"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#31065<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>):</p>
+<figure class="image"><button
+          aria-label="Ampliar imagen"
+          popovertarget="img-001"
+          popovertargetaction="show"><svg
+    class="icon zoom"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/zoom.svg#zoom"></use>
+  </svg><img
+  class="img pasted-image-1798108205582"
+  src="/Website/news/wip-wednesday-23-december-2026/pasted-image-1798108205582.webp"
+  alt="New Two-sided option for Helix in PartDesign"
+  loading="lazy"
+  fetchpriority="low"
+  decoding="async" title="New Two-sided option for Helix in PartDesign" width="1170" height="705" srcset="/Website/news/wip-wednesday-23-december-2026/pasted-image-1798108205582_hu_4eb4be02b6dc6d64.webp 400w, /Website/news/wip-wednesday-23-december-2026/pasted-image-1798108205582_hu_27add6c57e30d1b4.webp 800w, /Website/news/wip-wednesday-23-december-2026/pasted-image-1798108205582.webp 1170w" sizes="(max-width: 400px) 400px, (max-width: 800px) 800px, 95vw"></button>
+        <div id="img-001" popover>
+          <button
+            class="enlarged"
+            popovertarget="img-001"
+            popovertargetaction="hide"
+            aria-label="Cerrar visor de imágenes"><img
+  class="img pasted-image-1798108205582"
+  src="/Website/news/wip-wednesday-23-december-2026/pasted-image-1798108205582.webp"
+  alt="New Two-sided option for Helix in PartDesign"
+  loading="lazy"
+  fetchpriority="low"
+  decoding="async" title="New Two-sided option for Helix in PartDesign" width="1170" height="705" srcset="/Website/news/wip-wednesday-23-december-2026/pasted-image-1798108205582_hu_4eb4be02b6dc6d64.webp 400w, /Website/news/wip-wednesday-23-december-2026/pasted-image-1798108205582_hu_27add6c57e30d1b4.webp 800w, /Website/news/wip-wednesday-23-december-2026/pasted-image-1798108205582.webp 1170w" sizes="(max-width: 400px) 400px, (max-width: 800px) 800px, 95vw"><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/cross.svg#cross"></use>
+  </svg></button></div><figcaption>
+          <div class="internal-tooltip"><svg
+    class="icon important"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/important.svg#important"></use>
+  </svg><span class="tooltip">New Two-sided option for Helix in PartDesign</span>
+          </div>
+        </figcaption></figure><h2
+  id="assembly">
+  <a class="heading-anchor"
+    href="#assembly"
+    title="Assembly"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Assembly</h2><ul>
+<li>matt-taylor-git fixed the degrees of freedom counting for grouped objects (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35159"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35159<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>clidefrog excluded redundant constraints from degrees of freedom counting (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35105"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35105<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<h2
+  id="cam">
+  <a class="heading-anchor"
+    href="#cam"
+    title="CAM"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>CAM</h2><ul>
+<li>awgrover patched the opensbp post-processor to allow &ldquo;K0&rdquo; in a G2/G3 (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35017"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35017<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>tarman3 fixed adding groups to operations (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/32224"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#32224<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>), patched Boundary 2 dress-up producing extra loops (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/33275"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#33275<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>), fixed a couple of MillFacing’s rectangular spiral issues (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/33969"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#33969<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>) and a bug in Drilling (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34456"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34456<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<h2
+  id="bim">
+  <a class="heading-anchor"
+    href="#bim"
+    title="BIM"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>BIM</h2><ul>
+<li>Ads9115 patched ArchCovering: the parametric pattern now creates two copies of the pattern wireframe, one for the top face and one for the bottom face (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34337"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34337<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>Ayushjo fixed the WebGL export freezing on detailed shapes (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35030"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35030<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>yorikvanhavre separated Window and Door presets  (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34963"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34963<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>, cherry-picked by Roy-043).</li>
+<li>Roy-043 fixed an issue where adding objects to Arch_Space using Add to Group or drag-and-drop in the project tree would not work (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35033"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35033<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>). He also fixed several issues related to IFC importing and saving (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34499"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34499<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>, <a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35066"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35066<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>, and <a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35171"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35171<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<h2
+  id="other-changes">
+  <a class="heading-anchor"
+    href="#other-changes"
+    title="Other changes"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Other changes</h2><ul>
+<li>Roy-043 improved the autogroup function to correctly handle hosted objects in Draft (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34694"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34694<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>ABDELRAHMAN-ELRAYES fixed the GUI freeze on deleting a view while HLR worker was running (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35183"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35183<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>Gspohu turned the ReducedIntegration property of the CalculiX solver into the Element Formulation drop-down list with “standard”, “reduced integration”, and “incompatible mode” options (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/33828"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#33828<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>Roy-043 enabled Draft’s Snap and Scale widgets (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34912"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34912<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>wwmayer added a Preferences option to hide FCBak files in the File Open dialog (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35112"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35112<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>Kuzma30 added an option to remove a single Recent Files entry without clearing the entire list (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/32177"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#32177<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>3x380V contributed a metric ton of fixes for the progress bar, warnings, and tests (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35151"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35151<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>, <a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35069"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35069<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>)</li>
+<li>noxiouz patched FreeCAD to drop unused cache to speed up box selection of faces (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35189"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35189<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<p>Additional improvements and fixes were contributed by 007stevendigar-lgtm, 3x380V, Ayushjo, chennes, Connor, flaviut, forbes-0023, ipatch, ItsYoshiSaikono, Lgt2x, matt-taylor-git, Nitin-verma15, PaddleStroke, Roy-043, TheBhowmik, tonyalaribe, tritao, WilliamGao1130.</p>
+<p>If you want to test the latest weekly build, you can grab it <a
+  href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.12.23"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">here<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<h2
+  id="activity-stats">
+  <a class="heading-anchor"
+    href="#activity-stats"
+    title="Activity stats"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Activity stats</h2><p><strong>PR stats</strong>: since the previous report, 68 pull requests have been merged, and 44 new pull requests have been opened.</p>
+<p><strong>Issue stats</strong>: overall, there are 3587 open issues in the tracker, down by 3 from a week ago.</p>
+</div><footer class="single-footer">
+    <nav class="pagination"><a
+            class="button prev"
+            href="/Website/es/news/tutorial-festive-svg-import/"
+            title="Artículo anterior">Tutorial - Festive SVG Import<svg
+    class="icon tri_right"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/tri_right.svg#tri_right"></use>
+  </svg></a></nav>
+  </footer></main><footer class="site-footer"><a id="top-link"
+  href="#top"
+  accesskey="g"
+  aria-label="Ir al inicio"
+  title="Ir al inicio (Alt + G)" ><svg
+    class="icon tri_up"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/tri_up.svg#tri_up"></use>
+  </svg></a><nav class="footer-menu">
+  <ul><li>
+          <a
+            href="/Website/es/">Inicio</a><ul></ul></li><li>
+          <a
+            href="/Website/es/features/">Características</a><ul></ul></li><li>
+          <a
+            href="/Website/es/download/">Descarga</a><ul><li>
+                  <a
+                    href="/Website/es/releases/">Releases</a>
+                </li><li>
+                      <a
+                        href="/Website/es/download/addons/">Addons</a>
+                    </li><li>
+                      <a
+                        href="/Website/es/download/unstable/">Unstable</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/es/news/" aria-current="page" class="active">Actualidad</a><ul><li>
+                  <a
+                    href="/Website/es/news/archives/">Archives</a>
+                </li><li>
+                        <a href="/Website/es/author/">Autor</a>
+                      </li><li>
+                        <a href="/Website/es/category/">Categoría</a>
+                      </li><li>
+                        <a href="/Website/es/tags/">Etiquetas</a>
+                      </li></ul></li><li>
+          <a
+            href="/Website/es/community/">Comunidad</a><ul><li>
+                      <a
+                        href="/Website/es/community/calendar/">Calendar</a>
+                    </li><li>
+                      <a
+                        href="https://events.freecad.org/" target="_blank" rel="external noreferrer nofollow">Events<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://fpa.freecad.org" target="_blank" rel="external noreferrer nofollow">Association<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://shop.freecad.org/" target="_blank" rel="external noreferrer nofollow">Swag shop<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://lens.freecad.org/" target="_blank" rel="external noreferrer nofollow">Lens<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="/Website/es/community/telemetry/">Telemetry</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/es/docs/">Documentación</a><ul><li>
+                  <a
+                    href="https://wiki.freecad.org/User_hub/es" target="_blank" rel="external noreferrer nofollow">User manual<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                </li><li>
+                  <a
+                    href="/Website/es/dev/">Development Handbook</a>
+                </li><li>
+                  <a
+                    href="https://freecad.github.io/SourceDoc/" target="_blank" rel="external noreferrer nofollow">FreeCAD API<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                </li></ul></li><li>
+          <a
+            href="/Website/es/donate/">Donar</a><ul></ul></li></ul>
+</nav>
+<div class="share-links"><a
+    href="https://forum.freecad.org"
+    title="Forum"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon forum"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/forum.svg#forum"></use>
+  </svg></a><a
+    href="https://devtalk.freecad.org/"
+    title="DevTalk"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon devtalk"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/devtalk.svg#devtalk"></use>
+  </svg></a><a
+    href="https://github.com/freecad"
+    title="GitHub"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon github"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/github.svg#github"></use>
+  </svg></a><a
+    href="https://codeberg.org/freecad"
+    title="Codeberg"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon codeberg"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/codeberg.svg#codeberg"></use>
+  </svg></a><a
+    href="https://social.freecad.org/@freecad"
+    title="Mastodon"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon mastodon"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/mastodon.svg#mastodon"></use>
+  </svg></a><a
+    href="https://bsky.app/profile/freecad.org"
+    title="Bluesky"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon bluesky"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/bluesky.svg#bluesky"></use>
+  </svg></a><a
+    href="https://www.reddit.com/r/freecad"
+    title="Reddit"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon reddit"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/reddit.svg#reddit"></use>
+  </svg></a><a
+    href="https://matrix.to/#/#FreeCAD_FreeCAD:gitter.im"
+    title="Matrix"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon matrix"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/matrix.svg#matrix"></use>
+  </svg></a><a
+    href="https://discord.gg/w2cTKGzccC"
+    title="Discord"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon discord"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/discord.svg#discord"></use>
+  </svg></a><a
+    href="https://www.linkedin.com/groups/4295230"
+    title="LinkedIn"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon linkedin"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/linkedin.svg#linkedin"></use>
+  </svg></a><a
+    href="https://FreeCAD.github.io/Website/es/index.xml"
+    type="application/rss&#43;xml"
+    title="Canal RSS"><svg
+    class="icon rss"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/rss.svg#rss"></use>
+  </svg></a><a
+  href="/Website/es/fedishare.html#title=WIP&#43;Wednesday%2C&#43;23&#43;December&#43;2026&amp;description=This%20week%20in%20FreeCAD%20development:%0aSketcher%20UnKabaraQuiDev%20patched%20the%20workbench%20to%20consider%20coincident%20and%20tangent%20constraints%20when%20creating%20fillets%20%28PR#34581%20%29.%20B0cho%20fixed%20a%20bug%20where%20a%20newly%20%e2%80%a6&amp;url=https://FreeCAD.github.io/Website/es/news/wip-wednesday-23-december-2026/"
+  title="Publicar en el Fediverso"
+  target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon fediverse"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/fediverse.svg#fediverse"></use>
+  </svg></a>
+</div><div class="copyright"><span>
+    &copy; 2026
+    <a
+      href="/Website/es/"
+      title="FreeCAD">FreeCAD</a>
+  </span><span>
+  <a
+    href="https://creativecommons.org/licenses/by-sa/4.0/"
+    title="Creative Commons"
+    target="_blank" rel="license external noreferrer nofollow">
+
+    CC BY-SA<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+
+<span>
+  Made with ♥︎ thanks to
+  <a
+    href="https://gohugo.io/"
+    title="Hugo SSG"
+    target="_blank" rel="external noreferrer nofollow">
+
+    Hugo<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+<span>
+    Modified: 2026-12-24
+  </span><span>
+      Commit: <a href="https://github.com/freecad/website/commit/6857c412f38b167288e00607787e32d9c7ee7bcc">6857c412f3<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+    </span></div>
+</footer><script
+    src="/Website/js/chroma.min.842573af8008a7246a70331c3c4b782f52a0cf1996a73da7671c3f342987bb46.js"
+    type="text/javascript"
+    defer integrity="sha256-hCVzr4AIpyRqcDMcPEt4L1KgzxmWpz2nZxw/NCmHu0Y=" crossorigin="anonymous">
+  </script></body>
+
+</html>
