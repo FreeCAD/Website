@@ -87,8 +87,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 }
 
 .download-buttons .checksum-button:is(:hover, :focus-visible) {
-  color: var(--accent-color);
-  outline: var(--line) solid transparent;
+  color: var(--accent-hover);
 }
 
 .download-buttons .button:has(.checksum-button:focus-visible) {
@@ -208,14 +207,19 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
   z-index: 1;
 }
 
+.addons-sort .button {
+  display: grid;
+}
+
 .addons-sort .button .label-asc,
 .addons-sort .button .label-desc {
-  display: none;
+  grid-area: 1 / 1;
+  visibility: hidden;
 }
 
 .addons-sort button[data-order="asc"] .label-asc,
 .addons-sort button[data-order="desc"] .label-desc {
-  display: inline;
+  visibility: visible;
 }
 
 .addons-sort svg {
@@ -358,13 +362,6 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
   opacity: 0;
 }
 
-:is(
-  #donation-type input,
-  #donation-amount input[type="radio"]
-):focus-visible + label {
-  outline: var(--outline-focus);
-}
-
 #donation-type,
 #donation-amount .tiers,
 #donation-amount .custom,
@@ -389,10 +386,6 @@ html.js #donation-form .custom-amount {
   padding: 0 var(--gap);
 }
 
-#donation-form .custom-amount:focus-within {
-  outline: var(--outline-focus);
-}
-
 #donation-form .custom-amount label {
   margin-inline-end: calc(var(--gap) * 0.5);
 }
@@ -405,29 +398,29 @@ html.js #donation-form .custom-amount {
   outline: transparent;
 }
 
-#donation-form #custom-input::placeholder {
-  color: var(--backdrop);
-  font-weight: normal;
-}
-
 #donation-form.custom-valid .custom-amount {
   color: var(--primary);
   background: var(--header);
   outline: var(--line) solid var(--tertiary);
-  font-weight: bold;
+}
+
+#donation-form :is(#donation-type, #donation-amount) input:focus-visible + label,
+#donation-form .custom-amount:focus-within {
+  outline: var(--outline-focus);
+  outline-offset: var(--line);
 }
 
 #donation-form .custom-amount:has(#custom-input:invalid),
 #donation-form #custom-input:invalid {
-  color: crimson;
+  color: var(--error);
 }
 
 #donation-form .custom-amount:has(#custom-input:invalid) {
-  outline: var(--line) solid crimson;
+  outline: var(--line) solid var(--error);
 }
 
 #donation-form .custom-amount:focus-within:has(#custom-input:invalid) {
-  outline: calc(var(--line) * 2) solid crimson;
+  outline: calc(var(--line) * 2) solid var(--error);
 }
 
 #currency-toggle {
@@ -472,13 +465,13 @@ html.js #donation-form .custom-amount {
 }
 
 #donation-form .tiers.monthly label {
-  color: color-mix(in srgb, var(--color) 50%, var(--primary) 50%);
+  color: var(--primary);
   outline: var(--line) solid var(--color);
   background: color-mix(in srgb, var(--color) 25%, var(--header) 75%);
 }
 
 #donation-form .tiers.monthly :is(input:checked + label, label.selected) {
-  outline: var(--line) solid color-mix(in srgb, var(--color) 75%, var(--primary) 25%);
+  outline: calc(var(--line) * 2) solid var(--primary);
   background: color-mix(in srgb, var(--color) 50%, var(--header) 50%);
 }
 
@@ -575,10 +568,6 @@ a.sponsor-entry:hover {
 
 /* Custom classes. */
 
-.button.accent .heart {
-  color: #ff585d;
-}
-
 .donate {
   background: linear-gradient(
     var(--angle),
@@ -630,33 +619,13 @@ a.sponsor-entry:hover {
 
 .kind-home .hero .button:first-of-type,
 .button.accent {
-  color: var(--entry);
-  outline: var(--line) solid transparent;
-  background: linear-gradient(
-    var(--angle),
-    color-mix(in srgb, var(--accent) 100%, var(--header)),
-    color-mix(in srgb, var(--accent) 75%, var(--header) 25%)
-  );
+  color: var(--header);
+  background: var(--accent) var(--accent-gradient);
 }
 
-:is(.kind-home .hero .button:first-of-type, .button.accent):hover {
+:is(.kind-home .hero .button:first-of-type, .button.accent):is(:hover, :focus-visible) {
   color: var(--header);
-  outline: var(--outline-hover);
-  background: linear-gradient(
-    var(--angle),
-    color-mix(in srgb, var(--accent-hover) 100%, var(--header)),
-    color-mix(in srgb, var(--accent-hover) 75%, var(--header) 25%)
-  );
-}
-
-:is(.button.accent, .accent.active, .kind-home .hero .button:first-of-type):focus-visible {
-  color: var(--header);
-  outline: var(--outline-focus);
-  background: linear-gradient(
-    var(--angle),
-    color-mix(in srgb, var(--accent-hover) 100%, var(--header)),
-    color-mix(in srgb, var(--accent-hover) 75%, var(--header) 25%)
-  );
+  background: var(--accent-hover);
 }
 
 .accent { --bg: var(--accent-color);}

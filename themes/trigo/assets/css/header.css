@@ -53,10 +53,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
   margin-inline-end: var(--gap);
 }
 
-.active,
-.logo.active,
-.menu-list .active,
-.footer-menu .active {
+.active:not(.button, .menu-list a) {
   color: var(--primary);
   font-weight: bold;
 }
@@ -117,6 +114,7 @@ html:not(.dark) .site-nav svg.icon.light {
   border-radius: var(--radius);
 }
 
+.menu-list .active,
 li .active:not(.button) {
   text-decoration: var(--underline);
 }
@@ -189,11 +187,7 @@ li .active:not(.button):hover {
 
 .banner {
   width: 100%;
-  background: linear-gradient(
-    var(--angle),
-    color-mix(in srgb, var(--accent) 100%, var(--header)),
-    color-mix(in srgb, var(--accent) 75%, var(--header) 25%)
-  );
+  background: var(--accent-gradient);
   color: var(--header);
   border-bottom: var(--border);
 }
@@ -227,5 +221,6 @@ li .active:not(.button):hover {
 }
 
 .banner :is(.link:hover, .link:focus) .button {
-  outline: var(--outline-focus);
+  outline: calc(var(--line) * 2) solid var(--header);
+  outline-offset: var(--line);
 }
