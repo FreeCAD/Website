@@ -5,85 +5,27 @@ weight: 5
 ---
 
 The checklist itemizes the tasks involved in adding a wholly new feature to an
-existing module (workbench). It assumes that the existing workbench (myModule)
+existing module (workbench). It assumes that the existing workbench
 and the new feature are written in C++.
 
 The module code is divided into an App portion that deals with the document and
-its objects and a Gui portion that deals with visual aspects. Our source tree looks
-like this:
-
-```txt
-FreeCAD/src
-    Mod
-        myModule
-            myModuleTest
-                TestmyModuleApp.py
-                TestmyModuleGui.py
-                myFeatureTest.py
-            App
-                AppmyModule.cpp
-                myFeature.cpp
-                myFeature.h
-                myFeaturePy.xml
-                myFeaturePyImp.cpp
-            Gui
-                GuimyModule.cpp
-                ViewProvidermyFeature.cpp
-                ViewProvidermyFeature.h
-                TaskmyFeature.cpp
-                TaskmyFeature.h
-                TaskmyFeature.ui
-```
+its objects and a Gui portion that deals with visual aspects.
 
 ## App changes
 
-- new myModule/App/myFeature.cpp
-- new myModule/App/myFeature.h
-- new myModule/App/myFeaturePy.xml
-- new myModule/App/myFeaturePyImp.cpp
-
-- edit myModule/App/CMakeLists.txt
-  + add new source files
-- edit myModule/App/AppmyModule.cpp
-  + add include(s) for new objects
-  + add init calls for new objects
+- Add the feature’s [declaration](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/FeatureFillet.h) and [implementation](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/FeatureFillet.cpp) to the module’s [CMakeLists.txt](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/CMakeLists.txt).
+- Add includes and init calls for new objects in the [module initialization](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/App/AppPartDesign.cpp). For a new Python binding, see [Python Binding](/dev/tech/python-binding/).
 
 ## Gui changes
 
-- new myModule/Gui/ViewProvidermyFeature.cpp
-- new myModule/Gui/ViewProvidermyFeature.h
-- new myModule/Gui/TaskmyFeature.cpp
-- new myModule/Gui/TaskmyFeature.h
-- new myModule/Gui/TaskmyFeature.ui
-
-- edit myModule/Gui/CMakeLists.txt
-  + add new source files
-- edit myModule/Gui/AppmyModuleGui.cpp
-  + add includes for new objects
-  + add init calls for new objects
-- edit myModule/Gui/CommandXXXX.cpp
-  + add new command
-- edit myModule/Gui/Workbench.cpp
-  + add new command to menu & toolbar
-
-- new myModule/Gui/Resources/icons/myModule_myFeature.svg
-- edit myModule/Gui/Resources/myModule.qrc
-  + add icon to list
+- Add the [ViewProvider](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/ViewProviderFillet.cpp) and, if needed, a [task dialog](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/TaskFilletParameters.cpp) and [Qt Designer form](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/TaskFilletParameters.ui).
+- Add init calls for new objects in [Gui initialization](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/AppPartDesignGui.cpp).
+- Add the [command](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/Command.cpp), [menu and toolbar entry](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/Workbench.cpp) and [icon resource](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/Gui/Resources/PartDesign.qrc).
 
 ## Test changes
 
-- new test script myModule/myModuleTest/myFeatureTest.py
-- edit myModule/myModuleTest/TestmyModuleApp.py _and/or_ myModule/myModuleTest/TestmyModuleGui.py
-  + add import for myFeatureTest
-- edit myModule/CMakeLists.txt
-  + add myFeatureTest.py to list
-- new unit tests
-  + ????
+- Add a [test for the new feature](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/PartDesignTests/TestFillet.py). Add the file to the module’s CMakeLists.txt and [register the test](/dev/tech/tests/#python-testing).
 
 ## Documentation changes
 
-- new wiki.freecad.org/myModule_myFeature
-- edit wiki.freecad.org/myModule_Workbench
-  + add new entry in module overview
-- edit predecessor and successor wiki entries
-  + update next and previous article pointers
+- Add the [command documentation](/dev/writing/) and an entry in the workbench overview.

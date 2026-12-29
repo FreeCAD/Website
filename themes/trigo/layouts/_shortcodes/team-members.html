@@ -1,0 +1,22 @@
+{{- /*
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 FreeCAD
+SPDX-FileNotice: Part of the Trigo theme for Hugo.
+*/ -}}
+
+{{- $team := .Get 0 -}}
+{{- $teams := index hugo.Data "project-teams" | default dict -}}
+
+{{- if isset $teams $team -}}
+  {{- with index $teams $team -}}
+    <ul class="team-members">
+      {{- range . -}}
+        <li><a href="https://github.com/{{ . }}">@{{ . }}</a></li>
+      {{- end -}}
+    </ul>
+  {{- else -}}
+    <p>{{ i18n "team_members_empty" }}</p>
+  {{- end -}}
+{{- else -}}
+  <p>{{ i18n "team_members_unavailable" }}</p>
+{{- end -}}

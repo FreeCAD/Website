@@ -3,7 +3,7 @@ title: Google Summer of Code 2025 Projects Announced
 date: 2025-05-08
 author: prokoudine
 draft: false
-category: update
+category: announcement
 tags:
   - GSOC
 cover:

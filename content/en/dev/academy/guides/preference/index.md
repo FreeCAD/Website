@@ -1,6 +1,6 @@
 ---
 title: Code - Preferences pages
-description:
+description: Register a Qt Designer preferences page and read its saved parameters.
 weight: 6
 ---
 
@@ -10,7 +10,7 @@ This page walks through the pattern, using the [SheetMetal workbench](https://gi
 
 ## The three pieces
 
-Every preferences page is made up of three components:
+You can also register a [Python preferences dialog class](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGui.module.pyi). A Designer-based preferences page is made up of three components:
 
 1. **A Qt Designer `.ui` file** describing the page layout, using `Gui::Pref*` widgets for every value you want saved into the FreeCAD parameter system.
 2. **A registration call** in `init_gui.py` that tells FreeCAD where to find the `.ui` file for the preference page.
@@ -20,7 +20,7 @@ FreeCAD handles the save and restore automatically as long as you use the `Gui::
 
 ## Designing the `.ui` form
 
-Create the preferences page as a standard Qt Designer form. For every value the user should configure, usse a widget from FreeCAD's `Gui::Pref*` family instead of the corresponding plain Qt widget. The most common ones are `Gui::PrefCheckBox`, `Gui::PrefComboBox`, `Gui::PrefSpinBox`, `Gui::PrefDoubleSpinBox`, `Gui::PrefLineEdit`, and `Gui::PrefColorButton`; the full set mirrors Qt's basic input widgets. **NOTE:** To use the `Gui::Pref*` widgets directly in Qt Designer you will need to install FreeCAD's Designer plugin. As an alternative you can edit the `.ui` XML by hand after saving the original using the basic Qt widget set.
+Create the preferences page as a standard Qt Designer form. For every value the user should configure, use a widget from FreeCAD's `Gui::Pref*` family instead of the corresponding plain Qt widget. The most common ones are `Gui::PrefCheckBox`, `Gui::PrefComboBox`, `Gui::PrefSpinBox`, `Gui::PrefDoubleSpinBox`, `Gui::PrefLineEdit`, and `Gui::PrefColorButton`; the full set mirrors Qt's basic input widgets. **NOTE:** To use the `Gui::Pref*` widgets directly in Qt Designer you will need to install FreeCAD's Designer plugin. As an alternative you can edit the `.ui` XML by hand after saving the original using the basic Qt widget set.
 
 
 Each `Gui::Pref*` widget has two custom properties that control how it's persisted:
@@ -69,7 +69,7 @@ Gui.addPreferencePage(os.path.join(SMWBPath, "Resources/panels/SMprefs.ui"), "Sh
 
 ## Sidebar icon
 
-FreeCAD looks for a file named `preferences-<modulename>.svg` (all lowercase) on the registered icon path to use as the sidebar icon for your preferences group. For a group named `"MyAddon"`, the icon file should be `preferences-myaddon.svg`. See [Icons & resources](icons) for details on registering the icon path.
+FreeCAD looks for a file named `preferences-<group>.svg` (based on the lowercase group name with spaces replaced by underscores) on the registered icon path to use as the sidebar icon for your preferences group. For a group named `"MyAddon"`, the icon file should be `preferences-myaddon.svg`. See [Icons & resources](icons) for details on registering the icon path.
 
 SheetMetal's sidebar icon lives at `Resources/icons/preferences-sheetmetal.svg`.
 
@@ -89,8 +89,10 @@ The returned parameter group exposes typed getters and setters. Match the type t
 | `Gui::PrefCheckBox`      | `params.GetBool(key, default)`                            | `params.SetBool(key, value)`   |
 | `Gui::PrefSpinBox`       | `params.GetInt(key, default)`                             | `params.SetInt(key, value)`    |
 | `Gui::PrefDoubleSpinBox` | `params.GetFloat(key, default)`                           | `params.SetFloat(key, value)`  |
-| `Gui::PrefComboBox`      | `params.GetInt(key, default)` (stores the selected index) | `params.SetInt(key, value)`    |
+| `Gui::PrefComboBox`      | `params.GetInt(key, default)` (stores the selected index by default) | `params.SetInt(key, value)`    |
 | `Gui::PrefLineEdit`      | `params.GetString(key, default)`                          | `params.SetString(key, value)` |
+
+If you set `prefType` on a `Gui::PrefComboBox`, read the parameter using the matching type. For example, an integer-typed combo box stores the selected item's integer data, while one with the default settings stores the selected index. See [PrefComboBox save and restore](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/PrefWidgets.cpp).
 
 Always pass a default value to the getter. FreeCAD returns the default if the user has never opened the preferences dialog (in which case no value has been written yet):
 

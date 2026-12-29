@@ -17,15 +17,7 @@ print(os.path.join(FreeCAD.getUserAppDataDir(), "Mod"))
 
 This is the authoritative path for the running FreeCAD version. Install your addon as a subdirectory of whatever it prints.
 
-If you need the path without a running FreeCAD, the conventions for v1.x releases are:
-
-| OS      | Path                                                          |
-|---------|---------------------------------------------------------------|
-| Windows | `%APPDATA%\FreeCAD\v<MAJOR>-<MINOR>\Mod\`                     |
-| Linux   | `~/.local/share/FreeCAD/v<MAJOR>-<MINOR>/Mod/`                |
-| macOS   | `~/Library/Application Support/FreeCAD/v<MAJOR>-<MINOR>/Mod/` |
-
-The version segment uses a **dash**, not a dot: FreeCAD 26.3 lives at `v26-3`, not `26.3`. (An unversioned `Mod/` sibling also exists at some of these paths for legacy reasons, but new work should use the versioned directory matching the FreeCAD build you are testing against.) This versioning scheme was added in FreeCAD 1.1.
+The directory depends on the platform, user profile, and FreeCAD build. For a build you are testing, use the value printed above. See [FreeCAD’s directory selection](https://github.com/FreeCAD/FreeCAD/blob/main/src/App/ApplicationDirectories.cpp).
 
 ## Installing
 
@@ -76,7 +68,7 @@ For a concrete end-to-end test, see the [Minimal Workbench demo](workbench-demo)
 
 ## Iterating on your code
 
-FreeCAD runs every addon's `init_gui.py` once at startup. Most changes you make after that point require a restart to take effect:
+FreeCAD runs your addon's `init_gui.py` during GUI startup if the addon is enabled and compatible. Most changes you make after that point require a restart to take effect:
 
 - Changes to `init_gui.py` (Workbench class, toolbars, menus).
 - Changes to command registration.
@@ -95,7 +87,7 @@ Generally speaking, you should probably just restart FreeCAD. It can be slow, bu
 
 **Windows symlinks and Git.** If your working tree is a git clone, symlinking the clone into `Mod/` works fine. But if you switch branches, FreeCAD may end up looking at a very different addon state than you expect. When debugging, note which branch is checked out.
 
-**Multiple FreeCAD versions.** Each FreeCAD version has its own `v<MAJOR>-<MINOR>/Mod/` directory. An addon installed in the v1.1 Mod directory is invisible to FreeCAD 26.3, and vice versa. For cross-version testing, either install into each version's Mod directory separately, or symlink once per version pointing at the same working tree.
+**Multiple FreeCAD versions.** Check the printed directory in each build. If the paths differ, install or symlink the addon into each directory where you want to test it.
 
 **`package.xml` errors.** If the Addon Manager reports your addon as broken a missing required tag or a bad SPDX license identifier is the usual cause.
 

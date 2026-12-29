@@ -3,7 +3,7 @@ title: A New Materials System
 date: 2023-06-11
 author: chennes
 draft: false
-category: update
+category: announcement
 tags: []
 cover:
   image: Simple_Periodic_Table_Chart.webp

@@ -46,6 +46,22 @@ Created: website/content/en/news/2026/04/wip-wednesday-01-april-2026/index.md
 
 ## Workflows Scripts
 
+### `project_teams.py`
+
+The handbook lists the FreeCAD maintainers, organization owners and members of the CAD, Design and Code Quality working groups. Their GitHub usernames come from the [team membership API](https://docs.github.com/en/rest/teams/members#list-team-members) and [organization membership API](https://docs.github.com/en/rest/orgs/members#list-organization-members).
+
+In GitHub Actions, select **Update handbook team members** and run the [roster workflow](../.github/workflows/data-project-teams.yaml) on the default branch. Configure the Actions secret `FREECAD_MEMBERS_READ_TOKEN` with a fine-grained token for the FreeCAD organization with **Members** read permission.
+
+The workflow opens or updates one pull request when membership changes. If the roster matches the published data, it creates no pull request and closes any obsolete roster pull request. Merging an update publishes the new lists. A failed GitHub request preserves the last complete roster.
+
+To refresh locally, sign in to the GitHub CLI with access to those teams, then run the following from the repository root. Hugo renders the resulting `data/project-teams.json` on the public pages.
+
+```sh
+python3 tools/workflows/project_teams.py
+```
+
+---
+
 ### `addons.py`
 
 Python3 script to fetch and process Addons metadata from the [FreeCAD Addons index](https://github.com/FreeCAD/Addons) repository, produce a JSON data file suitable for use in the Hugo website, and cache the results to avoid redundant processing.

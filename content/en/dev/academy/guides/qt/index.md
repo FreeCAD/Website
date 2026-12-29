@@ -8,23 +8,13 @@ FreeCAD's GUI is built on Qt. Any visible element your addon contributes (dialog
 
 ## Which Qt binding to import
 
-FreeCAD 1.x ships with Qt6 and the PySide6 Python binding. However, Addons should *not* import `PySide6` directly. Instead, import from FreeCAD's `PySide` compatibility shim:
+Import from FreeCAD's `PySide` compatibility shim:
 
 ```py
 from PySide import QtCore, QtGui, QtWidgets
 ```
 
-FreeCAD provides a top-level `PySide` module that re-exports whichever real binding is installed. Using it means your addon code keeps working across FreeCAD releases that bump the Qt major version (Qt5 to Qt6, Qt6 to some future Qt7) without your having to change every import. In cases where you want to be able to run your code *outside* FreeCAD as well, or where you want to get your IDE to provide code-completion for Qt methods, etc. you can use the Addon Manager's strategy:
-```
-try:
-    from PySide6 import QtCore, QtWidgets # ... etc. etc.
-except ImportError:
-    try:
-        from PySide2 import QtCore, QtWidgets
-    except ImportError:
-        from PySide import QtCore, QtWidgets  # If this fails, just die
-```
-(though note that when Qt7 is released you'll then have to add another branch, or shift from PySide 2 and 6 to 6 and 7, etc.).
+FreeCAD provides a top-level `PySide` module that [re-exports the binding selected at build time](https://github.com/FreeCAD/FreeCAD/blob/main/cMake/FreeCAD_Helpers/SetupShibokenAndPyside.cmake). If you also want to run your code *outside* FreeCAD, see the [Addon Manager's strategy](https://github.com/FreeCAD/AddonManager/blob/main/PySideWrapper.py).
 
 For UI-form loading specifically, use `FreeCADGui.PySideUic`:
 
@@ -77,7 +67,7 @@ class MyDialog:
 
 `loadUi` returns the top-level widget from the `.ui` file. Child widgets defined in Qt Designer are accessible as attributes of that top-level widget using the `objectName` you set in Qt Designer.
 
-**Do not put `:/...` resource-path icon references into your `.ui` file.** Those assume a compiled `.rcc` resource is loaded. FreeCAD addons do not ship compiled resources (see [Icons & resources](icons) for why). Either omit icons from the `.ui` and set them in Python code after loading, or use plain filesystem paths.
+Resource paths such as `:/icons/foo.svg` in a Designer form require a registered Qt resource. With the plain SVG layout used in these guides, set addon icons from their filesystem paths after loading the form. See [Icons & resources](icons).
 
 ## Creating widgets programmatically
 
@@ -182,6 +172,8 @@ thread = QtCore.QThread()
 worker.moveToThread(thread)
 worker.progress.connect(progress_bar.setValue)  # safe: queued across threads
 worker.done.connect(on_done)
+worker.done.connect(thread.quit)
+thread.finished.connect(worker.deleteLater)
 thread.started.connect(worker.run)
 thread.start()
 ```
@@ -192,7 +184,7 @@ Qt queues signals emitted from non-GUI threads onto the GUI thread automatically
 
 ## HiDPI and themes
 
-FreeCAD 1.x with Qt6 is HiDPI-aware by default. As an addon author you mostly do not need to think about this, provided you:
+Qt6 is HiDPI-aware by default. As an addon author you mostly do not need to think about this, provided you:
 
 - Use SVG for icons (see [Icons & resources](icons)). Bitmaps at a fixed pixel size will look blurry on HiDPI screens.
 - Let Qt lay out your widgets rather than hard-coding pixel widths. `QLayout` subclasses scale correctly with DPI and user font-size settings; fixed `setFixedWidth(200)` calls do not.
@@ -202,6 +194,6 @@ Dark-mode and custom stylesheets are applied globally by FreeCAD at startup. You
 ## See also
 
 - [Preferences pages](preference): the specific pattern for addon settings, which uses `Gui::Pref*` widgets in a `.ui` file.
-- [Icons & resources](icons): why addons should not ship compiled Qt resources.
+- [Icons & resources](icons): how to load addon icons.
 - [Logging & console](log): when to use `QMessageBox` versus the Report view.
 - [Translations](translate): wrapping user-visible strings in `QMessageBox`, form labels, and button text.

@@ -18,8 +18,10 @@ This approach can be useful if you for example want to install your addon on an 
 
 2. Create a ZIP archive of the folder.
 
-    *Make sure no additional sub-folder is added*
+    *Make sure no additional sub-folder is added, e.g. `MyAddon/package.xml`.*
 
 3. Provide the archive to your users.
 
     *Preferably with its checksum for security*
+
+4. Extract the archive into the [user `Mod` directory](install) and restart FreeCAD. For a single macro, use the [user macro directory](macro-demo).

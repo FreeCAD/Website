@@ -1,0 +1,41 @@
+name: Update handbook team members
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-project-teams
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read FreeCAD organization membership
+        env:
+          GH_TOKEN: ${{ secrets.FREECAD_MEMBERS_READ_TOKEN }}
+        run: |
+          : "${GH_TOKEN:?Configure FREECAD_MEMBERS_READ_TOKEN with read access to FreeCAD organization members}"
+          python3 tools/workflows/project_teams.py
+
+      # A matching snapshot creates no PR and closes any obsolete roster PR.
+      - name: Reconcile the roster pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: automation/update-project-teams
+          delete-branch: true
+          add-paths: data/project-teams.json
+          commit-message: "Refresh handbook team members from GitHub"
+          title: "Refresh handbook team members from GitHub"
+          body: |
+            Updates the public handbook from the FreeCAD organization's maintainer,
+            working-group and owner directories. Merging publishes the new rosters
+            through the normal website deployment.

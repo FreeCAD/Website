@@ -31,6 +31,8 @@ freecad
    └─ command.py       - Command that logs a message on activation.
 ```
 
+The example files are [the manifest](Source/package.xml), [package initializer](Source/freecad/MyAddon/__init__.py), [GUI initializer](Source/freecad/MyAddon/init_gui.py), [command](Source/freecad/MyAddon/command.py), and [manipulator](Source/freecad/MyAddon/manipulator.py). Place them under one addon directory as described in [Addon layout](layout).
+
 ### Pitfalls
 
 Toolbars don't have Ids, they are addressed only by their name, this is problematic because names may change and thus break your code.
@@ -84,13 +86,13 @@ The [Addon Manifest](manifest). Because the addon ships no workbench, no macro, 
 </content>
 ```
 
-`<content>` is required and cannot be empty, so `<other/>` is what an addon of this kind declares. Note that the Addon Manager only recognized `<other/>` from FreeCAD 1.1 onward, which is why the manifest sets `<freecadmin>1.1.0</freecadmin>` even though the manipulator API itself dates back to 1.0. See [feature availability by FreeCAD version](manifest#availability).
+The manifest declares `<other/>` for this toolbar addon. See [feature availability by FreeCAD version](manifest#availability).
 
 Source: [`package.xml`](Calvinball/package.xml)
 
 #### `freecad/Calvinball/init_gui.py`
 
-The file FreeCAD runs when starting the GUI. FreeCAD imports `init_gui.py` for every installed addon regardless of what the addon contains, which is what makes a workbench-less addon possible at all.
+The file FreeCAD runs when starting the GUI. [FreeCAD imports `init_gui.py`](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py) for enabled, compatible namespaced addons that provide it, which is what makes a workbench-less addon possible at all.
 
 It registers the icons directory and the manipulator, and that is all.
 
@@ -140,7 +142,7 @@ Returning an empty list from `modifyToolBars()` for every other workbench gives 
 
 ### Trying it out
 
-1. Install the addon by downloading [`Calvinball.zip`](Calvinball.zip) and extracting it into your FreeCAD user `Mod/` directory. To install from source instead, or to symlink for live edits, follow [Installing your addon locally](install).
+1. Install the addon by downloading [`Calvinball.zip`](Calvinball.zip) and extracting it into your FreeCAD user `Mod/` directory. For live edits, extract the ZIP into your working directory and [symlink the extracted addon](install) into `Mod/`.
 2. Start FreeCAD and switch to the Part workbench. A three-button Calvinball toolbar appears.
 3. Click the buttons and watch the Report view.
 4. Switch to another workbench. The toolbar disappears, and reappears on returning to Part.

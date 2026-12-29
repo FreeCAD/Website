@@ -3,7 +3,7 @@ title: v1.0 Issue Triage Meeting
 date: 2024-06-29
 author: prokoudine
 draft: false
-category: update
+category: announcement
 tags: []
 cover:
   image:

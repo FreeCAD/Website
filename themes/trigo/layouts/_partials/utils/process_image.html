@@ -7,6 +7,7 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 {{- /* Process image resource:
 
   - Build responsive variants for processable images.
+  - Allow lazy-loaded thumbnails to use their rendered width.
   - Support non-processable image formats with metadata.
 
   @returns {template.HTML}
@@ -65,6 +66,9 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
     {{- $srcset = $srcset | append (printf "%s %dw" $src $width) -}}
     {{- $sizes = $sizes | append "95vw" -}}
+    {{- if and .auto_sizes (eq $loading "lazy") -}}
+      {{- $sizes = slice "auto" | append $sizes -}}
+    {{- end -}}
 
   {{- /* Non-processable and non-resizable image with metadata (e.g. avif, heic, heif). */ -}}
   {{- else if reflect.IsImageResourceWithMeta $image -}}

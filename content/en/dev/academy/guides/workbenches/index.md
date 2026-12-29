@@ -23,9 +23,9 @@ MyAddon/
       └─ init_gui.py
 ```
 
-FreeCAD loads every addon's `init_gui.py` once at startup, before the user has had a chance to activate any particular workbench. Two consequences:
+For enabled, compatible addons, FreeCAD loads `init_gui.py` during GUI startup, before the user has had a chance to activate any particular workbench. Two consequences:
 
-- Module-level code in `init_gui.py` runs for every user at every FreeCAD launch, whether they ever use your workbench or not. As a best practice this should be kept minimal: class definitions and one registration call.
+- Module-level code in `init_gui.py` runs whether the user activates your workbench or not. As a best practice this should be kept minimal: class definitions and one registration call.
 - In the Modern layout the `__file__` module attribute is available and points at the deployed path. That is the normal way to locate your addon's resources (see [Icons & resources](icons)). If you find older examples of the `InitGui.py`-based structure you may see various workarounds for a lack of `__file__`, but those are not necessary if using the Modern layout.
 
 ## The Workbench class
@@ -44,12 +44,9 @@ class MyWorkbench(FreeCADGui.Workbench):
 
     def Initialize(self):
         ...
-
-    def GetClassName(self):
-        return "Gui::PythonWorkbench"
 ```
 
-In practice you will set at least `MenuText`, `Icon`, `Initialize`, and `GetClassName`, but there are several other optional entries, plus of course any custom code for your class itself.
+In practice you will usually set `MenuText`, `Icon`, and `Initialize`, but there are several other optional entries, plus of course any custom code for your class itself.
 
 
 ### Class attributes
@@ -137,14 +134,7 @@ The capitalization matters. Comparing against `"view"` matches nothing, and does
 
 ### `GetClassName()`
 
-Python workbenches must return the literal string `"Gui::PythonWorkbench"` from `GetClassName`. This tells FreeCAD's C++ core that the workbench is implemented in Python:
-
-```py
-def GetClassName(self):
-    return "Gui::PythonWorkbench"
-```
-
-Do not change this return value. Changing it will break workbench discovery.
+Python workbenches inherit [`GetClassName` from `FreeCADGui.Workbench`](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py), which returns `"Gui::PythonWorkbench"`.
 
 ## Registering the workbench
 
@@ -168,7 +158,7 @@ Your [`package.xml`](manifest) must declare a `<workbench>` content item whose `
 </content>
 ```
 
-FreeCAD uses `<classname>` to dynamically create your workbench's icon from its `Icon` attribute. If the name in the manifest does not match the class name in `init_gui.py`, your workbench will still load, but its icon will not.
+Use the registered class name for this field. The legacy directory loader uses it to find an existing workbench and apply its metadata icon. Namespaced addons register their workbench in `init_gui.py` and can provide its `Icon` there. See the [GUI module loader](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/FreeCADGuiInit.py).
 
 ## Populating the workbench
 
@@ -185,14 +175,14 @@ self.appendMenu("My Addon", ["MyAddon_BreakThings"])
 self.appendMenu(["File", "Export", "My formats"], ["MyAddon_ExportXYZ"])
 ```
 
-Both methods expect the referenced commands to already be registered by the time they run. Importing your `Commands` module at the top of `Initialize()` takes care of that.
+Both methods expect the referenced commands to already be registered by the time they run. Importing your `commands` module at the top of `Initialize()` takes care of that.
 
 ## Keeping startup fast
 
 FreeCAD users expect the application to launch quickly, and you can help with that goal. Every module imported at the top of every addon's `init_gui.py` delays that launch. Rules of thumb:
 
 - In `init_gui.py` itself, *only* import what you need to define the class and compute paths: `FreeCADGui` and the `os`/`sys` stdlib. Do not import `FreeCAD`, `numpy`, or anything heavy unless it is genuinely needed at class-definition time.
-- Defer imports of your own `Commands` module (and anything it pulls in) to inside `Initialize()`.
+- Defer imports of your own `commands` module (and anything it pulls in) to inside `Initialize()`.
 - `Initialize()` itself should also seek to be reasonably fast. Expensive setup should be guarded by `IsActive()` checks inside individual commands, or inside `Activated()` if it only matters when your workbench is the visible one.
 
 ## Common problems

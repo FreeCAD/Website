@@ -5,29 +5,12 @@ weight: 9
 ---
 
 It is possible for a user to attempt to delete a DocumentObject while a Task
-Dialog is attempting to update that object.  Handling this in a Task Dialog
-is not tidy.
+Dialog is attempting to update that object.  See the [edit-session lifetime guidelines](https://github.com/FreeCAD/FreeCAD/blob/main/contrib/guidelines/gui-and-translations.md#own-the-document-and-edit-session).
 
-## Recommended reading:
+## How the Delete command consults view providers
 
-- ViewProviders
-- In/Out Lists
+- `canDelete(App::DocumentObject* obj) const` is called on view providers of unselected objects that depend on the selected object. A negative answer identifies a dependency that FreeCAD can ask the user to confirm breaking.
+- `onDelete(const std::vector<std::string>& subNames)` is called on the selected object's view provider. It can clean up or handle selected subelements. Its return value normally determines whether the GUI command removes the object. Explicit confirmation of a dependency warning can force deletion.
+- `beforeDelete()` is a separate cleanup notification. Its contract also covers removal from the document and document deletion. Code that calls the document API directly can skip the GUI command's prompts.
 
-There are two methods in the ViewProvider that deal with this situation.
-
-```c++
-bool canDelete(App::DocumentObject *obj)
-```
-is called when Std_Delete is asked to delete obj, BUT it is called for each of
-obj's parent in the InList.  This is where you would decide if you will allow
-one of your children can be deleted.  In effect, the is canDeleteMyChildObject().
-Return true to allow the child to be deleted, or false to prevent the deletion.
-
-```c++
-bool onDelete(const std::vector<std::string> & parms)
-```
-is also called when when Std_Delete is asked to delete a DocumentObject, but in
-this case it is the DocumentObject's ViewProvider that is called.  Return true
-to allow deletion of the DocumentObject, or false to prevent the deletion.
-
-Note that it is possible to circumvent these methods via scripting.
+[Delete command](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/CommandDoc.cpp) · [View provider interface](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/ViewProvider.h)

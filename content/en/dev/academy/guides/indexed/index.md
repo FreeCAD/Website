@@ -32,7 +32,7 @@ The `Indexed` approach is the easiest way for users to find and install your add
 
 0. Ensure your addon meets the required [Qualities](addons-index) as far as you know how to on your own (assistance is available to meet those you aren't familiar with, so if you are unsure, request a review and the team will help you out).
 
-0. Ensure basic functionality is in working order before requesting the review. Proof-of-concept and Work-in-Progress Addons are welcome, but should be clearly marked as such, and at least some minimum functionality should exist prior to being added to the Index.
+0. Ensure basic functionality is in working order before requesting the review.
 
 0. Once you've verified the above, to actually add your addon to the Index, you have three options:
 
@@ -46,4 +46,4 @@ The `Indexed` approach is the easiest way for users to find and install your add
 
 In the review process your addon will be checked to make sure it has the required [Qualities](addons-index), and the team will work with you to ensure your addon meets the minimum requirements before adding it.
 
-Once it's in compliance you will be asked to make a new release / tag, after which your addon is added to the Index and after a day or so the addition should be reflected in the addon manager.
+When the review is complete, coordinate the release revision with the reviewer. The addon becomes available after the updated index reaches the catalog and the client refreshes. See [Addon updates](updates).

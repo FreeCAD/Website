@@ -66,14 +66,14 @@ Returns a dictionary describing how the command appears in the UI. Recognized ke
 | `WhatsThis`      | No       | Text shown by the "What's this?" help mechanism.                                                       |
 | `CmdType`        | No       | Declares what the command alters. Governs availability while a task dialog is open; see below.         |
 
-A command missing `GetResources` will technically still be registered, but it cannot be placed into a menu or toolbar because FreeCAD will have no label to display. In practice, every command class should provide a `GetResources` method.
+Every command class should provide a [`GetResources` method](https://github.com/FreeCAD/FreeCAD/blob/main/src/Gui/Command.cpp) that returns a dictionary.
 
 
 ### `CmdType` {#cmdtype}
 
 An optional string in `GetResources()` declaring what the command changes. FreeCAD uses the declaration to decide whether the command stays available while a *task dialog* is open.
 
-Five values are recognized:
+The following values are recognized for a single command:
 
 | Value            | Meaning                                                                                       |
 |------------------|-----------------------------------------------------------------------------------------------|

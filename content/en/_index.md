@@ -9,6 +9,8 @@ buttons:
 cover:
   image: fc.webp
   caption: FreeCAD logo with interlocking gears - Chris Rogers
+banner:
+  message: Help fund FreeCAD! Give the 2026 year-end campaign a boost!
 ---
 
 {{< block title="Your ideas made real" css_class="accent" >}}

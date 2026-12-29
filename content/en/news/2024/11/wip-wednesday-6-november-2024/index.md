@@ -3,7 +3,7 @@ title: WIP Wednesday - 6 November 2024
 date: 2024-11-06
 author: prokoudine
 draft: false
-category: announcement
+category: update
 tags:
   - WIP
 cover:

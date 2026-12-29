@@ -8,16 +8,14 @@ Although this chapter is not FreeCAD specific, it is provided here to help both 
 clean and easily maintainable code. The practices presented should be treated like food recipes - you can play with them,
 alter them - but every change should be thoughtful and intentional.
 
-While this guideline might not be consistently followed throughout all of the existing codebase, adhering to these practices
-moving forward will help improve the overall quality of the code and make future contributions more maintainable. Consider it
-as inspiration for the better future.
-
 ## For Developers
-If you are a developer and want to read what we consider as good code please consult practices mentioned below. These guidelines
-try to define what the good code is and how it should be written.
 
+- [FreeCAD contributor guidelines](https://github.com/FreeCAD/FreeCAD/tree/main/contrib/guidelines)
+- [FreeCAD Contribution Process](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md)
 - For C++ see [C++ practices](cpp)
 - For Python see [Python practices](python)
+- [Formatting hooks](/dev/code/formatting/)
+- [Copyright and SPDX annotations](/dev/code/copyright/)
 
 ## For Reviewers
 For reviews it is good to have a set of concrete rules that are easy to follow. If you want to learn how to review code, or

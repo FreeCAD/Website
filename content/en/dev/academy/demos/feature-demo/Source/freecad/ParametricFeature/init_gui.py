@@ -28,7 +28,7 @@ class ParametricFeatureWorkbench(FreeCADGui.Workbench):
         self.appendMenu("Parametric Feature",    ["ParametricFeature_CreateBox"])
 
     def GetClassName(self):
-        """Required for Python workbenches. Must return this exact string."""
+        """Return the default C++ class for a Python workbench."""
         return "Gui::PythonWorkbench"
 
 

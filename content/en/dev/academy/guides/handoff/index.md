@@ -72,7 +72,7 @@ When no successor is available and the addon is still useful enough to leave in 
 <maintainer email="no-one@freecad.org">No current maintainer</maintainer>
 ```
 
-This is a recognized signal to the Addon Manager and to other contributors that the addon is looking for a new owner. Combine it with:
+This convention tells contributors that the addon is looking for a new owner. Combine it with:
 
 - A note at the top of the `README.md` stating that the addon is unmaintained and seeking a new maintainer.
 - A pinned issue on the repository's issue tracker with the same message.

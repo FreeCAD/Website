@@ -6,7 +6,7 @@ weight: 14
 
 [Bandit](https://bandit.readthedocs.io/) is a static analyzer that reads Python source and reports code patterns that are commonly involved in security problems: shelling out with user-controlled strings, parsing untrusted XML with the standard library, `exec` and `eval`, unsafe deserialization, and so on. It does not run your code, and it does not know what your addon *means* to do, so its output is a list of places to look rather than a list of bugs. That still makes it valuable: most of the findings are quick to fix, and the remainder become documented, deliberate decisions instead of accidents.
 
-Bandit is also the security check used by the FreeCAD [Addon Report](https://freecad.github.io/Addon-Reports/), a monthly quality report generated for every addon in the [Addon Index](addons-index). Running the same scan yourself, with the same settings, means nothing in that report will surprise you.
+Bandit is also [the security check](https://github.com/FreeCAD/Addon-Reports/blob/Latest/src/freecad/addons/static_analyzer/check_bandit.py) used by the FreeCAD [Addon Report](https://freecad.github.io/Addon-Reports/). See the [analysis workflow](https://github.com/FreeCAD/Addon-Reports/blob/Latest/.github/workflows/analyze.yml) for its schedule.
 
 ## Running Bandit locally
 
@@ -46,16 +46,6 @@ Each finding is printed with a test ID, a severity, a confidence, a link to the 
 
 Every finding has two independent ratings. **Severity** (Low, Medium, High) is how bad the problem would be if it is real. **Confidence** (Low, Medium, High) is how sure Bandit is that the pattern it matched is actually the problematic one. A `shell=True` call is High/High: it is certainly a shell invocation and shell injection is serious. A bare `import subprocess` is Low/High: Bandit is certain you imported it, and importing it is not itself a problem.
 
-The Addon Report converts severity into a score penalty, so High findings cost far more than Low ones:
-
-| Severity | Penalty per finding |
-|----------|---------------------|
-| High     | 3 points            |
-| Medium   | 1 point             |
-| Low      | 0.1 point           |
-
-You can filter the local output with `-l` (Low and up, the default), `-ll` (Medium and up), or `-lll` (High only), and similarly `-i`, `-ii`, `-iii` for confidence. Filtering is useful for triage, but the goal should be a clean run at the default level. See the section below on how to address findings, including false-positives and "that's a dumb thing to flag"-type issues.
-
 ### Configuration file
 
 Rather than remembering command-line flags, put the settings in a `bandit.yaml` at the root of your repository and pass it with `-c`:
@@ -64,23 +54,7 @@ Rather than remembering command-line flags, put the settings in a `bandit.yaml` 
 bandit -c bandit.yaml -r .
 ```
 
-The Addon Report uses this configuration, so matching it exactly gives you the same results the report will see:
-
-```yaml
-# Configuration for Bandit static security analysis. Run locally with:
-#   bandit -c bandit.yaml -r .
-
-exclude_dirs:
-  - "*/.venv/*"
-
-skips:
-  - B101   # assert_used
-  - B110   # try_except_pass
-```
-
-`exclude_dirs` keeps Bandit out of directories that are not your code (though note that the Addons Report doesn't know anything about these, so if you've chosen to vendor some library with a zillion warnings, those are going to show up in your score. Pro Tip: don't vendor.). Each entry is matched as a glob against the *full* path of every file, so anchor the pattern with path separators: a bare `CatalogCache` would also match a file named `CatalogCacheCreator.py`. Add entries for any vendored dependencies or generated output in your tree.
-
-`skips` disables a test everywhere in the project. B101 (`assert` statements) and B110 (`try`/`except`/`pass`) are stylistic checks rather than security defects, and the report skips them too. Resist the temptation to add anything else here: a skipped test cannot catch a real problem introduced later, and just because *you* skip it doesn't mean the Addons Report does. If you want to match the report, leave just the two shown here. Per-line suppression, described below, is almost always the right tool instead.
+The Addon Report uses [this Bandit configuration](https://github.com/FreeCAD/Addon-Reports/blob/Latest/src/freecad/addons/static_analyzer/bandit.yaml). Save it as `bandit.yaml` to run the same checks locally.
 
 Bandit also accepts a `[tool.bandit]` table in `pyproject.toml` (install `bandit[toml]`) or a `.bandit` INI file, but a YAML file is the simplest option and is what the rest of this page assumes.
 
@@ -90,11 +64,11 @@ Bandit also accepts a `[tool.bandit]` table in `pyproject.toml` (install `bandit
 
 ```yaml
 repos:
-    - repo : https://github.com/PyCQA/bandit
-        rev : 1.9.4
-        hooks:
-            - id : bandit
-                args : [ '-c', 'bandit.yaml' ]
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        args: ['-c', 'bandit.yaml']
 ```
 
 Pin `rev` to a release tag, and let `pre-commit autoupdate` bump it. Pre-commit passes the staged Python files to Bandit as explicit targets, so `-r` is not needed and `exclude_dirs` in the config file has no effect here; use pre-commit's own `exclude:` pattern on the hook if you need to keep files out.
@@ -181,7 +155,7 @@ Follow these guidelines for every suppression:
 
 - **Suppress narrowly, fix exapansively.** If a finding is a real problem, fix the code. Reserve `nosec` for patterns that are safe *because of the surrounding code*, and describe that surrounding code in the audit comment so that a later change to it prompts a re-check.
 
-Note that Bandit's summary reports how many lines were skipped and how many findings were suppressed by specific IDs, so suppressions never disappear entirely from view. Running with `--ignore-nosec` lists every suppressed finding, which is a useful periodic audit of the audits. While right now the Addons Report does not employ this, it may do so in the future to help catch developers trying to "game the system." Please, take care of your users: fix the problems, don't just hide them.
+Note that Bandit's summary reports how many lines were skipped and how many findings were suppressed by specific IDs, so suppressions never disappear entirely from view. Running with `--ignore-nosec` lists every suppressed finding, which is a useful periodic audit of the audits.
 
 ## Resolving common findings
 
@@ -285,14 +259,7 @@ Executing strings as code is High or Medium severity depending on the form, and 
 - Reading a config or data file: use `json`, or `configparser`, or `tomllib`.
 - Building a name dynamically: use `getattr`, a dictionary of callables, or `importlib.import_module`.
 
-The one legitimate FreeCAD case is deliberately running a macro or script *at the user's explicit request*, for example an uninstall script an addon provides. Even then, put the action behind a confirmation dialog and document that in the audit comment:
-
-```py
-# This use of exec() is behind an explicit user opt-in dialog (added nosec B102)
-exec(f.read())  # nosec B102
-```
-
-Never, ever, **ever** run `eval()` on something you read in from a user-controlled file, including (especially!!) an `FCStd` file. An attacker could provide an innocent-looking FreeCAD file that your addon then executes arbitrary code when loading. This can do literally anything that user's permission level allows. Never, ever do this.
+Never, ever, **ever** run `eval()` on something you read in from a user-controlled file, including (especially!!) an `FCStd` file.
 
 ### Deserialization: B301, B403, B506
 
@@ -320,7 +287,7 @@ Bandit guesses that any string assigned to a variable or parameter whose name co
 
 ### Style checks: B101, B110, B112
 
-`assert` (B101), `try`/`except`/`pass` (B110), and `try`/`except`/`continue` (B112) are not security defects, and the Addon Report skips B101 and B110 entirely. If you enable them anyway, the usual fixes are to replace `assert` with an explicit `if`/`raise` in non-test code (asserts are stripped under `python -O`), and to at least log something in an `except` block rather than discarding the exception silently. See [Logging & console](log) for how to do that in FreeCAD.
+An assertion used for input validation can disappear when Python runs with optimization. Use an explicit check for conditions that must always hold. When handling exceptions, catch the specific failures you expect. The [report’s Bandit configuration](https://github.com/FreeCAD/Addon-Reports/blob/Latest/src/freecad/addons/static_analyzer/bandit.yaml) lists the checks enabled for the public report.
 
 ## Putting it together
 

@@ -4,14 +4,14 @@ description: List of Addons removed from the official Index.
 weight: 9
 ---
 
-The following addons have been removed from the Index for various reasons.
+These entries record historical removals. Check the [current index](https://github.com/FreeCAD/Addons/blob/main/Data/Index.json) and its [history](https://github.com/FreeCAD/Addons/commits/main/Data/Index.json) when deciding whether an addon is available today.
 
 If you think of creating a new addon, have a look at this list, maybe you can rework, extend or maintain an existing project instead of starting from scratch.
 
 All of the addons listed have the base reason for removal being obsolete, outdated or unmaintained, anything of note is listed in the Details column.
 
-| Addon | Details |
-|------:|:--------|
+| Addon | Purpose | Notes |
+|-------|---------|-------|
 | [Modern UI](https://github.com/HakanSeven12/Modern-UI) | Alternative toolbar layouts. | *Succeeded by Ribbon UI* |
 | [OSE 3D Printer](https://github.com/gbroques/ose-3d-printer-workbench) | Workbench for designing 3D printers. | |
 | [Glass](https://github.com/triplus/Glass) | Transparent tree viewer overlay. | *Integrated into Core* |
@@ -32,7 +32,7 @@ All of the addons listed have the base reason for removal being obsolete, outdat
 | [BIM Bots](https://github.com/opensourceBIM/BIMbots-FreeCAD) | Integration with the BIMBots service. | *Service doesn't exist anymore* |
 | [Extreme Pro Light](https://github.com/MisterMakerNL/ExtremeProLight) | Light theme. | *Integrated into Core* |
 | [Extreme Pro Dark](https://github.com/MisterMakerNL/ExtremeProDark) | Dark theme. | *Integrated into Core* |
-| [Vendor Parts](https://github.com/alexneufeld/FreeCAD_vendor_parts) | Unknown | |
+| Vendor Parts | Imports models from industrial suppliers’ catalogs. | [Surviving source copy](https://github.com/luzpaz/FreeCAD_vendor_parts) |
 | [Geo Data](https://github.com/microelly2/geodata) | Geographic data support. | |
 | [Exploded Assembly](https://github.com/JMG1/ExplodedAssembly) | Explode assemblies into its parts. | *Integrated into Core* |
 | [Lattice](https://github.com/DeepSOIC/Lattice) | Tools for working with arrays of parts. | |

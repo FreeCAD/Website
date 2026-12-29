@@ -45,7 +45,7 @@ The Qt Designer form. The file is hand-written XML for this demo, but in product
 
 Each input control is one of FreeCAD's `Gui::Pref*` widgets, with `prefEntry` and `prefPath` properties that name the parameter key and storage path. FreeCAD reads stored values into these widgets when the preferences dialog opens, and writes their final values back when the user clicks OK.
 
-Source: [`TransmogrifierPrefs.ui`](Source/freecad/Transmogrifier/resources/panels/TransmogrifierPrefs.ui)
+Source: [`TransmogrifierPrefs.ui`](https://github.com/FreeCAD/Addon-Academy/blob/cf371138a3272529b43e1e1ba2cf1dc7d142cf10/Source/Demos/Preferences-Page/Source/freecad/Transmogrifier/resources/panels/TransmogrifierPrefs.ui) (also included in [`Transmogrifier.zip`](Transmogrifier.zip)).
 
 
 ### `freecad/Transmogrifier/init_gui.py`
@@ -68,13 +68,13 @@ Source: [`commands.py`](Source/freecad/Transmogrifier/commands.py)
 
 ### `freecad/Transmogrifier/__init__.py`
 
-Empty namespace-package marker.
+Python package marker.
 
 Source: [`__init__.py`](Source/freecad/Transmogrifier/__init__.py)
 
 ## Trying it out
 
-1. Install the addon by downloading [`Transmogrifier.zip`](Transmogrifier.zip) and extracting it into your FreeCAD user `Mod/` directory. To install from source instead, or to symlink for live edits, follow [Installing your addon locally](install).
+1. Install the addon by downloading [`Transmogrifier.zip`](Transmogrifier.zip) and extracting it into your FreeCAD user `Mod/` directory. For live edits, extract the ZIP into your working directory and [symlink the extracted addon](install) into `Mod/`.
 2. Restart FreeCAD.
 3. Open **Edit → Preferences**. The Transmogrifier group should appear in the sidebar.
 4. Adjust the values and click OK to save them.

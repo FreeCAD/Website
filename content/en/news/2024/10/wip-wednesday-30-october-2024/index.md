@@ -3,7 +3,7 @@ title: WIP Wednesday - 30 October 2024
 date: 2024-10-30
 author: prokoudine
 draft: false
-category: announcement
+category: update
 tags:
   - WIP
 cover:
