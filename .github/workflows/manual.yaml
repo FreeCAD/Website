@@ -52,7 +52,7 @@ jobs:
 
       - name: Check
         run: |
-          for file in dist/*.epub; do epubcheck "$file"; done
+          for file in dist/*.epub; do java -jar /usr/share/java/epubcheck.jar "$file"; done
           for file in dist/*.pdf; do pdfinfo "$file" | grep -E "^(Title|Pages)"; done
           cd dist
           sha256sum a-freecad-manual* > SHA256SUMS
