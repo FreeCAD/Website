@@ -219,7 +219,7 @@
     aria-hidden="true"
     focusable="false">
     <use href="/Website/svg/time.svg#time"></use>
-  </svg>1 Minuten</span></div></section><nav class="toc">
+  </svg>2 Minuten</span></div></section><nav class="toc">
   <input
     type="checkbox"
     id="toc-checkbox"
@@ -313,6 +313,7 @@
             <li><a href="#translation-by-content-directory">Translation by content directory</a></li>
           </ul>
         </li>
+        <li><a href="#translating-with-crowdin">Translating with Crowdin</a></li>
         <li><a href="#theme-strings-translations">Theme strings translations</a></li>
       </ul>
     </li>
@@ -421,6 +422,39 @@
     focusable="false">
     <use href="/Website/svg/external.svg#external"></use>
   </svg></a> in the project configuration, where missing translated content uses the default language site as fallback (i.e. <code>en</code> for English).</p>
+<h2
+  id="translating-with-crowdin">
+  <a class="heading-anchor"
+    href="#translating-with-crowdin"
+    title="Translating with Crowdin"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Translating with Crowdin</h2><p>The section pages (every <code>_index.md</code> outside <code>dev/</code>, <code>author/</code> and <code>admin/</code>, drafts excluded) and the theme strings are translated on <a
+  href="https://freecad.crowdin.com"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">Crowdin<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<p>Translators never see Markdown: <code>tools/workflows/crowdin.py</code> extracts the text of each English page into one Crowdin file per page, with context for every string, and rebuilds the translated pages from the English page and the translations. Front matter keys, shortcodes, links and images always come from the English page. The <code>Update Crowdin translations</code> workflow runs this round trip and opens a pull request with the updated <code>content/&lt;lang&gt;/</code> pages and theme strings.</p>
+<figure>
+  <blockquote class="important"><svg
+    class="icon important"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/important.svg#important"></use>
+  </svg>Wichtig<p>Translated copies of these pages are regenerated on every sync. Fix a translation in Crowdin rather than in <code>content/&lt;lang&gt;/</code>, or the change will be overwritten. Change the page layout in the English page only.</p></blockquote></figure>
+<p>See the <a
+  href="https://github.com/FreeCAD/Website/tree/main/tools#crowdinpy"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">tools documentation<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a> for the script&rsquo;s options.</p>
 <h2
   id="theme-strings-translations">
   <a class="heading-anchor"
