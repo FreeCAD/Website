@@ -1,0 +1,74 @@
+# Manual workflow
+#
+# Builds "A FreeCAD manual" as PDF and EPUB from its pages on the wiki, and
+# attaches the files to a draft release. Once the release is published, the
+# next deployment puts them on the website under /manual/
+# (tools/workflows/deploy-website.sh).
+
+
+name: Build the manual
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "33 5 10 1,5,9 *" # 10 January, May, and September, 05:33 UTC
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: manual
+  cancel-in-progress: false
+
+jobs:
+  manual:
+    runs-on: ubuntu-latest
+    container: debian:trixie-slim
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            ca-certificates epubcheck fonts-dejavu gh git poppler-utils \
+            python3-bs4 python3-lxml weasyprint
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # The wiki limits requests to 2 a second, so this takes several minutes.
+      - name: Build
+        run: |
+          mkdir dist
+          python3 tools/workflows/manual.py --lang en --cache .cache/manual \
+            --out dist/a-freecad-manual.pdf dist/a-freecad-manual.epub 2> >(tee -a warnings.txt >&2)
+          python3 tools/workflows/manual.py --lang fr --cache .cache/manual \
+            --out dist/a-freecad-manual_fr.pdf dist/a-freecad-manual_fr.epub 2> >(tee -a warnings.txt >&2)
+
+      - name: Check
+        run: |
+          for file in dist/*.epub; do epubcheck "$file"; done
+          for file in dist/*.pdf; do pdfinfo "$file" | grep -E "^(Title|Pages)"; done
+          cd dist
+          sha256sum a-freecad-manual* > SHA256SUMS
+
+      - name: Create a draft release and an issue to review it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          date="$(date -u +%Y-%m-%d)"
+          {
+            echo "\"A FreeCAD manual\", built from the FreeCAD wiki on ${date}."
+            if [ -s warnings.txt ]; then
+              printf '\nWarnings from the build:\n\n```\n%s\n```\n' "$(cat warnings.txt)"
+            fi
+          } > notes.md
+          gh release create "manual-${date}" dist/* --draft --title "Manual ${date}" --notes-file notes.md
+          gh issue create --title "Review the manual built on ${date}" --body \
+            "The new PDF and EPUB files are in a draft on the [releases page](https://github.com/${GH_REPO}/releases). Publish it as the latest release to put them on the website at the next deployment, or delete it."
