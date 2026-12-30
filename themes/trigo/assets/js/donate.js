@@ -24,6 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
       url.searchParams.set('metadata_ref', ref);
     } else if (url.hostname === 'opencollective.com') {
       url.searchParams.set('tags', ref);
+    } else if (url.hostname === 'www.paypal.com') {
+      url.searchParams.set('custom', ref);
     }
   };
 
