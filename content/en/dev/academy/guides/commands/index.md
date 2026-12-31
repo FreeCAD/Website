@@ -203,6 +203,46 @@ self.appendToolbar("My tools", ["Std_New", "MyAddon_Ruin"])
 
 Useful built-ins include `Std_New`, `Std_Open`, `Std_Save`, `Std_Undo`, `Std_Redo`, and `Std_SelectAll`.
 
+## Grouping commands in a toolbar or menu
+
+To put **New** and **Open** behind one toolbar button, register a command that returns their names from `GetCommands()`. The same group appears as a submenu when you add it to a menu.
+
+```py
+# freecad/MyAddon/commands.py
+import FreeCADGui
+
+
+class DocumentCommands:
+    def GetResources(self):
+        return {"MenuText": "Documents", "ToolTip": "Create or open a document"}
+
+    def GetCommands(self):
+        return ["Std_New", "Std_Open"]
+
+    def GetDefaultCommand(self):
+        return 1  # Start with Open, the second command.
+
+
+FreeCADGui.addCommand("MyAddon_Documents", DocumentCommands())
+```
+
+In the workbench's `Initialize()` method, import the module before adding the group. For commands of your own, register the children first.
+
+```py
+from freecad.MyAddon import commands
+
+self.appendToolbar("My tools", ["MyAddon_Documents"])
+self.appendMenu("My Addon", ["MyAddon_Documents"])
+```
+
+Click the main part of the toolbar button to run the default action, or open the arrow to choose either command. `GetDefaultCommand()` returns a zero-based index into the list from `GetCommands()`.
+
+The example deliberately omits `Activated()` so FreeCAD runs the selected child. If you define `Activated(self, index)` on the group, FreeCAD calls it **instead** and passes the selected index. The group must then handle the action itself.
+
+Check the group's [`CmdType`](#cmdtype) if the entire button is disabled in edit mode. A child that works on its own cannot be reached through a disabled group.
+
+For inserting the group into an existing menu with a [workbench manipulator](manipulators), use the command name of an entry already in that menu as `menuItem`. For example, `Std_Open` identifies the menu containing **Open**. Use the command identifier rather than the translated menu caption.
+
 ## Separators
 
 To insert a separator between groups of commands in a toolbar or menu, use the special string `"Separator"`:
