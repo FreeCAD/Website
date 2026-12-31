@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html
+  lang="ja-JP"
+  dir="ltr"><head><meta charset="utf-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1">
+<meta
+  name="referrer"
+  content="strict-origin-when-cross-origin">
+<meta
+  name="robots"
+  content="index, follow"><script>
+  try {
+    const pref = localStorage.getItem("pref-theme");
+    const dark =
+      pref === "dark" ||
+      (pref !== "light" &&
+        
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        );
+    if (dark) document.documentElement.classList.add("dark");
+  } catch {}
+  document.documentElement.classList.add("js");
+</script><noscript>
+  <style>
+    #chroma-toggle {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --header: rgb(8, 8, 8);
+        --theme: rgb(16, 16, 16);
+        --entry: rgb(32, 32, 32);
+        --tone: rgb(64, 64, 64);
+        --backdrop: rgba(64, 64, 64, 0.8);
+        --primary: rgb(240, 240, 240);
+        --secondary: rgb(224, 224, 224);
+        --tertiary: rgb(208, 208, 208);
+        --accent: color-mix(in srgb, var(--accent-color) 50%, white 15%);
+        --accent-hover: color-mix(in srgb, var(--accent-color) 75%, white 30%);
+        --angle: 315deg;
+      }
+    }</style>
+</noscript><title>FreeCAD | WIP Wednesday, 30 December 2026</title>
+  <meta
+    name="description"
+    content="あなた自身の自由でオープンソースのパラメトリックモデラー"><link
+          rel="stylesheet"
+          href="/Website/css/styles.303a085b1d1999f397b347bc2d2532161a0d9e03f42a0222d383e16b9472e1c1.css"
+          integrity="sha256-MDoIWx0ZmfOXs0e8LSUyFhoNngP0KgIi04Pha5Ry4cE="
+          crossorigin="anonymous"><link
+    rel="canonical"
+    href="https://FreeCAD.github.io/Website/ja/news/wip-wednesday-30-december-2026/"><link
+      rel="alternate"
+      hreflang="en-US"
+      href="https://FreeCAD.github.io/Website/news/wip-wednesday-30-december-2026/"><link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://FreeCAD.github.io/Website/zh/news/wip-wednesday-30-december-2026/"><link
+      rel="alternate"
+      hreflang="es-ES"
+      href="https://FreeCAD.github.io/Website/es/news/wip-wednesday-30-december-2026/"><link
+      rel="alternate"
+      hreflang="fr-FR"
+      href="https://FreeCAD.github.io/Website/fr/news/wip-wednesday-30-december-2026/"><link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://FreeCAD.github.io/Website/pt/news/wip-wednesday-30-december-2026/"><link
+      rel="alternate"
+      hreflang="de-DE"
+      href="https://FreeCAD.github.io/Website/de/news/wip-wednesday-30-december-2026/"><link
+      rel="alternate"
+      hreflang="ja-JP"
+      href="https://FreeCAD.github.io/Website/ja/news/wip-wednesday-30-december-2026/"><link
+      rel="alternate"
+      hreflang="pl-PL"
+      href="https://FreeCAD.github.io/Website/pl/news/wip-wednesday-30-december-2026/"><link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://FreeCAD.github.io/Website/ja/"><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/Website/favicon.svg"><link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="/Website/favicon.ico"><link
+      rel="apple-touch-icon"
+      href="/Website/apple-touch-icon.png"><link
+    rel="alternate"
+    type="application/rss&#43;xml"
+    href="https://FreeCAD.github.io/Website/ja/index.xml"
+    title="FreeCAD"><meta name="generator" content="Hugo 0.160.0"><meta property="og:url" content="https://FreeCAD.github.io/Website/ja/news/wip-wednesday-30-december-2026/"><meta property="og:site_name" content="FreeCAD"><meta property="og:title" content="WIP Wednesday, 30 December 2026"><meta property="og:description" content="This week in FreeCAD development:
+Sketcher chennes fixed a bug in Sketcher where the sketch would be clipped out of the view during its opening …"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="article:section" content="news"><meta property="article:published_time" content="2026-12-30T00:00:00+00:00"><meta property="article:modified_time" content="2026-12-31T01:57:31+01:00"></head><body
+    class="single type-news kind-page "
+    id="top">
+
+<div class="unsupported-browser">
+  <h3>Hi there! Internet Explorer is no longer supported.</h3>
+  <p>Please use a modern web browser such as Firefox, Chromium or Edge. Thank you!</p>
+</div>
+<header class="site-header">
+
+  <a
+    class="logo"
+    href="/Website/ja/"
+    accesskey="h"
+    title="ホームページ (Alt + H)"
+    aria-label="ホームページ">
+    <svg
+      class="logo-svg"
+      aria-hidden="true"
+      focusable="false">
+
+      <use href="/Website/wordmark.svg#wordmark"></use>
+    </svg></a>
+
+  <div class="site-nav"><nav class="menu">
+  <button
+    popovertarget="menu-list"
+    popovertargetaction="toggle"
+    class="menu-toggle"
+    aria-controls="menu-list"
+    aria-haspopup="menu"
+    title="メニュー"
+    aria-label="メニュー"><svg
+    class="icon hamburger"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hamburger.svg#hamburger"></use>
+  </svg><svg
+    class="icon cross"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/cross.svg#cross"></use>
+  </svg></button>
+
+  <ul
+    popover
+    id="menu-list"
+    class="menu-list"><li>
+          <a
+            href="/Website/ja/features/">特徴</a>
+        </li><li>
+          <a
+            href="/Website/ja/download/">ダウンロード</a>
+        </li><li>
+          <a
+            href="/Website/ja/news/" aria-current="page" class="active">ニュース</a>
+        </li><li>
+          <a
+            href="/Website/ja/community/">コミュニティ</a>
+        </li><li>
+          <a
+            href="/Website/ja/docs/">ドキュメント</a>
+        </li><li>
+          <a
+            href="/Website/ja/donate/" class="button accent"><svg
+    class="icon heart"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/heart.svg#heart"></use>
+  </svg>寄付する</a>
+        </li></ul>
+</nav>
+<div class="language-dropdown">
+        <button
+          popovertarget="lang-list"
+          popovertargetaction="toggle"
+          class="lang-toggle"
+          accesskey="l"
+          title="言語を選択 (Alt + L)"
+          aria-label="言語を選択"><svg
+    class="icon language"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/language.svg#language"></use>
+  </svg></button>
+
+        <ul
+          popover
+          id="lang-list"
+          class="language-list"><li>
+              <a href="/Website/news/wip-wednesday-30-december-2026/" title="WIP Wednesday, 30 December 2026">English 🇬🇧</a>
+            </li><li>
+              <a href="/Website/zh/news/wip-wednesday-30-december-2026/" title="WIP Wednesday, 30 December 2026">中文 🇨🇳</a>
+            </li><li>
+              <a href="/Website/es/news/wip-wednesday-30-december-2026/" title="WIP Wednesday, 30 December 2026">Español 🇪🇸</a>
+            </li><li>
+              <a href="/Website/fr/news/wip-wednesday-30-december-2026/" title="WIP Wednesday, 30 December 2026">Français 🇫🇷</a>
+            </li><li>
+              <a href="/Website/pt/news/wip-wednesday-30-december-2026/" title="WIP Wednesday, 30 December 2026">Português brasileiro 🇧🇷</a>
+            </li><li>
+              <a href="/Website/de/news/wip-wednesday-30-december-2026/" title="WIP Wednesday, 30 December 2026">Deutsch 🇩🇪</a>
+            </li><li>
+              <a aria-current="page" class="active" href="/Website/ja/news/wip-wednesday-30-december-2026/" title="WIP Wednesday, 30 December 2026">日本語 🇯🇵</a>
+            </li><li>
+              <a href="/Website/pl/news/wip-wednesday-30-december-2026/" title="WIP Wednesday, 30 December 2026">Polski 🇵🇱</a>
+            </li></ul>
+      </div><div class="chroma-toggle">
+  <button id="chroma-toggle"
+    accesskey="t"
+    title="テーマchromaに切り替える (Alt + T)"
+    aria-label="テーマchromaに切り替える"><svg
+    class="icon dark"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/dark.svg#dark"></use>
+  </svg><svg
+    class="icon light"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/light.svg#light"></use>
+  </svg></button>
+</div></div>
+</header><main><section class="hero">
+
+    <h2 class="title">WIP Wednesday, 30 December 2026</h1><div class="metadata"><span class="meta"><svg
+    class="icon date"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/date.svg#date"></use>
+  </svg><time datetime="2026-12-30T00:00:00Z">2026年12月30日</time>
+  </span><span class="meta author"><svg
+    class="icon author"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/author.svg#author"></use>
+  </svg><a href="/Website/ja/author/prokoudine/">Aleksandr Prokudin (228)</a></span><span class="meta category"><svg
+    class="icon category"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/category.svg#category"></use>
+  </svg><a href="/Website/ja/category/update/">アップデート (193)</a></span><span class="meta"><svg
+    class="icon time"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/time.svg#time"></use>
+  </svg>2 分</span></div></section><div class="content"><p>This week in FreeCAD development:</p>
+<h2
+  id="sketcher">
+  <a class="heading-anchor"
+    href="#sketcher"
+    title="Sketcher"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Sketcher</h2><ul>
+<li>chennes fixed a bug in Sketcher where the sketch would be clipped out of the view during its opening animation (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34988"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34988<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>RubikaBhyan changed the Scale command’s shortcut from <code>Z, P, S</code> to <code>Z, G</code> (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34552"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34552<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<h2
+  id="partdesign">
+  <a class="heading-anchor"
+    href="#partdesign"
+    title="PartDesign"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>PartDesign</h2><ul>
+<li>chennes fixed a regression in Part to allow unclosed profiles in Lofts (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34502"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34502<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>FieteO patched Part Design to purge recomputes of the active feature instead of the whole document (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35272"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35272<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>Suraj1215-coder made it possible to set Toroid major and minor radii independently (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35261"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35261<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>Ayushjo fixed a bug where a hole would keep the old diameter when the thread class is changed (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35265"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35265<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<h2
+  id="bim">
+  <a class="heading-anchor"
+    href="#bim"
+    title="BIM"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>BIM</h2><ul>
+<li>Roy-043 fixed a bug where multiple projects would be added to the same document when running project setup in native mode (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35006"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35006<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>eleknader fixed the way width and length changes in the Monolithic covering finish are processed (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35092"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35092<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<h2
+  id="techdraw">
+  <a class="heading-anchor"
+    href="#techdraw"
+    title="TechDraw"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>TechDraw</h2><ul>
+<li>Lgt2x fixed a bug in TechDraw where weights would be effectively dropped from control points in rational Bézier curves (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35348"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35348<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>WandererFan fixed the incorrect positioning of the vertical dimension text (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34974"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34974<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<h2
+  id="fem">
+  <a class="heading-anchor"
+    href="#fem"
+    title="FEM"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>FEM</h2><ul>
+<li>benvial adapted the code to Netgen 6.2.2608 changes (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35090"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35090<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+<li>Gspohu patched the code to keep the typed thermal expansion coefficient (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/34406"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#34406<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<h2
+  id="other-changes">
+  <a class="heading-anchor"
+    href="#other-changes"
+    title="Other changes"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Other changes</h2><ul>
+<li>YashSuthar983 fixed a crash that would happen when removing a newly inserted component from a subassembly (<a
+  href="https://github.com/FreeCAD/FreeCAD/pull/35286"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">PR#35286<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>).</li>
+</ul>
+<p>Additional improvements and fixes were contributed by 28arnab, 3x380V, AJRepo, aw-engineer, Ayushjo, chennes, cjmayo, Dikluwe, flaviut, HohoHocCode, jlewin, Lgt2x, mnesarco, noxiouz, PaddleStroke, Pwootage, R-Goc, relikd, Roy-043, ZoeWhisper.</p>
+<p>If you want to test the latest weekly build, you can grab it <a
+  href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.12.30"
+  class="external-link" target="_blank" rel="external noreferrer nofollow">here<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>.</p>
+<h2
+  id="activity-stats">
+  <a class="heading-anchor"
+    href="#activity-stats"
+    title="Activity stats"><svg
+    class="icon hash"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/hash.svg#hash"></use>
+  </svg></a>Activity stats</h2><p><strong>PR stats</strong>: since the previous report, 81 pull requests have been merged, and 31 new pull requests have been opened.</p>
+<p><strong>Issue stats</strong>: overall, there are 3542 open issues in the tracker, down by 45 from a week ago.</p>
+</div><footer class="single-footer">
+    <nav class="pagination"><a
+            class="button next"
+            href="/Website/ja/news/freecad-at-fosdem-2027/"
+            title="次の記事"><svg
+    class="icon tri_left"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/tri_left.svg#tri_left"></use>
+  </svg>FreeCAD at FOSDEM 2027</a><a
+            class="button prev"
+            href="/Website/ja/news/q4-2026-grants-announced/"
+            title="前の記事">Q4 2026 grants announced<svg
+    class="icon tri_right"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/tri_right.svg#tri_right"></use>
+  </svg></a></nav>
+  </footer></main><footer class="site-footer"><a id="top-link"
+  href="#top"
+  accesskey="g"
+  aria-label="トップへ"
+  title="トップへ (Alt + G)" ><svg
+    class="icon tri_up"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/tri_up.svg#tri_up"></use>
+  </svg></a><nav class="footer-menu">
+  <ul><li>
+          <a
+            href="/Website/ja/">ホームページ</a><ul></ul></li><li>
+          <a
+            href="/Website/ja/features/">特徴</a><ul></ul></li><li>
+          <a
+            href="/Website/ja/download/">ダウンロード</a><ul><li>
+                  <a
+                    href="/Website/ja/releases/">リリース</a>
+                </li><li>
+                      <a
+                        href="/Website/ja/download/addons/">アドオン</a>
+                    </li><li>
+                      <a
+                        href="/Website/ja/download/unstable/">開発版</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/ja/news/" aria-current="page" class="active">ニュース</a><ul><li>
+                  <a
+                    href="/Website/ja/news/archives/">Archives</a>
+                </li><li>
+                        <a href="/Website/ja/author/">著者</a>
+                      </li><li>
+                        <a href="/Website/ja/category/">カテゴリ</a>
+                      </li><li>
+                        <a href="/Website/ja/tags/">タグ一覧</a>
+                      </li></ul></li><li>
+          <a
+            href="/Website/ja/community/">コミュニティ</a><ul><li>
+                      <a
+                        href="/Website/ja/community/calendar/">カレンダー</a>
+                    </li><li>
+                      <a
+                        href="https://events.freecad.org/" target="_blank" rel="external noreferrer nofollow">イベント<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://fpa.freecad.org" target="_blank" rel="external noreferrer nofollow">運営団体<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://shop.freecad.org/" target="_blank" rel="external noreferrer nofollow">公式ショップ<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="https://lens.freecad.org/" target="_blank" rel="external noreferrer nofollow">Lens<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                    </li><li>
+                      <a
+                        href="/Website/ja/community/telemetry/">テレメトリー</a>
+                    </li></ul></li><li>
+          <a
+            href="/Website/ja/docs/">ドキュメント</a><ul><li>
+                  <a
+                    href="https://wiki.freecad.org/User_hub/ja" target="_blank" rel="external noreferrer nofollow">ユーザーマニュアル<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                </li><li>
+                  <a
+                    href="/Website/ja/dev/">Development Handbook</a>
+                </li><li>
+                  <a
+                    href="https://freecad.github.io/SourceDoc/" target="_blank" rel="external noreferrer nofollow">FreeCAD API<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+                </li></ul></li><li>
+          <a
+            href="/Website/ja/donate/">寄付する</a><ul></ul></li></ul>
+</nav>
+<div class="share-links"><a
+    href="https://forum.freecad.org"
+    title="Forum"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon forum"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/forum.svg#forum"></use>
+  </svg></a><a
+    href="https://devtalk.freecad.org/"
+    title="DevTalk"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon devtalk"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/devtalk.svg#devtalk"></use>
+  </svg></a><a
+    href="https://github.com/freecad"
+    title="GitHub"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon github"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/github.svg#github"></use>
+  </svg></a><a
+    href="https://codeberg.org/freecad"
+    title="Codeberg"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon codeberg"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/codeberg.svg#codeberg"></use>
+  </svg></a><a
+    href="https://social.freecad.org/@freecad"
+    title="Mastodon"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon mastodon"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/mastodon.svg#mastodon"></use>
+  </svg></a><a
+    href="https://bsky.app/profile/freecad.org"
+    title="Bluesky"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon bluesky"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/bluesky.svg#bluesky"></use>
+  </svg></a><a
+    href="https://www.reddit.com/r/freecad"
+    title="Reddit"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon reddit"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/reddit.svg#reddit"></use>
+  </svg></a><a
+    href="https://matrix.to/#/#FreeCAD_FreeCAD:gitter.im"
+    title="Matrix"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon matrix"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/matrix.svg#matrix"></use>
+  </svg></a><a
+    href="https://discord.gg/w2cTKGzccC"
+    title="Discord"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon discord"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/discord.svg#discord"></use>
+  </svg></a><a
+    href="https://www.linkedin.com/groups/4295230"
+    title="LinkedIn"
+    target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon linkedin"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/linkedin.svg#linkedin"></use>
+  </svg></a><a
+    href="https://FreeCAD.github.io/Website/ja/index.xml"
+    type="application/rss&#43;xml"
+    title="RSSフィード"><svg
+    class="icon rss"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/rss.svg#rss"></use>
+  </svg></a><a
+  href="/Website/ja/fedishare.html#title=WIP&#43;Wednesday%2C&#43;30&#43;December&#43;2026&amp;description=This%20week%20in%20FreeCAD%20development:%0aSketcher%20chennes%20fixed%20a%20bug%20in%20Sketcher%20where%20the%20sketch%20would%20be%20clipped%20out%20of%20the%20view%20during%20its%20opening%20%e2%80%a6&amp;url=https://FreeCAD.github.io/Website/ja/news/wip-wednesday-30-december-2026/"
+  title="Fediverseに公開する"
+  target="_blank" rel="external noreferrer nofollow"><svg
+    class="icon fediverse"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/fediverse.svg#fediverse"></use>
+  </svg></a>
+</div><div class="copyright"><span>
+    &copy; 2026
+    <a
+      href="/Website/ja/"
+      title="FreeCAD">FreeCAD</a>
+  </span><span>
+  <a
+    href="https://creativecommons.org/licenses/by-sa/4.0/"
+    title="Creative Commons"
+    target="_blank" rel="license external noreferrer nofollow">
+
+    CC BY-SA<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+
+<span>
+  Made with ♥︎ thanks to
+  <a
+    href="https://gohugo.io/"
+    title="Hugo SSG"
+    target="_blank" rel="external noreferrer nofollow">
+
+    Hugo<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+</span>
+<span>
+    Modified: 2026-12-31
+  </span><span>
+      Commit: <a href="https://github.com/freecad/website/commit/b6514f09704e3dca9a66387e148a38b741582472">b6514f0970<svg
+    class="icon external"
+    aria-hidden="true"
+    focusable="false">
+    <use href="/Website/svg/external.svg#external"></use>
+  </svg></a>
+    </span></div>
+</footer><script
+    src="/Website/js/chroma.min.842573af8008a7246a70331c3c4b782f52a0cf1996a73da7671c3f342987bb46.js"
+    type="text/javascript"
+    defer integrity="sha256-hCVzr4AIpyRqcDMcPEt4L1KgzxmWpz2nZxw/NCmHu0Y=" crossorigin="anonymous">
+  </script><script
+    src="/Website/js/ja/copy.min.e7ab35b3b37313890aa15f142aa21cb58542130b29698e68073d3c793c462fe3.js"
+    type="text/javascript"
+    defer integrity="sha256-56s1s7NzE4kKoV8UKqIctYVCEwspaY5oBz08eTxGL&#43;M=" crossorigin="anonymous">
+  </script></body>
+
+</html>
